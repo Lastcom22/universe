@@ -1,0 +1,3792 @@
+[
+    {
+      "id": 16,
+      "category_id": 3,
+      "idea_id": 16,
+      "account_id": 1,
+      "user_id": 15,
+      "initial_category": true,
+      "created_at": "2023-01-30 20:38:26 UTC",
+      "updated_at": "2023-01-30 20:38:26 UTC"
+    },
+    {
+      "id": 17,
+      "category_id": 24,
+      "idea_id": 17,
+      "account_id": 1,
+      "user_id": 3,
+      "initial_category": true,
+      "created_at": "2023-02-07 14:53:24 UTC",
+      "updated_at": "2023-02-07 14:53:24 UTC"
+    },
+    {
+      "id": 19,
+      "category_id": 14,
+      "idea_id": 19,
+      "account_id": 1,
+      "user_id": 24,
+      "initial_category": true,
+      "created_at": "2023-02-13 08:08:57 UTC",
+      "updated_at": "2023-02-13 08:08:57 UTC"
+    },
+    {
+      "id": 22,
+      "category_id": 14,
+      "idea_id": 23,
+      "account_id": 1,
+      "user_id": 30,
+      "initial_category": true,
+      "created_at": "2023-02-15 16:17:53 UTC",
+      "updated_at": "2023-02-15 16:17:53 UTC"
+    },
+    {
+      "id": 23,
+      "category_id": 15,
+      "idea_id": 24,
+      "account_id": 1,
+      "user_id": 32,
+      "initial_category": true,
+      "created_at": "2023-02-16 11:59:02 UTC",
+      "updated_at": "2023-02-16 11:59:02 UTC"
+    },
+    {
+      "id": 24,
+      "category_id": 5,
+      "idea_id": 25,
+      "account_id": 1,
+      "user_id": 36,
+      "initial_category": true,
+      "created_at": "2023-02-17 09:48:21 UTC",
+      "updated_at": "2023-02-17 09:48:21 UTC"
+    },
+    {
+      "id": 25,
+      "category_id": 11,
+      "idea_id": 26,
+      "account_id": 1,
+      "user_id": 46,
+      "initial_category": true,
+      "created_at": "2023-02-21 14:29:12 UTC",
+      "updated_at": "2023-02-21 14:29:12 UTC"
+    },
+    {
+      "id": 26,
+      "category_id": 24,
+      "idea_id": 27,
+      "account_id": 1,
+      "user_id": 48,
+      "initial_category": true,
+      "created_at": "2023-02-21 19:19:37 UTC",
+      "updated_at": "2023-02-21 19:19:37 UTC"
+    },
+    {
+      "id": 27,
+      "category_id": 16,
+      "idea_id": 28,
+      "account_id": 1,
+      "user_id": 52,
+      "initial_category": true,
+      "created_at": "2023-02-22 16:28:42 UTC",
+      "updated_at": "2023-02-22 16:28:42 UTC"
+    },
+    {
+      "id": 29,
+      "category_id": 16,
+      "idea_id": 30,
+      "account_id": 1,
+      "user_id": 42,
+      "initial_category": true,
+      "created_at": "2023-02-23 12:16:36 UTC",
+      "updated_at": "2023-02-23 12:16:36 UTC"
+    },
+    {
+      "id": 30,
+      "category_id": 7,
+      "idea_id": 31,
+      "account_id": 1,
+      "user_id": 26,
+      "initial_category": true,
+      "created_at": "2023-02-23 20:08:05 UTC",
+      "updated_at": "2023-02-23 20:08:05 UTC"
+    },
+    {
+      "id": 31,
+      "category_id": 14,
+      "idea_id": 32,
+      "account_id": 1,
+      "user_id": 57,
+      "initial_category": true,
+      "created_at": "2023-02-24 08:21:13 UTC",
+      "updated_at": "2023-02-24 08:21:13 UTC"
+    },
+    {
+      "id": 32,
+      "category_id": 19,
+      "idea_id": 33,
+      "account_id": 1,
+      "user_id": 34,
+      "initial_category": true,
+      "created_at": "2023-02-24 10:49:48 UTC",
+      "updated_at": "2023-02-24 10:49:48 UTC"
+    },
+    {
+      "id": 33,
+      "category_id": 14,
+      "idea_id": 34,
+      "account_id": 1,
+      "user_id": 54,
+      "initial_category": true,
+      "created_at": "2023-02-24 11:11:16 UTC",
+      "updated_at": "2023-02-24 11:11:16 UTC"
+    },
+    {
+      "id": 34,
+      "category_id": 19,
+      "idea_id": 35,
+      "account_id": 1,
+      "user_id": 39,
+      "initial_category": true,
+      "created_at": "2023-02-24 12:06:00 UTC",
+      "updated_at": "2023-02-24 12:06:00 UTC"
+    },
+    {
+      "id": 35,
+      "category_id": 14,
+      "idea_id": 36,
+      "account_id": 1,
+      "user_id": 44,
+      "initial_category": true,
+      "created_at": "2023-02-24 14:45:16 UTC",
+      "updated_at": "2023-02-24 14:45:16 UTC"
+    },
+    {
+      "id": 36,
+      "category_id": 24,
+      "idea_id": 37,
+      "account_id": 1,
+      "user_id": 60,
+      "initial_category": true,
+      "created_at": "2023-02-24 16:12:19 UTC",
+      "updated_at": "2023-02-24 16:12:19 UTC"
+    },
+    {
+      "id": 37,
+      "category_id": 24,
+      "idea_id": 38,
+      "account_id": 1,
+      "user_id": 55,
+      "initial_category": true,
+      "created_at": "2023-02-24 17:44:28 UTC",
+      "updated_at": "2023-02-24 17:44:28 UTC"
+    },
+    {
+      "id": 38,
+      "category_id": 13,
+      "idea_id": 39,
+      "account_id": 1,
+      "user_id": 56,
+      "initial_category": true,
+      "created_at": "2023-02-25 11:44:28 UTC",
+      "updated_at": "2023-02-25 11:44:28 UTC"
+    },
+    {
+      "id": 39,
+      "category_id": 10,
+      "idea_id": 40,
+      "account_id": 1,
+      "user_id": 62,
+      "initial_category": true,
+      "created_at": "2023-02-26 11:37:38 UTC",
+      "updated_at": "2023-02-26 11:37:38 UTC"
+    },
+    {
+      "id": 40,
+      "category_id": 17,
+      "idea_id": 41,
+      "account_id": 1,
+      "user_id": 63,
+      "initial_category": true,
+      "created_at": "2023-02-26 13:01:42 UTC",
+      "updated_at": "2023-02-26 13:01:42 UTC"
+    },
+    {
+      "id": 41,
+      "category_id": 24,
+      "idea_id": 42,
+      "account_id": 1,
+      "user_id": 38,
+      "initial_category": true,
+      "created_at": "2023-02-27 07:47:05 UTC",
+      "updated_at": "2023-02-27 07:47:05 UTC"
+    },
+    {
+      "id": 42,
+      "category_id": 13,
+      "idea_id": 43,
+      "account_id": 1,
+      "user_id": 66,
+      "initial_category": true,
+      "created_at": "2023-02-27 09:06:15 UTC",
+      "updated_at": "2023-02-27 09:06:15 UTC"
+    },
+    {
+      "id": 43,
+      "category_id": 13,
+      "idea_id": 46,
+      "account_id": 1,
+      "user_id": 68,
+      "initial_category": true,
+      "created_at": "2023-02-27 09:17:20 UTC",
+      "updated_at": "2023-02-27 09:17:20 UTC"
+    },
+    {
+      "id": 44,
+      "category_id": 13,
+      "idea_id": 47,
+      "account_id": 1,
+      "user_id": 65,
+      "initial_category": true,
+      "created_at": "2023-02-27 09:31:32 UTC",
+      "updated_at": "2023-02-27 09:31:32 UTC"
+    },
+    {
+      "id": 45,
+      "category_id": 14,
+      "idea_id": 48,
+      "account_id": 1,
+      "user_id": 47,
+      "initial_category": true,
+      "created_at": "2023-02-27 11:01:19 UTC",
+      "updated_at": "2023-02-27 11:01:19 UTC"
+    },
+    {
+      "id": 46,
+      "category_id": 19,
+      "idea_id": 49,
+      "account_id": 1,
+      "user_id": 70,
+      "initial_category": true,
+      "created_at": "2023-02-27 14:25:24 UTC",
+      "updated_at": "2023-02-27 14:25:24 UTC"
+    },
+    {
+      "id": 47,
+      "category_id": 3,
+      "idea_id": 50,
+      "account_id": 1,
+      "user_id": 71,
+      "initial_category": true,
+      "created_at": "2023-02-27 15:20:30 UTC",
+      "updated_at": "2023-02-27 15:20:30 UTC"
+    },
+    {
+      "id": 48,
+      "category_id": 7,
+      "idea_id": 51,
+      "account_id": 1,
+      "user_id": 59,
+      "initial_category": true,
+      "created_at": "2023-02-27 15:52:25 UTC",
+      "updated_at": "2023-02-27 15:52:25 UTC"
+    },
+    {
+      "id": 49,
+      "category_id": 24,
+      "idea_id": 52,
+      "account_id": 1,
+      "user_id": 72,
+      "initial_category": true,
+      "created_at": "2023-02-27 16:27:55 UTC",
+      "updated_at": "2023-02-27 16:27:55 UTC"
+    },
+    {
+      "id": 50,
+      "category_id": 5,
+      "idea_id": 53,
+      "account_id": 1,
+      "user_id": 69,
+      "initial_category": true,
+      "created_at": "2023-02-27 16:57:42 UTC",
+      "updated_at": "2023-02-27 16:57:42 UTC"
+    },
+    {
+      "id": 51,
+      "category_id": 19,
+      "idea_id": 54,
+      "account_id": 1,
+      "user_id": 22,
+      "initial_category": true,
+      "created_at": "2023-02-27 17:23:13 UTC",
+      "updated_at": "2023-02-27 17:23:13 UTC"
+    },
+    {
+      "id": 52,
+      "category_id": 15,
+      "idea_id": 55,
+      "account_id": 1,
+      "user_id": 73,
+      "initial_category": true,
+      "created_at": "2023-02-28 01:21:13 UTC",
+      "updated_at": "2023-02-28 01:21:13 UTC"
+    },
+    {
+      "id": 53,
+      "category_id": 8,
+      "idea_id": 56,
+      "account_id": 1,
+      "user_id": 74,
+      "initial_category": true,
+      "created_at": "2023-02-28 08:55:25 UTC",
+      "updated_at": "2023-02-28 08:55:25 UTC"
+    },
+    {
+      "id": 55,
+      "category_id": 7,
+      "idea_id": 58,
+      "account_id": 1,
+      "user_id": 43,
+      "initial_category": true,
+      "created_at": "2023-02-28 10:37:48 UTC",
+      "updated_at": "2023-02-28 10:37:48 UTC"
+    },
+    {
+      "id": 56,
+      "category_id": 19,
+      "idea_id": 61,
+      "account_id": 1,
+      "user_id": 76,
+      "initial_category": true,
+      "created_at": "2023-02-28 11:04:09 UTC",
+      "updated_at": "2023-02-28 11:04:09 UTC"
+    },
+    {
+      "id": 57,
+      "category_id": 24,
+      "idea_id": 64,
+      "account_id": 1,
+      "user_id": 27,
+      "initial_category": true,
+      "created_at": "2023-02-28 11:10:09 UTC",
+      "updated_at": "2023-02-28 11:10:09 UTC"
+    },
+    {
+      "id": 58,
+      "category_id": 1,
+      "idea_id": 65,
+      "account_id": 1,
+      "user_id": 78,
+      "initial_category": true,
+      "created_at": "2023-02-28 12:00:41 UTC",
+      "updated_at": "2023-02-28 12:00:41 UTC"
+    },
+    {
+      "id": 59,
+      "category_id": 5,
+      "idea_id": 66,
+      "account_id": 1,
+      "user_id": 36,
+      "initial_category": true,
+      "created_at": "2023-02-28 13:59:25 UTC",
+      "updated_at": "2023-02-28 13:59:25 UTC"
+    },
+    {
+      "id": 60,
+      "category_id": 24,
+      "idea_id": 67,
+      "account_id": 1,
+      "user_id": 75,
+      "initial_category": true,
+      "created_at": "2023-02-28 14:08:31 UTC",
+      "updated_at": "2023-02-28 14:08:31 UTC"
+    },
+    {
+      "id": 61,
+      "category_id": 7,
+      "idea_id": 69,
+      "account_id": 1,
+      "user_id": 25,
+      "initial_category": true,
+      "created_at": "2023-02-28 15:02:43 UTC",
+      "updated_at": "2023-02-28 15:02:43 UTC"
+    },
+    {
+      "id": 62,
+      "category_id": 24,
+      "idea_id": 70,
+      "account_id": 1,
+      "user_id": 83,
+      "initial_category": true,
+      "created_at": "2023-02-28 15:57:54 UTC",
+      "updated_at": "2023-02-28 15:57:54 UTC"
+    },
+    {
+      "id": 63,
+      "category_id": 9,
+      "idea_id": 71,
+      "account_id": 1,
+      "user_id": 51,
+      "initial_category": true,
+      "created_at": "2023-02-28 16:29:09 UTC",
+      "updated_at": "2023-02-28 16:29:09 UTC"
+    },
+    {
+      "id": 64,
+      "category_id": 1,
+      "idea_id": 72,
+      "account_id": 1,
+      "user_id": 84,
+      "initial_category": true,
+      "created_at": "2023-02-28 16:45:23 UTC",
+      "updated_at": "2023-02-28 16:45:23 UTC"
+    },
+    {
+      "id": 65,
+      "category_id": 8,
+      "idea_id": 73,
+      "account_id": 1,
+      "user_id": 40,
+      "initial_category": true,
+      "created_at": "2023-02-28 16:50:42 UTC",
+      "updated_at": "2023-02-28 16:50:42 UTC"
+    },
+    {
+      "id": 66,
+      "category_id": 14,
+      "idea_id": 74,
+      "account_id": 1,
+      "user_id": 45,
+      "initial_category": true,
+      "created_at": "2023-02-28 17:00:44 UTC",
+      "updated_at": "2023-02-28 17:00:44 UTC"
+    },
+    {
+      "id": 67,
+      "category_id": 24,
+      "idea_id": 75,
+      "account_id": 1,
+      "user_id": 67,
+      "initial_category": true,
+      "created_at": "2023-02-28 17:39:28 UTC",
+      "updated_at": "2023-02-28 17:39:28 UTC"
+    },
+    {
+      "id": 69,
+      "category_id": 5,
+      "idea_id": 77,
+      "account_id": 1,
+      "user_id": 86,
+      "initial_category": true,
+      "created_at": "2023-02-28 17:58:07 UTC",
+      "updated_at": "2023-02-28 17:58:07 UTC"
+    },
+    {
+      "id": 70,
+      "category_id": 1,
+      "idea_id": 78,
+      "account_id": 1,
+      "user_id": 61,
+      "initial_category": true,
+      "created_at": "2023-02-28 19:13:21 UTC",
+      "updated_at": "2023-02-28 19:13:21 UTC"
+    },
+    {
+      "id": 71,
+      "category_id": 1,
+      "idea_id": 79,
+      "account_id": 1,
+      "user_id": 91,
+      "initial_category": true,
+      "created_at": "2023-02-28 20:24:09 UTC",
+      "updated_at": "2023-02-28 20:24:09 UTC"
+    },
+    {
+      "id": 72,
+      "category_id": 13,
+      "idea_id": 80,
+      "account_id": 1,
+      "user_id": 28,
+      "initial_category": true,
+      "created_at": "2023-02-28 21:26:13 UTC",
+      "updated_at": "2023-02-28 21:26:13 UTC"
+    },
+    {
+      "id": 73,
+      "category_id": 24,
+      "idea_id": 81,
+      "account_id": 1,
+      "user_id": 90,
+      "initial_category": true,
+      "created_at": "2023-02-28 22:04:15 UTC",
+      "updated_at": "2023-02-28 22:04:15 UTC"
+    },
+    {
+      "id": 74,
+      "category_id": 21,
+      "idea_id": 82,
+      "account_id": 1,
+      "user_id": 82,
+      "initial_category": true,
+      "created_at": "2023-02-28 22:04:24 UTC",
+      "updated_at": "2023-02-28 22:04:24 UTC"
+    },
+    {
+      "id": 75,
+      "category_id": 5,
+      "idea_id": 83,
+      "account_id": 1,
+      "user_id": 93,
+      "initial_category": true,
+      "created_at": "2023-02-28 22:25:23 UTC",
+      "updated_at": "2023-02-28 22:25:23 UTC"
+    },
+    {
+      "id": 76,
+      "category_id": 4,
+      "idea_id": 84,
+      "account_id": 1,
+      "user_id": 94,
+      "initial_category": true,
+      "created_at": "2023-02-28 23:00:18 UTC",
+      "updated_at": "2023-02-28 23:00:18 UTC"
+    },
+    {
+      "id": 78,
+      "category_id": 7,
+      "idea_id": 76,
+      "account_id": 1,
+      "user_id": 1,
+      "initial_category": false,
+      "created_at": "2023-03-02 14:37:26 UTC",
+      "updated_at": "2023-03-02 14:37:26 UTC"
+    },
+    {
+      "id": 79,
+      "category_id": 4,
+      "idea_id": 86,
+      "account_id": 1,
+      "user_id": 108,
+      "initial_category": true,
+      "created_at": "2023-03-02 17:33:32 UTC",
+      "updated_at": "2023-03-02 17:33:32 UTC"
+    },
+    {
+      "id": 80,
+      "category_id": 5,
+      "idea_id": 87,
+      "account_id": 1,
+      "user_id": 112,
+      "initial_category": true,
+      "created_at": "2023-03-03 14:18:22 UTC",
+      "updated_at": "2023-03-03 14:18:22 UTC"
+    },
+    {
+      "id": 81,
+      "category_id": 1,
+      "idea_id": 88,
+      "account_id": 1,
+      "user_id": 115,
+      "initial_category": true,
+      "created_at": "2023-03-06 14:38:16 UTC",
+      "updated_at": "2023-03-06 14:38:16 UTC"
+    },
+    {
+      "id": 82,
+      "category_id": 2,
+      "idea_id": 89,
+      "account_id": 1,
+      "user_id": 124,
+      "initial_category": true,
+      "created_at": "2023-03-10 15:17:47 UTC",
+      "updated_at": "2023-03-10 15:17:47 UTC"
+    },
+    {
+      "id": 83,
+      "category_id": 16,
+      "idea_id": 91,
+      "account_id": 1,
+      "user_id": 130,
+      "initial_category": true,
+      "created_at": "2023-03-13 15:11:47 UTC",
+      "updated_at": "2023-03-13 15:11:47 UTC"
+    },
+    {
+      "id": 84,
+      "category_id": 16,
+      "idea_id": 92,
+      "account_id": 1,
+      "user_id": 131,
+      "initial_category": true,
+      "created_at": "2023-03-13 16:41:16 UTC",
+      "updated_at": "2023-03-13 16:41:16 UTC"
+    },
+    {
+      "id": 85,
+      "category_id": 7,
+      "idea_id": 93,
+      "account_id": 1,
+      "user_id": 135,
+      "initial_category": true,
+      "created_at": "2023-03-15 09:51:22 UTC",
+      "updated_at": "2023-03-15 09:51:22 UTC"
+    },
+    {
+      "id": 86,
+      "category_id": 10,
+      "idea_id": 80,
+      "account_id": 1,
+      "user_id": 35,
+      "initial_category": false,
+      "created_at": "2023-03-16 07:37:52 UTC",
+      "updated_at": "2023-03-16 07:37:52 UTC"
+    },
+    {
+      "id": 87,
+      "category_id": 14,
+      "idea_id": 95,
+      "account_id": 1,
+      "user_id": 147,
+      "initial_category": true,
+      "created_at": "2023-03-22 12:48:23 UTC",
+      "updated_at": "2023-03-22 12:48:23 UTC"
+    },
+    {
+      "id": 88,
+      "category_id": 1,
+      "idea_id": 96,
+      "account_id": 1,
+      "user_id": 144,
+      "initial_category": true,
+      "created_at": "2023-03-22 13:58:58 UTC",
+      "updated_at": "2023-03-22 13:58:58 UTC"
+    },
+    {
+      "id": 89,
+      "category_id": 12,
+      "idea_id": 97,
+      "account_id": 1,
+      "user_id": 148,
+      "initial_category": true,
+      "created_at": "2023-03-22 14:39:51 UTC",
+      "updated_at": "2023-03-22 14:39:51 UTC"
+    },
+    {
+      "id": 90,
+      "category_id": 14,
+      "idea_id": 98,
+      "account_id": 1,
+      "user_id": 114,
+      "initial_category": true,
+      "created_at": "2023-03-24 10:57:43 UTC",
+      "updated_at": "2023-03-24 10:57:43 UTC"
+    },
+    {
+      "id": 91,
+      "category_id": 7,
+      "idea_id": 99,
+      "account_id": 1,
+      "user_id": 127,
+      "initial_category": true,
+      "created_at": "2023-03-24 11:57:38 UTC",
+      "updated_at": "2023-03-24 11:57:38 UTC"
+    },
+    {
+      "id": 92,
+      "category_id": 19,
+      "idea_id": 100,
+      "account_id": 1,
+      "user_id": 92,
+      "initial_category": true,
+      "created_at": "2023-03-26 08:23:29 UTC",
+      "updated_at": "2023-03-26 08:23:29 UTC"
+    },
+    {
+      "id": 93,
+      "category_id": 11,
+      "idea_id": 101,
+      "account_id": 1,
+      "user_id": 119,
+      "initial_category": true,
+      "created_at": "2023-03-26 16:38:48 UTC",
+      "updated_at": "2023-03-26 16:38:48 UTC"
+    },
+    {
+      "id": 94,
+      "category_id": 14,
+      "idea_id": 102,
+      "account_id": 1,
+      "user_id": 95,
+      "initial_category": true,
+      "created_at": "2023-03-27 07:07:23 UTC",
+      "updated_at": "2023-03-27 07:07:23 UTC"
+    },
+    {
+      "id": 95,
+      "category_id": 14,
+      "idea_id": 103,
+      "account_id": 1,
+      "user_id": 95,
+      "initial_category": true,
+      "created_at": "2023-03-27 07:08:26 UTC",
+      "updated_at": "2023-03-27 07:08:26 UTC"
+    },
+    {
+      "id": 96,
+      "category_id": 14,
+      "idea_id": 104,
+      "account_id": 1,
+      "user_id": 145,
+      "initial_category": true,
+      "created_at": "2023-03-27 07:25:25 UTC",
+      "updated_at": "2023-03-27 07:25:25 UTC"
+    },
+    {
+      "id": 97,
+      "category_id": 16,
+      "idea_id": 105,
+      "account_id": 1,
+      "user_id": 153,
+      "initial_category": true,
+      "created_at": "2023-03-27 07:52:23 UTC",
+      "updated_at": "2023-03-27 07:52:23 UTC"
+    },
+    {
+      "id": 98,
+      "category_id": 14,
+      "idea_id": 106,
+      "account_id": 1,
+      "user_id": 154,
+      "initial_category": true,
+      "created_at": "2023-03-27 09:52:13 UTC",
+      "updated_at": "2023-03-27 09:52:13 UTC"
+    },
+    {
+      "id": 101,
+      "category_id": 5,
+      "idea_id": 109,
+      "account_id": 1,
+      "user_id": 159,
+      "initial_category": true,
+      "created_at": "2023-03-29 07:59:37 UTC",
+      "updated_at": "2023-03-29 07:59:37 UTC"
+    },
+    {
+      "id": 102,
+      "category_id": 16,
+      "idea_id": 110,
+      "account_id": 1,
+      "user_id": 160,
+      "initial_category": true,
+      "created_at": "2023-03-29 15:26:50 UTC",
+      "updated_at": "2023-03-29 15:26:50 UTC"
+    },
+    {
+      "id": 103,
+      "category_id": 19,
+      "idea_id": 111,
+      "account_id": 1,
+      "user_id": 117,
+      "initial_category": true,
+      "created_at": "2023-03-29 15:58:49 UTC",
+      "updated_at": "2023-03-29 15:58:49 UTC"
+    },
+    {
+      "id": 104,
+      "category_id": 12,
+      "idea_id": 112,
+      "account_id": 1,
+      "user_id": 18,
+      "initial_category": true,
+      "created_at": "2023-03-29 19:51:25 UTC",
+      "updated_at": "2023-03-29 19:51:25 UTC"
+    },
+    {
+      "id": 105,
+      "category_id": 19,
+      "idea_id": 113,
+      "account_id": 1,
+      "user_id": 165,
+      "initial_category": true,
+      "created_at": "2023-03-30 06:45:58 UTC",
+      "updated_at": "2023-03-30 06:45:58 UTC"
+    },
+    {
+      "id": 106,
+      "category_id": 11,
+      "idea_id": 114,
+      "account_id": 1,
+      "user_id": 202,
+      "initial_category": true,
+      "created_at": "2023-03-30 07:07:20 UTC",
+      "updated_at": "2023-03-30 07:07:20 UTC"
+    },
+    {
+      "id": 107,
+      "category_id": 24,
+      "idea_id": 115,
+      "account_id": 1,
+      "user_id": 151,
+      "initial_category": true,
+      "created_at": "2023-03-30 08:06:43 UTC",
+      "updated_at": "2023-03-30 08:06:43 UTC"
+    },
+    {
+      "id": 109,
+      "category_id": 22,
+      "idea_id": 117,
+      "account_id": 1,
+      "user_id": 208,
+      "initial_category": true,
+      "created_at": "2023-03-30 11:08:48 UTC",
+      "updated_at": "2023-03-30 11:08:48 UTC"
+    },
+    {
+      "id": 110,
+      "category_id": 8,
+      "idea_id": 118,
+      "account_id": 1,
+      "user_id": 140,
+      "initial_category": true,
+      "created_at": "2023-03-30 11:09:19 UTC",
+      "updated_at": "2023-03-30 11:09:19 UTC"
+    },
+    {
+      "id": 111,
+      "category_id": 19,
+      "idea_id": 120,
+      "account_id": 1,
+      "user_id": 118,
+      "initial_category": true,
+      "created_at": "2023-03-30 14:38:28 UTC",
+      "updated_at": "2023-03-30 14:38:28 UTC"
+    },
+    {
+      "id": 112,
+      "category_id": 1,
+      "idea_id": 121,
+      "account_id": 1,
+      "user_id": 226,
+      "initial_category": true,
+      "created_at": "2023-03-30 20:50:43 UTC",
+      "updated_at": "2023-03-30 20:50:43 UTC"
+    },
+    {
+      "id": 113,
+      "category_id": 1,
+      "idea_id": 122,
+      "account_id": 1,
+      "user_id": 226,
+      "initial_category": true,
+      "created_at": "2023-03-30 20:51:12 UTC",
+      "updated_at": "2023-03-30 20:51:12 UTC"
+    },
+    {
+      "id": 114,
+      "category_id": 24,
+      "idea_id": 123,
+      "account_id": 1,
+      "user_id": 87,
+      "initial_category": true,
+      "created_at": "2023-03-31 06:37:20 UTC",
+      "updated_at": "2023-03-31 06:37:20 UTC"
+    },
+    {
+      "id": 115,
+      "category_id": 24,
+      "idea_id": 124,
+      "account_id": 1,
+      "user_id": 233,
+      "initial_category": true,
+      "created_at": "2023-03-31 11:52:32 UTC",
+      "updated_at": "2023-03-31 11:52:32 UTC"
+    },
+    {
+      "id": 116,
+      "category_id": 16,
+      "idea_id": 125,
+      "account_id": 1,
+      "user_id": 136,
+      "initial_category": true,
+      "created_at": "2023-03-31 12:19:06 UTC",
+      "updated_at": "2023-03-31 12:19:06 UTC"
+    },
+    {
+      "id": 117,
+      "category_id": 4,
+      "idea_id": 126,
+      "account_id": 1,
+      "user_id": 252,
+      "initial_category": true,
+      "created_at": "2023-03-31 13:44:01 UTC",
+      "updated_at": "2023-03-31 13:44:01 UTC"
+    },
+    {
+      "id": 118,
+      "category_id": 4,
+      "idea_id": 127,
+      "account_id": 1,
+      "user_id": 253,
+      "initial_category": true,
+      "created_at": "2023-03-31 16:39:07 UTC",
+      "updated_at": "2023-03-31 16:39:07 UTC"
+    },
+    {
+      "id": 119,
+      "category_id": 8,
+      "idea_id": 128,
+      "account_id": 1,
+      "user_id": 156,
+      "initial_category": true,
+      "created_at": "2023-03-31 17:32:43 UTC",
+      "updated_at": "2023-03-31 17:32:43 UTC"
+    },
+    {
+      "id": 120,
+      "category_id": 18,
+      "idea_id": 134,
+      "account_id": 1,
+      "user_id": 206,
+      "initial_category": true,
+      "created_at": "2023-04-06 10:05:51 UTC",
+      "updated_at": "2023-04-06 10:05:51 UTC"
+    },
+    {
+      "id": 121,
+      "category_id": 8,
+      "idea_id": 135,
+      "account_id": 1,
+      "user_id": 155,
+      "initial_category": true,
+      "created_at": "2023-04-14 06:49:17 UTC",
+      "updated_at": "2023-04-14 06:49:17 UTC"
+    },
+    {
+      "id": 122,
+      "category_id": 7,
+      "idea_id": 136,
+      "account_id": 1,
+      "user_id": 193,
+      "initial_category": true,
+      "created_at": "2023-04-18 08:22:39 UTC",
+      "updated_at": "2023-04-18 08:22:39 UTC"
+    },
+    {
+      "id": 123,
+      "category_id": 1,
+      "idea_id": 137,
+      "account_id": 1,
+      "user_id": 282,
+      "initial_category": true,
+      "created_at": "2023-04-18 13:04:22 UTC",
+      "updated_at": "2023-04-18 13:04:22 UTC"
+    },
+    {
+      "id": 125,
+      "category_id": 19,
+      "idea_id": 139,
+      "account_id": 1,
+      "user_id": 283,
+      "initial_category": true,
+      "created_at": "2023-04-18 14:57:21 UTC",
+      "updated_at": "2023-04-18 14:57:21 UTC"
+    },
+    {
+      "id": 126,
+      "category_id": 19,
+      "idea_id": 140,
+      "account_id": 1,
+      "user_id": 283,
+      "initial_category": true,
+      "created_at": "2023-04-18 15:21:43 UTC",
+      "updated_at": "2023-04-18 15:21:43 UTC"
+    },
+    {
+      "id": 127,
+      "category_id": 19,
+      "idea_id": 141,
+      "account_id": 1,
+      "user_id": 283,
+      "initial_category": true,
+      "created_at": "2023-04-18 16:28:08 UTC",
+      "updated_at": "2023-04-18 16:28:08 UTC"
+    },
+    {
+      "id": 128,
+      "category_id": 19,
+      "idea_id": 142,
+      "account_id": 1,
+      "user_id": 283,
+      "initial_category": true,
+      "created_at": "2023-04-18 16:39:54 UTC",
+      "updated_at": "2023-04-18 16:39:54 UTC"
+    },
+    {
+      "id": 129,
+      "category_id": 19,
+      "idea_id": 143,
+      "account_id": 1,
+      "user_id": 283,
+      "initial_category": true,
+      "created_at": "2023-04-18 16:59:19 UTC",
+      "updated_at": "2023-04-18 16:59:19 UTC"
+    },
+    {
+      "id": 130,
+      "category_id": 20,
+      "idea_id": 144,
+      "account_id": 1,
+      "user_id": 287,
+      "initial_category": true,
+      "created_at": "2023-04-20 10:10:24 UTC",
+      "updated_at": "2023-04-20 10:10:24 UTC"
+    },
+    {
+      "id": 131,
+      "category_id": 20,
+      "idea_id": 145,
+      "account_id": 1,
+      "user_id": 287,
+      "initial_category": true,
+      "created_at": "2023-04-20 10:18:44 UTC",
+      "updated_at": "2023-04-20 10:18:44 UTC"
+    },
+    {
+      "id": 132,
+      "category_id": 19,
+      "idea_id": 146,
+      "account_id": 1,
+      "user_id": 237,
+      "initial_category": true,
+      "created_at": "2023-04-20 10:28:30 UTC",
+      "updated_at": "2023-04-20 10:28:30 UTC"
+    },
+    {
+      "id": 133,
+      "category_id": 22,
+      "idea_id": 147,
+      "account_id": 1,
+      "user_id": 277,
+      "initial_category": true,
+      "created_at": "2023-04-20 17:41:45 UTC",
+      "updated_at": "2023-04-20 17:41:45 UTC"
+    },
+    {
+      "id": 134,
+      "category_id": 22,
+      "idea_id": 148,
+      "account_id": 1,
+      "user_id": 277,
+      "initial_category": true,
+      "created_at": "2023-04-20 17:53:39 UTC",
+      "updated_at": "2023-04-20 17:53:39 UTC"
+    },
+    {
+      "id": 135,
+      "category_id": 24,
+      "idea_id": 149,
+      "account_id": 1,
+      "user_id": 291,
+      "initial_category": true,
+      "created_at": "2023-04-21 10:12:29 UTC",
+      "updated_at": "2023-04-21 10:12:29 UTC"
+    },
+    {
+      "id": 137,
+      "category_id": 19,
+      "idea_id": 151,
+      "account_id": 1,
+      "user_id": 286,
+      "initial_category": true,
+      "created_at": "2023-04-21 16:07:08 UTC",
+      "updated_at": "2023-04-21 16:07:08 UTC"
+    },
+    {
+      "id": 138,
+      "category_id": 5,
+      "idea_id": 152,
+      "account_id": 1,
+      "user_id": 293,
+      "initial_category": true,
+      "created_at": "2023-04-24 08:58:48 UTC",
+      "updated_at": "2023-04-24 08:58:48 UTC"
+    },
+    {
+      "id": 139,
+      "category_id": 4,
+      "idea_id": 153,
+      "account_id": 1,
+      "user_id": 294,
+      "initial_category": true,
+      "created_at": "2023-04-24 10:42:22 UTC",
+      "updated_at": "2023-04-24 10:42:22 UTC"
+    },
+    {
+      "id": 140,
+      "category_id": 2,
+      "idea_id": 154,
+      "account_id": 1,
+      "user_id": 290,
+      "initial_category": true,
+      "created_at": "2023-04-24 10:52:38 UTC",
+      "updated_at": "2023-04-24 10:52:38 UTC"
+    },
+    {
+      "id": 141,
+      "category_id": 15,
+      "idea_id": 155,
+      "account_id": 1,
+      "user_id": 295,
+      "initial_category": true,
+      "created_at": "2023-04-24 14:13:55 UTC",
+      "updated_at": "2023-04-24 14:13:55 UTC"
+    },
+    {
+      "id": 142,
+      "category_id": 16,
+      "idea_id": 156,
+      "account_id": 1,
+      "user_id": 297,
+      "initial_category": true,
+      "created_at": "2023-04-24 14:18:42 UTC",
+      "updated_at": "2023-04-24 14:18:42 UTC"
+    },
+    {
+      "id": 143,
+      "category_id": 16,
+      "idea_id": 157,
+      "account_id": 1,
+      "user_id": 297,
+      "initial_category": true,
+      "created_at": "2023-04-24 14:34:12 UTC",
+      "updated_at": "2023-04-24 14:34:12 UTC"
+    },
+    {
+      "id": 144,
+      "category_id": 4,
+      "idea_id": 158,
+      "account_id": 1,
+      "user_id": 11,
+      "initial_category": true,
+      "created_at": "2023-04-24 14:40:25 UTC",
+      "updated_at": "2023-04-24 14:40:25 UTC"
+    },
+    {
+      "id": 145,
+      "category_id": 16,
+      "idea_id": 159,
+      "account_id": 1,
+      "user_id": 149,
+      "initial_category": true,
+      "created_at": "2023-04-24 15:45:53 UTC",
+      "updated_at": "2023-04-24 15:45:53 UTC"
+    },
+    {
+      "id": 146,
+      "category_id": 16,
+      "idea_id": 160,
+      "account_id": 1,
+      "user_id": 149,
+      "initial_category": true,
+      "created_at": "2023-04-24 15:57:27 UTC",
+      "updated_at": "2023-04-24 15:57:27 UTC"
+    },
+    {
+      "id": 147,
+      "category_id": 14,
+      "idea_id": 161,
+      "account_id": 1,
+      "user_id": 299,
+      "initial_category": true,
+      "created_at": "2023-04-24 17:16:40 UTC",
+      "updated_at": "2023-04-24 17:16:40 UTC"
+    },
+    {
+      "id": 148,
+      "category_id": 14,
+      "idea_id": 162,
+      "account_id": 1,
+      "user_id": 299,
+      "initial_category": true,
+      "created_at": "2023-04-24 17:28:57 UTC",
+      "updated_at": "2023-04-24 17:28:57 UTC"
+    },
+    {
+      "id": 149,
+      "category_id": 15,
+      "idea_id": 163,
+      "account_id": 1,
+      "user_id": 302,
+      "initial_category": true,
+      "created_at": "2023-04-25 10:39:51 UTC",
+      "updated_at": "2023-04-25 10:39:51 UTC"
+    },
+    {
+      "id": 150,
+      "category_id": 13,
+      "idea_id": 165,
+      "account_id": 1,
+      "user_id": 303,
+      "initial_category": true,
+      "created_at": "2023-04-25 10:44:00 UTC",
+      "updated_at": "2023-04-25 10:44:00 UTC"
+    },
+    {
+      "id": 151,
+      "category_id": 14,
+      "idea_id": 166,
+      "account_id": 1,
+      "user_id": 304,
+      "initial_category": true,
+      "created_at": "2023-04-25 10:48:25 UTC",
+      "updated_at": "2023-04-25 10:48:25 UTC"
+    },
+    {
+      "id": 152,
+      "category_id": 8,
+      "idea_id": 167,
+      "account_id": 1,
+      "user_id": 300,
+      "initial_category": true,
+      "created_at": "2023-04-25 11:15:07 UTC",
+      "updated_at": "2023-04-25 11:15:07 UTC"
+    },
+    {
+      "id": 153,
+      "category_id": 15,
+      "idea_id": 168,
+      "account_id": 1,
+      "user_id": 139,
+      "initial_category": true,
+      "created_at": "2023-04-25 11:58:26 UTC",
+      "updated_at": "2023-04-25 11:58:26 UTC"
+    },
+    {
+      "id": 154,
+      "category_id": 14,
+      "idea_id": 169,
+      "account_id": 1,
+      "user_id": 10,
+      "initial_category": true,
+      "created_at": "2023-04-25 14:11:20 UTC",
+      "updated_at": "2023-04-25 14:11:20 UTC"
+    },
+    {
+      "id": 155,
+      "category_id": 13,
+      "idea_id": 170,
+      "account_id": 1,
+      "user_id": 35,
+      "initial_category": true,
+      "created_at": "2023-04-25 14:47:03 UTC",
+      "updated_at": "2023-04-25 14:47:03 UTC"
+    },
+    {
+      "id": 156,
+      "category_id": 24,
+      "idea_id": 171,
+      "account_id": 1,
+      "user_id": 35,
+      "initial_category": true,
+      "created_at": "2023-04-25 14:48:27 UTC",
+      "updated_at": "2023-04-25 14:48:27 UTC"
+    },
+    {
+      "id": 157,
+      "category_id": 15,
+      "idea_id": 172,
+      "account_id": 1,
+      "user_id": 194,
+      "initial_category": true,
+      "created_at": "2023-04-25 14:52:20 UTC",
+      "updated_at": "2023-04-25 14:52:20 UTC"
+    },
+    {
+      "id": 158,
+      "category_id": 5,
+      "idea_id": 173,
+      "account_id": 1,
+      "user_id": 293,
+      "initial_category": true,
+      "created_at": "2023-04-25 15:25:56 UTC",
+      "updated_at": "2023-04-25 15:25:56 UTC"
+    },
+    {
+      "id": 159,
+      "category_id": 15,
+      "idea_id": 174,
+      "account_id": 1,
+      "user_id": 194,
+      "initial_category": true,
+      "created_at": "2023-04-26 07:35:23 UTC",
+      "updated_at": "2023-04-26 07:35:23 UTC"
+    },
+    {
+      "id": 160,
+      "category_id": 4,
+      "idea_id": 175,
+      "account_id": 1,
+      "user_id": 314,
+      "initial_category": true,
+      "created_at": "2023-04-26 09:00:44 UTC",
+      "updated_at": "2023-04-26 09:00:44 UTC"
+    },
+    {
+      "id": 161,
+      "category_id": 8,
+      "idea_id": 176,
+      "account_id": 1,
+      "user_id": 215,
+      "initial_category": true,
+      "created_at": "2023-04-26 14:21:01 UTC",
+      "updated_at": "2023-04-26 14:21:01 UTC"
+    },
+    {
+      "id": 162,
+      "category_id": 11,
+      "idea_id": 177,
+      "account_id": 1,
+      "user_id": 20,
+      "initial_category": true,
+      "created_at": "2023-04-26 14:24:22 UTC",
+      "updated_at": "2023-04-26 14:24:22 UTC"
+    },
+    {
+      "id": 163,
+      "category_id": 7,
+      "idea_id": 178,
+      "account_id": 1,
+      "user_id": 318,
+      "initial_category": true,
+      "created_at": "2023-04-26 14:27:25 UTC",
+      "updated_at": "2023-04-26 14:27:25 UTC"
+    },
+    {
+      "id": 164,
+      "category_id": 7,
+      "idea_id": 179,
+      "account_id": 1,
+      "user_id": 318,
+      "initial_category": true,
+      "created_at": "2023-04-26 14:30:39 UTC",
+      "updated_at": "2023-04-26 14:30:39 UTC"
+    },
+    {
+      "id": 165,
+      "category_id": 8,
+      "idea_id": 180,
+      "account_id": 1,
+      "user_id": 215,
+      "initial_category": true,
+      "created_at": "2023-04-26 14:33:54 UTC",
+      "updated_at": "2023-04-26 14:33:54 UTC"
+    },
+    {
+      "id": 166,
+      "category_id": 10,
+      "idea_id": 181,
+      "account_id": 1,
+      "user_id": 319,
+      "initial_category": true,
+      "created_at": "2023-04-26 14:39:00 UTC",
+      "updated_at": "2023-04-26 14:39:00 UTC"
+    },
+    {
+      "id": 167,
+      "category_id": 10,
+      "idea_id": 182,
+      "account_id": 1,
+      "user_id": 319,
+      "initial_category": true,
+      "created_at": "2023-04-26 14:50:20 UTC",
+      "updated_at": "2023-04-26 14:50:20 UTC"
+    },
+    {
+      "id": 168,
+      "category_id": 12,
+      "idea_id": 183,
+      "account_id": 1,
+      "user_id": 166,
+      "initial_category": true,
+      "created_at": "2023-04-26 15:03:32 UTC",
+      "updated_at": "2023-04-26 15:03:32 UTC"
+    },
+    {
+      "id": 169,
+      "category_id": 11,
+      "idea_id": 184,
+      "account_id": 1,
+      "user_id": 320,
+      "initial_category": true,
+      "created_at": "2023-04-26 15:19:49 UTC",
+      "updated_at": "2023-04-26 15:19:49 UTC"
+    },
+    {
+      "id": 170,
+      "category_id": 9,
+      "idea_id": 185,
+      "account_id": 1,
+      "user_id": 324,
+      "initial_category": true,
+      "created_at": "2023-04-26 15:23:41 UTC",
+      "updated_at": "2023-04-26 15:23:41 UTC"
+    },
+    {
+      "id": 171,
+      "category_id": 11,
+      "idea_id": 186,
+      "account_id": 1,
+      "user_id": 322,
+      "initial_category": true,
+      "created_at": "2023-04-26 16:47:08 UTC",
+      "updated_at": "2023-04-26 16:47:08 UTC"
+    },
+    {
+      "id": 172,
+      "category_id": 11,
+      "idea_id": 187,
+      "account_id": 1,
+      "user_id": 322,
+      "initial_category": true,
+      "created_at": "2023-04-26 16:56:01 UTC",
+      "updated_at": "2023-04-26 16:56:01 UTC"
+    },
+    {
+      "id": 173,
+      "category_id": 12,
+      "idea_id": 188,
+      "account_id": 1,
+      "user_id": 315,
+      "initial_category": true,
+      "created_at": "2023-04-27 07:22:11 UTC",
+      "updated_at": "2023-04-27 07:22:11 UTC"
+    },
+    {
+      "id": 174,
+      "category_id": 15,
+      "idea_id": 189,
+      "account_id": 1,
+      "user_id": 194,
+      "initial_category": true,
+      "created_at": "2023-04-28 08:29:30 UTC",
+      "updated_at": "2023-04-28 08:29:30 UTC"
+    },
+    {
+      "id": 175,
+      "category_id": 5,
+      "idea_id": 190,
+      "account_id": 1,
+      "user_id": 327,
+      "initial_category": true,
+      "created_at": "2023-04-28 11:01:25 UTC",
+      "updated_at": "2023-04-28 11:01:25 UTC"
+    },
+    {
+      "id": 176,
+      "category_id": 19,
+      "idea_id": 193,
+      "account_id": 1,
+      "user_id": 143,
+      "initial_category": true,
+      "created_at": "2023-04-28 15:17:05 UTC",
+      "updated_at": "2023-04-28 15:17:05 UTC"
+    },
+    {
+      "id": 177,
+      "category_id": 19,
+      "idea_id": 195,
+      "account_id": 1,
+      "user_id": 334,
+      "initial_category": true,
+      "created_at": "2023-04-28 15:30:27 UTC",
+      "updated_at": "2023-04-28 15:30:27 UTC"
+    },
+    {
+      "id": 178,
+      "category_id": 14,
+      "idea_id": 196,
+      "account_id": 1,
+      "user_id": 345,
+      "initial_category": true,
+      "created_at": "2023-05-04 09:03:44 UTC",
+      "updated_at": "2023-05-04 09:03:44 UTC"
+    },
+    {
+      "id": 179,
+      "category_id": 5,
+      "idea_id": 197,
+      "account_id": 1,
+      "user_id": 347,
+      "initial_category": true,
+      "created_at": "2023-05-05 09:20:12 UTC",
+      "updated_at": "2023-05-05 09:20:12 UTC"
+    },
+    {
+      "id": 180,
+      "category_id": 5,
+      "idea_id": 198,
+      "account_id": 1,
+      "user_id": 347,
+      "initial_category": true,
+      "created_at": "2023-05-05 09:20:30 UTC",
+      "updated_at": "2023-05-05 09:20:30 UTC"
+    },
+    {
+      "id": 181,
+      "category_id": 15,
+      "idea_id": 199,
+      "account_id": 1,
+      "user_id": 194,
+      "initial_category": true,
+      "created_at": "2023-05-08 10:48:53 UTC",
+      "updated_at": "2023-05-08 10:48:53 UTC"
+    },
+    {
+      "id": 182,
+      "category_id": 4,
+      "idea_id": 200,
+      "account_id": 1,
+      "user_id": 359,
+      "initial_category": true,
+      "created_at": "2023-05-08 13:10:48 UTC",
+      "updated_at": "2023-05-08 13:10:48 UTC"
+    },
+    {
+      "id": 183,
+      "category_id": 15,
+      "idea_id": 201,
+      "account_id": 1,
+      "user_id": 194,
+      "initial_category": true,
+      "created_at": "2023-05-08 14:42:23 UTC",
+      "updated_at": "2023-05-08 14:42:23 UTC"
+    },
+    {
+      "id": 184,
+      "category_id": 19,
+      "idea_id": 202,
+      "account_id": 1,
+      "user_id": 367,
+      "initial_category": true,
+      "created_at": "2023-05-09 17:00:52 UTC",
+      "updated_at": "2023-05-09 17:00:52 UTC"
+    },
+    {
+      "id": 185,
+      "category_id": 14,
+      "idea_id": 203,
+      "account_id": 1,
+      "user_id": 299,
+      "initial_category": true,
+      "created_at": "2023-05-18 12:43:20 UTC",
+      "updated_at": "2023-05-18 12:43:20 UTC"
+    },
+    {
+      "id": 187,
+      "category_id": 18,
+      "idea_id": 205,
+      "account_id": 1,
+      "user_id": 410,
+      "initial_category": true,
+      "created_at": "2023-06-27 07:45:12 UTC",
+      "updated_at": "2023-06-27 07:45:12 UTC"
+    },
+    {
+      "id": 188,
+      "category_id": 5,
+      "idea_id": 206,
+      "account_id": 1,
+      "user_id": 408,
+      "initial_category": true,
+      "created_at": "2023-07-04 10:07:09 UTC",
+      "updated_at": "2023-07-04 10:07:09 UTC"
+    },
+    {
+      "id": 189,
+      "category_id": 14,
+      "idea_id": 207,
+      "account_id": 1,
+      "user_id": 345,
+      "initial_category": true,
+      "created_at": "2023-07-13 12:16:14 UTC",
+      "updated_at": "2023-07-13 12:16:14 UTC"
+    },
+    {
+      "id": 190,
+      "category_id": 7,
+      "idea_id": 208,
+      "account_id": 1,
+      "user_id": 441,
+      "initial_category": true,
+      "created_at": "2023-07-18 06:59:47 UTC",
+      "updated_at": "2023-07-18 06:59:47 UTC"
+    },
+    {
+      "id": 191,
+      "category_id": 14,
+      "idea_id": 209,
+      "account_id": 1,
+      "user_id": 460,
+      "initial_category": true,
+      "created_at": "2023-07-19 07:32:32 UTC",
+      "updated_at": "2023-07-19 07:32:32 UTC"
+    },
+    {
+      "id": 192,
+      "category_id": 4,
+      "idea_id": 210,
+      "account_id": 1,
+      "user_id": 417,
+      "initial_category": true,
+      "created_at": "2023-07-20 19:06:28 UTC",
+      "updated_at": "2023-07-20 19:06:28 UTC"
+    },
+    {
+      "id": 193,
+      "category_id": 4,
+      "idea_id": 211,
+      "account_id": 1,
+      "user_id": 417,
+      "initial_category": true,
+      "created_at": "2023-07-20 19:10:23 UTC",
+      "updated_at": "2023-07-20 19:10:23 UTC"
+    },
+    {
+      "id": 194,
+      "category_id": 4,
+      "idea_id": 212,
+      "account_id": 1,
+      "user_id": 486,
+      "initial_category": true,
+      "created_at": "2023-07-26 15:11:19 UTC",
+      "updated_at": "2023-07-26 15:11:19 UTC"
+    },
+    {
+      "id": 195,
+      "category_id": 4,
+      "idea_id": 213,
+      "account_id": 1,
+      "user_id": 288,
+      "initial_category": true,
+      "created_at": "2023-07-27 11:40:28 UTC",
+      "updated_at": "2023-07-27 11:40:28 UTC"
+    },
+    {
+      "id": 196,
+      "category_id": 4,
+      "idea_id": 214,
+      "account_id": 1,
+      "user_id": 525,
+      "initial_category": true,
+      "created_at": "2023-07-31 01:01:00 UTC",
+      "updated_at": "2023-07-31 01:01:00 UTC"
+    },
+    {
+      "id": 197,
+      "category_id": 13,
+      "idea_id": 215,
+      "account_id": 1,
+      "user_id": 535,
+      "initial_category": true,
+      "created_at": "2023-07-31 06:54:31 UTC",
+      "updated_at": "2023-07-31 06:54:31 UTC"
+    },
+    {
+      "id": 198,
+      "category_id": 4,
+      "idea_id": 216,
+      "account_id": 1,
+      "user_id": 491,
+      "initial_category": true,
+      "created_at": "2023-07-31 14:11:42 UTC",
+      "updated_at": "2023-07-31 14:11:42 UTC"
+    },
+    {
+      "id": 199,
+      "category_id": 4,
+      "idea_id": 217,
+      "account_id": 1,
+      "user_id": 493,
+      "initial_category": true,
+      "created_at": "2023-08-01 00:34:46 UTC",
+      "updated_at": "2023-08-01 00:34:46 UTC"
+    },
+    {
+      "id": 200,
+      "category_id": 5,
+      "idea_id": 218,
+      "account_id": 1,
+      "user_id": 537,
+      "initial_category": true,
+      "created_at": "2023-08-02 08:58:54 UTC",
+      "updated_at": "2023-08-02 08:58:54 UTC"
+    },
+    {
+      "id": 201,
+      "category_id": 24,
+      "idea_id": 219,
+      "account_id": 1,
+      "user_id": 404,
+      "initial_category": true,
+      "created_at": "2023-08-02 09:54:11 UTC",
+      "updated_at": "2023-08-02 09:54:11 UTC"
+    },
+    {
+      "id": 202,
+      "category_id": 1,
+      "idea_id": 220,
+      "account_id": 1,
+      "user_id": 499,
+      "initial_category": true,
+      "created_at": "2023-08-02 19:34:35 UTC",
+      "updated_at": "2023-08-02 19:34:35 UTC"
+    },
+    {
+      "id": 203,
+      "category_id": 7,
+      "idea_id": 221,
+      "account_id": 1,
+      "user_id": 538,
+      "initial_category": true,
+      "created_at": "2023-08-09 11:48:22 UTC",
+      "updated_at": "2023-08-09 11:48:22 UTC"
+    },
+    {
+      "id": 204,
+      "category_id": 24,
+      "idea_id": 222,
+      "account_id": 1,
+      "user_id": 543,
+      "initial_category": true,
+      "created_at": "2023-08-10 13:53:21 UTC",
+      "updated_at": "2023-08-10 13:53:21 UTC"
+    },
+    {
+      "id": 205,
+      "category_id": 7,
+      "idea_id": 223,
+      "account_id": 1,
+      "user_id": 544,
+      "initial_category": true,
+      "created_at": "2023-08-14 10:41:19 UTC",
+      "updated_at": "2023-08-14 10:41:19 UTC"
+    },
+    {
+      "id": 206,
+      "category_id": 15,
+      "idea_id": 224,
+      "account_id": 1,
+      "user_id": 548,
+      "initial_category": true,
+      "created_at": "2023-08-16 11:04:57 UTC",
+      "updated_at": "2023-08-16 11:04:57 UTC"
+    },
+    {
+      "id": 207,
+      "category_id": 12,
+      "idea_id": 225,
+      "account_id": 1,
+      "user_id": 141,
+      "initial_category": true,
+      "created_at": "2023-08-21 10:22:58 UTC",
+      "updated_at": "2023-08-21 10:22:58 UTC"
+    },
+    {
+      "id": 208,
+      "category_id": 14,
+      "idea_id": 226,
+      "account_id": 1,
+      "user_id": 546,
+      "initial_category": true,
+      "created_at": "2023-08-21 16:24:18 UTC",
+      "updated_at": "2023-08-21 16:24:18 UTC"
+    },
+    {
+      "id": 209,
+      "category_id": 23,
+      "idea_id": 227,
+      "account_id": 1,
+      "user_id": 107,
+      "initial_category": true,
+      "created_at": "2023-09-01 10:55:56 UTC",
+      "updated_at": "2023-09-01 10:55:56 UTC"
+    },
+    {
+      "id": 210,
+      "category_id": 13,
+      "idea_id": 228,
+      "account_id": 1,
+      "user_id": 560,
+      "initial_category": true,
+      "created_at": "2023-09-04 08:00:29 UTC",
+      "updated_at": "2023-09-04 08:00:29 UTC"
+    },
+    {
+      "id": 211,
+      "category_id": 17,
+      "idea_id": 229,
+      "account_id": 1,
+      "user_id": 561,
+      "initial_category": true,
+      "created_at": "2023-09-04 17:01:52 UTC",
+      "updated_at": "2023-09-04 17:01:52 UTC"
+    },
+    {
+      "id": 212,
+      "category_id": 8,
+      "idea_id": 230,
+      "account_id": 1,
+      "user_id": 562,
+      "initial_category": true,
+      "created_at": "2023-09-05 11:33:10 UTC",
+      "updated_at": "2023-09-05 11:33:10 UTC"
+    },
+    {
+      "id": 213,
+      "category_id": 7,
+      "idea_id": 231,
+      "account_id": 1,
+      "user_id": 566,
+      "initial_category": true,
+      "created_at": "2023-09-12 07:15:37 UTC",
+      "updated_at": "2023-09-12 07:15:37 UTC"
+    },
+    {
+      "id": 214,
+      "category_id": 24,
+      "idea_id": 232,
+      "account_id": 1,
+      "user_id": 423,
+      "initial_category": true,
+      "created_at": "2023-09-17 18:36:46 UTC",
+      "updated_at": "2023-09-17 18:36:46 UTC"
+    },
+    {
+      "id": 215,
+      "category_id": 5,
+      "idea_id": 234,
+      "account_id": 1,
+      "user_id": 504,
+      "initial_category": true,
+      "created_at": "2023-09-18 19:57:16 UTC",
+      "updated_at": "2023-09-18 19:57:16 UTC"
+    },
+    {
+      "id": 216,
+      "category_id": 7,
+      "idea_id": 235,
+      "account_id": 1,
+      "user_id": 583,
+      "initial_category": true,
+      "created_at": "2023-09-19 12:58:06 UTC",
+      "updated_at": "2023-09-19 12:58:06 UTC"
+    },
+    {
+      "id": 217,
+      "category_id": 4,
+      "idea_id": 236,
+      "account_id": 1,
+      "user_id": 527,
+      "initial_category": true,
+      "created_at": "2023-09-19 14:24:50 UTC",
+      "updated_at": "2023-09-19 14:24:50 UTC"
+    },
+    {
+      "id": 218,
+      "category_id": 4,
+      "idea_id": 237,
+      "account_id": 1,
+      "user_id": 524,
+      "initial_category": true,
+      "created_at": "2023-09-19 15:43:06 UTC",
+      "updated_at": "2023-09-19 15:43:06 UTC"
+    },
+    {
+      "id": 219,
+      "category_id": 13,
+      "idea_id": 238,
+      "account_id": 1,
+      "user_id": 584,
+      "initial_category": true,
+      "created_at": "2023-09-19 15:46:25 UTC",
+      "updated_at": "2023-09-19 15:46:25 UTC"
+    },
+    {
+      "id": 220,
+      "category_id": 24,
+      "idea_id": 239,
+      "account_id": 1,
+      "user_id": 104,
+      "initial_category": true,
+      "created_at": "2023-09-20 09:32:29 UTC",
+      "updated_at": "2023-09-20 09:32:29 UTC"
+    },
+    {
+      "id": 221,
+      "category_id": 24,
+      "idea_id": 240,
+      "account_id": 1,
+      "user_id": 104,
+      "initial_category": true,
+      "created_at": "2023-09-20 09:32:32 UTC",
+      "updated_at": "2023-09-20 09:32:32 UTC"
+    },
+    {
+      "id": 222,
+      "category_id": 24,
+      "idea_id": 241,
+      "account_id": 1,
+      "user_id": 3,
+      "initial_category": true,
+      "created_at": "2023-09-22 09:37:29 UTC",
+      "updated_at": "2023-09-22 09:37:29 UTC"
+    },
+    {
+      "id": 224,
+      "category_id": 15,
+      "idea_id": 243,
+      "account_id": 1,
+      "user_id": 596,
+      "initial_category": true,
+      "created_at": "2023-09-22 19:59:57 UTC",
+      "updated_at": "2023-09-22 19:59:57 UTC"
+    },
+    {
+      "id": 225,
+      "category_id": 24,
+      "idea_id": 244,
+      "account_id": 1,
+      "user_id": 5,
+      "initial_category": true,
+      "created_at": "2023-09-24 20:11:38 UTC",
+      "updated_at": "2023-09-24 20:11:38 UTC"
+    },
+    {
+      "id": 226,
+      "category_id": 14,
+      "idea_id": 245,
+      "account_id": 1,
+      "user_id": 569,
+      "initial_category": true,
+      "created_at": "2023-09-25 08:12:44 UTC",
+      "updated_at": "2023-09-25 08:12:44 UTC"
+    },
+    {
+      "id": 227,
+      "category_id": 16,
+      "idea_id": 246,
+      "account_id": 1,
+      "user_id": 594,
+      "initial_category": true,
+      "created_at": "2023-09-25 12:11:35 UTC",
+      "updated_at": "2023-09-25 12:11:35 UTC"
+    },
+    {
+      "id": 228,
+      "category_id": 16,
+      "idea_id": 247,
+      "account_id": 1,
+      "user_id": 600,
+      "initial_category": true,
+      "created_at": "2023-09-25 13:27:56 UTC",
+      "updated_at": "2023-09-25 13:27:56 UTC"
+    },
+    {
+      "id": 229,
+      "category_id": 14,
+      "idea_id": 248,
+      "account_id": 1,
+      "user_id": 597,
+      "initial_category": true,
+      "created_at": "2023-09-25 13:55:27 UTC",
+      "updated_at": "2023-09-25 13:55:27 UTC"
+    },
+    {
+      "id": 230,
+      "category_id": 2,
+      "idea_id": 249,
+      "account_id": 1,
+      "user_id": 611,
+      "initial_category": true,
+      "created_at": "2023-09-26 12:04:17 UTC",
+      "updated_at": "2023-09-26 12:04:17 UTC"
+    },
+    {
+      "id": 231,
+      "category_id": 16,
+      "idea_id": 250,
+      "account_id": 1,
+      "user_id": 568,
+      "initial_category": true,
+      "created_at": "2023-09-26 13:11:22 UTC",
+      "updated_at": "2023-09-26 13:11:22 UTC"
+    },
+    {
+      "id": 232,
+      "category_id": 9,
+      "idea_id": 251,
+      "account_id": 1,
+      "user_id": 616,
+      "initial_category": true,
+      "created_at": "2023-09-27 07:44:35 UTC",
+      "updated_at": "2023-09-27 07:44:35 UTC"
+    },
+    {
+      "id": 233,
+      "category_id": 13,
+      "idea_id": 252,
+      "account_id": 1,
+      "user_id": 570,
+      "initial_category": true,
+      "created_at": "2023-09-27 12:32:26 UTC",
+      "updated_at": "2023-09-27 12:32:26 UTC"
+    },
+    {
+      "id": 234,
+      "category_id": 14,
+      "idea_id": 253,
+      "account_id": 1,
+      "user_id": 190,
+      "initial_category": true,
+      "created_at": "2023-09-27 13:50:26 UTC",
+      "updated_at": "2023-09-27 13:50:26 UTC"
+    },
+    {
+      "id": 235,
+      "category_id": 14,
+      "idea_id": 254,
+      "account_id": 1,
+      "user_id": 618,
+      "initial_category": true,
+      "created_at": "2023-09-27 14:19:18 UTC",
+      "updated_at": "2023-09-27 14:19:18 UTC"
+    },
+    {
+      "id": 236,
+      "category_id": 14,
+      "idea_id": 255,
+      "account_id": 1,
+      "user_id": 416,
+      "initial_category": true,
+      "created_at": "2023-09-28 07:40:21 UTC",
+      "updated_at": "2023-09-28 07:40:21 UTC"
+    },
+    {
+      "id": 237,
+      "category_id": 13,
+      "idea_id": 256,
+      "account_id": 1,
+      "user_id": 619,
+      "initial_category": true,
+      "created_at": "2023-09-28 08:40:43 UTC",
+      "updated_at": "2023-09-28 08:40:43 UTC"
+    },
+    {
+      "id": 238,
+      "category_id": 16,
+      "idea_id": 257,
+      "account_id": 1,
+      "user_id": 595,
+      "initial_category": true,
+      "created_at": "2023-09-28 08:55:05 UTC",
+      "updated_at": "2023-09-28 08:55:05 UTC"
+    },
+    {
+      "id": 239,
+      "category_id": 11,
+      "idea_id": 258,
+      "account_id": 1,
+      "user_id": 275,
+      "initial_category": true,
+      "created_at": "2023-09-28 09:04:18 UTC",
+      "updated_at": "2023-09-28 09:04:18 UTC"
+    },
+    {
+      "id": 240,
+      "category_id": 18,
+      "idea_id": 260,
+      "account_id": 1,
+      "user_id": 623,
+      "initial_category": true,
+      "created_at": "2023-09-28 10:54:14 UTC",
+      "updated_at": "2023-09-28 10:54:14 UTC"
+    },
+    {
+      "id": 241,
+      "category_id": 10,
+      "idea_id": 261,
+      "account_id": 1,
+      "user_id": 624,
+      "initial_category": true,
+      "created_at": "2023-09-28 11:19:54 UTC",
+      "updated_at": "2023-09-28 11:19:54 UTC"
+    },
+    {
+      "id": 242,
+      "category_id": 20,
+      "idea_id": 262,
+      "account_id": 1,
+      "user_id": 622,
+      "initial_category": true,
+      "created_at": "2023-09-28 11:24:08 UTC",
+      "updated_at": "2023-09-28 11:24:08 UTC"
+    },
+    {
+      "id": 243,
+      "category_id": 10,
+      "idea_id": 263,
+      "account_id": 1,
+      "user_id": 317,
+      "initial_category": true,
+      "created_at": "2023-09-28 11:36:37 UTC",
+      "updated_at": "2023-09-28 11:36:37 UTC"
+    },
+    {
+      "id": 244,
+      "category_id": 12,
+      "idea_id": 264,
+      "account_id": 1,
+      "user_id": 615,
+      "initial_category": true,
+      "created_at": "2023-09-28 17:50:41 UTC",
+      "updated_at": "2023-09-28 17:50:41 UTC"
+    },
+    {
+      "id": 245,
+      "category_id": 24,
+      "idea_id": 265,
+      "account_id": 1,
+      "user_id": 625,
+      "initial_category": true,
+      "created_at": "2023-09-29 06:28:18 UTC",
+      "updated_at": "2023-09-29 06:28:18 UTC"
+    },
+    {
+      "id": 246,
+      "category_id": 12,
+      "idea_id": 266,
+      "account_id": 1,
+      "user_id": 626,
+      "initial_category": true,
+      "created_at": "2023-09-29 08:29:23 UTC",
+      "updated_at": "2023-09-29 08:29:23 UTC"
+    },
+    {
+      "id": 247,
+      "category_id": 20,
+      "idea_id": 267,
+      "account_id": 1,
+      "user_id": 632,
+      "initial_category": true,
+      "created_at": "2023-09-29 11:02:00 UTC",
+      "updated_at": "2023-09-29 11:02:00 UTC"
+    },
+    {
+      "id": 248,
+      "category_id": 22,
+      "idea_id": 268,
+      "account_id": 1,
+      "user_id": 102,
+      "initial_category": true,
+      "created_at": "2023-09-29 11:16:40 UTC",
+      "updated_at": "2023-09-29 11:16:40 UTC"
+    },
+    {
+      "id": 250,
+      "category_id": 23,
+      "idea_id": 271,
+      "account_id": 1,
+      "user_id": 433,
+      "initial_category": true,
+      "created_at": "2023-09-29 13:28:28 UTC",
+      "updated_at": "2023-09-29 13:28:28 UTC"
+    },
+    {
+      "id": 252,
+      "category_id": 23,
+      "idea_id": 273,
+      "account_id": 1,
+      "user_id": 433,
+      "initial_category": true,
+      "created_at": "2023-09-29 14:00:24 UTC",
+      "updated_at": "2023-09-29 14:00:24 UTC"
+    },
+    {
+      "id": 253,
+      "category_id": 7,
+      "idea_id": 274,
+      "account_id": 1,
+      "user_id": 634,
+      "initial_category": true,
+      "created_at": "2023-09-29 21:24:47 UTC",
+      "updated_at": "2023-09-29 21:24:47 UTC"
+    },
+    {
+      "id": 254,
+      "category_id": 13,
+      "idea_id": 275,
+      "account_id": 1,
+      "user_id": 344,
+      "initial_category": true,
+      "created_at": "2023-09-30 16:11:40 UTC",
+      "updated_at": "2023-09-30 16:11:40 UTC"
+    },
+    {
+      "id": 255,
+      "category_id": 13,
+      "idea_id": 277,
+      "account_id": 1,
+      "user_id": 635,
+      "initial_category": true,
+      "created_at": "2023-09-30 17:44:11 UTC",
+      "updated_at": "2023-09-30 17:44:11 UTC"
+    },
+    {
+      "id": 256,
+      "category_id": 14,
+      "idea_id": 276,
+      "account_id": 1,
+      "user_id": 332,
+      "initial_category": true,
+      "created_at": "2023-09-30 17:51:18 UTC",
+      "updated_at": "2023-09-30 17:51:18 UTC"
+    },
+    {
+      "id": 257,
+      "category_id": 7,
+      "idea_id": 278,
+      "account_id": 1,
+      "user_id": 382,
+      "initial_category": true,
+      "created_at": "2023-09-30 20:47:00 UTC",
+      "updated_at": "2023-09-30 20:47:00 UTC"
+    },
+    {
+      "id": 258,
+      "category_id": 19,
+      "idea_id": 279,
+      "account_id": 1,
+      "user_id": 64,
+      "initial_category": true,
+      "created_at": "2023-10-01 20:10:16 UTC",
+      "updated_at": "2023-10-01 20:10:16 UTC"
+    },
+    {
+      "id": 259,
+      "category_id": 17,
+      "idea_id": 280,
+      "account_id": 1,
+      "user_id": 415,
+      "initial_category": true,
+      "created_at": "2023-10-02 07:02:15 UTC",
+      "updated_at": "2023-10-02 07:02:15 UTC"
+    },
+    {
+      "id": 270,
+      "category_id": 1,
+      "idea_id": 292,
+      "account_id": 1,
+      "user_id": 590,
+      "initial_category": true,
+      "created_at": "2023-10-05 05:16:24 UTC",
+      "updated_at": "2023-10-05 05:16:24 UTC"
+    },
+    {
+      "id": 272,
+      "category_id": 15,
+      "idea_id": 294,
+      "account_id": 1,
+      "user_id": 642,
+      "initial_category": true,
+      "created_at": "2023-10-06 09:49:19 UTC",
+      "updated_at": "2023-10-06 09:49:19 UTC"
+    },
+    {
+      "id": 273,
+      "category_id": 24,
+      "idea_id": 295,
+      "account_id": 1,
+      "user_id": 645,
+      "initial_category": true,
+      "created_at": "2023-10-06 11:00:11 UTC",
+      "updated_at": "2023-10-06 11:00:11 UTC"
+    },
+    {
+      "id": 274,
+      "category_id": 1,
+      "idea_id": 296,
+      "account_id": 1,
+      "user_id": 664,
+      "initial_category": true,
+      "created_at": "2023-10-09 08:09:18 UTC",
+      "updated_at": "2023-10-09 08:09:18 UTC"
+    },
+    {
+      "id": 275,
+      "category_id": 24,
+      "idea_id": 297,
+      "account_id": 1,
+      "user_id": 667,
+      "initial_category": true,
+      "created_at": "2023-10-11 14:21:35 UTC",
+      "updated_at": "2023-10-11 14:21:35 UTC"
+    },
+    {
+      "id": 276,
+      "category_id": 19,
+      "idea_id": 298,
+      "account_id": 1,
+      "user_id": 373,
+      "initial_category": true,
+      "created_at": "2023-10-13 10:04:47 UTC",
+      "updated_at": "2023-10-13 10:04:47 UTC"
+    },
+    {
+      "id": 277,
+      "category_id": 18,
+      "idea_id": 299,
+      "account_id": 1,
+      "user_id": 670,
+      "initial_category": true,
+      "created_at": "2023-10-17 08:06:27 UTC",
+      "updated_at": "2023-10-17 08:06:27 UTC"
+    },
+    {
+      "id": 278,
+      "category_id": 4,
+      "idea_id": 300,
+      "account_id": 1,
+      "user_id": 673,
+      "initial_category": true,
+      "created_at": "2023-10-17 08:29:00 UTC",
+      "updated_at": "2023-10-17 08:29:00 UTC"
+    },
+    {
+      "id": 280,
+      "category_id": 14,
+      "idea_id": 305,
+      "account_id": 1,
+      "user_id": 1,
+      "initial_category": true,
+      "created_at": "2023-10-19 07:57:17 UTC",
+      "updated_at": "2023-10-19 07:57:17 UTC"
+    },
+    {
+      "id": 281,
+      "category_id": 5,
+      "idea_id": 306,
+      "account_id": 1,
+      "user_id": 684,
+      "initial_category": true,
+      "created_at": "2023-10-20 09:54:15 UTC",
+      "updated_at": "2023-10-20 09:54:15 UTC"
+    },
+    {
+      "id": 282,
+      "category_id": 7,
+      "idea_id": 307,
+      "account_id": 1,
+      "user_id": 637,
+      "initial_category": true,
+      "created_at": "2023-10-20 11:00:39 UTC",
+      "updated_at": "2023-10-20 11:00:39 UTC"
+    },
+    {
+      "id": 283,
+      "category_id": 7,
+      "idea_id": 308,
+      "account_id": 1,
+      "user_id": 685,
+      "initial_category": true,
+      "created_at": "2023-10-20 13:58:36 UTC",
+      "updated_at": "2023-10-20 13:58:36 UTC"
+    },
+    {
+      "id": 284,
+      "category_id": 14,
+      "idea_id": 309,
+      "account_id": 1,
+      "user_id": 189,
+      "initial_category": true,
+      "created_at": "2023-10-20 14:13:17 UTC",
+      "updated_at": "2023-10-20 14:13:17 UTC"
+    },
+    {
+      "id": 285,
+      "category_id": 14,
+      "idea_id": 310,
+      "account_id": 1,
+      "user_id": 686,
+      "initial_category": true,
+      "created_at": "2023-10-21 10:57:29 UTC",
+      "updated_at": "2023-10-21 10:57:29 UTC"
+    },
+    {
+      "id": 286,
+      "category_id": 5,
+      "idea_id": 311,
+      "account_id": 1,
+      "user_id": 678,
+      "initial_category": true,
+      "created_at": "2023-10-22 13:12:05 UTC",
+      "updated_at": "2023-10-22 13:12:05 UTC"
+    },
+    {
+      "id": 287,
+      "category_id": 15,
+      "idea_id": 312,
+      "account_id": 1,
+      "user_id": 682,
+      "initial_category": true,
+      "created_at": "2023-10-23 09:47:43 UTC",
+      "updated_at": "2023-10-23 09:47:43 UTC"
+    },
+    {
+      "id": 288,
+      "category_id": 24,
+      "idea_id": 313,
+      "account_id": 1,
+      "user_id": 669,
+      "initial_category": true,
+      "created_at": "2023-10-23 11:56:55 UTC",
+      "updated_at": "2023-10-23 11:56:55 UTC"
+    },
+    {
+      "id": 289,
+      "category_id": 24,
+      "idea_id": 314,
+      "account_id": 1,
+      "user_id": 687,
+      "initial_category": true,
+      "created_at": "2023-10-24 10:12:00 UTC",
+      "updated_at": "2023-10-24 10:12:00 UTC"
+    },
+    {
+      "id": 290,
+      "category_id": 19,
+      "idea_id": 316,
+      "account_id": 1,
+      "user_id": 700,
+      "initial_category": true,
+      "created_at": "2023-10-24 13:32:41 UTC",
+      "updated_at": "2023-10-24 13:32:41 UTC"
+    },
+    {
+      "id": 291,
+      "category_id": 5,
+      "idea_id": 317,
+      "account_id": 1,
+      "user_id": 599,
+      "initial_category": true,
+      "created_at": "2023-10-25 06:21:33 UTC",
+      "updated_at": "2023-10-25 06:21:33 UTC"
+    },
+    {
+      "id": 292,
+      "category_id": 16,
+      "idea_id": 318,
+      "account_id": 1,
+      "user_id": 706,
+      "initial_category": true,
+      "created_at": "2023-10-25 16:31:05 UTC",
+      "updated_at": "2023-10-25 16:31:05 UTC"
+    },
+    {
+      "id": 293,
+      "category_id": 7,
+      "idea_id": 319,
+      "account_id": 1,
+      "user_id": 707,
+      "initial_category": true,
+      "created_at": "2023-10-25 18:41:27 UTC",
+      "updated_at": "2023-10-25 18:41:27 UTC"
+    },
+    {
+      "id": 294,
+      "category_id": 19,
+      "idea_id": 321,
+      "account_id": 1,
+      "user_id": 711,
+      "initial_category": true,
+      "created_at": "2023-10-26 10:32:07 UTC",
+      "updated_at": "2023-10-26 10:32:07 UTC"
+    },
+    {
+      "id": 295,
+      "category_id": 11,
+      "idea_id": 322,
+      "account_id": 1,
+      "user_id": 712,
+      "initial_category": true,
+      "created_at": "2023-10-26 16:09:17 UTC",
+      "updated_at": "2023-10-26 16:09:17 UTC"
+    },
+    {
+      "id": 296,
+      "category_id": 7,
+      "idea_id": 323,
+      "account_id": 1,
+      "user_id": 589,
+      "initial_category": true,
+      "created_at": "2023-10-27 09:18:01 UTC",
+      "updated_at": "2023-10-27 09:18:01 UTC"
+    },
+    {
+      "id": 297,
+      "category_id": 7,
+      "idea_id": 324,
+      "account_id": 1,
+      "user_id": 717,
+      "initial_category": true,
+      "created_at": "2023-10-27 09:47:39 UTC",
+      "updated_at": "2023-10-27 09:47:39 UTC"
+    },
+    {
+      "id": 298,
+      "category_id": 10,
+      "idea_id": 325,
+      "account_id": 1,
+      "user_id": 697,
+      "initial_category": true,
+      "created_at": "2023-10-27 10:16:57 UTC",
+      "updated_at": "2023-10-27 10:16:57 UTC"
+    },
+    {
+      "id": 299,
+      "category_id": 15,
+      "idea_id": 326,
+      "account_id": 1,
+      "user_id": 187,
+      "initial_category": true,
+      "created_at": "2023-10-27 10:40:16 UTC",
+      "updated_at": "2023-10-27 10:40:16 UTC"
+    },
+    {
+      "id": 300,
+      "category_id": 13,
+      "idea_id": 327,
+      "account_id": 1,
+      "user_id": 643,
+      "initial_category": true,
+      "created_at": "2023-10-27 11:09:53 UTC",
+      "updated_at": "2023-10-27 11:09:53 UTC"
+    },
+    {
+      "id": 301,
+      "category_id": 8,
+      "idea_id": 328,
+      "account_id": 1,
+      "user_id": 665,
+      "initial_category": true,
+      "created_at": "2023-10-27 12:02:52 UTC",
+      "updated_at": "2023-10-27 12:02:52 UTC"
+    },
+    {
+      "id": 302,
+      "category_id": 7,
+      "idea_id": 329,
+      "account_id": 1,
+      "user_id": 626,
+      "initial_category": true,
+      "created_at": "2023-10-27 12:25:03 UTC",
+      "updated_at": "2023-10-27 12:25:03 UTC"
+    },
+    {
+      "id": 303,
+      "category_id": 7,
+      "idea_id": 330,
+      "account_id": 1,
+      "user_id": 719,
+      "initial_category": true,
+      "created_at": "2023-10-27 12:53:18 UTC",
+      "updated_at": "2023-10-27 12:53:18 UTC"
+    },
+    {
+      "id": 304,
+      "category_id": 14,
+      "idea_id": 331,
+      "account_id": 1,
+      "user_id": 713,
+      "initial_category": true,
+      "created_at": "2023-10-27 14:07:21 UTC",
+      "updated_at": "2023-10-27 14:07:21 UTC"
+    },
+    {
+      "id": 307,
+      "category_id": 14,
+      "idea_id": 334,
+      "account_id": 1,
+      "user_id": 715,
+      "initial_category": true,
+      "created_at": "2023-10-27 17:12:45 UTC",
+      "updated_at": "2023-10-27 17:12:45 UTC"
+    },
+    {
+      "id": 308,
+      "category_id": 8,
+      "idea_id": 335,
+      "account_id": 1,
+      "user_id": 721,
+      "initial_category": true,
+      "created_at": "2023-10-27 21:22:29 UTC",
+      "updated_at": "2023-10-27 21:22:29 UTC"
+    },
+    {
+      "id": 309,
+      "category_id": 19,
+      "idea_id": 336,
+      "account_id": 1,
+      "user_id": 281,
+      "initial_category": true,
+      "created_at": "2023-10-29 17:28:46 UTC",
+      "updated_at": "2023-10-29 17:28:46 UTC"
+    },
+    {
+      "id": 310,
+      "category_id": 8,
+      "idea_id": 337,
+      "account_id": 1,
+      "user_id": 598,
+      "initial_category": true,
+      "created_at": "2023-10-29 18:44:05 UTC",
+      "updated_at": "2023-10-29 18:44:05 UTC"
+    },
+    {
+      "id": 311,
+      "category_id": 15,
+      "idea_id": 338,
+      "account_id": 1,
+      "user_id": 725,
+      "initial_category": true,
+      "created_at": "2023-10-29 19:32:58 UTC",
+      "updated_at": "2023-10-29 19:32:58 UTC"
+    },
+    {
+      "id": 312,
+      "category_id": 19,
+      "idea_id": 339,
+      "account_id": 1,
+      "user_id": 726,
+      "initial_category": true,
+      "created_at": "2023-10-30 07:47:39 UTC",
+      "updated_at": "2023-10-30 07:47:39 UTC"
+    },
+    {
+      "id": 313,
+      "category_id": 19,
+      "idea_id": 340,
+      "account_id": 1,
+      "user_id": 677,
+      "initial_category": true,
+      "created_at": "2023-10-30 07:58:39 UTC",
+      "updated_at": "2023-10-30 07:58:39 UTC"
+    },
+    {
+      "id": 314,
+      "category_id": 4,
+      "idea_id": 342,
+      "account_id": 1,
+      "user_id": 411,
+      "initial_category": true,
+      "created_at": "2023-10-30 11:54:24 UTC",
+      "updated_at": "2023-10-30 11:54:24 UTC"
+    },
+    {
+      "id": 315,
+      "category_id": 7,
+      "idea_id": 343,
+      "account_id": 1,
+      "user_id": 728,
+      "initial_category": true,
+      "created_at": "2023-10-30 12:32:20 UTC",
+      "updated_at": "2023-10-30 12:32:20 UTC"
+    },
+    {
+      "id": 316,
+      "category_id": 14,
+      "idea_id": 344,
+      "account_id": 1,
+      "user_id": 729,
+      "initial_category": true,
+      "created_at": "2023-10-30 13:54:08 UTC",
+      "updated_at": "2023-10-30 13:54:08 UTC"
+    },
+    {
+      "id": 317,
+      "category_id": 23,
+      "idea_id": 345,
+      "account_id": 1,
+      "user_id": 640,
+      "initial_category": true,
+      "created_at": "2023-10-30 14:48:20 UTC",
+      "updated_at": "2023-10-30 14:48:20 UTC"
+    },
+    {
+      "id": 318,
+      "category_id": 5,
+      "idea_id": 346,
+      "account_id": 1,
+      "user_id": 733,
+      "initial_category": true,
+      "created_at": "2023-10-30 15:33:36 UTC",
+      "updated_at": "2023-10-30 15:33:36 UTC"
+    },
+    {
+      "id": 319,
+      "category_id": 2,
+      "idea_id": 347,
+      "account_id": 1,
+      "user_id": 591,
+      "initial_category": true,
+      "created_at": "2023-10-30 15:50:41 UTC",
+      "updated_at": "2023-10-30 15:50:41 UTC"
+    },
+    {
+      "id": 320,
+      "category_id": 1,
+      "idea_id": 349,
+      "account_id": 1,
+      "user_id": 409,
+      "initial_category": true,
+      "created_at": "2023-10-30 15:53:04 UTC",
+      "updated_at": "2023-10-30 15:53:04 UTC"
+    },
+    {
+      "id": 321,
+      "category_id": 8,
+      "idea_id": 351,
+      "account_id": 1,
+      "user_id": 228,
+      "initial_category": true,
+      "created_at": "2023-10-30 16:49:46 UTC",
+      "updated_at": "2023-10-30 16:49:46 UTC"
+    },
+    {
+      "id": 322,
+      "category_id": 7,
+      "idea_id": 352,
+      "account_id": 1,
+      "user_id": 705,
+      "initial_category": true,
+      "created_at": "2023-10-30 16:56:36 UTC",
+      "updated_at": "2023-10-30 16:56:36 UTC"
+    },
+    {
+      "id": 323,
+      "category_id": 8,
+      "idea_id": 353,
+      "account_id": 1,
+      "user_id": 738,
+      "initial_category": true,
+      "created_at": "2023-10-30 17:40:40 UTC",
+      "updated_at": "2023-10-30 17:40:40 UTC"
+    },
+    {
+      "id": 324,
+      "category_id": 2,
+      "idea_id": 354,
+      "account_id": 1,
+      "user_id": 739,
+      "initial_category": true,
+      "created_at": "2023-10-30 18:23:42 UTC",
+      "updated_at": "2023-10-30 18:23:42 UTC"
+    },
+    {
+      "id": 325,
+      "category_id": 4,
+      "idea_id": 355,
+      "account_id": 1,
+      "user_id": 720,
+      "initial_category": true,
+      "created_at": "2023-10-30 21:04:20 UTC",
+      "updated_at": "2023-10-30 21:04:20 UTC"
+    },
+    {
+      "id": 326,
+      "category_id": 14,
+      "idea_id": 356,
+      "account_id": 1,
+      "user_id": 724,
+      "initial_category": true,
+      "created_at": "2023-10-30 22:52:21 UTC",
+      "updated_at": "2023-10-30 22:52:21 UTC"
+    },
+    {
+      "id": 327,
+      "category_id": 14,
+      "idea_id": 357,
+      "account_id": 1,
+      "user_id": 710,
+      "initial_category": true,
+      "created_at": "2023-10-31 07:11:45 UTC",
+      "updated_at": "2023-10-31 07:11:45 UTC"
+    },
+    {
+      "id": 328,
+      "category_id": 19,
+      "idea_id": 358,
+      "account_id": 1,
+      "user_id": 718,
+      "initial_category": true,
+      "created_at": "2023-10-31 08:48:44 UTC",
+      "updated_at": "2023-10-31 08:48:44 UTC"
+    },
+    {
+      "id": 329,
+      "category_id": 14,
+      "idea_id": 359,
+      "account_id": 1,
+      "user_id": 742,
+      "initial_category": true,
+      "created_at": "2023-10-31 09:49:52 UTC",
+      "updated_at": "2023-10-31 09:49:52 UTC"
+    },
+    {
+      "id": 330,
+      "category_id": 14,
+      "idea_id": 360,
+      "account_id": 1,
+      "user_id": 742,
+      "initial_category": true,
+      "created_at": "2023-10-31 09:51:40 UTC",
+      "updated_at": "2023-10-31 09:51:40 UTC"
+    },
+    {
+      "id": 331,
+      "category_id": 16,
+      "idea_id": 361,
+      "account_id": 1,
+      "user_id": 743,
+      "initial_category": true,
+      "created_at": "2023-10-31 10:52:45 UTC",
+      "updated_at": "2023-10-31 10:52:45 UTC"
+    },
+    {
+      "id": 332,
+      "category_id": 24,
+      "idea_id": 362,
+      "account_id": 1,
+      "user_id": 551,
+      "initial_category": true,
+      "created_at": "2023-10-31 11:57:44 UTC",
+      "updated_at": "2023-10-31 11:57:44 UTC"
+    },
+    {
+      "id": 333,
+      "category_id": 13,
+      "idea_id": 363,
+      "account_id": 1,
+      "user_id": 727,
+      "initial_category": true,
+      "created_at": "2023-10-31 14:38:10 UTC",
+      "updated_at": "2023-10-31 14:38:10 UTC"
+    },
+    {
+      "id": 334,
+      "category_id": 13,
+      "idea_id": 365,
+      "account_id": 1,
+      "user_id": 35,
+      "initial_category": true,
+      "created_at": "2023-10-31 15:14:12 UTC",
+      "updated_at": "2023-10-31 15:14:12 UTC"
+    },
+    {
+      "id": 335,
+      "category_id": 5,
+      "idea_id": 366,
+      "account_id": 1,
+      "user_id": 744,
+      "initial_category": true,
+      "created_at": "2023-10-31 15:53:20 UTC",
+      "updated_at": "2023-10-31 15:53:20 UTC"
+    },
+    {
+      "id": 336,
+      "category_id": 7,
+      "idea_id": 367,
+      "account_id": 1,
+      "user_id": 734,
+      "initial_category": true,
+      "created_at": "2023-10-31 15:56:27 UTC",
+      "updated_at": "2023-10-31 15:56:27 UTC"
+    },
+    {
+      "id": 337,
+      "category_id": 10,
+      "idea_id": 368,
+      "account_id": 1,
+      "user_id": 746,
+      "initial_category": true,
+      "created_at": "2023-10-31 16:01:08 UTC",
+      "updated_at": "2023-10-31 16:01:08 UTC"
+    },
+    {
+      "id": 338,
+      "category_id": 11,
+      "idea_id": 369,
+      "account_id": 1,
+      "user_id": 731,
+      "initial_category": true,
+      "created_at": "2023-10-31 16:40:14 UTC",
+      "updated_at": "2023-10-31 16:40:14 UTC"
+    },
+    {
+      "id": 339,
+      "category_id": 14,
+      "idea_id": 370,
+      "account_id": 1,
+      "user_id": 716,
+      "initial_category": true,
+      "created_at": "2023-10-31 18:04:50 UTC",
+      "updated_at": "2023-10-31 18:04:50 UTC"
+    },
+    {
+      "id": 340,
+      "category_id": 14,
+      "idea_id": 371,
+      "account_id": 1,
+      "user_id": 381,
+      "initial_category": true,
+      "created_at": "2023-10-31 18:11:36 UTC",
+      "updated_at": "2023-10-31 18:11:36 UTC"
+    },
+    {
+      "id": 341,
+      "category_id": 7,
+      "idea_id": 372,
+      "account_id": 1,
+      "user_id": 722,
+      "initial_category": true,
+      "created_at": "2023-10-31 18:54:24 UTC",
+      "updated_at": "2023-10-31 18:54:24 UTC"
+    },
+    {
+      "id": 342,
+      "category_id": 15,
+      "idea_id": 373,
+      "account_id": 1,
+      "user_id": 723,
+      "initial_category": true,
+      "created_at": "2023-10-31 18:54:35 UTC",
+      "updated_at": "2023-10-31 18:54:35 UTC"
+    },
+    {
+      "id": 343,
+      "category_id": 14,
+      "idea_id": 375,
+      "account_id": 1,
+      "user_id": 740,
+      "initial_category": true,
+      "created_at": "2023-10-31 20:19:14 UTC",
+      "updated_at": "2023-10-31 20:19:14 UTC"
+    },
+    {
+      "id": 344,
+      "category_id": 14,
+      "idea_id": 379,
+      "account_id": 1,
+      "user_id": 740,
+      "initial_category": true,
+      "created_at": "2023-10-31 20:25:05 UTC",
+      "updated_at": "2023-10-31 20:25:05 UTC"
+    },
+    {
+      "id": 345,
+      "category_id": 8,
+      "idea_id": 380,
+      "account_id": 1,
+      "user_id": 745,
+      "initial_category": true,
+      "created_at": "2023-10-31 22:52:43 UTC",
+      "updated_at": "2023-10-31 22:52:43 UTC"
+    },
+    {
+      "id": 346,
+      "category_id": 20,
+      "idea_id": 381,
+      "account_id": 1,
+      "user_id": 748,
+      "initial_category": true,
+      "created_at": "2023-10-31 23:17:06 UTC",
+      "updated_at": "2023-10-31 23:17:06 UTC"
+    },
+    {
+      "id": 347,
+      "category_id": 4,
+      "idea_id": 382,
+      "account_id": 1,
+      "user_id": 751,
+      "initial_category": true,
+      "created_at": "2023-11-01 13:25:38 UTC",
+      "updated_at": "2023-11-01 13:25:38 UTC"
+    },
+    {
+      "id": 348,
+      "category_id": 4,
+      "idea_id": 383,
+      "account_id": 1,
+      "user_id": 750,
+      "initial_category": true,
+      "created_at": "2023-11-01 13:27:28 UTC",
+      "updated_at": "2023-11-01 13:27:28 UTC"
+    },
+    {
+      "id": 349,
+      "category_id": 1,
+      "idea_id": 384,
+      "account_id": 1,
+      "user_id": 751,
+      "initial_category": true,
+      "created_at": "2023-11-01 13:31:58 UTC",
+      "updated_at": "2023-11-01 13:31:58 UTC"
+    },
+    {
+      "id": 350,
+      "category_id": 24,
+      "idea_id": 385,
+      "account_id": 1,
+      "user_id": 753,
+      "initial_category": true,
+      "created_at": "2023-11-01 14:24:29 UTC",
+      "updated_at": "2023-11-01 14:24:29 UTC"
+    },
+    {
+      "id": 351,
+      "category_id": 3,
+      "idea_id": 386,
+      "account_id": 1,
+      "user_id": 752,
+      "initial_category": true,
+      "created_at": "2023-11-01 15:26:53 UTC",
+      "updated_at": "2023-11-01 15:26:53 UTC"
+    },
+    {
+      "id": 352,
+      "category_id": 15,
+      "idea_id": 387,
+      "account_id": 1,
+      "user_id": 741,
+      "initial_category": true,
+      "created_at": "2023-11-02 13:29:06 UTC",
+      "updated_at": "2023-11-02 13:29:06 UTC"
+    },
+    {
+      "id": 353,
+      "category_id": 19,
+      "idea_id": 388,
+      "account_id": 1,
+      "user_id": 774,
+      "initial_category": true,
+      "created_at": "2023-11-02 14:10:54 UTC",
+      "updated_at": "2023-11-02 14:10:54 UTC"
+    },
+    {
+      "id": 354,
+      "category_id": 19,
+      "idea_id": 389,
+      "account_id": 1,
+      "user_id": 412,
+      "initial_category": true,
+      "created_at": "2023-11-05 12:38:14 UTC",
+      "updated_at": "2023-11-05 12:38:14 UTC"
+    },
+    {
+      "id": 355,
+      "category_id": 1,
+      "idea_id": 383,
+      "account_id": 1,
+      "user_id": 133,
+      "initial_category": false,
+      "created_at": "2023-11-06 10:49:15 UTC",
+      "updated_at": "2023-11-06 10:49:15 UTC"
+    },
+    {
+      "id": 356,
+      "category_id": 24,
+      "idea_id": 390,
+      "account_id": 1,
+      "user_id": 803,
+      "initial_category": true,
+      "created_at": "2023-11-14 09:49:25 UTC",
+      "updated_at": "2023-11-14 09:49:25 UTC"
+    },
+    {
+      "id": 358,
+      "category_id": 10,
+      "idea_id": 392,
+      "account_id": 1,
+      "user_id": 804,
+      "initial_category": true,
+      "created_at": "2023-11-14 16:41:27 UTC",
+      "updated_at": "2023-11-14 16:41:27 UTC"
+    },
+    {
+      "id": 359,
+      "category_id": 7,
+      "idea_id": 393,
+      "account_id": 1,
+      "user_id": 827,
+      "initial_category": true,
+      "created_at": "2023-11-28 17:56:14 UTC",
+      "updated_at": "2023-11-28 17:56:14 UTC"
+    },
+    {
+      "id": 360,
+      "category_id": 15,
+      "idea_id": 398,
+      "account_id": 1,
+      "user_id": 802,
+      "initial_category": true,
+      "created_at": "2023-12-27 09:19:21 UTC",
+      "updated_at": "2023-12-27 09:19:21 UTC"
+    },
+    {
+      "id": 361,
+      "category_id": 14,
+      "idea_id": 399,
+      "account_id": 1,
+      "user_id": 841,
+      "initial_category": true,
+      "created_at": "2024-01-29 08:34:11 UTC",
+      "updated_at": "2024-01-29 08:34:11 UTC"
+    },
+    {
+      "id": 363,
+      "category_id": 4,
+      "idea_id": 401,
+      "account_id": 1,
+      "user_id": 248,
+      "initial_category": true,
+      "created_at": "2024-02-02 02:25:42 UTC",
+      "updated_at": "2024-02-02 02:25:42 UTC"
+    },
+    {
+      "id": 364,
+      "category_id": 15,
+      "idea_id": 402,
+      "account_id": 1,
+      "user_id": 639,
+      "initial_category": true,
+      "created_at": "2024-03-03 17:14:20 UTC",
+      "updated_at": "2024-03-03 17:14:20 UTC"
+    },
+    {
+      "id": 365,
+      "category_id": 1,
+      "idea_id": 403,
+      "account_id": 1,
+      "user_id": 861,
+      "initial_category": true,
+      "created_at": "2024-03-05 13:45:29 UTC",
+      "updated_at": "2024-03-05 13:45:29 UTC"
+    },
+    {
+      "id": 366,
+      "category_id": 1,
+      "idea_id": 404,
+      "account_id": 1,
+      "user_id": 868,
+      "initial_category": true,
+      "created_at": "2024-03-15 09:35:16 UTC",
+      "updated_at": "2024-03-15 09:35:16 UTC"
+    },
+    {
+      "id": 367,
+      "category_id": 4,
+      "idea_id": 405,
+      "account_id": 1,
+      "user_id": 862,
+      "initial_category": true,
+      "created_at": "2024-03-18 11:30:24 UTC",
+      "updated_at": "2024-03-18 11:30:24 UTC"
+    },
+    {
+      "id": 368,
+      "category_id": 19,
+      "idea_id": 406,
+      "account_id": 1,
+      "user_id": 855,
+      "initial_category": true,
+      "created_at": "2024-03-18 16:19:12 UTC",
+      "updated_at": "2024-03-18 16:19:12 UTC"
+    },
+    {
+      "id": 369,
+      "category_id": 4,
+      "idea_id": 89,
+      "account_id": 1,
+      "user_id": 129,
+      "initial_category": false,
+      "created_at": "2024-03-19 16:03:19 UTC",
+      "updated_at": "2024-03-19 16:03:19 UTC"
+    },
+    {
+      "id": 373,
+      "category_id": 8,
+      "idea_id": 412,
+      "account_id": 1,
+      "user_id": 863,
+      "initial_category": true,
+      "created_at": "2024-03-20 09:14:39 UTC",
+      "updated_at": "2024-03-20 09:14:39 UTC"
+    },
+    {
+      "id": 374,
+      "category_id": 4,
+      "idea_id": 413,
+      "account_id": 1,
+      "user_id": 872,
+      "initial_category": true,
+      "created_at": "2024-03-20 12:11:55 UTC",
+      "updated_at": "2024-03-20 12:11:55 UTC"
+    },
+    {
+      "id": 375,
+      "category_id": 23,
+      "idea_id": 414,
+      "account_id": 1,
+      "user_id": 865,
+      "initial_category": true,
+      "created_at": "2024-03-20 21:41:27 UTC",
+      "updated_at": "2024-03-20 21:41:27 UTC"
+    },
+    {
+      "id": 376,
+      "category_id": 13,
+      "idea_id": 415,
+      "account_id": 1,
+      "user_id": 836,
+      "initial_category": true,
+      "created_at": "2024-03-21 07:43:32 UTC",
+      "updated_at": "2024-03-21 07:43:32 UTC"
+    },
+    {
+      "id": 377,
+      "category_id": 24,
+      "idea_id": 416,
+      "account_id": 1,
+      "user_id": 873,
+      "initial_category": true,
+      "created_at": "2024-03-21 10:45:08 UTC",
+      "updated_at": "2024-03-21 10:45:08 UTC"
+    },
+    {
+      "id": 378,
+      "category_id": 12,
+      "idea_id": 417,
+      "account_id": 1,
+      "user_id": 874,
+      "initial_category": true,
+      "created_at": "2024-03-21 13:06:18 UTC",
+      "updated_at": "2024-03-21 13:06:18 UTC"
+    },
+    {
+      "id": 379,
+      "category_id": 19,
+      "idea_id": 419,
+      "account_id": 1,
+      "user_id": 875,
+      "initial_category": true,
+      "created_at": "2024-03-21 13:23:10 UTC",
+      "updated_at": "2024-03-21 13:23:10 UTC"
+    },
+    {
+      "id": 380,
+      "category_id": 4,
+      "idea_id": 420,
+      "account_id": 1,
+      "user_id": 864,
+      "initial_category": true,
+      "created_at": "2024-03-21 13:24:23 UTC",
+      "updated_at": "2024-03-21 13:24:23 UTC"
+    },
+    {
+      "id": 381,
+      "category_id": 5,
+      "idea_id": 421,
+      "account_id": 1,
+      "user_id": 877,
+      "initial_category": true,
+      "created_at": "2024-03-21 22:08:52 UTC",
+      "updated_at": "2024-03-21 22:08:52 UTC"
+    },
+    {
+      "id": 382,
+      "category_id": 7,
+      "idea_id": 423,
+      "account_id": 1,
+      "user_id": 869,
+      "initial_category": true,
+      "created_at": "2024-03-22 07:17:18 UTC",
+      "updated_at": "2024-03-22 07:17:18 UTC"
+    },
+    {
+      "id": 383,
+      "category_id": 5,
+      "idea_id": 424,
+      "account_id": 1,
+      "user_id": 876,
+      "initial_category": true,
+      "created_at": "2024-03-22 13:26:55 UTC",
+      "updated_at": "2024-03-22 13:26:55 UTC"
+    },
+    {
+      "id": 384,
+      "category_id": 8,
+      "idea_id": 425,
+      "account_id": 1,
+      "user_id": 265,
+      "initial_category": true,
+      "created_at": "2024-03-22 13:33:09 UTC",
+      "updated_at": "2024-03-22 13:33:09 UTC"
+    },
+    {
+      "id": 385,
+      "category_id": 24,
+      "idea_id": 426,
+      "account_id": 1,
+      "user_id": 878,
+      "initial_category": true,
+      "created_at": "2024-03-22 14:02:16 UTC",
+      "updated_at": "2024-03-22 14:02:16 UTC"
+    },
+    {
+      "id": 386,
+      "category_id": 8,
+      "idea_id": 427,
+      "account_id": 1,
+      "user_id": 813,
+      "initial_category": true,
+      "created_at": "2024-03-25 12:12:58 UTC",
+      "updated_at": "2024-03-25 12:12:58 UTC"
+    },
+    {
+      "id": 387,
+      "category_id": 14,
+      "idea_id": 428,
+      "account_id": 1,
+      "user_id": 378,
+      "initial_category": true,
+      "created_at": "2024-04-12 11:26:41 UTC",
+      "updated_at": "2024-04-12 11:26:41 UTC"
+    },
+    {
+      "id": 390,
+      "category_id": 14,
+      "idea_id": 431,
+      "account_id": 1,
+      "user_id": 902,
+      "initial_category": true,
+      "created_at": "2024-04-22 09:56:58 UTC",
+      "updated_at": "2024-04-22 09:56:58 UTC"
+    },
+    {
+      "id": 391,
+      "category_id": 23,
+      "idea_id": 432,
+      "account_id": 1,
+      "user_id": 421,
+      "initial_category": true,
+      "created_at": "2024-04-23 11:03:29 UTC",
+      "updated_at": "2024-04-23 11:03:29 UTC"
+    },
+    {
+      "id": 393,
+      "category_id": 14,
+      "idea_id": 434,
+      "account_id": 1,
+      "user_id": 460,
+      "initial_category": true,
+      "created_at": "2024-04-25 07:11:05 UTC",
+      "updated_at": "2024-04-25 07:11:05 UTC"
+    },
+    {
+      "id": 394,
+      "category_id": 13,
+      "idea_id": 435,
+      "account_id": 1,
+      "user_id": 635,
+      "initial_category": true,
+      "created_at": "2024-04-25 13:33:27 UTC",
+      "updated_at": "2024-04-25 13:33:27 UTC"
+    },
+    {
+      "id": 395,
+      "category_id": 5,
+      "idea_id": 436,
+      "account_id": 1,
+      "user_id": 898,
+      "initial_category": true,
+      "created_at": "2024-04-26 08:26:48 UTC",
+      "updated_at": "2024-04-26 08:26:48 UTC"
+    },
+    {
+      "id": 396,
+      "category_id": 13,
+      "idea_id": 437,
+      "account_id": 1,
+      "user_id": 891,
+      "initial_category": true,
+      "created_at": "2024-05-09 08:17:08 UTC",
+      "updated_at": "2024-05-09 08:17:08 UTC"
+    },
+    {
+      "id": 397,
+      "category_id": 19,
+      "idea_id": 438,
+      "account_id": 1,
+      "user_id": 901,
+      "initial_category": true,
+      "created_at": "2024-05-12 21:24:22 UTC",
+      "updated_at": "2024-05-12 21:24:22 UTC"
+    },
+    {
+      "id": 398,
+      "category_id": 19,
+      "idea_id": 439,
+      "account_id": 1,
+      "user_id": 901,
+      "initial_category": true,
+      "created_at": "2024-05-13 12:03:51 UTC",
+      "updated_at": "2024-05-13 12:03:51 UTC"
+    },
+    {
+      "id": 399,
+      "category_id": 14,
+      "idea_id": 440,
+      "account_id": 1,
+      "user_id": 713,
+      "initial_category": true,
+      "created_at": "2024-05-13 13:22:20 UTC",
+      "updated_at": "2024-05-13 13:22:20 UTC"
+    },
+    {
+      "id": 401,
+      "category_id": 7,
+      "idea_id": 442,
+      "account_id": 1,
+      "user_id": 728,
+      "initial_category": true,
+      "created_at": "2024-05-14 10:48:43 UTC",
+      "updated_at": "2024-05-14 10:48:43 UTC"
+    },
+    {
+      "id": 402,
+      "category_id": 19,
+      "idea_id": 443,
+      "account_id": 1,
+      "user_id": 899,
+      "initial_category": true,
+      "created_at": "2024-05-14 11:20:46 UTC",
+      "updated_at": "2024-05-14 11:20:46 UTC"
+    },
+    {
+      "id": 403,
+      "category_id": 1,
+      "idea_id": 444,
+      "account_id": 1,
+      "user_id": 282,
+      "initial_category": true,
+      "created_at": "2024-05-14 12:39:32 UTC",
+      "updated_at": "2024-05-14 12:39:32 UTC"
+    },
+    {
+      "id": 404,
+      "category_id": 12,
+      "idea_id": 445,
+      "account_id": 1,
+      "user_id": 900,
+      "initial_category": true,
+      "created_at": "2024-05-14 14:46:59 UTC",
+      "updated_at": "2024-05-14 14:46:59 UTC"
+    },
+    {
+      "id": 405,
+      "category_id": 19,
+      "idea_id": 446,
+      "account_id": 1,
+      "user_id": 899,
+      "initial_category": true,
+      "created_at": "2024-05-14 14:51:47 UTC",
+      "updated_at": "2024-05-14 14:51:47 UTC"
+    },
+    {
+      "id": 406,
+      "category_id": 16,
+      "idea_id": 448,
+      "account_id": 1,
+      "user_id": 1015,
+      "initial_category": true,
+      "created_at": "2024-05-14 15:12:41 UTC",
+      "updated_at": "2024-05-14 15:12:41 UTC"
+    },
+    {
+      "id": 407,
+      "category_id": 14,
+      "idea_id": 449,
+      "account_id": 1,
+      "user_id": 713,
+      "initial_category": true,
+      "created_at": "2024-05-14 22:17:10 UTC",
+      "updated_at": "2024-05-14 22:17:10 UTC"
+    },
+    {
+      "id": 408,
+      "category_id": 14,
+      "idea_id": 450,
+      "account_id": 1,
+      "user_id": 713,
+      "initial_category": true,
+      "created_at": "2024-05-14 22:23:07 UTC",
+      "updated_at": "2024-05-14 22:23:07 UTC"
+    },
+    {
+      "id": 410,
+      "category_id": 16,
+      "idea_id": 452,
+      "account_id": 1,
+      "user_id": 136,
+      "initial_category": true,
+      "created_at": "2024-05-15 11:41:16 UTC",
+      "updated_at": "2024-05-15 11:41:16 UTC"
+    },
+    {
+      "id": 411,
+      "category_id": 16,
+      "idea_id": 453,
+      "account_id": 1,
+      "user_id": 136,
+      "initial_category": true,
+      "created_at": "2024-05-15 11:42:27 UTC",
+      "updated_at": "2024-05-15 11:42:27 UTC"
+    },
+    {
+      "id": 412,
+      "category_id": 7,
+      "idea_id": 454,
+      "account_id": 1,
+      "user_id": 1004,
+      "initial_category": true,
+      "created_at": "2024-05-16 07:30:31 UTC",
+      "updated_at": "2024-05-16 07:30:31 UTC"
+    },
+    {
+      "id": 413,
+      "category_id": 7,
+      "idea_id": 455,
+      "account_id": 1,
+      "user_id": 1004,
+      "initial_category": true,
+      "created_at": "2024-05-16 07:31:13 UTC",
+      "updated_at": "2024-05-16 07:31:13 UTC"
+    },
+    {
+      "id": 414,
+      "category_id": 7,
+      "idea_id": 458,
+      "account_id": 1,
+      "user_id": 1113,
+      "initial_category": true,
+      "created_at": "2024-05-16 13:08:12 UTC",
+      "updated_at": "2024-05-16 13:08:12 UTC"
+    },
+    {
+      "id": 415,
+      "category_id": 24,
+      "idea_id": 459,
+      "account_id": 1,
+      "user_id": 1165,
+      "initial_category": true,
+      "created_at": "2024-05-16 16:12:51 UTC",
+      "updated_at": "2024-05-16 16:12:51 UTC"
+    },
+    {
+      "id": 416,
+      "category_id": 8,
+      "idea_id": 460,
+      "account_id": 1,
+      "user_id": 745,
+      "initial_category": true,
+      "created_at": "2024-05-16 16:35:10 UTC",
+      "updated_at": "2024-05-16 16:35:10 UTC"
+    },
+    {
+      "id": 417,
+      "category_id": 18,
+      "idea_id": 461,
+      "account_id": 1,
+      "user_id": 781,
+      "initial_category": true,
+      "created_at": "2024-05-16 18:43:24 UTC",
+      "updated_at": "2024-05-16 18:43:24 UTC"
+    },
+    {
+      "id": 418,
+      "category_id": 18,
+      "idea_id": 462,
+      "account_id": 1,
+      "user_id": 781,
+      "initial_category": true,
+      "created_at": "2024-05-16 18:50:21 UTC",
+      "updated_at": "2024-05-16 18:50:21 UTC"
+    },
+    {
+      "id": 420,
+      "category_id": 13,
+      "idea_id": 465,
+      "account_id": 1,
+      "user_id": 891,
+      "initial_category": true,
+      "created_at": "2024-05-16 20:11:03 UTC",
+      "updated_at": "2024-05-16 20:11:03 UTC"
+    },
+    {
+      "id": 421,
+      "category_id": 8,
+      "idea_id": 466,
+      "account_id": 1,
+      "user_id": 300,
+      "initial_category": true,
+      "created_at": "2024-05-17 06:56:35 UTC",
+      "updated_at": "2024-05-17 06:56:35 UTC"
+    },
+    {
+      "id": 422,
+      "category_id": 19,
+      "idea_id": 468,
+      "account_id": 1,
+      "user_id": 1306,
+      "initial_category": true,
+      "created_at": "2024-05-17 11:48:18 UTC",
+      "updated_at": "2024-05-17 11:48:18 UTC"
+    },
+    {
+      "id": 423,
+      "category_id": 16,
+      "idea_id": 469,
+      "account_id": 1,
+      "user_id": 1220,
+      "initial_category": true,
+      "created_at": "2024-05-17 12:43:12 UTC",
+      "updated_at": "2024-05-17 12:43:12 UTC"
+    },
+    {
+      "id": 425,
+      "category_id": 24,
+      "idea_id": 473,
+      "account_id": 1,
+      "user_id": 920,
+      "initial_category": true,
+      "created_at": "2024-05-17 17:32:15 UTC",
+      "updated_at": "2024-05-17 17:32:15 UTC"
+    },
+    {
+      "id": 426,
+      "category_id": 9,
+      "idea_id": 474,
+      "account_id": 1,
+      "user_id": 894,
+      "initial_category": true,
+      "created_at": "2024-05-17 18:07:14 UTC",
+      "updated_at": "2024-05-17 18:07:14 UTC"
+    },
+    {
+      "id": 427,
+      "category_id": 24,
+      "idea_id": 475,
+      "account_id": 1,
+      "user_id": 151,
+      "initial_category": true,
+      "created_at": "2024-05-20 06:19:30 UTC",
+      "updated_at": "2024-05-20 06:19:30 UTC"
+    },
+    {
+      "id": 428,
+      "category_id": 7,
+      "idea_id": 476,
+      "account_id": 1,
+      "user_id": 886,
+      "initial_category": true,
+      "created_at": "2024-05-20 14:25:57 UTC",
+      "updated_at": "2024-05-20 14:25:57 UTC"
+    },
+    {
+      "id": 431,
+      "category_id": 16,
+      "idea_id": 479,
+      "account_id": 1,
+      "user_id": 886,
+      "initial_category": true,
+      "created_at": "2024-05-20 14:50:22 UTC",
+      "updated_at": "2024-05-20 14:50:22 UTC"
+    },
+    {
+      "id": 432,
+      "category_id": 15,
+      "idea_id": 481,
+      "account_id": 1,
+      "user_id": 886,
+      "initial_category": true,
+      "created_at": "2024-05-20 14:56:35 UTC",
+      "updated_at": "2024-05-20 14:56:35 UTC"
+    },
+    {
+      "id": 433,
+      "category_id": 7,
+      "idea_id": 482,
+      "account_id": 1,
+      "user_id": 886,
+      "initial_category": true,
+      "created_at": "2024-05-20 15:07:53 UTC",
+      "updated_at": "2024-05-20 15:07:53 UTC"
+    },
+    {
+      "id": 434,
+      "category_id": 5,
+      "idea_id": 483,
+      "account_id": 1,
+      "user_id": 886,
+      "initial_category": true,
+      "created_at": "2024-05-20 15:25:06 UTC",
+      "updated_at": "2024-05-20 15:25:06 UTC"
+    },
+    {
+      "id": 435,
+      "category_id": 5,
+      "idea_id": 484,
+      "account_id": 1,
+      "user_id": 886,
+      "initial_category": true,
+      "created_at": "2024-05-20 15:30:22 UTC",
+      "updated_at": "2024-05-20 15:30:22 UTC"
+    },
+    {
+      "id": 436,
+      "category_id": 15,
+      "idea_id": 485,
+      "account_id": 1,
+      "user_id": 1519,
+      "initial_category": true,
+      "created_at": "2024-05-24 07:52:27 UTC",
+      "updated_at": "2024-05-24 07:52:27 UTC"
+    },
+    {
+      "id": 437,
+      "category_id": 7,
+      "idea_id": 486,
+      "account_id": 1,
+      "user_id": 848,
+      "initial_category": true,
+      "created_at": "2024-06-10 09:21:52 UTC",
+      "updated_at": "2024-06-10 09:21:52 UTC"
+    },
+    {
+      "id": 438,
+      "category_id": 16,
+      "idea_id": 487,
+      "account_id": 1,
+      "user_id": 1142,
+      "initial_category": true,
+      "created_at": "2024-06-11 10:40:02 UTC",
+      "updated_at": "2024-06-11 10:40:02 UTC"
+    }
+  ]

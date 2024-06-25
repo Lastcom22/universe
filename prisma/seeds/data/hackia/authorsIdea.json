@@ -1,0 +1,4662 @@
+[
+    {
+      "id": 5,
+      "idea_id": 5,
+      "user_id": 3,
+      "created_at": "2023-01-18 17:44:26 UTC",
+      "updated_at": "2023-01-18 17:44:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 17,
+      "idea_id": 16,
+      "user_id": 15,
+      "created_at": "2023-01-30 20:38:25 UTC",
+      "updated_at": "2023-01-30 20:38:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 18,
+      "idea_id": 17,
+      "user_id": 3,
+      "created_at": "2023-02-07 14:53:24 UTC",
+      "updated_at": "2023-02-07 14:53:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 20,
+      "idea_id": 19,
+      "user_id": 24,
+      "created_at": "2023-02-13 08:08:54 UTC",
+      "updated_at": "2023-02-13 08:08:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 23,
+      "idea_id": 22,
+      "user_id": 30,
+      "created_at": "2023-02-15 16:05:31 UTC",
+      "updated_at": "2023-02-15 16:05:31 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 24,
+      "idea_id": 23,
+      "user_id": 30,
+      "created_at": "2023-02-15 16:17:52 UTC",
+      "updated_at": "2023-02-15 16:17:52 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 25,
+      "idea_id": 24,
+      "user_id": 32,
+      "created_at": "2023-02-16 11:59:01 UTC",
+      "updated_at": "2023-02-16 11:59:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 26,
+      "idea_id": 25,
+      "user_id": 36,
+      "created_at": "2023-02-17 09:48:21 UTC",
+      "updated_at": "2023-02-17 09:48:21 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 27,
+      "idea_id": 26,
+      "user_id": 46,
+      "created_at": "2023-02-21 14:29:10 UTC",
+      "updated_at": "2023-02-21 14:29:10 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 28,
+      "idea_id": 27,
+      "user_id": 48,
+      "created_at": "2023-02-21 19:19:35 UTC",
+      "updated_at": "2023-02-27 09:00:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-27 09:00:13 UTC"
+    },
+    {
+      "id": 29,
+      "idea_id": 28,
+      "user_id": 52,
+      "created_at": "2023-02-22 16:27:10 UTC",
+      "updated_at": "2023-03-29 14:04:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-29 14:04:41 UTC"
+    },
+    {
+      "id": 31,
+      "idea_id": 30,
+      "user_id": 42,
+      "created_at": "2023-02-23 12:16:35 UTC",
+      "updated_at": "2023-02-23 12:16:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 32,
+      "idea_id": 31,
+      "user_id": 26,
+      "created_at": "2023-02-23 20:07:58 UTC",
+      "updated_at": "2023-02-23 20:07:58 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 33,
+      "idea_id": 32,
+      "user_id": 57,
+      "created_at": "2023-02-24 08:21:12 UTC",
+      "updated_at": "2023-02-27 11:23:10 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-27 11:23:10 UTC"
+    },
+    {
+      "id": 34,
+      "idea_id": 33,
+      "user_id": 34,
+      "created_at": "2023-02-24 10:49:46 UTC",
+      "updated_at": "2023-02-24 10:49:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 35,
+      "idea_id": 34,
+      "user_id": 54,
+      "created_at": "2023-02-24 11:11:11 UTC",
+      "updated_at": "2023-02-24 11:11:11 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 36,
+      "idea_id": 35,
+      "user_id": 39,
+      "created_at": "2023-02-24 12:05:53 UTC",
+      "updated_at": "2023-02-24 12:05:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 37,
+      "idea_id": 36,
+      "user_id": 44,
+      "created_at": "2023-02-24 14:45:12 UTC",
+      "updated_at": "2023-02-24 14:46:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-24 14:46:42 UTC"
+    },
+    {
+      "id": 38,
+      "idea_id": 37,
+      "user_id": 60,
+      "created_at": "2023-02-24 16:11:55 UTC",
+      "updated_at": "2023-02-24 16:11:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 39,
+      "idea_id": 38,
+      "user_id": 55,
+      "created_at": "2023-02-24 17:44:27 UTC",
+      "updated_at": "2023-02-24 17:44:27 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 40,
+      "idea_id": 39,
+      "user_id": 56,
+      "created_at": "2023-02-25 11:44:21 UTC",
+      "updated_at": "2023-02-25 11:47:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-25 11:47:46 UTC"
+    },
+    {
+      "id": 41,
+      "idea_id": 40,
+      "user_id": 62,
+      "created_at": "2023-02-26 11:37:38 UTC",
+      "updated_at": "2023-02-26 11:37:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 42,
+      "idea_id": 41,
+      "user_id": 63,
+      "created_at": "2023-02-26 13:01:41 UTC",
+      "updated_at": "2023-02-26 13:02:51 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-26 13:02:51 UTC"
+    },
+    {
+      "id": 43,
+      "idea_id": 42,
+      "user_id": 38,
+      "created_at": "2023-02-27 07:47:04 UTC",
+      "updated_at": "2023-02-27 07:47:04 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 44,
+      "idea_id": 43,
+      "user_id": 66,
+      "created_at": "2023-02-27 09:06:14 UTC",
+      "updated_at": "2023-02-27 09:06:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 45,
+      "idea_id": 44,
+      "user_id": 68,
+      "created_at": "2023-02-27 09:15:03 UTC",
+      "updated_at": "2023-02-27 09:15:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 46,
+      "idea_id": 45,
+      "user_id": 68,
+      "created_at": "2023-02-27 09:15:59 UTC",
+      "updated_at": "2023-02-27 09:15:59 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 47,
+      "idea_id": 46,
+      "user_id": 68,
+      "created_at": "2023-02-27 09:17:14 UTC",
+      "updated_at": "2023-02-27 09:17:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 48,
+      "idea_id": 47,
+      "user_id": 65,
+      "created_at": "2023-02-27 09:31:32 UTC",
+      "updated_at": "2023-02-27 09:31:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 49,
+      "idea_id": 48,
+      "user_id": 47,
+      "created_at": "2023-02-27 11:00:56 UTC",
+      "updated_at": "2023-02-27 11:01:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-27 11:01:19 UTC"
+    },
+    {
+      "id": 50,
+      "idea_id": 49,
+      "user_id": 70,
+      "created_at": "2023-02-27 14:25:24 UTC",
+      "updated_at": "2023-02-27 14:25:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 51,
+      "idea_id": 50,
+      "user_id": 71,
+      "created_at": "2023-02-27 15:07:53 UTC",
+      "updated_at": "2023-02-27 15:20:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-27 15:20:30 UTC"
+    },
+    {
+      "id": 52,
+      "idea_id": 51,
+      "user_id": 59,
+      "created_at": "2023-02-27 15:52:24 UTC",
+      "updated_at": "2023-02-27 15:53:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-27 15:53:19 UTC"
+    },
+    {
+      "id": 53,
+      "idea_id": 52,
+      "user_id": 72,
+      "created_at": "2023-02-27 16:27:54 UTC",
+      "updated_at": "2023-02-27 16:27:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 54,
+      "idea_id": 53,
+      "user_id": 69,
+      "created_at": "2023-02-27 16:57:41 UTC",
+      "updated_at": "2023-02-27 16:57:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 55,
+      "idea_id": 54,
+      "user_id": 22,
+      "created_at": "2023-02-27 17:23:08 UTC",
+      "updated_at": "2023-02-28 14:36:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-28 14:36:09 UTC"
+    },
+    {
+      "id": 56,
+      "idea_id": 55,
+      "user_id": 73,
+      "created_at": "2023-02-28 01:21:12 UTC",
+      "updated_at": "2023-02-28 01:21:12 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 57,
+      "idea_id": 56,
+      "user_id": 74,
+      "created_at": "2023-02-28 08:55:25 UTC",
+      "updated_at": "2023-03-10 09:18:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-10 09:18:54 UTC"
+    },
+    {
+      "id": 59,
+      "idea_id": 58,
+      "user_id": 43,
+      "created_at": "2023-02-28 10:37:47 UTC",
+      "updated_at": "2023-02-28 10:37:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 62,
+      "idea_id": 61,
+      "user_id": 76,
+      "created_at": "2023-02-28 11:04:08 UTC",
+      "updated_at": "2023-02-28 11:04:08 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 63,
+      "idea_id": 62,
+      "user_id": 27,
+      "created_at": "2023-02-28 11:05:26 UTC",
+      "updated_at": "2023-02-28 11:05:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 64,
+      "idea_id": 63,
+      "user_id": 27,
+      "created_at": "2023-02-28 11:06:21 UTC",
+      "updated_at": "2023-02-28 11:06:21 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 65,
+      "idea_id": 64,
+      "user_id": 27,
+      "created_at": "2023-02-28 11:09:44 UTC",
+      "updated_at": "2023-02-28 11:09:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 66,
+      "idea_id": 65,
+      "user_id": 78,
+      "created_at": "2023-02-28 11:56:15 UTC",
+      "updated_at": "2023-02-28 12:00:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-28 12:00:42 UTC"
+    },
+    {
+      "id": 67,
+      "idea_id": 66,
+      "user_id": 36,
+      "created_at": "2023-02-28 13:59:24 UTC",
+      "updated_at": "2023-02-28 13:59:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 68,
+      "idea_id": 67,
+      "user_id": 75,
+      "created_at": "2023-02-28 14:08:29 UTC",
+      "updated_at": "2023-02-28 14:09:06 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-28 14:09:06 UTC"
+    },
+    {
+      "id": 69,
+      "idea_id": 68,
+      "user_id": 25,
+      "created_at": "2023-02-28 15:01:25 UTC",
+      "updated_at": "2023-02-28 15:01:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 70,
+      "idea_id": 69,
+      "user_id": 25,
+      "created_at": "2023-02-28 15:02:43 UTC",
+      "updated_at": "2023-02-28 15:02:43 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 71,
+      "idea_id": 70,
+      "user_id": 83,
+      "created_at": "2023-02-28 15:57:47 UTC",
+      "updated_at": "2023-02-28 15:57:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 72,
+      "idea_id": 71,
+      "user_id": 51,
+      "created_at": "2023-02-28 16:29:08 UTC",
+      "updated_at": "2023-02-28 16:29:08 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 73,
+      "idea_id": 72,
+      "user_id": 84,
+      "created_at": "2023-02-28 16:45:22 UTC",
+      "updated_at": "2023-02-28 16:45:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 74,
+      "idea_id": 73,
+      "user_id": 40,
+      "created_at": "2023-02-28 16:50:36 UTC",
+      "updated_at": "2023-02-28 16:50:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 75,
+      "idea_id": 74,
+      "user_id": 45,
+      "created_at": "2023-02-28 17:00:44 UTC",
+      "updated_at": "2023-02-28 17:01:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-28 17:01:13 UTC"
+    },
+    {
+      "id": 76,
+      "idea_id": 75,
+      "user_id": 67,
+      "created_at": "2023-02-28 17:39:27 UTC",
+      "updated_at": "2023-02-28 17:39:27 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 77,
+      "idea_id": 76,
+      "user_id": 85,
+      "created_at": "2023-02-28 17:48:09 UTC",
+      "updated_at": "2023-02-28 17:48:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 78,
+      "idea_id": 77,
+      "user_id": 86,
+      "created_at": "2023-02-28 17:58:06 UTC",
+      "updated_at": "2023-02-28 17:59:58 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-02-28 17:59:58 UTC"
+    },
+    {
+      "id": 79,
+      "idea_id": 78,
+      "user_id": 61,
+      "created_at": "2023-02-28 19:13:17 UTC",
+      "updated_at": "2023-02-28 19:13:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 80,
+      "idea_id": 79,
+      "user_id": 91,
+      "created_at": "2023-02-28 20:24:09 UTC",
+      "updated_at": "2023-02-28 20:24:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 81,
+      "idea_id": 80,
+      "user_id": 28,
+      "created_at": "2023-02-28 21:26:03 UTC",
+      "updated_at": "2023-02-28 21:26:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 82,
+      "idea_id": 81,
+      "user_id": 90,
+      "created_at": "2023-02-28 22:04:14 UTC",
+      "updated_at": "2023-02-28 22:04:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 83,
+      "idea_id": 82,
+      "user_id": 82,
+      "created_at": "2023-02-28 22:04:17 UTC",
+      "updated_at": "2023-09-26 11:47:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-26 11:47:01 UTC"
+    },
+    {
+      "id": 84,
+      "idea_id": 83,
+      "user_id": 93,
+      "created_at": "2023-02-28 22:25:15 UTC",
+      "updated_at": "2023-02-28 22:25:15 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 85,
+      "idea_id": 84,
+      "user_id": 94,
+      "created_at": "2023-02-28 23:00:13 UTC",
+      "updated_at": "2023-02-28 23:00:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 87,
+      "idea_id": 86,
+      "user_id": 108,
+      "created_at": "2023-03-02 17:33:30 UTC",
+      "updated_at": "2023-03-02 17:33:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 88,
+      "idea_id": 87,
+      "user_id": 112,
+      "created_at": "2023-03-03 14:18:13 UTC",
+      "updated_at": "2023-03-03 14:18:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 89,
+      "idea_id": 88,
+      "user_id": 115,
+      "created_at": "2023-03-06 14:38:14 UTC",
+      "updated_at": "2023-03-06 14:38:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 90,
+      "idea_id": 89,
+      "user_id": 124,
+      "created_at": "2023-03-10 15:17:45 UTC",
+      "updated_at": "2023-03-13 19:46:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-13 19:46:20 UTC"
+    },
+    {
+      "id": 91,
+      "idea_id": 90,
+      "user_id": 130,
+      "created_at": "2023-03-13 15:10:16 UTC",
+      "updated_at": "2023-03-13 15:10:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 92,
+      "idea_id": 91,
+      "user_id": 130,
+      "created_at": "2023-03-13 15:11:19 UTC",
+      "updated_at": "2023-03-13 15:11:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-13 15:11:47 UTC"
+    },
+    {
+      "id": 93,
+      "idea_id": 92,
+      "user_id": 131,
+      "created_at": "2023-03-13 16:41:14 UTC",
+      "updated_at": "2023-03-13 16:41:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 94,
+      "idea_id": 93,
+      "user_id": 135,
+      "created_at": "2023-03-15 09:51:14 UTC",
+      "updated_at": "2023-03-15 09:51:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 95,
+      "idea_id": 94,
+      "user_id": 141,
+      "created_at": "2023-03-17 12:28:36 UTC",
+      "updated_at": "2023-03-17 12:28:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 96,
+      "idea_id": 95,
+      "user_id": 147,
+      "created_at": "2023-03-22 12:43:14 UTC",
+      "updated_at": "2023-03-22 12:48:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-22 12:48:23 UTC"
+    },
+    {
+      "id": 97,
+      "idea_id": 96,
+      "user_id": 144,
+      "created_at": "2023-03-22 13:58:56 UTC",
+      "updated_at": "2023-03-29 10:07:05 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-29 10:07:05 UTC"
+    },
+    {
+      "id": 98,
+      "idea_id": 97,
+      "user_id": 148,
+      "created_at": "2023-03-22 14:39:49 UTC",
+      "updated_at": "2023-03-22 14:39:49 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 99,
+      "idea_id": 98,
+      "user_id": 114,
+      "created_at": "2023-03-24 10:57:36 UTC",
+      "updated_at": "2023-03-24 10:57:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 100,
+      "idea_id": 99,
+      "user_id": 127,
+      "created_at": "2023-03-24 11:53:34 UTC",
+      "updated_at": "2023-03-24 11:58:18 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-24 11:58:18 UTC"
+    },
+    {
+      "id": 101,
+      "idea_id": 99,
+      "user_id": 152,
+      "created_at": "2023-03-24 11:53:34 UTC",
+      "updated_at": "2023-03-24 11:53:34 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 102,
+      "idea_id": 99,
+      "user_id": 116,
+      "created_at": "2023-03-24 11:53:34 UTC",
+      "updated_at": "2023-03-24 11:53:34 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 103,
+      "idea_id": 100,
+      "user_id": 92,
+      "created_at": "2023-03-26 08:23:29 UTC",
+      "updated_at": "2023-03-26 08:23:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 104,
+      "idea_id": 101,
+      "user_id": 119,
+      "created_at": "2023-03-26 16:38:33 UTC",
+      "updated_at": "2023-03-26 16:58:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-26 16:58:19 UTC"
+    },
+    {
+      "id": 105,
+      "idea_id": 102,
+      "user_id": 95,
+      "created_at": "2023-03-27 07:06:48 UTC",
+      "updated_at": "2023-03-27 07:06:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 106,
+      "idea_id": 103,
+      "user_id": 95,
+      "created_at": "2023-03-27 07:07:57 UTC",
+      "updated_at": "2023-03-27 07:07:57 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 107,
+      "idea_id": 104,
+      "user_id": 145,
+      "created_at": "2023-03-27 07:25:24 UTC",
+      "updated_at": "2023-03-27 07:25:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 108,
+      "idea_id": 105,
+      "user_id": 153,
+      "created_at": "2023-03-27 07:52:22 UTC",
+      "updated_at": "2023-03-27 07:52:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 109,
+      "idea_id": 106,
+      "user_id": 154,
+      "created_at": "2023-03-27 09:52:12 UTC",
+      "updated_at": "2023-03-27 09:56:27 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-27 09:56:27 UTC"
+    },
+    {
+      "id": 112,
+      "idea_id": 109,
+      "user_id": 159,
+      "created_at": "2023-03-29 07:59:36 UTC",
+      "updated_at": "2023-03-29 07:59:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 113,
+      "idea_id": 110,
+      "user_id": 160,
+      "created_at": "2023-03-29 15:26:49 UTC",
+      "updated_at": "2023-03-29 15:26:49 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 114,
+      "idea_id": 111,
+      "user_id": 117,
+      "created_at": "2023-03-29 15:58:42 UTC",
+      "updated_at": "2023-03-29 15:58:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 115,
+      "idea_id": 112,
+      "user_id": 18,
+      "created_at": "2023-03-29 19:51:25 UTC",
+      "updated_at": "2023-03-29 19:51:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 116,
+      "idea_id": 113,
+      "user_id": 165,
+      "created_at": "2023-03-30 06:45:57 UTC",
+      "updated_at": "2023-03-30 06:45:57 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 117,
+      "idea_id": 114,
+      "user_id": 202,
+      "created_at": "2023-03-30 07:06:59 UTC",
+      "updated_at": "2023-03-30 07:07:21 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-30 07:07:21 UTC"
+    },
+    {
+      "id": 118,
+      "idea_id": 115,
+      "user_id": 151,
+      "created_at": "2023-03-30 08:06:41 UTC",
+      "updated_at": "2023-03-30 08:06:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 120,
+      "idea_id": 117,
+      "user_id": 208,
+      "created_at": "2023-03-30 11:08:47 UTC",
+      "updated_at": "2023-03-30 11:08:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 121,
+      "idea_id": 118,
+      "user_id": 140,
+      "created_at": "2023-03-30 11:09:06 UTC",
+      "updated_at": "2023-03-31 08:57:40 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-31 08:57:40 UTC"
+    },
+    {
+      "id": 122,
+      "idea_id": 119,
+      "user_id": 206,
+      "created_at": "2023-03-30 11:31:02 UTC",
+      "updated_at": "2023-03-30 11:31:02 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 123,
+      "idea_id": 120,
+      "user_id": 118,
+      "created_at": "2023-03-30 14:38:26 UTC",
+      "updated_at": "2023-04-11 09:02:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-11 09:02:01 UTC"
+    },
+    {
+      "id": 124,
+      "idea_id": 121,
+      "user_id": 226,
+      "created_at": "2023-03-30 20:50:42 UTC",
+      "updated_at": "2023-03-30 20:50:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 125,
+      "idea_id": 122,
+      "user_id": 226,
+      "created_at": "2023-03-30 20:51:12 UTC",
+      "updated_at": "2023-03-30 20:51:12 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 126,
+      "idea_id": 123,
+      "user_id": 87,
+      "created_at": "2023-03-31 06:37:20 UTC",
+      "updated_at": "2023-03-31 06:45:58 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-31 06:45:58 UTC"
+    },
+    {
+      "id": 127,
+      "idea_id": 124,
+      "user_id": 233,
+      "created_at": "2023-03-31 11:52:25 UTC",
+      "updated_at": "2023-03-31 11:52:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 128,
+      "idea_id": 125,
+      "user_id": 136,
+      "created_at": "2023-03-31 12:19:05 UTC",
+      "updated_at": "2023-03-31 12:19:05 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 129,
+      "idea_id": 126,
+      "user_id": 252,
+      "created_at": "2023-03-31 13:44:00 UTC",
+      "updated_at": "2023-03-31 13:44:00 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 130,
+      "idea_id": 127,
+      "user_id": 253,
+      "created_at": "2023-03-31 16:39:07 UTC",
+      "updated_at": "2023-03-31 16:39:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 131,
+      "idea_id": 128,
+      "user_id": 156,
+      "created_at": "2023-03-31 17:32:37 UTC",
+      "updated_at": "2023-03-31 17:41:21 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-03-31 17:41:21 UTC"
+    },
+    {
+      "id": 132,
+      "idea_id": 129,
+      "user_id": 143,
+      "created_at": "2023-03-31 21:28:24 UTC",
+      "updated_at": "2023-03-31 21:28:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 133,
+      "idea_id": 130,
+      "user_id": 143,
+      "created_at": "2023-03-31 21:30:41 UTC",
+      "updated_at": "2023-03-31 21:30:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 134,
+      "idea_id": 131,
+      "user_id": 143,
+      "created_at": "2023-03-31 21:32:32 UTC",
+      "updated_at": "2023-03-31 21:32:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 135,
+      "idea_id": 132,
+      "user_id": 143,
+      "created_at": "2023-03-31 21:40:25 UTC",
+      "updated_at": "2023-03-31 21:40:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 136,
+      "idea_id": 133,
+      "user_id": 143,
+      "created_at": "2023-04-03 13:09:22 UTC",
+      "updated_at": "2023-04-03 13:09:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 137,
+      "idea_id": 134,
+      "user_id": 206,
+      "created_at": "2023-04-06 10:05:41 UTC",
+      "updated_at": "2023-04-06 10:05:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 138,
+      "idea_id": 135,
+      "user_id": 155,
+      "created_at": "2023-04-14 06:49:09 UTC",
+      "updated_at": "2023-04-14 06:49:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 139,
+      "idea_id": 136,
+      "user_id": 193,
+      "created_at": "2023-04-18 08:22:12 UTC",
+      "updated_at": "2023-04-18 08:22:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-18 08:22:39 UTC"
+    },
+    {
+      "id": 140,
+      "idea_id": 137,
+      "user_id": 282,
+      "created_at": "2023-04-18 13:04:22 UTC",
+      "updated_at": "2023-04-18 13:25:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-18 13:25:46 UTC"
+    },
+    {
+      "id": 142,
+      "idea_id": 139,
+      "user_id": 283,
+      "created_at": "2023-04-18 14:57:20 UTC",
+      "updated_at": "2023-04-18 14:57:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 143,
+      "idea_id": 140,
+      "user_id": 283,
+      "created_at": "2023-04-18 15:21:42 UTC",
+      "updated_at": "2023-04-18 15:21:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 144,
+      "idea_id": 141,
+      "user_id": 283,
+      "created_at": "2023-04-18 16:28:07 UTC",
+      "updated_at": "2023-04-18 16:28:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 145,
+      "idea_id": 142,
+      "user_id": 283,
+      "created_at": "2023-04-18 16:39:53 UTC",
+      "updated_at": "2023-04-18 16:39:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 146,
+      "idea_id": 143,
+      "user_id": 283,
+      "created_at": "2023-04-18 16:59:19 UTC",
+      "updated_at": "2023-04-18 16:59:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 147,
+      "idea_id": 144,
+      "user_id": 287,
+      "created_at": "2023-04-20 10:10:23 UTC",
+      "updated_at": "2023-04-20 10:10:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 148,
+      "idea_id": 145,
+      "user_id": 287,
+      "created_at": "2023-04-20 10:18:44 UTC",
+      "updated_at": "2023-04-20 10:18:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 149,
+      "idea_id": 146,
+      "user_id": 237,
+      "created_at": "2023-04-20 10:28:30 UTC",
+      "updated_at": "2023-04-20 10:28:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 150,
+      "idea_id": 147,
+      "user_id": 277,
+      "created_at": "2023-04-20 17:41:45 UTC",
+      "updated_at": "2023-04-20 17:41:45 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 151,
+      "idea_id": 148,
+      "user_id": 277,
+      "created_at": "2023-04-20 17:53:38 UTC",
+      "updated_at": "2023-04-20 17:57:37 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-20 17:57:37 UTC"
+    },
+    {
+      "id": 152,
+      "idea_id": 149,
+      "user_id": 291,
+      "created_at": "2023-04-21 10:12:26 UTC",
+      "updated_at": "2023-04-21 10:12:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 154,
+      "idea_id": 151,
+      "user_id": 286,
+      "created_at": "2023-04-21 16:07:08 UTC",
+      "updated_at": "2023-05-10 07:39:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-05-10 07:39:48 UTC"
+    },
+    {
+      "id": 155,
+      "idea_id": 152,
+      "user_id": 293,
+      "created_at": "2023-04-24 08:58:48 UTC",
+      "updated_at": "2023-04-24 08:58:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 156,
+      "idea_id": 153,
+      "user_id": 294,
+      "created_at": "2023-04-24 10:42:12 UTC",
+      "updated_at": "2023-04-24 10:42:12 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 157,
+      "idea_id": 154,
+      "user_id": 290,
+      "created_at": "2023-04-24 10:52:37 UTC",
+      "updated_at": "2023-04-24 10:52:37 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 158,
+      "idea_id": 155,
+      "user_id": 295,
+      "created_at": "2023-04-24 14:13:55 UTC",
+      "updated_at": "2023-04-24 14:13:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 159,
+      "idea_id": 156,
+      "user_id": 297,
+      "created_at": "2023-04-24 14:18:42 UTC",
+      "updated_at": "2023-04-24 14:18:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 160,
+      "idea_id": 157,
+      "user_id": 297,
+      "created_at": "2023-04-24 14:34:12 UTC",
+      "updated_at": "2023-04-24 14:34:12 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 161,
+      "idea_id": 158,
+      "user_id": 11,
+      "created_at": "2023-04-24 14:40:25 UTC",
+      "updated_at": "2023-04-24 14:40:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 162,
+      "idea_id": 159,
+      "user_id": 149,
+      "created_at": "2023-04-24 15:45:53 UTC",
+      "updated_at": "2023-04-24 15:45:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 163,
+      "idea_id": 160,
+      "user_id": 149,
+      "created_at": "2023-04-24 15:57:27 UTC",
+      "updated_at": "2023-04-24 15:57:27 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 164,
+      "idea_id": 161,
+      "user_id": 299,
+      "created_at": "2023-04-24 17:16:39 UTC",
+      "updated_at": "2023-04-24 17:16:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 165,
+      "idea_id": 162,
+      "user_id": 299,
+      "created_at": "2023-04-24 17:28:57 UTC",
+      "updated_at": "2023-04-24 17:28:57 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 166,
+      "idea_id": 163,
+      "user_id": 302,
+      "created_at": "2023-04-25 10:39:51 UTC",
+      "updated_at": "2023-04-25 10:39:51 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 167,
+      "idea_id": 164,
+      "user_id": 303,
+      "created_at": "2023-04-25 10:41:49 UTC",
+      "updated_at": "2023-04-25 10:41:49 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 168,
+      "idea_id": 165,
+      "user_id": 303,
+      "created_at": "2023-04-25 10:44:00 UTC",
+      "updated_at": "2023-04-25 10:44:00 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 169,
+      "idea_id": 166,
+      "user_id": 304,
+      "created_at": "2023-04-25 10:48:25 UTC",
+      "updated_at": "2023-04-25 10:48:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 170,
+      "idea_id": 167,
+      "user_id": 300,
+      "created_at": "2023-04-25 11:15:06 UTC",
+      "updated_at": "2023-04-25 11:20:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-25 11:20:16 UTC"
+    },
+    {
+      "id": 171,
+      "idea_id": 168,
+      "user_id": 139,
+      "created_at": "2023-04-25 11:58:26 UTC",
+      "updated_at": "2023-04-25 11:58:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 172,
+      "idea_id": 169,
+      "user_id": 10,
+      "created_at": "2023-04-25 14:11:11 UTC",
+      "updated_at": "2023-04-25 14:11:11 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 173,
+      "idea_id": 170,
+      "user_id": 35,
+      "created_at": "2023-04-25 14:47:02 UTC",
+      "updated_at": "2023-04-25 14:47:02 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 174,
+      "idea_id": 171,
+      "user_id": 35,
+      "created_at": "2023-04-25 14:48:27 UTC",
+      "updated_at": "2023-04-25 14:48:27 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 175,
+      "idea_id": 172,
+      "user_id": 194,
+      "created_at": "2023-04-25 14:52:19 UTC",
+      "updated_at": "2023-04-25 15:04:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-25 15:04:46 UTC"
+    },
+    {
+      "id": 176,
+      "idea_id": 173,
+      "user_id": 293,
+      "created_at": "2023-04-25 15:25:56 UTC",
+      "updated_at": "2023-04-25 15:25:56 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 177,
+      "idea_id": 174,
+      "user_id": 194,
+      "created_at": "2023-04-26 07:35:23 UTC",
+      "updated_at": "2023-04-26 07:35:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 178,
+      "idea_id": 175,
+      "user_id": 314,
+      "created_at": "2023-04-26 09:00:26 UTC",
+      "updated_at": "2023-04-26 09:00:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 179,
+      "idea_id": 176,
+      "user_id": 215,
+      "created_at": "2023-04-26 14:05:53 UTC",
+      "updated_at": "2023-04-26 14:21:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-26 14:21:01 UTC"
+    },
+    {
+      "id": 180,
+      "idea_id": 177,
+      "user_id": 20,
+      "created_at": "2023-04-26 14:24:21 UTC",
+      "updated_at": "2023-04-26 14:24:21 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 181,
+      "idea_id": 178,
+      "user_id": 318,
+      "created_at": "2023-04-26 14:27:25 UTC",
+      "updated_at": "2023-04-26 14:27:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 182,
+      "idea_id": 178,
+      "user_id": 285,
+      "created_at": "2023-04-26 14:27:25 UTC",
+      "updated_at": "2023-04-26 14:27:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 183,
+      "idea_id": 179,
+      "user_id": 318,
+      "created_at": "2023-04-26 14:30:38 UTC",
+      "updated_at": "2023-04-26 14:30:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 184,
+      "idea_id": 179,
+      "user_id": 285,
+      "created_at": "2023-04-26 14:30:38 UTC",
+      "updated_at": "2023-04-26 14:30:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 185,
+      "idea_id": 180,
+      "user_id": 215,
+      "created_at": "2023-04-26 14:33:53 UTC",
+      "updated_at": "2023-04-26 14:33:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 186,
+      "idea_id": 181,
+      "user_id": 319,
+      "created_at": "2023-04-26 14:38:59 UTC",
+      "updated_at": "2023-04-26 14:38:59 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 187,
+      "idea_id": 182,
+      "user_id": 319,
+      "created_at": "2023-04-26 14:50:19 UTC",
+      "updated_at": "2023-04-26 14:50:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 188,
+      "idea_id": 183,
+      "user_id": 166,
+      "created_at": "2023-04-26 15:03:23 UTC",
+      "updated_at": "2023-04-26 15:06:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-26 15:06:17 UTC"
+    },
+    {
+      "id": 189,
+      "idea_id": 184,
+      "user_id": 320,
+      "created_at": "2023-04-26 15:19:48 UTC",
+      "updated_at": "2023-04-26 15:19:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 190,
+      "idea_id": 185,
+      "user_id": 324,
+      "created_at": "2023-04-26 15:23:41 UTC",
+      "updated_at": "2023-04-26 15:23:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 191,
+      "idea_id": 186,
+      "user_id": 322,
+      "created_at": "2023-04-26 16:47:07 UTC",
+      "updated_at": "2023-04-26 16:47:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 192,
+      "idea_id": 187,
+      "user_id": 322,
+      "created_at": "2023-04-26 16:55:33 UTC",
+      "updated_at": "2023-04-26 16:56:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-26 16:56:01 UTC"
+    },
+    {
+      "id": 193,
+      "idea_id": 188,
+      "user_id": 315,
+      "created_at": "2023-04-27 07:20:43 UTC",
+      "updated_at": "2023-04-27 07:22:11 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-27 07:22:11 UTC"
+    },
+    {
+      "id": 194,
+      "idea_id": 188,
+      "user_id": 320,
+      "created_at": "2023-04-27 07:20:44 UTC",
+      "updated_at": "2023-04-27 07:20:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 195,
+      "idea_id": 189,
+      "user_id": 194,
+      "created_at": "2023-04-28 08:29:30 UTC",
+      "updated_at": "2023-04-28 08:29:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 196,
+      "idea_id": 190,
+      "user_id": 327,
+      "created_at": "2023-04-28 11:01:25 UTC",
+      "updated_at": "2023-04-28 11:01:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 197,
+      "idea_id": 191,
+      "user_id": 143,
+      "created_at": "2023-04-28 15:09:30 UTC",
+      "updated_at": "2023-04-28 15:09:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 198,
+      "idea_id": 192,
+      "user_id": 143,
+      "created_at": "2023-04-28 15:12:46 UTC",
+      "updated_at": "2023-04-28 15:12:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 199,
+      "idea_id": 193,
+      "user_id": 143,
+      "created_at": "2023-04-28 15:13:21 UTC",
+      "updated_at": "2023-04-28 15:17:45 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-28 15:17:45 UTC"
+    },
+    {
+      "id": 200,
+      "idea_id": 194,
+      "user_id": 334,
+      "created_at": "2023-04-28 15:22:50 UTC",
+      "updated_at": "2023-04-28 15:22:50 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 201,
+      "idea_id": 195,
+      "user_id": 334,
+      "created_at": "2023-04-28 15:27:47 UTC",
+      "updated_at": "2023-04-28 15:30:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-04-28 15:30:54 UTC"
+    },
+    {
+      "id": 202,
+      "idea_id": 196,
+      "user_id": 345,
+      "created_at": "2023-05-04 09:03:36 UTC",
+      "updated_at": "2023-05-04 11:05:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-05-04 11:05:44 UTC"
+    },
+    {
+      "id": 203,
+      "idea_id": 197,
+      "user_id": 347,
+      "created_at": "2023-05-05 09:20:12 UTC",
+      "updated_at": "2023-05-05 09:20:12 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 204,
+      "idea_id": 198,
+      "user_id": 347,
+      "created_at": "2023-05-05 09:20:30 UTC",
+      "updated_at": "2023-05-05 09:20:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 205,
+      "idea_id": 199,
+      "user_id": 194,
+      "created_at": "2023-05-08 10:48:53 UTC",
+      "updated_at": "2023-05-08 10:48:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 206,
+      "idea_id": 200,
+      "user_id": 359,
+      "created_at": "2023-05-08 13:10:38 UTC",
+      "updated_at": "2023-05-08 13:10:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 207,
+      "idea_id": 201,
+      "user_id": 194,
+      "created_at": "2023-05-08 14:42:23 UTC",
+      "updated_at": "2023-05-08 14:42:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 208,
+      "idea_id": 202,
+      "user_id": 367,
+      "created_at": "2023-05-09 17:00:52 UTC",
+      "updated_at": "2023-05-09 17:02:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-05-09 17:02:54 UTC"
+    },
+    {
+      "id": 209,
+      "idea_id": 203,
+      "user_id": 299,
+      "created_at": "2023-05-18 12:43:19 UTC",
+      "updated_at": "2023-05-18 12:43:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 211,
+      "idea_id": 205,
+      "user_id": 410,
+      "created_at": "2023-06-27 07:45:11 UTC",
+      "updated_at": "2023-08-23 09:49:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-08-23 09:49:29 UTC"
+    },
+    {
+      "id": 212,
+      "idea_id": 206,
+      "user_id": 408,
+      "created_at": "2023-07-04 10:06:56 UTC",
+      "updated_at": "2023-07-04 10:07:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-07-04 10:07:33 UTC"
+    },
+    {
+      "id": 213,
+      "idea_id": 207,
+      "user_id": 345,
+      "created_at": "2023-07-13 12:16:03 UTC",
+      "updated_at": "2023-07-13 12:17:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-07-13 12:17:13 UTC"
+    },
+    {
+      "id": 214,
+      "idea_id": 208,
+      "user_id": 441,
+      "created_at": "2023-07-18 06:58:04 UTC",
+      "updated_at": "2023-07-18 06:59:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-07-18 06:59:48 UTC"
+    },
+    {
+      "id": 215,
+      "idea_id": 209,
+      "user_id": 460,
+      "created_at": "2023-07-19 07:32:31 UTC",
+      "updated_at": "2023-07-19 07:32:31 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 216,
+      "idea_id": 210,
+      "user_id": 417,
+      "created_at": "2023-07-20 19:06:24 UTC",
+      "updated_at": "2023-07-20 19:06:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 217,
+      "idea_id": 211,
+      "user_id": 417,
+      "created_at": "2023-07-20 19:10:13 UTC",
+      "updated_at": "2023-07-20 19:10:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 218,
+      "idea_id": 212,
+      "user_id": 486,
+      "created_at": "2023-07-26 15:11:17 UTC",
+      "updated_at": "2023-07-26 15:11:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 219,
+      "idea_id": 213,
+      "user_id": 288,
+      "created_at": "2023-07-27 11:40:14 UTC",
+      "updated_at": "2023-07-27 11:40:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 220,
+      "idea_id": 214,
+      "user_id": 525,
+      "created_at": "2023-07-31 01:00:59 UTC",
+      "updated_at": "2023-07-31 04:24:34 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-07-31 04:24:34 UTC"
+    },
+    {
+      "id": 221,
+      "idea_id": 215,
+      "user_id": 535,
+      "created_at": "2023-07-31 06:53:38 UTC",
+      "updated_at": "2023-07-31 06:54:31 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-07-31 06:54:31 UTC"
+    },
+    {
+      "id": 222,
+      "idea_id": 216,
+      "user_id": 491,
+      "created_at": "2023-07-31 14:11:40 UTC",
+      "updated_at": "2023-07-31 14:17:45 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-07-31 14:17:45 UTC"
+    },
+    {
+      "id": 223,
+      "idea_id": 217,
+      "user_id": 493,
+      "created_at": "2023-08-01 00:34:44 UTC",
+      "updated_at": "2023-08-01 00:34:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 224,
+      "idea_id": 218,
+      "user_id": 537,
+      "created_at": "2023-08-02 08:58:53 UTC",
+      "updated_at": "2023-08-03 08:52:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-08-03 08:52:32 UTC"
+    },
+    {
+      "id": 225,
+      "idea_id": 219,
+      "user_id": 404,
+      "created_at": "2023-08-02 09:54:09 UTC",
+      "updated_at": "2023-08-02 09:54:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 226,
+      "idea_id": 220,
+      "user_id": 499,
+      "created_at": "2023-08-02 19:34:33 UTC",
+      "updated_at": "2023-08-02 19:34:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 227,
+      "idea_id": 221,
+      "user_id": 538,
+      "created_at": "2023-08-09 11:48:21 UTC",
+      "updated_at": "2023-08-09 11:48:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-08-09 11:48:55 UTC"
+    },
+    {
+      "id": 228,
+      "idea_id": 222,
+      "user_id": 543,
+      "created_at": "2023-08-10 13:53:19 UTC",
+      "updated_at": "2023-08-10 13:53:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 229,
+      "idea_id": 223,
+      "user_id": 544,
+      "created_at": "2023-08-14 10:41:08 UTC",
+      "updated_at": "2023-08-14 10:43:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-08-14 10:43:38 UTC"
+    },
+    {
+      "id": 230,
+      "idea_id": 224,
+      "user_id": 548,
+      "created_at": "2023-08-16 11:04:48 UTC",
+      "updated_at": "2023-08-16 11:04:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 231,
+      "idea_id": 225,
+      "user_id": 141,
+      "created_at": "2023-08-21 10:22:58 UTC",
+      "updated_at": "2023-08-21 10:22:58 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 232,
+      "idea_id": 226,
+      "user_id": 546,
+      "created_at": "2023-08-21 16:24:17 UTC",
+      "updated_at": "2023-08-21 16:24:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 233,
+      "idea_id": 227,
+      "user_id": 107,
+      "created_at": "2023-09-01 10:55:45 UTC",
+      "updated_at": "2023-09-01 10:55:45 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 234,
+      "idea_id": 228,
+      "user_id": 560,
+      "created_at": "2023-09-04 08:00:28 UTC",
+      "updated_at": "2023-09-04 08:00:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 235,
+      "idea_id": 229,
+      "user_id": 561,
+      "created_at": "2023-09-04 17:01:49 UTC",
+      "updated_at": "2023-09-04 17:01:49 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 236,
+      "idea_id": 230,
+      "user_id": 562,
+      "created_at": "2023-09-05 11:32:56 UTC",
+      "updated_at": "2023-09-26 10:31:31 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-26 10:31:31 UTC"
+    },
+    {
+      "id": 237,
+      "idea_id": 231,
+      "user_id": 566,
+      "created_at": "2023-09-07 14:05:41 UTC",
+      "updated_at": "2023-09-12 07:20:08 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-12 07:20:08 UTC"
+    },
+    {
+      "id": 238,
+      "idea_id": 232,
+      "user_id": 423,
+      "created_at": "2023-09-17 18:36:45 UTC",
+      "updated_at": "2023-09-17 18:39:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-17 18:39:23 UTC"
+    },
+    {
+      "id": 239,
+      "idea_id": 233,
+      "user_id": 504,
+      "created_at": "2023-09-18 19:48:03 UTC",
+      "updated_at": "2023-09-18 19:48:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 240,
+      "idea_id": 234,
+      "user_id": 504,
+      "created_at": "2023-09-18 19:56:48 UTC",
+      "updated_at": "2023-09-18 19:56:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 241,
+      "idea_id": 235,
+      "user_id": 583,
+      "created_at": "2023-09-19 12:58:04 UTC",
+      "updated_at": "2023-09-19 12:58:04 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 242,
+      "idea_id": 236,
+      "user_id": 527,
+      "created_at": "2023-09-19 14:24:48 UTC",
+      "updated_at": "2023-09-19 14:25:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-19 14:25:32 UTC"
+    },
+    {
+      "id": 243,
+      "idea_id": 237,
+      "user_id": 524,
+      "created_at": "2023-09-19 15:42:54 UTC",
+      "updated_at": "2023-09-19 15:42:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 244,
+      "idea_id": 238,
+      "user_id": 584,
+      "created_at": "2023-09-19 15:46:14 UTC",
+      "updated_at": "2023-09-19 15:49:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-19 15:49:25 UTC"
+    },
+    {
+      "id": 245,
+      "idea_id": 239,
+      "user_id": 104,
+      "created_at": "2023-09-20 09:32:28 UTC",
+      "updated_at": "2023-09-20 09:32:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 246,
+      "idea_id": 239,
+      "user_id": 346,
+      "created_at": "2023-09-20 09:32:28 UTC",
+      "updated_at": "2023-09-20 09:32:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 247,
+      "idea_id": 240,
+      "user_id": 104,
+      "created_at": "2023-09-20 09:32:32 UTC",
+      "updated_at": "2023-09-20 09:36:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-20 09:36:46 UTC"
+    },
+    {
+      "id": 248,
+      "idea_id": 240,
+      "user_id": 346,
+      "created_at": "2023-09-20 09:32:32 UTC",
+      "updated_at": "2023-09-20 09:32:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 249,
+      "idea_id": 240,
+      "user_id": 585,
+      "created_at": "2023-09-20 09:36:46 UTC",
+      "updated_at": "2023-09-20 09:36:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 250,
+      "idea_id": 241,
+      "user_id": 3,
+      "created_at": "2023-09-22 09:37:28 UTC",
+      "updated_at": "2023-09-22 09:37:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 252,
+      "idea_id": 243,
+      "user_id": 596,
+      "created_at": "2023-09-22 19:59:55 UTC",
+      "updated_at": "2023-09-22 19:59:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 253,
+      "idea_id": 244,
+      "user_id": 5,
+      "created_at": "2023-09-24 20:11:36 UTC",
+      "updated_at": "2023-09-24 20:14:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-24 20:14:46 UTC"
+    },
+    {
+      "id": 254,
+      "idea_id": 245,
+      "user_id": 569,
+      "created_at": "2023-09-25 08:12:42 UTC",
+      "updated_at": "2023-09-25 08:13:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-25 08:13:14 UTC"
+    },
+    {
+      "id": 255,
+      "idea_id": 246,
+      "user_id": 594,
+      "created_at": "2023-09-25 12:11:24 UTC",
+      "updated_at": "2023-09-25 12:11:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 256,
+      "idea_id": 247,
+      "user_id": 600,
+      "created_at": "2023-09-25 13:27:56 UTC",
+      "updated_at": "2023-09-25 13:27:56 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 257,
+      "idea_id": 248,
+      "user_id": 597,
+      "created_at": "2023-09-25 13:55:17 UTC",
+      "updated_at": "2023-09-25 13:55:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 258,
+      "idea_id": 249,
+      "user_id": 611,
+      "created_at": "2023-09-26 12:04:17 UTC",
+      "updated_at": "2023-09-26 12:04:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 259,
+      "idea_id": 250,
+      "user_id": 568,
+      "created_at": "2023-09-26 13:11:20 UTC",
+      "updated_at": "2023-09-26 13:11:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 260,
+      "idea_id": 251,
+      "user_id": 616,
+      "created_at": "2023-09-27 07:44:33 UTC",
+      "updated_at": "2023-09-27 07:44:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 261,
+      "idea_id": 252,
+      "user_id": 570,
+      "created_at": "2023-09-27 12:31:59 UTC",
+      "updated_at": "2023-09-27 12:31:59 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 262,
+      "idea_id": 253,
+      "user_id": 190,
+      "created_at": "2023-09-27 13:50:24 UTC",
+      "updated_at": "2023-09-27 13:50:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 263,
+      "idea_id": 254,
+      "user_id": 618,
+      "created_at": "2023-09-27 14:19:17 UTC",
+      "updated_at": "2023-09-27 14:19:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 264,
+      "idea_id": 255,
+      "user_id": 416,
+      "created_at": "2023-09-28 07:40:20 UTC",
+      "updated_at": "2023-09-29 07:50:00 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-29 07:50:00 UTC"
+    },
+    {
+      "id": 265,
+      "idea_id": 256,
+      "user_id": 619,
+      "created_at": "2023-09-28 08:40:07 UTC",
+      "updated_at": "2023-09-28 08:40:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 266,
+      "idea_id": 257,
+      "user_id": 595,
+      "created_at": "2023-09-28 08:55:03 UTC",
+      "updated_at": "2023-09-28 08:55:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 267,
+      "idea_id": 258,
+      "user_id": 275,
+      "created_at": "2023-09-28 09:04:16 UTC",
+      "updated_at": "2023-09-28 11:03:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-28 11:03:20 UTC"
+    },
+    {
+      "id": 268,
+      "idea_id": 259,
+      "user_id": 622,
+      "created_at": "2023-09-28 10:28:47 UTC",
+      "updated_at": "2023-09-28 10:28:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 269,
+      "idea_id": 260,
+      "user_id": 623,
+      "created_at": "2023-09-28 10:53:50 UTC",
+      "updated_at": "2023-09-28 10:53:50 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 270,
+      "idea_id": 261,
+      "user_id": 624,
+      "created_at": "2023-09-28 11:19:53 UTC",
+      "updated_at": "2023-09-28 11:19:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 271,
+      "idea_id": 262,
+      "user_id": 622,
+      "created_at": "2023-09-28 11:24:07 UTC",
+      "updated_at": "2023-09-28 11:24:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 272,
+      "idea_id": 263,
+      "user_id": 317,
+      "created_at": "2023-09-28 11:36:29 UTC",
+      "updated_at": "2023-09-28 11:36:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 273,
+      "idea_id": 264,
+      "user_id": 615,
+      "created_at": "2023-09-28 17:50:40 UTC",
+      "updated_at": "2023-09-29 11:30:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-29 11:30:36 UTC"
+    },
+    {
+      "id": 274,
+      "idea_id": 265,
+      "user_id": 625,
+      "created_at": "2023-09-29 06:28:10 UTC",
+      "updated_at": "2023-09-29 08:06:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-29 08:06:17 UTC"
+    },
+    {
+      "id": 275,
+      "idea_id": 266,
+      "user_id": 626,
+      "created_at": "2023-09-29 08:29:22 UTC",
+      "updated_at": "2023-09-29 08:29:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 276,
+      "idea_id": 267,
+      "user_id": 632,
+      "created_at": "2023-09-29 11:01:37 UTC",
+      "updated_at": "2023-09-29 11:01:37 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 277,
+      "idea_id": 268,
+      "user_id": 102,
+      "created_at": "2023-09-29 11:16:39 UTC",
+      "updated_at": "2023-09-29 11:16:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 278,
+      "idea_id": 269,
+      "user_id": 433,
+      "created_at": "2023-09-29 13:20:57 UTC",
+      "updated_at": "2023-09-29 13:20:57 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 279,
+      "idea_id": 269,
+      "user_id": 192,
+      "created_at": "2023-09-29 13:20:57 UTC",
+      "updated_at": "2023-09-29 13:20:57 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 282,
+      "idea_id": 271,
+      "user_id": 433,
+      "created_at": "2023-09-29 13:25:48 UTC",
+      "updated_at": "2023-09-29 13:25:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 287,
+      "idea_id": 273,
+      "user_id": 433,
+      "created_at": "2023-09-29 13:56:33 UTC",
+      "updated_at": "2023-09-29 13:56:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 288,
+      "idea_id": 273,
+      "user_id": 192,
+      "created_at": "2023-09-29 13:56:33 UTC",
+      "updated_at": "2023-09-29 13:56:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 289,
+      "idea_id": 273,
+      "user_id": 268,
+      "created_at": "2023-09-29 13:56:33 UTC",
+      "updated_at": "2023-09-29 13:56:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 290,
+      "idea_id": 273,
+      "user_id": 157,
+      "created_at": "2023-09-29 13:56:33 UTC",
+      "updated_at": "2023-09-29 13:56:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 291,
+      "idea_id": 274,
+      "user_id": 634,
+      "created_at": "2023-09-29 21:24:46 UTC",
+      "updated_at": "2023-09-29 21:24:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 292,
+      "idea_id": 275,
+      "user_id": 344,
+      "created_at": "2023-09-30 16:11:31 UTC",
+      "updated_at": "2023-09-30 16:12:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-30 16:12:20 UTC"
+    },
+    {
+      "id": 293,
+      "idea_id": 276,
+      "user_id": 332,
+      "created_at": "2023-09-30 17:42:15 UTC",
+      "updated_at": "2023-09-30 17:51:18 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-30 17:51:18 UTC"
+    },
+    {
+      "id": 294,
+      "idea_id": 277,
+      "user_id": 635,
+      "created_at": "2023-09-30 17:44:02 UTC",
+      "updated_at": "2023-09-30 17:44:02 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 295,
+      "idea_id": 278,
+      "user_id": 382,
+      "created_at": "2023-09-30 20:46:38 UTC",
+      "updated_at": "2023-09-30 20:47:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-09-30 20:47:35 UTC"
+    },
+    {
+      "id": 296,
+      "idea_id": 279,
+      "user_id": 64,
+      "created_at": "2023-10-01 20:09:24 UTC",
+      "updated_at": "2023-10-01 20:10:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-01 20:10:16 UTC"
+    },
+    {
+      "id": 297,
+      "idea_id": 280,
+      "user_id": 415,
+      "created_at": "2023-10-02 07:01:44 UTC",
+      "updated_at": "2023-10-02 07:01:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 298,
+      "idea_id": 281,
+      "user_id": 433,
+      "created_at": "2023-10-02 07:55:30 UTC",
+      "updated_at": "2023-10-02 07:55:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 299,
+      "idea_id": 281,
+      "user_id": 192,
+      "created_at": "2023-10-02 07:55:30 UTC",
+      "updated_at": "2023-10-02 07:55:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 300,
+      "idea_id": 281,
+      "user_id": 157,
+      "created_at": "2023-10-02 07:55:30 UTC",
+      "updated_at": "2023-10-02 07:55:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 301,
+      "idea_id": 281,
+      "user_id": 268,
+      "created_at": "2023-10-02 07:55:31 UTC",
+      "updated_at": "2023-10-02 07:55:31 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 302,
+      "idea_id": 281,
+      "user_id": 304,
+      "created_at": "2023-10-02 07:55:31 UTC",
+      "updated_at": "2023-10-02 07:55:31 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 313,
+      "idea_id": 292,
+      "user_id": 590,
+      "created_at": "2023-10-05 05:16:23 UTC",
+      "updated_at": "2023-10-05 05:16:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 315,
+      "idea_id": 294,
+      "user_id": 642,
+      "created_at": "2023-10-06 09:49:17 UTC",
+      "updated_at": "2023-10-06 09:49:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 316,
+      "idea_id": 295,
+      "user_id": 645,
+      "created_at": "2023-10-06 11:00:10 UTC",
+      "updated_at": "2023-10-06 11:21:50 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-06 11:21:50 UTC"
+    },
+    {
+      "id": 317,
+      "idea_id": 295,
+      "user_id": 644,
+      "created_at": "2023-10-06 11:00:11 UTC",
+      "updated_at": "2023-10-06 11:00:11 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 318,
+      "idea_id": 296,
+      "user_id": 664,
+      "created_at": "2023-10-09 08:09:06 UTC",
+      "updated_at": "2023-10-09 08:09:06 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 319,
+      "idea_id": 297,
+      "user_id": 667,
+      "created_at": "2023-10-11 14:21:34 UTC",
+      "updated_at": "2023-10-16 20:31:05 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-16 20:31:05 UTC"
+    },
+    {
+      "id": 320,
+      "idea_id": 298,
+      "user_id": 373,
+      "created_at": "2023-10-13 10:04:44 UTC",
+      "updated_at": "2023-10-13 10:04:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 321,
+      "idea_id": 299,
+      "user_id": 670,
+      "created_at": "2023-10-17 08:06:19 UTC",
+      "updated_at": "2023-10-17 08:06:59 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-17 08:06:59 UTC"
+    },
+    {
+      "id": 322,
+      "idea_id": 300,
+      "user_id": 673,
+      "created_at": "2023-10-17 08:28:53 UTC",
+      "updated_at": "2023-10-17 08:28:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 323,
+      "idea_id": 301,
+      "user_id": 681,
+      "created_at": "2023-10-18 14:01:51 UTC",
+      "updated_at": "2023-10-18 14:01:51 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 324,
+      "idea_id": 302,
+      "user_id": 681,
+      "created_at": "2023-10-18 14:05:16 UTC",
+      "updated_at": "2023-10-18 14:05:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 325,
+      "idea_id": 303,
+      "user_id": 681,
+      "created_at": "2023-10-18 14:06:42 UTC",
+      "updated_at": "2023-10-18 14:06:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 327,
+      "idea_id": 305,
+      "user_id": 1,
+      "created_at": "2023-10-19 07:57:16 UTC",
+      "updated_at": "2023-10-19 07:57:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 328,
+      "idea_id": 305,
+      "user_id": 681,
+      "created_at": "2023-10-19 07:57:16 UTC",
+      "updated_at": "2023-10-19 08:31:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-19 08:31:17 UTC"
+    },
+    {
+      "id": 329,
+      "idea_id": 306,
+      "user_id": 684,
+      "created_at": "2023-10-20 09:54:13 UTC",
+      "updated_at": "2023-10-20 09:54:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 330,
+      "idea_id": 307,
+      "user_id": 637,
+      "created_at": "2023-10-20 11:00:31 UTC",
+      "updated_at": "2023-10-20 13:23:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-20 13:23:36 UTC"
+    },
+    {
+      "id": 331,
+      "idea_id": 308,
+      "user_id": 685,
+      "created_at": "2023-10-20 13:58:35 UTC",
+      "updated_at": "2023-10-20 14:00:15 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-20 14:00:15 UTC"
+    },
+    {
+      "id": 332,
+      "idea_id": 309,
+      "user_id": 189,
+      "created_at": "2023-10-20 14:13:15 UTC",
+      "updated_at": "2023-10-31 07:13:40 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 07:13:40 UTC"
+    },
+    {
+      "id": 333,
+      "idea_id": 310,
+      "user_id": 686,
+      "created_at": "2023-10-21 10:57:28 UTC",
+      "updated_at": "2023-10-31 13:49:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 13:49:25 UTC"
+    },
+    {
+      "id": 334,
+      "idea_id": 311,
+      "user_id": 678,
+      "created_at": "2023-10-22 13:12:03 UTC",
+      "updated_at": "2023-10-22 13:12:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 335,
+      "idea_id": 312,
+      "user_id": 682,
+      "created_at": "2023-10-23 09:33:58 UTC",
+      "updated_at": "2023-10-23 09:50:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-23 09:50:42 UTC"
+    },
+    {
+      "id": 336,
+      "idea_id": 313,
+      "user_id": 669,
+      "created_at": "2023-10-23 11:56:54 UTC",
+      "updated_at": "2023-10-23 11:56:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 337,
+      "idea_id": 314,
+      "user_id": 687,
+      "created_at": "2023-10-24 10:11:59 UTC",
+      "updated_at": "2023-10-24 10:12:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-24 10:12:33 UTC"
+    },
+    {
+      "id": 338,
+      "idea_id": 314,
+      "user_id": 588,
+      "created_at": "2023-10-24 10:12:32 UTC",
+      "updated_at": "2023-10-24 10:28:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-24 10:28:39 UTC"
+    },
+    {
+      "id": 339,
+      "idea_id": 315,
+      "user_id": 700,
+      "created_at": "2023-10-24 13:30:03 UTC",
+      "updated_at": "2023-10-24 13:33:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-24 13:33:03 UTC"
+    },
+    {
+      "id": 340,
+      "idea_id": 316,
+      "user_id": 700,
+      "created_at": "2023-10-24 13:32:39 UTC",
+      "updated_at": "2023-10-24 13:32:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 341,
+      "idea_id": 317,
+      "user_id": 599,
+      "created_at": "2023-10-25 06:21:30 UTC",
+      "updated_at": "2023-10-25 06:21:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 342,
+      "idea_id": 318,
+      "user_id": 706,
+      "created_at": "2023-10-25 16:31:03 UTC",
+      "updated_at": "2023-10-25 16:31:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 343,
+      "idea_id": 319,
+      "user_id": 707,
+      "created_at": "2023-10-25 18:41:25 UTC",
+      "updated_at": "2023-10-25 18:41:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 344,
+      "idea_id": 320,
+      "user_id": 711,
+      "created_at": "2023-10-26 10:25:59 UTC",
+      "updated_at": "2023-10-26 10:27:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-26 10:27:19 UTC"
+    },
+    {
+      "id": 345,
+      "idea_id": 321,
+      "user_id": 711,
+      "created_at": "2023-10-26 10:32:07 UTC",
+      "updated_at": "2023-10-26 10:32:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 346,
+      "idea_id": 322,
+      "user_id": 712,
+      "created_at": "2023-10-26 16:09:14 UTC",
+      "updated_at": "2023-10-26 16:19:50 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-26 16:19:50 UTC"
+    },
+    {
+      "id": 347,
+      "idea_id": 323,
+      "user_id": 589,
+      "created_at": "2023-10-27 09:11:21 UTC",
+      "updated_at": "2023-10-27 09:18:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-27 09:18:01 UTC"
+    },
+    {
+      "id": 348,
+      "idea_id": 324,
+      "user_id": 717,
+      "created_at": "2023-10-27 09:47:36 UTC",
+      "updated_at": "2023-10-27 09:47:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 349,
+      "idea_id": 325,
+      "user_id": 697,
+      "created_at": "2023-10-27 10:16:56 UTC",
+      "updated_at": "2023-10-27 10:16:56 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 350,
+      "idea_id": 326,
+      "user_id": 187,
+      "created_at": "2023-10-27 10:40:09 UTC",
+      "updated_at": "2023-10-27 10:40:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 351,
+      "idea_id": 327,
+      "user_id": 643,
+      "created_at": "2023-10-27 11:09:52 UTC",
+      "updated_at": "2023-10-27 11:10:45 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-27 11:10:45 UTC"
+    },
+    {
+      "id": 352,
+      "idea_id": 328,
+      "user_id": 665,
+      "created_at": "2023-10-27 12:02:51 UTC",
+      "updated_at": "2023-10-27 12:02:51 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 353,
+      "idea_id": 329,
+      "user_id": 626,
+      "created_at": "2023-10-27 12:25:01 UTC",
+      "updated_at": "2023-10-27 12:25:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 354,
+      "idea_id": 330,
+      "user_id": 719,
+      "created_at": "2023-10-27 12:53:17 UTC",
+      "updated_at": "2023-10-27 12:53:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 355,
+      "idea_id": 331,
+      "user_id": 713,
+      "created_at": "2023-10-27 14:07:12 UTC",
+      "updated_at": "2023-10-27 14:07:12 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 358,
+      "idea_id": 334,
+      "user_id": 715,
+      "created_at": "2023-10-27 17:12:43 UTC",
+      "updated_at": "2023-10-27 17:12:43 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 359,
+      "idea_id": 335,
+      "user_id": 721,
+      "created_at": "2023-10-27 21:22:21 UTC",
+      "updated_at": "2023-10-27 21:22:21 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 360,
+      "idea_id": 336,
+      "user_id": 281,
+      "created_at": "2023-10-29 17:28:35 UTC",
+      "updated_at": "2023-10-29 17:28:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 361,
+      "idea_id": 337,
+      "user_id": 598,
+      "created_at": "2023-10-29 18:43:55 UTC",
+      "updated_at": "2023-10-29 18:43:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 362,
+      "idea_id": 338,
+      "user_id": 725,
+      "created_at": "2023-10-29 19:32:46 UTC",
+      "updated_at": "2023-10-30 15:26:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-30 15:26:14 UTC"
+    },
+    {
+      "id": 363,
+      "idea_id": 339,
+      "user_id": 726,
+      "created_at": "2023-10-30 07:47:37 UTC",
+      "updated_at": "2023-10-30 07:47:37 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 364,
+      "idea_id": 340,
+      "user_id": 677,
+      "created_at": "2023-10-30 07:58:28 UTC",
+      "updated_at": "2023-10-30 07:59:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-30 07:59:17 UTC"
+    },
+    {
+      "id": 365,
+      "idea_id": 341,
+      "user_id": 640,
+      "created_at": "2023-10-30 08:50:33 UTC",
+      "updated_at": "2023-10-30 08:50:33 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 366,
+      "idea_id": 342,
+      "user_id": 411,
+      "created_at": "2023-10-30 11:54:11 UTC",
+      "updated_at": "2023-10-30 11:54:11 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 367,
+      "idea_id": 343,
+      "user_id": 728,
+      "created_at": "2023-10-30 12:32:18 UTC",
+      "updated_at": "2023-10-30 12:32:18 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 368,
+      "idea_id": 344,
+      "user_id": 729,
+      "created_at": "2023-10-30 13:54:06 UTC",
+      "updated_at": "2023-10-30 13:54:06 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 369,
+      "idea_id": 345,
+      "user_id": 640,
+      "created_at": "2023-10-30 14:48:10 UTC",
+      "updated_at": "2023-10-30 17:17:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-30 17:17:14 UTC"
+    },
+    {
+      "id": 370,
+      "idea_id": 346,
+      "user_id": 733,
+      "created_at": "2023-10-30 15:33:35 UTC",
+      "updated_at": "2023-10-30 15:50:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-30 15:50:28 UTC"
+    },
+    {
+      "id": 371,
+      "idea_id": 347,
+      "user_id": 591,
+      "created_at": "2023-10-30 15:44:05 UTC",
+      "updated_at": "2023-10-30 15:50:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-30 15:50:41 UTC"
+    },
+    {
+      "id": 372,
+      "idea_id": 348,
+      "user_id": 409,
+      "created_at": "2023-10-30 15:52:18 UTC",
+      "updated_at": "2023-10-30 15:52:18 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 373,
+      "idea_id": 349,
+      "user_id": 409,
+      "created_at": "2023-10-30 15:52:47 UTC",
+      "updated_at": "2023-10-30 15:52:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 374,
+      "idea_id": 350,
+      "user_id": 228,
+      "created_at": "2023-10-30 16:39:12 UTC",
+      "updated_at": "2023-10-30 16:39:12 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 375,
+      "idea_id": 351,
+      "user_id": 228,
+      "created_at": "2023-10-30 16:49:42 UTC",
+      "updated_at": "2023-10-30 16:51:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-30 16:51:09 UTC"
+    },
+    {
+      "id": 376,
+      "idea_id": 352,
+      "user_id": 705,
+      "created_at": "2023-10-30 16:56:35 UTC",
+      "updated_at": "2023-10-30 16:56:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 377,
+      "idea_id": 353,
+      "user_id": 738,
+      "created_at": "2023-10-30 17:40:30 UTC",
+      "updated_at": "2023-10-30 17:40:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 378,
+      "idea_id": 354,
+      "user_id": 739,
+      "created_at": "2023-10-30 18:23:22 UTC",
+      "updated_at": "2023-10-30 18:23:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 379,
+      "idea_id": 355,
+      "user_id": 720,
+      "created_at": "2023-10-30 21:04:13 UTC",
+      "updated_at": "2023-10-31 19:00:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 19:00:17 UTC"
+    },
+    {
+      "id": 380,
+      "idea_id": 356,
+      "user_id": 724,
+      "created_at": "2023-10-30 22:52:15 UTC",
+      "updated_at": "2023-10-30 22:52:15 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 381,
+      "idea_id": 357,
+      "user_id": 710,
+      "created_at": "2023-10-31 07:11:18 UTC",
+      "updated_at": "2023-10-31 07:11:45 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 07:11:45 UTC"
+    },
+    {
+      "id": 382,
+      "idea_id": 358,
+      "user_id": 718,
+      "created_at": "2023-10-31 08:48:42 UTC",
+      "updated_at": "2023-10-31 08:48:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 383,
+      "idea_id": 359,
+      "user_id": 742,
+      "created_at": "2023-10-31 09:49:49 UTC",
+      "updated_at": "2023-10-31 09:49:49 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 384,
+      "idea_id": 360,
+      "user_id": 742,
+      "created_at": "2023-10-31 09:51:37 UTC",
+      "updated_at": "2023-10-31 09:51:37 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 385,
+      "idea_id": 361,
+      "user_id": 743,
+      "created_at": "2023-10-31 10:52:44 UTC",
+      "updated_at": "2023-10-31 10:52:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 386,
+      "idea_id": 362,
+      "user_id": 551,
+      "created_at": "2023-10-31 11:57:41 UTC",
+      "updated_at": "2023-10-31 11:57:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 387,
+      "idea_id": 363,
+      "user_id": 727,
+      "created_at": "2023-10-31 14:38:03 UTC",
+      "updated_at": "2023-10-31 14:38:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 388,
+      "idea_id": 364,
+      "user_id": 640,
+      "created_at": "2023-10-31 14:38:48 UTC",
+      "updated_at": "2023-10-31 14:39:00 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 14:39:00 UTC"
+    },
+    {
+      "id": 389,
+      "idea_id": 365,
+      "user_id": 35,
+      "created_at": "2023-10-31 15:13:58 UTC",
+      "updated_at": "2023-10-31 15:14:57 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 15:14:57 UTC"
+    },
+    {
+      "id": 390,
+      "idea_id": 366,
+      "user_id": 744,
+      "created_at": "2023-10-31 15:53:07 UTC",
+      "updated_at": "2023-10-31 15:55:11 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 15:55:11 UTC"
+    },
+    {
+      "id": 391,
+      "idea_id": 367,
+      "user_id": 734,
+      "created_at": "2023-10-31 15:56:16 UTC",
+      "updated_at": "2023-10-31 15:56:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 392,
+      "idea_id": 368,
+      "user_id": 746,
+      "created_at": "2023-10-31 16:01:05 UTC",
+      "updated_at": "2023-10-31 16:01:05 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 393,
+      "idea_id": 369,
+      "user_id": 731,
+      "created_at": "2023-10-31 16:40:02 UTC",
+      "updated_at": "2023-10-31 16:43:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 16:43:32 UTC"
+    },
+    {
+      "id": 394,
+      "idea_id": 370,
+      "user_id": 716,
+      "created_at": "2023-10-31 18:04:42 UTC",
+      "updated_at": "2023-10-31 20:16:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-10-31 20:16:26 UTC"
+    },
+    {
+      "id": 395,
+      "idea_id": 371,
+      "user_id": 381,
+      "created_at": "2023-10-31 18:11:30 UTC",
+      "updated_at": "2023-10-31 18:11:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 396,
+      "idea_id": 372,
+      "user_id": 722,
+      "created_at": "2023-10-31 18:54:23 UTC",
+      "updated_at": "2023-10-31 18:54:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 397,
+      "idea_id": 373,
+      "user_id": 723,
+      "created_at": "2023-10-31 18:54:34 UTC",
+      "updated_at": "2023-10-31 18:54:34 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 398,
+      "idea_id": 374,
+      "user_id": 740,
+      "created_at": "2023-10-31 20:18:51 UTC",
+      "updated_at": "2023-10-31 20:18:51 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 399,
+      "idea_id": 375,
+      "user_id": 740,
+      "created_at": "2023-10-31 20:19:04 UTC",
+      "updated_at": "2023-10-31 20:19:04 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 400,
+      "idea_id": 376,
+      "user_id": 740,
+      "created_at": "2023-10-31 20:20:23 UTC",
+      "updated_at": "2023-10-31 20:20:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 401,
+      "idea_id": 377,
+      "user_id": 740,
+      "created_at": "2023-10-31 20:21:01 UTC",
+      "updated_at": "2023-10-31 20:21:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 402,
+      "idea_id": 378,
+      "user_id": 740,
+      "created_at": "2023-10-31 20:21:30 UTC",
+      "updated_at": "2023-10-31 20:21:30 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 403,
+      "idea_id": 379,
+      "user_id": 740,
+      "created_at": "2023-10-31 20:25:04 UTC",
+      "updated_at": "2023-10-31 20:25:04 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 404,
+      "idea_id": 380,
+      "user_id": 745,
+      "created_at": "2023-10-31 22:52:36 UTC",
+      "updated_at": "2023-11-02 11:05:10 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-11-02 11:05:10 UTC"
+    },
+    {
+      "id": 405,
+      "idea_id": 381,
+      "user_id": 748,
+      "created_at": "2023-10-31 23:17:05 UTC",
+      "updated_at": "2023-10-31 23:17:05 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 406,
+      "idea_id": 382,
+      "user_id": 751,
+      "created_at": "2023-11-01 13:25:36 UTC",
+      "updated_at": "2023-11-01 13:33:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-11-01 13:33:09 UTC"
+    },
+    {
+      "id": 407,
+      "idea_id": 383,
+      "user_id": 750,
+      "created_at": "2023-11-01 13:27:26 UTC",
+      "updated_at": "2023-11-01 13:27:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 408,
+      "idea_id": 384,
+      "user_id": 751,
+      "created_at": "2023-11-01 13:31:57 UTC",
+      "updated_at": "2023-11-01 13:31:57 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 409,
+      "idea_id": 385,
+      "user_id": 753,
+      "created_at": "2023-11-01 14:24:20 UTC",
+      "updated_at": "2023-11-01 14:24:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 410,
+      "idea_id": 386,
+      "user_id": 752,
+      "created_at": "2023-11-01 15:26:44 UTC",
+      "updated_at": "2023-11-01 15:26:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 411,
+      "idea_id": 387,
+      "user_id": 741,
+      "created_at": "2023-11-02 13:29:03 UTC",
+      "updated_at": "2023-11-02 13:29:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 412,
+      "idea_id": 388,
+      "user_id": 774,
+      "created_at": "2023-11-02 14:10:46 UTC",
+      "updated_at": "2023-11-02 14:10:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 413,
+      "idea_id": 389,
+      "user_id": 412,
+      "created_at": "2023-11-05 12:38:12 UTC",
+      "updated_at": "2023-11-05 12:50:02 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-11-05 12:50:02 UTC"
+    },
+    {
+      "id": 414,
+      "idea_id": 390,
+      "user_id": 803,
+      "created_at": "2023-11-14 09:49:24 UTC",
+      "updated_at": "2023-11-14 09:49:24 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 416,
+      "idea_id": 392,
+      "user_id": 804,
+      "created_at": "2023-11-14 16:41:26 UTC",
+      "updated_at": "2023-11-14 16:42:01 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2023-11-14 16:42:01 UTC"
+    },
+    {
+      "id": 417,
+      "idea_id": 393,
+      "user_id": 827,
+      "created_at": "2023-11-28 17:56:06 UTC",
+      "updated_at": "2023-11-28 17:56:06 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 418,
+      "idea_id": 394,
+      "user_id": 802,
+      "created_at": "2023-12-20 11:00:20 UTC",
+      "updated_at": "2023-12-20 11:00:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 419,
+      "idea_id": 395,
+      "user_id": 802,
+      "created_at": "2023-12-20 11:11:42 UTC",
+      "updated_at": "2023-12-20 11:11:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 420,
+      "idea_id": 396,
+      "user_id": 802,
+      "created_at": "2023-12-20 11:14:20 UTC",
+      "updated_at": "2023-12-20 11:14:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 421,
+      "idea_id": 397,
+      "user_id": 802,
+      "created_at": "2023-12-27 09:16:14 UTC",
+      "updated_at": "2023-12-27 09:16:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 422,
+      "idea_id": 398,
+      "user_id": 802,
+      "created_at": "2023-12-27 09:19:19 UTC",
+      "updated_at": "2023-12-27 09:19:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 423,
+      "idea_id": 399,
+      "user_id": 841,
+      "created_at": "2024-01-29 08:30:00 UTC",
+      "updated_at": "2024-01-29 08:34:11 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-01-29 08:34:11 UTC"
+    },
+    {
+      "id": 425,
+      "idea_id": 401,
+      "user_id": 248,
+      "created_at": "2024-02-02 02:25:16 UTC",
+      "updated_at": "2024-03-25 16:44:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-25 16:44:16 UTC"
+    },
+    {
+      "id": 426,
+      "idea_id": 402,
+      "user_id": 639,
+      "created_at": "2024-03-03 17:14:19 UTC",
+      "updated_at": "2024-03-03 17:17:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-03 17:17:29 UTC"
+    },
+    {
+      "id": 427,
+      "idea_id": 403,
+      "user_id": 861,
+      "created_at": "2024-03-05 13:45:22 UTC",
+      "updated_at": "2024-03-05 13:45:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 428,
+      "idea_id": 404,
+      "user_id": 868,
+      "created_at": "2024-03-15 09:35:09 UTC",
+      "updated_at": "2024-03-15 10:46:59 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-15 10:46:59 UTC"
+    },
+    {
+      "id": 429,
+      "idea_id": 405,
+      "user_id": 862,
+      "created_at": "2024-03-18 11:30:21 UTC",
+      "updated_at": "2024-03-18 11:32:41 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-18 11:32:41 UTC"
+    },
+    {
+      "id": 430,
+      "idea_id": 406,
+      "user_id": 855,
+      "created_at": "2024-03-18 16:19:09 UTC",
+      "updated_at": "2024-03-18 16:19:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 434,
+      "idea_id": 410,
+      "user_id": 863,
+      "created_at": "2024-03-20 08:52:54 UTC",
+      "updated_at": "2024-03-20 08:52:54 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 435,
+      "idea_id": 411,
+      "user_id": 863,
+      "created_at": "2024-03-20 09:11:09 UTC",
+      "updated_at": "2024-03-20 09:11:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 436,
+      "idea_id": 412,
+      "user_id": 863,
+      "created_at": "2024-03-20 09:12:46 UTC",
+      "updated_at": "2024-03-20 15:31:21 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-20 15:31:21 UTC"
+    },
+    {
+      "id": 437,
+      "idea_id": 413,
+      "user_id": 872,
+      "created_at": "2024-03-20 12:11:47 UTC",
+      "updated_at": "2024-03-20 12:11:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 438,
+      "idea_id": 414,
+      "user_id": 865,
+      "created_at": "2024-03-20 21:41:16 UTC",
+      "updated_at": "2024-03-20 21:41:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 439,
+      "idea_id": 415,
+      "user_id": 836,
+      "created_at": "2024-03-21 07:43:31 UTC",
+      "updated_at": "2024-03-21 14:36:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-21 14:36:16 UTC"
+    },
+    {
+      "id": 440,
+      "idea_id": 416,
+      "user_id": 873,
+      "created_at": "2024-03-21 10:44:59 UTC",
+      "updated_at": "2024-03-21 10:44:59 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 441,
+      "idea_id": 417,
+      "user_id": 874,
+      "created_at": "2024-03-21 13:06:09 UTC",
+      "updated_at": "2024-03-21 13:06:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 442,
+      "idea_id": 418,
+      "user_id": 864,
+      "created_at": "2024-03-21 13:16:52 UTC",
+      "updated_at": "2024-03-21 13:16:52 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 443,
+      "idea_id": 419,
+      "user_id": 875,
+      "created_at": "2024-03-21 13:23:03 UTC",
+      "updated_at": "2024-03-21 13:23:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 444,
+      "idea_id": 420,
+      "user_id": 864,
+      "created_at": "2024-03-21 13:24:13 UTC",
+      "updated_at": "2024-03-21 13:24:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 445,
+      "idea_id": 421,
+      "user_id": 877,
+      "created_at": "2024-03-21 22:08:50 UTC",
+      "updated_at": "2024-03-21 22:10:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-21 22:10:28 UTC"
+    },
+    {
+      "id": 446,
+      "idea_id": 422,
+      "user_id": 877,
+      "created_at": "2024-03-21 22:12:38 UTC",
+      "updated_at": "2024-03-21 22:12:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 447,
+      "idea_id": 423,
+      "user_id": 869,
+      "created_at": "2024-03-22 07:17:16 UTC",
+      "updated_at": "2024-03-22 07:17:16 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 448,
+      "idea_id": 424,
+      "user_id": 876,
+      "created_at": "2024-03-22 13:26:43 UTC",
+      "updated_at": "2024-03-22 13:26:43 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 449,
+      "idea_id": 425,
+      "user_id": 265,
+      "created_at": "2024-03-22 13:33:07 UTC",
+      "updated_at": "2024-03-22 13:33:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 450,
+      "idea_id": 426,
+      "user_id": 878,
+      "created_at": "2024-03-22 14:02:09 UTC",
+      "updated_at": "2024-03-22 14:02:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 451,
+      "idea_id": 427,
+      "user_id": 813,
+      "created_at": "2024-03-25 12:06:08 UTC",
+      "updated_at": "2024-03-25 12:12:58 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-03-25 12:12:58 UTC"
+    },
+    {
+      "id": 452,
+      "idea_id": 428,
+      "user_id": 378,
+      "created_at": "2024-04-12 11:26:14 UTC",
+      "updated_at": "2024-04-12 11:26:14 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 455,
+      "idea_id": 431,
+      "user_id": 902,
+      "created_at": "2024-04-22 09:56:48 UTC",
+      "updated_at": "2024-04-22 09:56:48 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 456,
+      "idea_id": 432,
+      "user_id": 421,
+      "created_at": "2024-04-23 10:24:14 UTC",
+      "updated_at": "2024-05-13 09:58:51 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-13 09:58:51 UTC"
+    },
+    {
+      "id": 458,
+      "idea_id": 434,
+      "user_id": 460,
+      "created_at": "2024-04-25 07:10:45 UTC",
+      "updated_at": "2024-04-25 07:10:45 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 459,
+      "idea_id": 435,
+      "user_id": 635,
+      "created_at": "2024-04-25 13:33:15 UTC",
+      "updated_at": "2024-04-25 13:38:43 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-04-25 13:38:43 UTC"
+    },
+    {
+      "id": 460,
+      "idea_id": 435,
+      "user_id": 584,
+      "created_at": "2024-04-25 13:33:15 UTC",
+      "updated_at": "2024-04-25 13:33:15 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 461,
+      "idea_id": 436,
+      "user_id": 898,
+      "created_at": "2024-04-26 08:26:37 UTC",
+      "updated_at": "2024-04-30 11:18:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-04-30 11:18:26 UTC"
+    },
+    {
+      "id": 462,
+      "idea_id": 432,
+      "user_id": 913,
+      "created_at": "2024-04-26 11:39:38 UTC",
+      "updated_at": "2024-04-26 11:39:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 463,
+      "idea_id": 437,
+      "user_id": 891,
+      "created_at": "2024-05-08 07:00:16 UTC",
+      "updated_at": "2024-05-16 19:29:31 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-16 19:29:31 UTC"
+    },
+    {
+      "id": 464,
+      "idea_id": 438,
+      "user_id": 901,
+      "created_at": "2024-05-12 21:24:00 UTC",
+      "updated_at": "2024-05-16 13:45:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-16 13:45:39 UTC"
+    },
+    {
+      "id": 465,
+      "idea_id": 432,
+      "user_id": 915,
+      "created_at": "2024-05-13 09:52:28 UTC",
+      "updated_at": "2024-05-13 09:52:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 466,
+      "idea_id": 439,
+      "user_id": 901,
+      "created_at": "2024-05-13 12:03:33 UTC",
+      "updated_at": "2024-05-17 10:22:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-17 10:22:19 UTC"
+    },
+    {
+      "id": 467,
+      "idea_id": 440,
+      "user_id": 713,
+      "created_at": "2024-05-13 13:00:37 UTC",
+      "updated_at": "2024-05-13 13:22:20 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-13 13:22:20 UTC"
+    },
+    {
+      "id": 469,
+      "idea_id": 442,
+      "user_id": 728,
+      "created_at": "2024-05-14 10:48:09 UTC",
+      "updated_at": "2024-05-14 10:48:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 470,
+      "idea_id": 442,
+      "user_id": 1004,
+      "created_at": "2024-05-14 10:48:09 UTC",
+      "updated_at": "2024-05-14 10:48:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 471,
+      "idea_id": 443,
+      "user_id": 899,
+      "created_at": "2024-05-14 11:20:34 UTC",
+      "updated_at": "2024-05-14 11:20:34 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 472,
+      "idea_id": 444,
+      "user_id": 282,
+      "created_at": "2024-05-14 12:39:21 UTC",
+      "updated_at": "2024-05-14 16:37:46 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-14 16:37:46 UTC"
+    },
+    {
+      "id": 473,
+      "idea_id": 445,
+      "user_id": 900,
+      "created_at": "2024-05-14 14:46:52 UTC",
+      "updated_at": "2024-05-16 15:32:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-16 15:32:29 UTC"
+    },
+    {
+      "id": 474,
+      "idea_id": 446,
+      "user_id": 899,
+      "created_at": "2024-05-14 14:51:35 UTC",
+      "updated_at": "2024-05-14 14:51:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 475,
+      "idea_id": 447,
+      "user_id": 1015,
+      "created_at": "2024-05-14 15:06:34 UTC",
+      "updated_at": "2024-05-14 15:06:34 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 476,
+      "idea_id": 448,
+      "user_id": 1015,
+      "created_at": "2024-05-14 15:12:29 UTC",
+      "updated_at": "2024-05-14 15:12:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 477,
+      "idea_id": 448,
+      "user_id": 531,
+      "created_at": "2024-05-14 15:12:29 UTC",
+      "updated_at": "2024-05-14 15:12:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 478,
+      "idea_id": 449,
+      "user_id": 713,
+      "created_at": "2024-05-14 22:16:38 UTC",
+      "updated_at": "2024-05-14 22:16:38 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 479,
+      "idea_id": 450,
+      "user_id": 713,
+      "created_at": "2024-05-14 22:22:28 UTC",
+      "updated_at": "2024-05-14 22:22:28 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 481,
+      "idea_id": 452,
+      "user_id": 136,
+      "created_at": "2024-05-15 11:40:47 UTC",
+      "updated_at": "2024-05-15 11:50:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-15 11:50:36 UTC"
+    },
+    {
+      "id": 482,
+      "idea_id": 453,
+      "user_id": 136,
+      "created_at": "2024-05-15 11:42:03 UTC",
+      "updated_at": "2024-05-15 11:42:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 483,
+      "idea_id": 454,
+      "user_id": 1004,
+      "created_at": "2024-05-16 07:29:55 UTC",
+      "updated_at": "2024-05-16 07:29:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 484,
+      "idea_id": 454,
+      "user_id": 728,
+      "created_at": "2024-05-16 07:29:55 UTC",
+      "updated_at": "2024-05-16 07:29:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 485,
+      "idea_id": 455,
+      "user_id": 1004,
+      "created_at": "2024-05-16 07:30:36 UTC",
+      "updated_at": "2024-05-16 08:44:23 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-16 08:44:23 UTC"
+    },
+    {
+      "id": 486,
+      "idea_id": 455,
+      "user_id": 728,
+      "created_at": "2024-05-16 07:30:36 UTC",
+      "updated_at": "2024-05-16 07:30:36 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 487,
+      "idea_id": 456,
+      "user_id": 781,
+      "created_at": "2024-05-16 08:00:25 UTC",
+      "updated_at": "2024-05-16 08:00:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 488,
+      "idea_id": 457,
+      "user_id": 1188,
+      "created_at": "2024-05-16 11:26:19 UTC",
+      "updated_at": "2024-05-16 11:26:19 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 489,
+      "idea_id": 458,
+      "user_id": 1113,
+      "created_at": "2024-05-16 13:07:51 UTC",
+      "updated_at": "2024-05-16 13:07:51 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 490,
+      "idea_id": 459,
+      "user_id": 1165,
+      "created_at": "2024-05-16 16:12:08 UTC",
+      "updated_at": "2024-05-16 16:42:26 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-16 16:42:26 UTC"
+    },
+    {
+      "id": 491,
+      "idea_id": 459,
+      "user_id": 14,
+      "created_at": "2024-05-16 16:12:08 UTC",
+      "updated_at": "2024-05-16 16:12:08 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 492,
+      "idea_id": 460,
+      "user_id": 745,
+      "created_at": "2024-05-16 16:35:02 UTC",
+      "updated_at": "2024-05-17 11:04:06 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-17 11:04:06 UTC"
+    },
+    {
+      "id": 493,
+      "idea_id": 461,
+      "user_id": 781,
+      "created_at": "2024-05-16 18:42:44 UTC",
+      "updated_at": "2024-05-16 18:42:44 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 494,
+      "idea_id": 462,
+      "user_id": 781,
+      "created_at": "2024-05-16 18:49:40 UTC",
+      "updated_at": "2024-05-16 18:49:40 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 496,
+      "idea_id": 464,
+      "user_id": 891,
+      "created_at": "2024-05-16 20:08:42 UTC",
+      "updated_at": "2024-05-16 20:08:42 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 497,
+      "idea_id": 465,
+      "user_id": 891,
+      "created_at": "2024-05-16 20:10:53 UTC",
+      "updated_at": "2024-05-16 20:10:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 498,
+      "idea_id": 466,
+      "user_id": 300,
+      "created_at": "2024-05-17 06:55:58 UTC",
+      "updated_at": "2024-05-17 11:50:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-17 11:50:39 UTC"
+    },
+    {
+      "id": 499,
+      "idea_id": 467,
+      "user_id": 1318,
+      "created_at": "2024-05-17 09:32:55 UTC",
+      "updated_at": "2024-05-17 09:32:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 500,
+      "idea_id": 468,
+      "user_id": 1306,
+      "created_at": "2024-05-17 11:48:09 UTC",
+      "updated_at": "2024-05-17 17:42:29 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-17 17:42:29 UTC"
+    },
+    {
+      "id": 501,
+      "idea_id": 468,
+      "user_id": 774,
+      "created_at": "2024-05-17 11:48:09 UTC",
+      "updated_at": "2024-05-17 11:48:09 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 502,
+      "idea_id": 469,
+      "user_id": 1220,
+      "created_at": "2024-05-17 12:41:29 UTC",
+      "updated_at": "2024-05-20 17:02:58 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-20 17:02:58 UTC"
+    },
+    {
+      "id": 504,
+      "idea_id": 471,
+      "user_id": 1315,
+      "created_at": "2024-05-17 13:14:15 UTC",
+      "updated_at": "2024-05-17 13:14:15 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 505,
+      "idea_id": 471,
+      "user_id": 1054,
+      "created_at": "2024-05-17 13:14:15 UTC",
+      "updated_at": "2024-05-17 13:14:15 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 506,
+      "idea_id": 471,
+      "user_id": 153,
+      "created_at": "2024-05-17 13:14:15 UTC",
+      "updated_at": "2024-05-17 13:14:15 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 507,
+      "idea_id": 472,
+      "user_id": 1315,
+      "created_at": "2024-05-17 13:14:35 UTC",
+      "updated_at": "2024-05-17 13:14:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 508,
+      "idea_id": 472,
+      "user_id": 1054,
+      "created_at": "2024-05-17 13:14:35 UTC",
+      "updated_at": "2024-05-17 13:14:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 509,
+      "idea_id": 472,
+      "user_id": 153,
+      "created_at": "2024-05-17 13:14:35 UTC",
+      "updated_at": "2024-05-17 13:14:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 510,
+      "idea_id": 473,
+      "user_id": 920,
+      "created_at": "2024-05-17 17:32:07 UTC",
+      "updated_at": "2024-05-17 17:32:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 511,
+      "idea_id": 474,
+      "user_id": 894,
+      "created_at": "2024-05-17 18:07:03 UTC",
+      "updated_at": "2024-05-17 18:07:03 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 512,
+      "idea_id": 475,
+      "user_id": 151,
+      "created_at": "2024-05-20 06:19:07 UTC",
+      "updated_at": "2024-05-20 06:22:39 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-20 06:22:39 UTC"
+    },
+    {
+      "id": 513,
+      "idea_id": 476,
+      "user_id": 886,
+      "created_at": "2024-05-20 14:24:47 UTC",
+      "updated_at": "2024-05-20 14:24:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 515,
+      "idea_id": 478,
+      "user_id": 886,
+      "created_at": "2024-05-20 14:40:56 UTC",
+      "updated_at": "2024-05-20 14:40:56 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 516,
+      "idea_id": 478,
+      "user_id": 1315,
+      "created_at": "2024-05-20 14:40:56 UTC",
+      "updated_at": "2024-05-20 14:40:56 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 517,
+      "idea_id": 478,
+      "user_id": 153,
+      "created_at": "2024-05-20 14:40:56 UTC",
+      "updated_at": "2024-05-20 14:40:56 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 518,
+      "idea_id": 478,
+      "user_id": 1054,
+      "created_at": "2024-05-20 14:40:56 UTC",
+      "updated_at": "2024-05-20 14:40:56 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 519,
+      "idea_id": 479,
+      "user_id": 886,
+      "created_at": "2024-05-20 14:43:32 UTC",
+      "updated_at": "2024-05-20 15:37:47 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-20 15:37:47 UTC"
+    },
+    {
+      "id": 520,
+      "idea_id": 479,
+      "user_id": 1315,
+      "created_at": "2024-05-20 14:43:32 UTC",
+      "updated_at": "2024-05-20 14:43:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 521,
+      "idea_id": 479,
+      "user_id": 153,
+      "created_at": "2024-05-20 14:43:32 UTC",
+      "updated_at": "2024-05-20 14:43:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 522,
+      "idea_id": 479,
+      "user_id": 1054,
+      "created_at": "2024-05-20 14:43:32 UTC",
+      "updated_at": "2024-05-20 14:43:32 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 524,
+      "idea_id": 481,
+      "user_id": 886,
+      "created_at": "2024-05-20 14:56:13 UTC",
+      "updated_at": "2024-05-20 14:56:13 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 525,
+      "idea_id": 482,
+      "user_id": 886,
+      "created_at": "2024-05-20 15:06:04 UTC",
+      "updated_at": "2024-05-20 15:09:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-05-20 15:09:22 UTC"
+    },
+    {
+      "id": 526,
+      "idea_id": 483,
+      "user_id": 886,
+      "created_at": "2024-05-20 15:24:50 UTC",
+      "updated_at": "2024-05-20 15:24:50 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 527,
+      "idea_id": 484,
+      "user_id": 886,
+      "created_at": "2024-05-20 15:30:08 UTC",
+      "updated_at": "2024-05-20 15:30:08 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 528,
+      "idea_id": 485,
+      "user_id": 1519,
+      "created_at": "2024-05-24 07:52:25 UTC",
+      "updated_at": "2024-05-24 07:52:25 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 529,
+      "idea_id": 486,
+      "user_id": 848,
+      "created_at": "2024-06-10 09:21:50 UTC",
+      "updated_at": "2024-06-10 09:21:50 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 530,
+      "idea_id": 487,
+      "user_id": 1142,
+      "created_at": "2024-06-11 10:39:58 UTC",
+      "updated_at": "2024-06-11 10:39:58 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    }
+  ]

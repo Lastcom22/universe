@@ -5,38 +5,32 @@
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
-const BATCH_SIZE = 100; // Ajusta el tamaño del lote según sea necesario
+const BATCH_SIZE = 100; // Tamaño del lote, ajusta según tus necesidades
 
 async function main() {
-  // Obtener todas las ideas y contar las suscripciones con hard: true
-  const ideas = await prisma.idea.findMany({
-    select: {
-      id: true,
-      _count: {
-        select: {
-          subscriptions: {
-            where: {
-              hard: true,
-            },
-          },
-        },
-      },
+  const contributions = await prisma.comment.findMany({
+    where: {
+      isContribution: true,
+      accepted: true,
+      active: true,
     },
   });
 
-  const updateData = ideas.map((idea) => ({
-    id: idea.id,
-    totalLikes: idea._count.subscriptions,
-  }));
+  for (let i = 0; i < contributions.length; i += BATCH_SIZE) {
+    const batch = contributions.slice(i, i + BATCH_SIZE);
 
-  // Dividir las actualizaciones en lotes
-  for (let i = 0; i < updateData.length; i += BATCH_SIZE) {
-    const batch = updateData.slice(i, i + BATCH_SIZE);
-
-    const updatePromises = batch.map((idea) =>
+    const updatePromises = batch.map((contri) =>
       prisma.idea.update({
-        where: { id: idea.id },
-        data: { totalLikes: idea.totalLikes },
+        where: {
+          id: contri.ideaId,
+        },
+        data: {
+          contributor: {
+            connect: {
+              id: contri.userId,
+            },
+          },
+        },
       })
     );
 
