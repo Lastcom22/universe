@@ -1,0 +1,44 @@
+[
+    {
+      "id": 1,
+      "text": "Ganadora",
+      "notification_text": "",
+      "background_color": "778899",
+      "text_color_code": 1,
+      "notifiable": false,
+      "created_at": "2022-12-14 15:42:41 UTC",
+      "updated_at": "2022-12-14 15:42:41 UTC",
+      "account_id": 1,
+      "position": 0,
+      "implemented": false,
+      "latent": false
+    },
+    {
+      "id": 2,
+      "text": "Finalista",
+      "notification_text": "",
+      "background_color": "FFD700",
+      "text_color_code": 1,
+      "notifiable": false,
+      "created_at": "2022-12-14 15:42:41 UTC",
+      "updated_at": "2022-12-14 15:42:41 UTC",
+      "account_id": 1,
+      "position": 0,
+      "implemented": false,
+      "latent": false
+    },
+    {
+      "id": 3,
+      "text": "Idea destacada por expertos",
+      "notification_text": "",
+      "background_color": "6699FF",
+      "text_color_code": 1,
+      "notifiable": false,
+      "created_at": "2022-12-14 15:42:41 UTC",
+      "updated_at": "2022-12-14 15:42:41 UTC",
+      "account_id": 1,
+      "position": 0,
+      "implemented": false,
+      "latent": false
+    }
+  ]

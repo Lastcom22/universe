@@ -1,0 +1,56 @@
+[
+    {
+      "id": 1,
+      "code": "28001",
+      "location_id": 1,
+      "created_at": "2022-12-20 14:42:28 UTC",
+      "updated_at": "2022-12-20 14:42:28 UTC",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": 2,
+      "code": "90212",
+      "location_id": 1,
+      "created_at": "2023-01-19 11:39:25 UTC",
+      "updated_at": "2023-01-19 11:39:25 UTC",
+      "latitude": null,
+      "longitude": null
+    },
+    {
+      "id": 3,
+      "code": "2660-179",
+      "location_id": 13,
+      "created_at": "2023-03-24 11:45:39 UTC",
+      "updated_at": "2023-03-24 11:45:40 UTC",
+      "latitude": "38.8542149",
+      "longitude": "-9.1431077"
+    },
+    {
+      "id": 4,
+      "code": "48550",
+      "location_id": 5,
+      "created_at": "2023-03-27 09:52:44 UTC",
+      "updated_at": "2023-03-27 09:52:44 UTC",
+      "latitude": "43.3333575",
+      "longitude": "-3.1128211"
+    },
+    {
+      "id": 5,
+      "code": "28770",
+      "location_id": 1,
+      "created_at": "2023-03-31 10:45:04 UTC",
+      "updated_at": "2023-03-31 10:45:08 UTC",
+      "latitude": "40.6762828",
+      "longitude": "-3.7232005"
+    },
+    {
+      "id": 6,
+      "code": "28800",
+      "location_id": 1,
+      "created_at": "2023-07-12 14:25:24 UTC",
+      "updated_at": "2023-07-12 14:25:24 UTC",
+      "latitude": null,
+      "longitude": null
+    }
+  ]

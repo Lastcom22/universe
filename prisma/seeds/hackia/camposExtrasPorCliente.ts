@@ -2,8 +2,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-import { PrismaClient, Prisma } from '@prisma/client';
-import users from '../data/hotusa/users.json';
+import { PrismaClient, type Prisma } from '@prisma/client';
+import users from '../data/hackia/users.json';
+import zip_codes from '../data/hackia/zip_code.json'
 
 const prisma = new PrismaClient();
 const BATCH_SIZE = 100; // Ajusta el tamaño del lote según sea necesario
@@ -21,8 +22,8 @@ async function main() {
     .filter((u) => u.zip_code_id)
     .map((u) => ({
       userId: u.id.toString(),
-      value: u.zip_code_id,
-      userExtraFieldId: 'clxchrz0x0001lg0ck1dd5uzi',
+      value: zip_codes.find((c)=> c.id === u.zip_code_id)?.code ?? null,
+      userExtraFieldId: 'clxuh3dlk0000mc09ipun14wm',
     }));
 
   const allExtraFields = [

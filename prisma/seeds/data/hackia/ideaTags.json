@@ -1,0 +1,3544 @@
+[
+    {
+      "id": 1,
+      "name": "energía",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 2,
+      "name": "desarrollo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 3,
+      "name": "refino",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 4,
+      "name": "<p></p><img src=\"x\" onerror=alert('xss')><p></p>",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 5,
+      "name": "safety",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 6,
+      "name": "basic safety rules",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 7,
+      "name": "hidrógeno",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 8,
+      "name": "riesgos",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 9,
+      "name": "scoring",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 10,
+      "name": "#pass&pay",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 11,
+      "name": "#repsol",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 12,
+      "name": "#waylet",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 13,
+      "name": "reporting dea e&p",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 14,
+      "name": "cfin",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 15,
+      "name": "riesgo",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 16,
+      "name": "plc",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 17,
+      "name": "tdc",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 18,
+      "name": "enclavamiento",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 19,
+      "name": "gbc",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 20,
+      "name": "power",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 21,
+      "name": "#biocombustibles",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 22,
+      "name": "#optimización",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 23,
+      "name": "#predicción",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 24,
+      "name": "eess",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 25,
+      "name": "seguridad",
+      "taggings_count": 4,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 26,
+      "name": "sma",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 27,
+      "name": "calidad",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 28,
+      "name": "eficiencia energética",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 29,
+      "name": "incremento de producción",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 30,
+      "name": "ldpe",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 31,
+      "name": "data driven",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 32,
+      "name": "machine learning",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 33,
+      "name": "arima",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 34,
+      "name": "glp",
+      "taggings_count": 10,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 35,
+      "name": "optimización",
+      "taggings_count": 5,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 36,
+      "name": "knowledge",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 37,
+      "name": "surveillance",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 38,
+      "name": "strategy",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 39,
+      "name": "technology",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 40,
+      "name": "business support",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 41,
+      "name": "new businesses",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 42,
+      "name": "reservas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 43,
+      "name": "estadística",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 44,
+      "name": "perfiles",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 45,
+      "name": "replan",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 46,
+      "name": "procesamiento de lenguaje natural",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 47,
+      "name": "corporate",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 48,
+      "name": "budget",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 49,
+      "name": "e&p",
+      "taggings_count": 8,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 50,
+      "name": "energía renovable",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 51,
+      "name": "cliente",
+      "taggings_count": 4,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 52,
+      "name": "electricidad",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 53,
+      "name": "patentes",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 54,
+      "name": "propiedad industrial",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 55,
+      "name": "social media",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 56,
+      "name": "sentiment analysis",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 57,
+      "name": "topic modeling",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 58,
+      "name": "opex",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 59,
+      "name": "costos operativos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 60,
+      "name": "modelo predictivo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 61,
+      "name": "planificacion de costos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 62,
+      "name": "fingerboard",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 63,
+      "name": "inwell",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 64,
+      "name": "real time",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 65,
+      "name": "automatic",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 66,
+      "name": "analisis",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 67,
+      "name": "optimizacion",
+      "taggings_count": 5,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 68,
+      "name": "pozo horizontal",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 69,
+      "name": "perforación direccional",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 70,
+      "name": "perforacion y completación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 71,
+      "name": "#mantenimiento",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 72,
+      "name": "#predictivo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 73,
+      "name": "#experienciacliente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 74,
+      "name": "cat",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 75,
+      "name": "energiacliente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 76,
+      "name": "solar",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 77,
+      "name": "imint",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 78,
+      "name": "inteligencia",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 79,
+      "name": "programacion",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 80,
+      "name": "planificacion",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 81,
+      "name": "mantenimiento",
+      "taggings_count": 4,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 82,
+      "name": "permiso de trabajo",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 83,
+      "name": "eficiencia",
+      "taggings_count": 5,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 84,
+      "name": "pyo",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 85,
+      "name": "moc",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 86,
+      "name": "diesel",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 87,
+      "name": "prediccion",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 88,
+      "name": "viajes",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 89,
+      "name": "gestion patrimonial",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 90,
+      "name": "vuelos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 91,
+      "name": "estancias",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 92,
+      "name": "presupuesto",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 93,
+      "name": "informacion economica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 94,
+      "name": "producto",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 95,
+      "name": "chatgpt",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 96,
+      "name": "panel",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 97,
+      "name": "operación",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 98,
+      "name": "digitalizacion",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 99,
+      "name": "experiencia cliente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 100,
+      "name": "servicios de valor añadido",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 101,
+      "name": "cluster",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 102,
+      "name": "panel4.0",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 103,
+      "name": "compras",
+      "taggings_count": 6,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 104,
+      "name": "contratación",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 105,
+      "name": "chat gpt",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 106,
+      "name": "contratos",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 107,
+      "name": "rfp",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 108,
+      "name": "rfi",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 109,
+      "name": "pedidos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 110,
+      "name": "transcripción pedidos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 111,
+      "name": "contrataciones",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 112,
+      "name": "proveedores",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 113,
+      "name": "cadena de suministro",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 114,
+      "name": "tendencias de mercado",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 115,
+      "name": "proceso de compra",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 116,
+      "name": "contract holder",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 117,
+      "name": "análisis de datos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 118,
+      "name": "insights",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 119,
+      "name": "comunicacion",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 120,
+      "name": "lenguaje natural",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 121,
+      "name": "comunicacion efectiva",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 122,
+      "name": "redes sociales",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 123,
+      "name": "analitica predictiva",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 124,
+      "name": "drilling",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 125,
+      "name": "gpt",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 126,
+      "name": "resultados",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 127,
+      "name": "economicos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 128,
+      "name": "predicciones",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 129,
+      "name": "encuestas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 130,
+      "name": "respuestas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 131,
+      "name": "informacion",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 132,
+      "name": "avisos de calidad//cliente//reclamación//repuestos.",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 133,
+      "name": "ioc",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 134,
+      "name": "fuga",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 135,
+      "name": "buscador",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 136,
+      "name": "transversal",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 137,
+      "name": "documentos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 138,
+      "name": "aria",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 139,
+      "name": "marketing",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 140,
+      "name": "documentación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 141,
+      "name": "legislacion",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 142,
+      "name": "procedimientos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 143,
+      "name": "causa-raíz",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 144,
+      "name": "recomendador",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 145,
+      "name": "oferta cruzada",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 146,
+      "name": "contingencias fiscales",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 147,
+      "name": "riesgos fiscales con ai",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 148,
+      "name": "adolfo menendez",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 149,
+      "name": "texto predictivo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 150,
+      "name": "permisos de trabajo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 151,
+      "name": "asistente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 152,
+      "name": "diy",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 153,
+      "name": "pcp",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 154,
+      "name": "diagnostic",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 155,
+      "name": "operational status",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 156,
+      "name": "salesforce",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 157,
+      "name": "costes fijos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 158,
+      "name": "costes variables",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 159,
+      "name": "catalogo datos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 160,
+      "name": "kpis",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 161,
+      "name": "democratizacion dato",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 162,
+      "name": "catálogo indicad",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 163,
+      "name": "portal del dato",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 164,
+      "name": "#nlp",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 165,
+      "name": "#ocr",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 166,
+      "name": "#bert",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 167,
+      "name": "#asset value",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 168,
+      "name": "#unstructured data",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 169,
+      "name": "#decision value",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 170,
+      "name": "reformado",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 171,
+      "name": "catalizador",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 172,
+      "name": "production",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 173,
+      "name": "forecast",
+      "taggings_count": 4,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 174,
+      "name": "time series",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 175,
+      "name": "offset wells",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 176,
+      "name": "operations",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 177,
+      "name": "well planning",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 178,
+      "name": "production allocation",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 179,
+      "name": "non-conventional production management",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 180,
+      "name": "production management system",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 181,
+      "name": "plunger lift",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 182,
+      "name": "kpi",
+      "taggings_count": 4,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 183,
+      "name": "well optimization",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 184,
+      "name": "portfolio",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 185,
+      "name": "long range plan",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 186,
+      "name": "auditoria",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 187,
+      "name": "autoconsumo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 188,
+      "name": "fotovoltaica",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 189,
+      "name": "loadshifting",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 190,
+      "name": "epi",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 191,
+      "name": "reconocimiento",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 192,
+      "name": "acceso",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 193,
+      "name": "autorizacion",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 194,
+      "name": "sostenibilidad",
+      "taggings_count": 3,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 195,
+      "name": "taxonomía",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 196,
+      "name": "cambio climático",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 197,
+      "name": "repine",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 198,
+      "name": "chemical injection",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 199,
+      "name": "gis",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 200,
+      "name": "trading",
+      "taggings_count": 6,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 201,
+      "name": "commodities",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 202,
+      "name": "series temporales",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 203,
+      "name": "materias primas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 204,
+      "name": "stock",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 205,
+      "name": "forecasting",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 206,
+      "name": "patents",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 207,
+      "name": "intellectual property",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 208,
+      "name": "arbitraje",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 209,
+      "name": "petrochemical",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 210,
+      "name": "renovables",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 211,
+      "name": "solar fotovoltaica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 212,
+      "name": "nba",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 213,
+      "name": "atc",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 214,
+      "name": "multienergía",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 215,
+      "name": "#ems",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 216,
+      "name": "#efficiency",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 217,
+      "name": "#optimalproduction",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 218,
+      "name": "#globalkpis",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 219,
+      "name": "#kpiscorporativos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 220,
+      "name": "#predictiveanalysismaintenance",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 221,
+      "name": "#mantenimientopredictivo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 222,
+      "name": "#diagnósticosimplificado",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 223,
+      "name": "#equipomultidisciplinar",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 224,
+      "name": "@qualtrics",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 225,
+      "name": "@vozdecliente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 226,
+      "name": "talento",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 227,
+      "name": "turnover",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 228,
+      "name": "#sma",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 229,
+      "name": "#seguridad y medioambiente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 230,
+      "name": "#aprendizaje",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 231,
+      "name": "#factores humanos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 232,
+      "name": "#liderazgo #cultura",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 233,
+      "name": "#elementos críticos de seguridad y medioambiente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 234,
+      "name": "#tareas críticas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 235,
+      "name": "#escenario accidental #causas #acciones de mejora #recomendaciones #barreras #controles #prevención",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 236,
+      "name": "#mitigación",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 237,
+      "name": "#creación",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 238,
+      "name": "#cooperación",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 239,
+      "name": "#gráficos de conocimiento",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 240,
+      "name": "#language model",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 241,
+      "name": "#síntesis",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 242,
+      "name": "#chatgpt",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 243,
+      "name": "#ia generativa",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 244,
+      "name": "#natural language processing (nlp) #m365 copilot",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 245,
+      "name": "#hse",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 246,
+      "name": "#safety and environment",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 247,
+      "name": "#learning",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 248,
+      "name": "#human factors",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 249,
+      "name": "#leadership #culture",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 250,
+      "name": "#sece",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 251,
+      "name": "#critical tasks",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 252,
+      "name": "#accidental scenario #causes #improvement actions #recommendations #barriers #controls #prevention",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 253,
+      "name": "#mitigation",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 254,
+      "name": "#prediction",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 255,
+      "name": "#creation",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 256,
+      "name": "#cooperation",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 257,
+      "name": "#knowledge graph",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 258,
+      "name": "#synthesis",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 259,
+      "name": "#generativeai",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 260,
+      "name": "#natural language processing (nlp)",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 261,
+      "name": "#natural language processing (nlp) #m365 copilot  #hse",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 262,
+      "name": "#seguridad_medioambiente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 263,
+      "name": "#factores_humanos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 264,
+      "name": "#liderazgo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 265,
+      "name": "#cultura",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 266,
+      "name": "#elementos_críticos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 267,
+      "name": "#tareas_críticas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 268,
+      "name": "#escenario_accidental",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 269,
+      "name": "#causas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 270,
+      "name": "#acciones_mejora",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 271,
+      "name": "#recomendaciones",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 272,
+      "name": "#barreras",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 273,
+      "name": "#controles",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 274,
+      "name": "#prevención",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 275,
+      "name": "#gráficos_conocimiento",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 276,
+      "name": "#language_model",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 277,
+      "name": "#iagenerativa",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 278,
+      "name": "#natural_language_processing (nlp) #m365_copilot #hse",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 279,
+      "name": "#safety_environment",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 280,
+      "name": "#leadership",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 281,
+      "name": "#culture",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 282,
+      "name": "#critical_tasks",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 283,
+      "name": "#accidental_scenario",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 284,
+      "name": "#causes",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 285,
+      "name": "#improvement_actions #recommendations",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 286,
+      "name": "#barriers",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 287,
+      "name": "#controls",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 288,
+      "name": "#prevention",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 289,
+      "name": "#knowledge_graph",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 290,
+      "name": "#gbc",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 291,
+      "name": "vulnerabilidades ot",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 292,
+      "name": "ics",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 293,
+      "name": "tecnología operativa",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 294,
+      "name": "sistemas de detección",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 295,
+      "name": "infraestructura crítica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 296,
+      "name": "iam",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 297,
+      "name": "cumplimiento de estándares de seguridad en ot",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 298,
+      "name": "canarias",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 299,
+      "name": "precio",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 300,
+      "name": "estación de servicio",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 301,
+      "name": "repsolver",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 302,
+      "name": "avr",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 303,
+      "name": "credito",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 304,
+      "name": "clientes",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 305,
+      "name": "carbon storage",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 306,
+      "name": "gulf of cadiz",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 307,
+      "name": "geological storage",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 308,
+      "name": "storage",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 309,
+      "name": "injection",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 310,
+      "name": "well log",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 311,
+      "name": "dca",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 312,
+      "name": "frío",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 313,
+      "name": "negativo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 314,
+      "name": "almacén",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 315,
+      "name": "demanda",
+      "taggings_count": 4,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 316,
+      "name": "congelados",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 317,
+      "name": "poc",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 318,
+      "name": "nonoil",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 319,
+      "name": "frionegativo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 320,
+      "name": "#fidelización",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 321,
+      "name": "programación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 322,
+      "name": "inventarios",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 323,
+      "name": "labware",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 324,
+      "name": "produccion",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 325,
+      "name": "no convencionales",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 326,
+      "name": "pozos horizontales",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 327,
+      "name": "ppa",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 328,
+      "name": "lubes",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 329,
+      "name": "salud",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 330,
+      "name": "bienestar",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 331,
+      "name": "reyg",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 332,
+      "name": "correo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 333,
+      "name": "foma",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 334,
+      "name": "optimizar",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 335,
+      "name": "facturación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 336,
+      "name": "presupuestos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 337,
+      "name": "compuestos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 338,
+      "name": "d4b2023.1",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 339,
+      "name": "decom",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 340,
+      "name": "anaplan",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 341,
+      "name": "abandono",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 342,
+      "name": "pedido automatico carburante",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 343,
+      "name": "ia",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 344,
+      "name": "ia generativa",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 345,
+      "name": "medioambiente",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 346,
+      "name": "operación segura",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 347,
+      "name": "personas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 348,
+      "name": "ética",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 349,
+      "name": "clasificacion_de_facies",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 350,
+      "name": "g&g",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 351,
+      "name": "geologia",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 352,
+      "name": "geofisica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 353,
+      "name": "transición",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 354,
+      "name": "rrhh",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 355,
+      "name": "analitica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 356,
+      "name": "inteligencia artificial",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 357,
+      "name": "analistas esg",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 358,
+      "name": "programa excelencia",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 359,
+      "name": "ods",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 360,
+      "name": "innovación y tecnología",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 361,
+      "name": "estrategia climática",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 362,
+      "name": "chatbot",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 363,
+      "name": "telemedida",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 364,
+      "name": "depósito",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 365,
+      "name": "ventas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 366,
+      "name": "segmentación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 367,
+      "name": "jaula",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 368,
+      "name": "bombona",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 369,
+      "name": "npt",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 370,
+      "name": "d4d2023.2",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 371,
+      "name": "geociencias",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 372,
+      "name": "asistente virtual",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 373,
+      "name": "incidencia",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 374,
+      "name": "medios de pago",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 375,
+      "name": "punto de venta",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 376,
+      "name": "churn",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 377,
+      "name": "klin",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 378,
+      "name": "waylet",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 379,
+      "name": "acuerdo marco",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 380,
+      "name": "consumo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 381,
+      "name": "ofertas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 382,
+      "name": "márgen",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 383,
+      "name": "cargadero",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 384,
+      "name": "tiempo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 385,
+      "name": "camiones",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 386,
+      "name": "logistica",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 387,
+      "name": "combustible",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 388,
+      "name": "pedidos pendientes",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 389,
+      "name": "granel",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 390,
+      "name": "priorización",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 391,
+      "name": "cartera pedidos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 392,
+      "name": "pozos",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 393,
+      "name": "plan de desarrollo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 394,
+      "name": "permeabilidad",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 395,
+      "name": "petrofísica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 396,
+      "name": "carbonato",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 397,
+      "name": "wildcat",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 398,
+      "name": "pozo exploratorio",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 399,
+      "name": "automatización",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 400,
+      "name": "perú",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 401,
+      "name": "gei",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 402,
+      "name": "descarbonización",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 403,
+      "name": "emisiones",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 404,
+      "name": "carbono",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 405,
+      "name": "weather",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 406,
+      "name": "clima",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 407,
+      "name": "proyecciones",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 408,
+      "name": "elniño",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 409,
+      "name": "simulación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 410,
+      "name": "impacto en resultados",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 411,
+      "name": "variables macro y commodities",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 412,
+      "name": "liquidez",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 413,
+      "name": "derivados",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 414,
+      "name": "wgt",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 415,
+      "name": "one process",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 416,
+      "name": "upscaling",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 417,
+      "name": "grid",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 418,
+      "name": "reliable dynamic models",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 419,
+      "name": "asset health",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 420,
+      "name": "reino unido",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 421,
+      "name": "prospectos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 422,
+      "name": "potencial",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 423,
+      "name": "activos",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 424,
+      "name": "fracturación hidráulica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 425,
+      "name": "producción de gas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 426,
+      "name": "gasodomésticos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 427,
+      "name": "baja cliente",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 428,
+      "name": "envasado",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 429,
+      "name": "equipo a gas",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 430,
+      "name": "gasodoméstico",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 431,
+      "name": "soluciones energéticas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 432,
+      "name": "vida útil",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 433,
+      "name": "gas licuado",
+      "taggings_count": 0,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 434,
+      "name": "residuos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 435,
+      "name": "#cmdb",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 436,
+      "name": "#servicenow",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 437,
+      "name": "#intune",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 438,
+      "name": "transporte",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 439,
+      "name": "previsión",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 440,
+      "name": "#drilling",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 441,
+      "name": "#sobrepresion",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 442,
+      "name": "#peso de lodo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 443,
+      "name": "#seguridad",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 444,
+      "name": "envases",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 445,
+      "name": "pid",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 446,
+      "name": "cartagena",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 447,
+      "name": "#performance",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 448,
+      "name": "#renovables",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 449,
+      "name": "#optimization",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 450,
+      "name": "libro de relevos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 451,
+      "name": "user to user",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 452,
+      "name": "#gestión estaciones #información operativa #seguimiento de ventas #mensajes operativos #digitalización #encargados estaciones #eficiencia operativa #multienergia",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 453,
+      "name": "financiero",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 454,
+      "name": "dínamico",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 455,
+      "name": "data quality",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 456,
+      "name": "lubricantes",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 457,
+      "name": "plan estrategico",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 458,
+      "name": "capital allocation",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 459,
+      "name": "industrial",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 460,
+      "name": "dinámico",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 461,
+      "name": "digitalización",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 462,
+      "name": "gestiónproyectos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 463,
+      "name": "creatividad",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 464,
+      "name": "gestióndeproyectos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 465,
+      "name": "biofuels",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 466,
+      "name": "#gxc",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 467,
+      "name": "#objetivos",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 468,
+      "name": "#cumplimiento",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 469,
+      "name": "#presupuestos",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 470,
+      "name": "#consecución",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 471,
+      "name": "#qualtrics",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 472,
+      "name": "#resultado operativo",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 473,
+      "name": "#multienergia",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 474,
+      "name": "#contratos",
+      "taggings_count": 2,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 475,
+      "name": "#luz y gas",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 476,
+      "name": "#electricidad",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 477,
+      "name": "#velocímetros",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 478,
+      "name": "#dial gauge",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 479,
+      "name": "#area estratégica",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 480,
+      "name": "mapa de datos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 481,
+      "name": "dominios de datos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 482,
+      "name": "indicadorescalidad",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 483,
+      "name": "operaciones",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 484,
+      "name": "seguimiento operación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 485,
+      "name": "correlaciones",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 486,
+      "name": "visuales",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 487,
+      "name": "filtros",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 488,
+      "name": "navegación",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 489,
+      "name": "menu",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 490,
+      "name": "interactividad",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 491,
+      "name": "vlgc",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 492,
+      "name": "logistics",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 493,
+      "name": "panama canal",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 494,
+      "name": "lpg",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 495,
+      "name": "auctions",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 496,
+      "name": "alta",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 497,
+      "name": "baja",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 498,
+      "name": "usuarios",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 499,
+      "name": "indicadores",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 500,
+      "name": "cuadro de mando",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 501,
+      "name": "mansual",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 502,
+      "name": "proyectos",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 503,
+      "name": "nivel de servicio",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 504,
+      "name": "ti&d",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 505,
+      "name": "#service quality",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    },
+    {
+      "id": 506,
+      "name": "activity levels",
+      "taggings_count": 1,
+      "account_id": 1,
+      "delta": false
+    }
+  ]
