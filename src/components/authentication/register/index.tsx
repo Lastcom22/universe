@@ -17,6 +17,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import ExtraFieldDisplay from '@/components/ui-component/ExtraFieldDisplay';
 import type { EdgeConfig } from '@/types/edge_config';
+import { stripHtml } from '@/pages/admin/ideas';
 
 export type dataCity = {
   formattedAddress: string;
@@ -203,9 +204,9 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
           await createUser.mutateAsync({
             email: formValues.email,
             password: formValues.password,
-            firstName: formValues.name,
-            userName: formValues.userName,
-            firstLastName: formValues.lastName,
+            firstName: stripHtml(formValues.name),
+            userName: stripHtml(formValues.userName),
+            firstLastName: stripHtml(formValues.lastName),
             language: selectedLanguage,
             countryId: formValues.country,
             cityName: dataNewCity?.formattedAddress || undefined,

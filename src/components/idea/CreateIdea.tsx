@@ -33,6 +33,7 @@ import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 import Loader from '../ui-component/Loader';
+import { stripHtml } from '@/pages/admin/ideas';
 
 interface ExtraFieldsCreate {
   ideaExtraFieldId: string;
@@ -261,7 +262,7 @@ const CreateIdea = ({
           categoryId: category,
           contestId: contestId,
           description: description,
-          title: title,
+          title: stripHtml(title),
           active: extraParams.state === 'DRAFT' ? false : true,
           languageId: languageId,
           tags: autoCompleteValueTag,

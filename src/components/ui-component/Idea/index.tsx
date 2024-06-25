@@ -46,6 +46,7 @@ import { env } from '@/env.mjs';
 import NameUser from '@/utils/formatUserName/nameFormat';
 import { useTranslations } from 'next-intl';
 import AuthorizedToVote from '@/utils/IdeasActions/AuthorizedToVote';
+import { stripHtml } from '@/pages/admin/ideas';
 
 export type IdeaView = Idea & {
   authors: (User & { details?: UserDetails | null })[];
@@ -88,10 +89,10 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComponent');
   const [possibleTranslation, setPossibleTranslation] = useState(false);
-  const [translations, setTranslations] = useState<string>(idea?.title ?? '');
+  const [translations, setTranslations] = useState<string>(stripHtml(idea?.title ?? ''));
   const [isLoadingTranslations, setIsLoadingTranslations] = useState(false);
   const [isTranslations, setIsTranslations] = useState(false);
-  const [descTranslations, setDescTranslations] = useState<string>(idea?.description ?? '');
+  const [descTranslations, setDescTranslations] = useState<string>(stripHtml(idea?.description ?? ''));
 
   const LangUser = langUser[1] || langDefault;
 
@@ -102,7 +103,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
 
   useMemo(() => {
     if (configTranslations) {
-      const dataTranslations = googleTranslations(idea?.title ?? '');
+      const dataTranslations = googleTranslations(stripHtml(idea?.title ?? ''));
       dataTranslations
         .then((r) => {
           if (r.detectedLanguage !== LangUser.toLocaleLowerCase()) {
@@ -160,8 +161,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
         return result.translatedText;
       };
 
-      const titleTranslations = await translate(idea?.title ?? '');
-      const descriptionTranslations = await translate(idea?.description ?? '');
+      const titleTranslations = await translate(stripHtml(idea?.title ?? ''));
+      const descriptionTranslations = await translate(stripHtml(idea?.description ?? ''));
 
       setTranslations(titleTranslations);
       setDescTranslations(descriptionTranslations);
