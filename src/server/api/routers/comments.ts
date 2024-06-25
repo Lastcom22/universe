@@ -276,7 +276,15 @@ export const commentRouter = createTRPCRouter({
             active: true,
             ideaId: input.ideaId,
             type: 'IDEA',
-            isContribution: false
+            OR: [
+              {
+                isContribution: false
+              },
+              {
+                accepted: false
+              }
+            ]
+          
           }
         })
       ]);

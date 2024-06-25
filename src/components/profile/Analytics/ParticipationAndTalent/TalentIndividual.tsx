@@ -55,6 +55,13 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     );
   }
 
+  const sortedUserToKarma = [...userToKarma].sort((a, b) => {
+    const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+    const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
+    return totalKarmasB - totalKarmasA;
+  });
+
+
   return (
     <div>
       <h3 className="mb-12">{t('IndividualTalent')}</h3>
@@ -74,7 +81,7 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {userToKarma?.map((row) => {
+                  {sortedUserToKarma?.map((row) => {
                     const totalKarmas = row.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
                     return (
                       <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
