@@ -47,7 +47,7 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     setSelectedRow(row);
   };
 
-  if (isLoadingUserToKarma || !userToKarma || isLoadingUserWithIdeas || isLoadingUserWithIdeasEvolved) {
+  if (isLoadingUserToKarma || isLoadingUserWithIdeas || isLoadingUserWithIdeasEvolved) {
     return (
       <div className='flex justify-center'>
       <CircularProgress />
@@ -55,11 +55,23 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     );
   }
 
-  const sortedUserToKarma = [...userToKarma].sort((a, b) => {
+  const sortedUserToKarma = userToKarma?.sort((a, b) => {
     const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     return totalKarmasB - totalKarmasA;
   });
+
+  const sortedUserToIdeas = userWithIdeas?.sort((a, b) => {
+    const totalIdeasA = a.ideas.length;
+    const totalIdeasB = b.ideas.length;
+    return totalIdeasB - totalIdeasA;
+  })
+
+  const sortedUserToIdeasEvolved = userWithIdeasEvolved?.sort((a, b) => {
+    const totalIdeasA = a.ideas.length;
+    const totalIdeasB = b.ideas.length;
+    return totalIdeasB - totalIdeasA;
+  })
 
 
   return (
@@ -115,7 +127,7 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
         </div>
         <div>
           <h4 className="mb-4">{t('UserIdea')}</h4>
-          {userWithIdeas && userWithIdeas.length > 0 ? (
+          {sortedUserToIdeas && sortedUserToIdeas.length > 0 ? (
             <TableContainer component={Paper}>
               <Table sx={{ minWidth: 250 }} aria-label="simple table">
                 <TableHead>
@@ -127,7 +139,7 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {userWithIdeas?.map((row) => (
+                  {sortedUserToIdeas?.map((row) => (
                     <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                       <TableCell component="th" scope="row">
                         {row.name}
@@ -152,7 +164,7 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
         </div>
         <div>
           <h4 className="mb-4">{t('ideasEvolutions')}</h4>
-          {userWithIdeasEvolved && userWithIdeasEvolved.length > 0 ? (
+          {sortedUserToIdeasEvolved && sortedUserToIdeasEvolved.length > 0 ? (
             <TableContainer component={Paper}>
               <Table sx={{ minWidth: 250 }} aria-label="simple table">
                 <TableHead>
@@ -163,7 +175,7 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                   </TableRow>
                 </TableHead>
                 <TableBody>
-                  {userWithIdeasEvolved?.map((row) => (
+                  {sortedUserToIdeasEvolved?.map((row) => (
                     <TableRow key={row.id} sx={{ '&:last-child td, &:last-child th': { border: 0 } }}>
                       <TableCell component="th" scope="row">
                         {row.name}

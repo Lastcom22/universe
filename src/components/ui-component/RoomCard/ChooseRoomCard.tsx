@@ -44,7 +44,7 @@ const RoomCardChoose = ({ room, getLanguageId, cardChoose }: { cardChoose: boole
                 </Link>
             </div>
             <div className={cardChoose ? "pt-8 pl-3" : "py-8 pl-3 mb-14"}>
-                <h3 className={cardChoose ? "mb-0" : "mb-5"}>{roomInfo?.name}</h3>
+                <h3 className={`${cardChoose ? "mb-0" : "mb-5"} text-sm text-gray-700`}>{roomInfo?.name}</h3>
             </div>
             <div className="text-sm grid border-t-slate-400 items-center bg-slate-100 py-4 px-4 absolute w-full bottom-0">
                 {userSession && (

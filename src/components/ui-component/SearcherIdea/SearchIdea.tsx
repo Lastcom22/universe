@@ -6,7 +6,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect, useCallback, lazy } from 'react';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
-import type { Idea, Prisma } from '@prisma/client';
+import type { Idea, Prisma, Tags } from '@prisma/client';
 import { IconButton } from '@mui/material';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
@@ -33,7 +33,7 @@ interface Props {
   settings: EdgeConfig;
   loading: boolean;
   contentFilter?: contentFilter;
-  details: IdeaView[] | undefined;
+  details: (IdeaView & { tag: Tags | null })[] | undefined;
   appliedFilters: IdeaWhereInput[];
   handleFilterChange: (newFilters: IdeaWhereInput) => void;
   handleSortChange: (newSort: IdeaOrderByWithRelationInput) => void;
@@ -138,7 +138,13 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
     <>
       {!expert && contentFilter && (
         <div>
-          <FilterComponent contentFilter={contentFilter} filter={appliedFilters} contestFilter={contestsIdFilter} setFilter={handleFilterChange} settings={settings} />
+          <FilterComponent
+            contentFilter={contentFilter}
+            filter={appliedFilters}
+            contestFilter={contestsIdFilter}
+            setFilter={handleFilterChange}
+            settings={settings}
+          />
         </div>
       )}
       <div>

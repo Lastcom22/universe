@@ -16,6 +16,8 @@ const ChooseRoomContest = ({
   //settings
   const only_contest = settings.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
 
+  console.log(contests.length)
+
 
   return (
     <div className="w-full max-w-6xl max-sm:w-80 max-sm:max-w-none">

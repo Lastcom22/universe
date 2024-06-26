@@ -21,7 +21,8 @@ import type {
   ContestToLanguage,
   UserDetails,
   Cities,
-  Bag
+  Bag,
+  Tags
 } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
@@ -75,7 +76,9 @@ export type LifeCycleGroupView = LifeCycleGroup & {
 export type IdeaToUserView = IdeaToUser;
 
 export interface IdeaProps {
-  idea: IdeaView;
+  idea: IdeaView & {
+    tag: Tags | null;
+  };
   ideaToUser?: IdeaToUser;
   numComments?: number;
   winner?: boolean;
@@ -175,10 +178,13 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
     }
   };
 
+  const keywords = ['ganadora', 'ganador'];
+  const isIdeaWinner = keywords.some((keyword) => idea.tag?.name.toLowerCase().includes(keyword.toLowerCase()));
+
   return (
     <>
       {fullWidth && (
-        <div className="rounded-lg border bg-white shadow-md hover:shadow-lg">
+        <div className={`rounded-lg border bg-white shadow-md hover:shadow-lg ${isIdeaWinner ? `border-[${idea.tag?.color ?? ''}]` : ''}`}>
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div className="grid grid-cols-2 gap-4 ">
               <div className="relative h-60 overflow-hidden ">
@@ -208,6 +214,17 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                   basedOn="letters"
                   className="quill-content pt-10 text-sm"
                 />
+                {isIdeaWinner && (
+                  <div className="my-5">
+                    <span
+                      className={`label-text-xs rounded border font-bold border-[${idea.tag?.color ?? ''}] p-1 text-[${idea.tag?.color ?? ''
+                        }]`}
+                    >
+                      <FontAwesomeIcon icon={faTrophy as IconProp} className="mr-2 text-yellow-400" />
+                      {idea.tag?.name ?? ''}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
           </Link>
@@ -269,9 +286,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
                     onlyOnceClick={false}
-                    classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''} ${
-                      !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
-                    }`}
+                    classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''} ${!AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
+                      }`}
                     icon={faThumbsUp as IconProp}
                     active={!AuthorizedvoteIdea.Authorized}
                     onClick={!AuthorizedvoteIdea.Authorized ? doVote : undefined}
@@ -283,13 +299,12 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
         </div>
       )}
       {!fullWidth && (
-        <div className="rounded-lg border hover:shadow-xl">
+        <div className={`rounded-lg border hover:shadow-xl ${isIdeaWinner ? `border-[${idea.tag?.color ?? ''}]` : ''}`}>
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div
               style={{ background: !winner ? colorCard : '' }}
-              className={`${
-                winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
-              } rounded-t  text-white`}
+              className={`${winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
+                } rounded-t  text-white`}
             >
               {winner && (
                 <div className="flex items-center text-yellow-400">
@@ -323,6 +338,17 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 basedOn="letters"
                 className={`${isTranslations ? 'font-thin italic' : ''} quill-content text-sm`}
               />
+              {isIdeaWinner && (
+                <div className="my-5">
+                  <span
+                    className={`label-text-xs rounded border font-bold border-[${idea.tag?.color ?? ''}] p-1 text-[${idea.tag?.color ?? ''
+                      }]`}
+                  >
+                    <FontAwesomeIcon icon={faTrophy as IconProp} className="mr-2 text-yellow-400" />
+                    {idea.tag?.name ?? ''}
+                  </span>
+                </div>
+              )}
             </div>
           </Link>
           <div className="absolute -mt-10 sm:ml-32">
@@ -383,9 +409,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
                     onlyOnceClick={false}
-                    classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark ${isRepsol ? 'text-gray-900' : 'text-white'}` : ''} ${
-                      !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
-                    }`}
+                    classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark ${isRepsol ? 'text-gray-900' : 'text-white'}` : ''} ${!AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
+                      }`}
                     icon={faThumbsUp as IconProp}
                     active={!AuthorizedvoteIdea.Authorized}
                     onClick={AuthorizedvoteIdea.Authorized ? doVote : undefined}

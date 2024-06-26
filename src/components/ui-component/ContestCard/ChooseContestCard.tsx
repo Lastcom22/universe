@@ -47,7 +47,7 @@ const ContestCardChoose = ({ contest, getLanguageId, cardChoose }: { cardChoose:
         </Link>
       </div>
       <div className={cardChoose ? 'pl-3 pt-8' : 'mb-14 py-8 pl-3'}>
-        <h3 className={cardChoose ? 'mb-0' : 'mb-5'}>{contestInfo?.title}</h3>
+        <h3 className={`${cardChoose ? 'mb-0' : 'mb-5'} text-sm text-gray-700`}>{contestInfo?.title}</h3>
       </div>
       <div className="absolute bottom-0 grid w-full items-center border-t-slate-400 bg-slate-100 px-4 py-4 text-sm">
         <div className="flex justify-center">

@@ -9,6 +9,7 @@ import Image from 'next/image';
 import CredentialsLogin from '@/components/authentication/login/CredentialsLogin';
 import { useTranslations } from 'next-intl';
 import type { EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
 
 const Google = '/assets/images/icons/social-google.svg';
 const Azure = '/assets/images/icons/social-azure.svg';
@@ -50,15 +51,17 @@ function getProviderButton(provider: Provider, settings?: EdgeConfig['login']) {
       return <AzureButton key={provider.id} provider={provider} />;
     }
     case 'credentials': {
-      return <CredentialsLogin provider={provider} settings={settings!}/>;
+      return <CredentialsLogin provider={provider} settings={settings!} />;
     }
     default:
       return <></>;
   }
 }
 
-const Login: React.FC<{ providers: Provider[], settings: EdgeConfig['login'] }> = ({ providers, settings }) => {
+const Login: React.FC<{ providers: Provider[]; settings: EdgeConfig['login'] }> = ({ providers, settings }) => {
   const t = useTranslations('Login');
+
+  const withoutSSO = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
 
   if (!providers) return null;
   const providersList = Object.values(providers);
@@ -72,21 +75,20 @@ const Login: React.FC<{ providers: Provider[], settings: EdgeConfig['login'] }> 
   if (!googleProvider || !azureProvider || !credentialsProvider) return null;
 
   return (
-    <div className="flex sm:w-1/3 items-center justify-center mt-9">
+    <div className="mt-9 flex items-center justify-center sm:w-1/3">
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
         <Divider className="mb-5" />
         {getProviderButton(credentialsProvider, settings)}
-        <div className="mt-4">
-          <p className="text-sm text-gray-600">{t('InitSSO')}</p>
-          {getProviderButton(googleProvider)}
-          {
-            getProviderButton(azureProvider)
-          }
-        </div>
+        {!withoutSSO && (
+          <div className="mt-4">
+            <p className="text-sm text-gray-600">{t('InitSSO')}</p>
+            {getProviderButton(googleProvider)}
+            {getProviderButton(azureProvider)}
+          </div>
+        )}
       </div>
     </div>
-
   );
 };
 

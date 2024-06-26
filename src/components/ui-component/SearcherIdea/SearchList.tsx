@@ -1,12 +1,13 @@
 import IdeaComponent from '@/components/ui-component/Idea';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import { type EdgeConfig } from '@/types/edge_config';
+import { type Tags } from '@prisma/client';
 
 function SearchList({
   filteredIdeas,
   settings
 }: {
-  filteredIdeas: IdeaView[] | undefined;
+  filteredIdeas: (IdeaView & {tag: Tags | null})[] | undefined;
   settings: EdgeConfig,
 }) {
   return (
