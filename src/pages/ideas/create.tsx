@@ -8,8 +8,9 @@ import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { getServerAuthSession } from '@/server/auth';
 import { prisma } from '@/server/db';
-function Page({ setting, contestId, userId }: { setting: EdgeConfig; contestId?: string; userId: string | undefined }) {
-  return <CreateIdea contestId={contestId?.length ? contestId : undefined} setting={setting} userId={userId} />;
+import { type ContestToLanguage } from '@prisma/client';
+function Page({ setting, contestId, userId, contestInfo }: { setting: EdgeConfig; contestId?: string; contestInfo?: ContestToLanguage[] | undefined; userId: string | undefined }) {
+  return <CreateIdea contestInfo={contestInfo} contestId={contestId?.length ? contestId : undefined} setting={setting} userId={userId} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -42,6 +43,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     const contest = await prisma.contest.findFirst({
       where: {
         id: contestId,
+      },
+      include: {
+        contestInfo: true
       }
     });
 
@@ -55,16 +59,31 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             destination: '/404'
           }
         };
+      }else {
+        return {
+          props: {
+            messages,
+            contestId: contestId ?? '', 
+            contestInfo: contest.contestInfo,
+            userId: userSession?.user.id,
+            setting
+          }
+        };
       }
-
-     
+    }else {
+      return {
+        redirect: {
+          permanent: false,
+          destination: '/404'
+        }
+      };
     }
   }
 
   return {
     props: {
       messages,
-      contestId: contestId ?? '',
+      contestId: '', 
       userId: userSession?.user.id,
       setting
     }

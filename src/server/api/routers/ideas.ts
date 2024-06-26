@@ -304,6 +304,7 @@ export const ideasRouter = createTRPCRouter({
           },
           include: {
             category: true,
+            tag: true,
             status: {
               include: {
                 LifeCycleGroup: true
@@ -1064,6 +1065,7 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         bag: true,
+        tag: true,
         userInteractions: true,
         ideaToContest: {
           include: {
@@ -1189,6 +1191,7 @@ export const ideasRouter = createTRPCRouter({
           include: {
             category: true,
             bag: true,
+            tag: true,
             status: {
               include: {
                 LifeCycleGroup: true
@@ -1440,6 +1443,7 @@ export const ideasRouter = createTRPCRouter({
         },
         category: true,
         bag: true,
+        tag: true,
         status: true,
         comments: {
           where: {

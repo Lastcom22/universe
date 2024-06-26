@@ -186,6 +186,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
               attachments: true,
               status: true,
               bag: true,
+              tag: true,
               comments: {
                 where: {
                   active: true
@@ -230,6 +231,7 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
               category: true,
               attachments: true,
               bag: true,
+              tag: true,
               status: true,
               comments: {
                 where: {

@@ -68,7 +68,7 @@ export type FullIdea = Idea & {
   attachments: AttachmentIdea[];
   userInteractions?: IdeaToUser[];
   tags: IdeaTag[];
-  tag?: Tags;
+  tag?: Tags | null;
   authors: User[];
   valueExtraField?: ValueExtraField[];
   lifeCycleHistoric: (LifeCycleHistoric & { user: User; status: LifeCycle })[];

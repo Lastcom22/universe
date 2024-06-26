@@ -56,7 +56,7 @@ const CreateTag = ({ toggleToast }: WithSnackbarProps) => {
         />
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button disabled={!name || !color} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:text-blue-500">
+          <Button disabled={!name || !color} onClick={doSave} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('save_tag')}
           </Button>
 

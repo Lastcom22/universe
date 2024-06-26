@@ -162,6 +162,7 @@ export const roomRouter = createTRPCRouter({
                 details: true
               }
             },
+            tag: true,
             bag: true,
             comments: true,
             category: true,

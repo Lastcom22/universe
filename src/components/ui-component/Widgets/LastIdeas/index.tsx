@@ -26,7 +26,7 @@ const LastIdeas = ({ settings }: { settings: EdgeConfig; widget: { type: string;
     void router.push(`/ideas/`);
   };
   return (
-    <div className="sm:px-12 px-4">
+    <div className="max-w-6xl mx-auto">
       {isHackia ? (
         <div className="mb-9 mt-3 border-b pb-5 max-sm:p-3 ">
           <h2 style={{fontFamily: 'unset', fontStyle: 'inherit', letterSpacing: '0.01em'}} className='flex justify-center content-center text-3xl text-[#ff6809]'>{t('last_ideas_header')}</h2>

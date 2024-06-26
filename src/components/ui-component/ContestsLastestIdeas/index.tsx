@@ -13,8 +13,17 @@ import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
 import Button from '../Button';
 import Link from 'next/link';
+import { type Tags } from '@prisma/client';
 
-const IdeasList = ({ ideas, setting, isWinner }: { ideas: IdeaView[]; setting: EdgeConfig; isWinner?: boolean }) => {
+const IdeasList = ({
+  ideas,
+  setting,
+  isWinner
+}: {
+  ideas: (IdeaView & { tag: Tags | null })[];
+  setting: EdgeConfig;
+  isWinner?: boolean;
+}) => {
   return (
     <>
       {ideas.slice(0, 10).map((idea) => {
@@ -40,7 +49,7 @@ export const ContestLastestIdeas = ({ contest, setting }: { contest: ContestProp
             losser: [...acc.losser, ...(!idea.isWinner ? [idea.idea] : [])]
           };
         },
-        { winner: [], losser: [] } as { winner: IdeaView[]; losser: IdeaView[] }
+        { winner: [], losser: [] } as { winner: (IdeaView & { tag: Tags | null })[]; losser: (IdeaView & { tag: Tags | null })[] }
       ),
     [contest]
   );
@@ -50,8 +59,8 @@ export const ContestLastestIdeas = ({ contest, setting }: { contest: ContestProp
       {contest.endDate < now && (
         <div className="mb-5 pb-5">
           <ArticleWithTitle title={t('winner-idea-title')} />
-          <div className="grid w-full grid-cols-1 gap-y-12">
-            <IdeasList ideas={classifiedIdeas.winner} isWinner setting={setting} />
+          <div className="grid w-full grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
+            <IdeasList ideas={contest.winningIdeas ?? []} isWinner setting={setting} />
           </div>
         </div>
       )}
