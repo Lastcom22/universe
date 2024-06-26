@@ -11,7 +11,7 @@ import { useSession } from 'next-auth/react';
 import IdeaActionBarPublic from '../IdeaActionBar/publicActionBar';
 import { type EdgeConfig } from '@/types/edge_config';
 
-const SidebarIdeaDetail = ({ settings, idea }: {settings: EdgeConfig} & IdeaProps) => {
+const SidebarIdeaDetail = ({ settings, idea }: { settings: EdgeConfig } & IdeaProps) => {
   const { data } = useSession();
   const user = data?.user;
 
@@ -20,7 +20,7 @@ const SidebarIdeaDetail = ({ settings, idea }: {settings: EdgeConfig} & IdeaProp
       {data ? <IdeaActionBar settings={settings} idea={idea} session={data} /> : <IdeaActionBarPublic idea={idea} />}
       <IdeaStatisticsPanel idea={idea} />
       {idea.duplicateIdea && idea.duplicateIdea?.length > 0 && <IdeaDuplicatePanel idea={idea} />}
-      <IdeaInfoCreatedPanel idea={idea} settings={settings}/>
+      <IdeaInfoCreatedPanel idea={idea} settings={settings} />
       {idea.contributor && idea.contributor.length > 0 && <IdeaInfoContributor idea={idea} settings={settings} />}
       {user && <IdeaLifeCyclePanel idea={idea} />}
       {idea.tags && idea.tags?.length > 0 && (
@@ -29,6 +29,13 @@ const SidebarIdeaDetail = ({ settings, idea }: {settings: EdgeConfig} & IdeaProp
         </div>
       )}
       {idea.mainIdea && idea.mainIdea?.length > 0 && <IdeaMainPanel idea={idea} />}
+      {idea.tag && (
+        <div className="my-5">
+          <div className="w-full rounded border bg-white p-3 shadow-md max-sm:gap-1">
+            <span className="label-text-xs mr-2 rounded border border-slate-500 p-1 text-gray-800">{idea.tag.name}</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

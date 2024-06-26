@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import Loader from '@/components/ui-component/Loader';
 import SidebarContestDetail from '@/components/ui-component/SideBarContestDetail';
 import ContestDetail from '@/components/ui-component/ContestDetail';
-import type { Contest, Room, IdeaToContest, Category, ContestToLanguage, RoomToLanguage } from '@prisma/client';
+import type { Contest, Room, IdeaToContest, Category, ContestToLanguage, RoomToLanguage, Tags } from '@prisma/client';
 import ContestLastestIdeas from '@/components/ui-component/ContestsLastestIdeas';
 import { type IdeaView } from '@/components/ui-component/Idea';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
@@ -24,8 +24,9 @@ type counts = {
 export type ContestProps = Contest & {
   contestInfo: ContestToLanguage[];
   counts?: counts;
+  winningIdeas?: (IdeaView & {tag: Tags | null})[];
   ideas: (IdeaToContest & {
-    idea: IdeaView;
+    idea: IdeaView & {tag: Tags | null};
   })[];
   room: (Room & {roomInfo: RoomToLanguage[]} | null)
   categories: Category[];

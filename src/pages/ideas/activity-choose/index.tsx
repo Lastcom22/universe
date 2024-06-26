@@ -76,11 +76,26 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     select: {
       id: true,
       image: true,
+      voteDate: true,
+      startDate: true,
+      deliberationDate: true,
+      endDate: true,
       contestInfo: true
     }
   });
 
-  if (rooms.length <= 0 && contests.length <= 0) {
+  const now = new Date();
+
+  const filterContest = contests.filter((c) => {
+    const endDate = c.voteDate ?? c.deliberationDate ?? c.endDate;
+    if (!(c.startDate <= now && endDate >= now)) {
+      return false;
+    }
+
+    return true;
+  });
+
+  if (rooms.length <= 0 && filterContest.length <= 0) {
     return {
       redirect: {
         permanent: false,
@@ -92,7 +107,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      contests,
+      contests: filterContest.map((c)=> ({
+        ...c,
+        voteDate: c.voteDate?.getTime() ?? null,
+        deliberationDate: c.deliberationDate?.getTime() ?? null,
+        startDate: c.startDate.getTime(),
+        endDate: c.endDate.getTime()
+      }
+      )),
       rooms,
       setting
     }

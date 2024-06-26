@@ -139,8 +139,8 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
             <TabContext value={value}>
               <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleChange} aria-label="lab API tabs example">
-                  <Tab label="Comments" value="1" />
-                  {(idea.status?.contribute && contributionsActive) && <Tab label="Contributions" value="2" />}
+                  <Tab label={t('comment')} value="1" />
+                  {(idea.status?.contribute && contributionsActive) && <Tab label={t('contribution')} value="2" />}
                 </TabList>
               </Box>
               <TabPanel value="1">

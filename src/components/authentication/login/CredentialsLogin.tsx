@@ -9,6 +9,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import FlashMessage from '@/utils/flash-messages/messages';
 import type { EdgeConfig } from '@/types/edge_config';
+import { env } from '@/env.mjs';
 
 interface Props {
   provider: Provider;
@@ -71,7 +72,7 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
     })
       .then((response) => {
         if (response?.error) {
-          setErrors(t(response.error));
+          setErrors(response.error);
           setOpenFlash(true);
         } else {
           router.push(redirect).catch((err) => console.log(err));
@@ -98,13 +99,38 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
     setPasswordError('');
   };
 
+  const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
+
+  const newMessageMigrations = isHotusa && errors === 'notmatchPassword';
+
+  console.log({ newMessageMigrations, isHotusa, errors });
+
   return (
     <>
       <div>
         <div className="pb-1">
           {emailChangePassword && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('sendEmailChangePassword')} />}
           <div className="flex w-full flex-col gap-3">
-            {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
+            {openFlash && (
+              <FlashMessage
+                setOpenFlash={setOpenFlash}
+                open
+                severity="error"
+                title={
+                  newMessageMigrations
+                    ? ((
+                        <>
+                          Estamos actualizando la plataforma, si estás accediendo y te da error la contraseña, haz clic en este enlace para
+                          reestablecerla.
+                          <Link href="/users/password/new" className="p-1 text-xs text-secondary">
+                            Actualizar Contraseña
+                          </Link>
+                        </>
+                      ) as unknown as string)
+                    : t(errors)
+                }
+              />
+            )}
             {userTypeLogin ? (
               <div>
                 <label htmlFor={t('userName')} className="mb-2 block text-sm font-bold text-gray-700">
@@ -169,9 +195,7 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
         </div>
         <Button classButton="text-white w-full mt-4 h-10" label="Sign in" onClick={doLogin} />
         <Divider className="mt-3" />
-        {
-          textInLogin && <p className='my-2'>{textInLogin}</p>
-        }
+        {textInLogin && <p className="my-2">{textInLogin}</p>}
         {register_required && (
           <div className="flex justify-between bg-gray-100 p-3">
             <p className="font-bold">{t('createAccount')}</p>

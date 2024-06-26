@@ -20,7 +20,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
-import { ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
+import { type ContestToLanguage, ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import IdeaInfo from './IdeaInfo';
 import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
@@ -59,6 +59,7 @@ type FilterType = {
 
 const CreateIdea = ({
   contestId,
+  contestInfo,
   setting,
   userId,
   toggleToast,
@@ -66,7 +67,12 @@ const CreateIdea = ({
   checkPermission,
   sendNotifications,
   getLanguageId
-}: { contestId?: string; setting: EdgeConfig; userId: string | undefined } & WithSnackbarProps &
+}: {
+  contestId?: string;
+  setting: EdgeConfig;
+  userId: string | undefined;
+  contestInfo?: ContestToLanguage[] | undefined;
+} & WithSnackbarProps &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps &
@@ -78,7 +84,7 @@ const CreateIdea = ({
   const [filtersUser, setFiltersUser] = useState<FilterType>({});
 
   const roomId = router.query.roomId as string;
-  
+
   const { data: room, isLoading: isLoadingRoom } = roomId ? api.room.get.useQuery({ id: roomId }) : { data: null, isLoading: false };
   const { data: categoryData } = api.category.getAll.useQuery({ idContest: contestId, idRoom: roomId });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
@@ -255,6 +261,7 @@ const CreateIdea = ({
     }
 
     if (withImageSuccess && withAttachmentSuccess) {
+      setOpenFlash(false)
       createIdeaMutation.reset();
       await createIdeaMutation
         .mutateAsync({
@@ -329,7 +336,15 @@ const CreateIdea = ({
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           {errorImg && <FlashMessage setOpenFlash={setErrorImg} open severity="error" title={t('flashMessage.errorImg')} />}
 
-          <div className="flex justify-center">
+          <div className="mx-auto flex flex-col items-center">
+            {contestInfo && (
+              <div className="mb-5 w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
+                <p className='text-sm text-gray-700 decoration-inherit'>
+                  <b>{t('nameContest')}: </b>
+                  {contestInfo.find((c)=> c.languageId === languageId)?.title ?? contestInfo[0]?.title ?? ''}
+                </p>
+              </div>
+            )}
             <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
               <div>
                 <IdeaInfo title={title} description={description} setDescription={setDescription} setTitle={setTitle} />

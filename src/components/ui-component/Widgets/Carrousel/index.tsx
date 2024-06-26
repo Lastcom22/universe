@@ -40,7 +40,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
   }
 
   return (
-    <div className="mb-12 w-full sm:px-12 px-1">
+    <div className="max-w-6xl mx-auto mb-12 w-full">
       <Swiper
         pagination={{
           type: 'bullets',

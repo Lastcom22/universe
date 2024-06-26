@@ -121,6 +121,69 @@ export const contestRouter = createTRPCRouter({
     }),
   get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const winningIdeas = await ctx.prisma.idea.findMany({
+      where: {
+        ideaToContest: {
+          some: {
+            contestId: input.id
+          }
+        },
+        active: true,
+        state: 'PUBLISHED',
+        OR: [
+          {
+            tag: {
+              name: {
+                contains: 'ganador',
+                mode: 'insensitive'
+              }
+            }
+          },
+          {
+            tag: {
+              name: {
+                contains: 'Ganadora',
+                mode: 'insensitive'
+              }
+            }
+          }
+        ]
+      },
+      include: {
+        attachments: true,
+        authors: true,
+        tag: true,
+        bag: true,
+        createdBy: true,
+        comments: true,
+        category: true,
+        status: true,
+        tags: true,
+        lifeCycleHistoric: {
+          include: {
+            user: true,
+            status: true
+          }
+        },
+        userInteractions: true,
+        valueExtraField: {
+          include: {
+            ideaExtraField: true
+          }
+        },
+        ideaToContest: {
+          include: {
+            contest: {
+              include: {
+                contestInfo: true
+              }
+            }
+          }
+        }
+      },
+      take: 10
+    });
+
     const dataContest = await ctx.prisma.contest.findUniqueOrThrow({
       where: {
         id: input.id
@@ -132,7 +195,10 @@ export const contestRouter = createTRPCRouter({
           where: {
             idea: {
               active: true,
-              state: 'PUBLISHED'
+              state: 'PUBLISHED',
+              id: {
+                notIn: winningIdeas.map((idea) => idea.id)
+              }
             },
             AND: [
               {
@@ -166,6 +232,7 @@ export const contestRouter = createTRPCRouter({
               include: {
                 attachments: true,
                 authors: true,
+                tag: true,
                 bag: true,
                 createdBy: true,
                 comments: true,
@@ -237,6 +304,19 @@ export const contestRouter = createTRPCRouter({
     }
 
     if (isUc3m) {
+      winningIdeas.forEach((idea) => {
+        idea.createdBy.name = null;
+        idea.createdBy.email = null;
+        idea.lifeCycleHistoric.forEach((lifeH) => {
+          lifeH.user.name = null;
+          lifeH.user.email = null;
+        });
+        idea.authors.forEach((author) => {
+          author.name = null;
+          author.email = null;
+        });
+      });
+
       dataContest.ideas.forEach((idea) => {
         idea.idea.createdBy.name = null;
         idea.idea.createdBy.email = null;
@@ -251,6 +331,16 @@ export const contestRouter = createTRPCRouter({
       });
     }
 
+    winningIdeas.forEach((idea) => {
+      idea.createdBy = nullifyPassword(idea.createdBy);
+      idea.lifeCycleHistoric.forEach((lifeH) => {
+        lifeH.user = nullifyPassword(lifeH.user);
+      });
+      idea.authors.forEach((author) => {
+        nullifyPassword(author);
+      });
+    });
+
     dataContest.ideas.forEach((idea) => {
       idea.idea.createdBy = nullifyPassword(idea.idea.createdBy);
       idea.idea.lifeCycleHistoric.forEach((lifeH) => {
@@ -263,6 +353,7 @@ export const contestRouter = createTRPCRouter({
 
     return {
       ...dataContest,
+      winningIdeas,
       counts: ideas
     };
   }),
