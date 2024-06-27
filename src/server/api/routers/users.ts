@@ -973,6 +973,8 @@ export const usersRouter = createTRPCRouter({
             some: {
               AND: [
                 {
+                  active: true,
+                  state: 'PUBLISHED',
                   createdAt: {
                     gte: input?.gte,
                     lte: input?.lte
@@ -1042,6 +1044,8 @@ export const usersRouter = createTRPCRouter({
         where: {
           ideas: {
             some: {
+              active: true,
+              state: 'PUBLISHED',
               createdAt: {
                 gte: input?.gte,
                 lte: input?.lte
