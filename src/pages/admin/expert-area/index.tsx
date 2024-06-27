@@ -519,7 +519,7 @@ const AdminExpertArea = ({
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
-          rows={data?.ideas as ideaExpertArea[] ?? []}
+          rows={data?.ideas ?? []}
           loading={isLoading}
           columns={columns}
           initialState={initialState}

@@ -967,9 +967,23 @@ export const ideasRouter = createTRPCRouter({
             include: {
               expertField: {
                 include: {
-                  questions: true
+                  questions: {
+                    include: {
+                      form: {
+                        include: {
+                          questions: {
+                            include: {
+                              fields: true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
-              }
+              },
+              user: true,
+              comment: true
             }
           }
         }
