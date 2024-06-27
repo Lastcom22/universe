@@ -184,7 +184,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   return (
     <>
       {fullWidth && (
-        <div className={`rounded-lg border bg-white shadow-md hover:shadow-lg ${isIdeaWinner ? `border-[${idea.tag?.color ?? ''}]` : ''}`}>
+        <div className="rounded-lg border bg-white shadow-md hover:shadow-lg" style={{ borderColor: isIdeaWinner ? idea.tag?.color : '' }}>
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div className="grid grid-cols-2 gap-4 ">
               <div className="relative h-60 overflow-hidden ">
@@ -217,8 +217,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                 {isIdeaWinner && (
                   <div className="my-5">
                     <span
-                      className={`label-text-xs rounded border font-bold border-[${idea.tag?.color ?? ''}] p-1 text-[${idea.tag?.color ?? ''
-                        }]`}
+                      className={`label-text-xs rounded border p-1 font-bold`}
+                      style={{ borderColor: idea.tag?.color ?? '', color: idea.tag?.color }}
                     >
                       <FontAwesomeIcon icon={faTrophy as IconProp} className="mr-2 text-yellow-400" />
                       {idea.tag?.name ?? ''}
@@ -286,8 +286,9 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
                     onlyOnceClick={false}
-                    classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''} ${!AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
-                      }`}
+                    classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''} ${
+                      !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
+                    }`}
                     icon={faThumbsUp as IconProp}
                     active={!AuthorizedvoteIdea.Authorized}
                     onClick={!AuthorizedvoteIdea.Authorized ? doVote : undefined}
@@ -299,12 +300,16 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
         </div>
       )}
       {!fullWidth && (
-        <div className={`rounded-lg border hover:shadow-xl ${isIdeaWinner ? `border-[${idea.tag?.color ?? ''}]` : ''}`}>
+        <div
+          className={`${isIdeaWinner ? 'overflow-hidden' : ''} rounded-lg border hover:shadow-xl`}
+          style={{ borderColor: isIdeaWinner ? idea.tag?.color : '' }}
+        >
           <Link href={`/ideas/${idea?.id ?? ''}/view`}>
             <div
               style={{ background: !winner ? colorCard : '' }}
-              className={`${winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
-                } rounded-t  text-white`}
+              className={`${
+                winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
+              } rounded-t  text-white`}
             >
               {winner && (
                 <div className="flex items-center text-yellow-400">
@@ -341,8 +346,8 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
               {isIdeaWinner && (
                 <div className="my-5">
                   <span
-                    className={`label-text-xs rounded border font-bold border-[${idea.tag?.color ?? ''}] p-1 text-[${idea.tag?.color ?? ''
-                      }]`}
+                    className={`label-text-xs rounded border p-1 font-bold`}
+                    style={{ borderColor: idea.tag?.color ?? '', color: idea.tag?.color }}
                   >
                     <FontAwesomeIcon icon={faTrophy as IconProp} className="mr-2 text-yellow-400" />
                     {idea.tag?.name ?? ''}
@@ -409,8 +414,9 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
                     onlyOnceClick={false}
-                    classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark ${isRepsol ? 'text-gray-900' : 'text-white'}` : ''} ${!AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
-                      }`}
+                    classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark ${isRepsol ? 'text-gray-900' : 'text-white'}` : ''} ${
+                      !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
+                    }`}
                     icon={faThumbsUp as IconProp}
                     active={!AuthorizedvoteIdea.Authorized}
                     onClick={AuthorizedvoteIdea.Authorized ? doVote : undefined}
