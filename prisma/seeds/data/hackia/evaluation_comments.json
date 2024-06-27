@@ -1,0 +1,114 @@
+[
+    {
+      "id": 1,
+      "comment": "scmaklcms., l,s cmksmc pskdcm dsp",
+      "created_at": "2023-01-19 15:49:58 UTC",
+      "updated_at": "2023-01-19 15:49:58 UTC",
+      "evaluation_id": 1,
+      "account_id": 1
+    },
+    {
+      "id": 2,
+      "comment": "<sclakcnza clkmn okaj alksm klsm osaca",
+      "created_at": "2023-01-19 15:50:10 UTC",
+      "updated_at": "2023-01-19 15:50:10 UTC",
+      "evaluation_id": 2,
+      "account_id": 1
+    },
+    {
+      "id": 3,
+      "comment": "prueba",
+      "created_at": "2023-01-25 11:52:41 UTC",
+      "updated_at": "2023-01-25 11:52:41 UTC",
+      "evaluation_id": 5,
+      "account_id": 1
+    },
+    {
+      "id": 4,
+      "comment": "Prueba 2",
+      "created_at": "2023-01-25 11:52:56 UTC",
+      "updated_at": "2023-01-25 11:52:56 UTC",
+      "evaluation_id": 6,
+      "account_id": 1
+    },
+    {
+      "id": 5,
+      "comment": "datos sólo del año en curso",
+      "created_at": "2023-03-18 18:24:31 UTC",
+      "updated_at": "2023-03-18 18:24:31 UTC",
+      "evaluation_id": 8,
+      "account_id": 1
+    },
+    {
+      "id": 6,
+      "comment": "Esta iniciativa se puede integrar con la de e-Logbook, como una evolución de la gestión de la alarmas. Como ventaja técnica es que los sistemas backend pueden estar listos.",
+      "created_at": "2023-04-11 17:15:06 UTC",
+      "updated_at": "2023-04-11 17:15:06 UTC",
+      "evaluation_id": 9,
+      "account_id": 1
+    },
+    {
+      "id": 7,
+      "comment": "Esta iniciativa se puede integrar con la de e-Logbook, como una evolución de la gestión de la alarmas. Como ventaja técnica es que los sistemas backend pueden estar listos.",
+      "created_at": "2023-04-11 17:15:21 UTC",
+      "updated_at": "2023-04-11 17:15:21 UTC",
+      "evaluation_id": 10,
+      "account_id": 1
+    },
+    {
+      "id": 8,
+      "comment": "Necesidad de un corpus especifico",
+      "created_at": "2023-04-11 17:29:55 UTC",
+      "updated_at": "2023-04-11 17:29:55 UTC",
+      "evaluation_id": 15,
+      "account_id": 1
+    },
+    {
+      "id": 9,
+      "comment": "Idea ya comentada en distintas ocasiones en el negocio, que gracias a las nuevas tecnologías disponibles puede ser desarrollada con bajo coste y altas probabilidades de cumplir requerimientos negocio.",
+      "created_at": "2023-04-25 22:04:43 UTC",
+      "updated_at": "2023-04-25 22:04:43 UTC",
+      "evaluation_id": 20,
+      "account_id": 1
+    },
+    {
+      "id": 10,
+      "comment": "Datos disponibles en SAP-QM, con un histórico extenso. Necesidad de interpretación de textos.",
+      "created_at": "2023-04-25 22:05:56 UTC",
+      "updated_at": "2023-04-25 22:05:56 UTC",
+      "evaluation_id": 21,
+      "account_id": 1
+    },
+    {
+      "id": 11,
+      "comment": "Puntos a tener en cuenta:\r\n\r\n1) Necesario incluir modelos de transcripción, para lo que hay soluciones en cloud de Azure, pero aún no se han testeado ni utilizado en Repsol. Sería algo nuevo con cierta incertidumbre todavía, si bien debería ser viable.\r\n\r\n2) Haría falta disponer de ejemplos de la información relevante a extraer.\r\n\r\n3) Para la productivización habría que poder acceder a todos los datos de chats, conversaciones, etc.. Tanto la confidencialidad como la integración con esas fuentes de datos puede ser problemática. ",
+      "created_at": "2023-05-04 08:24:21 UTC",
+      "updated_at": "2023-05-04 08:24:21 UTC",
+      "evaluation_id": 22,
+      "account_id": 1
+    },
+    {
+      "id": 12,
+      "comment": "Algunas de las tareas que se detallan son bastante factibles y similares a casos que ya tenemos en Repsol de hecho.\r\n\r\n1) Triaje de buzones, clasificación de emails en categorías, y extracción de palabras clave. Debería ser bastante sencillo.\r\n\r\n2) Creación de un resumen de las tareas a llevar a cabo. Requiere de bastante más lógica y conocimiento del negocio. A partir del correo extraer la posible necesidad, y de ahí la tarea a llevar a cabo.\r\n\r\n3) Priorización de los emails. Necesario ver cómo se haría dicha priorización, y si es algo de cada usuario o general, pero en principio es bastante factible.\r\n\r\nNo veo aquí ningún problema de datos, pues de hecho ya se hacen conexiones a algunos buzones de correo.\r\n\r\n",
+      "created_at": "2023-05-04 08:32:07 UTC",
+      "updated_at": "2023-05-04 08:32:07 UTC",
+      "evaluation_id": 23,
+      "account_id": 1
+    },
+    {
+      "id": 13,
+      "comment": "Esta es muy compleja de llevar a cabo. El acceso a los datos es problemático a nivel de licencias (p.ej. noticias de un determinado medio) y además no están disponibles en Repsol. Hay algunas empresas no obstante que se dedican a proporcionar datos de interés geopolítico, incluso a un nivel ya agregado, por si fuera interesante. \r\n\r\nEn cualquier caso, habría que probar que dicho escenario geopolítico y noticias de interés realmente influye en el precio, y que somos capaces de sacar ventaja a partir de dicha información. Es decir, que en el escenario de una compra/venta esto realmente llevaría a unas mejores condiciones de la compra/venta. Esta validación es muy difícil de medir y probar.",
+      "created_at": "2023-05-04 08:41:56 UTC",
+      "updated_at": "2023-05-04 08:41:56 UTC",
+      "evaluation_id": 24,
+      "account_id": 1
+    },
+    {
+      "id": 14,
+      "comment": "A valorar para HackIA",
+      "created_at": "2024-03-19 16:13:29 UTC",
+      "updated_at": "2024-03-19 16:13:29 UTC",
+      "evaluation_id": 27,
+      "account_id": 1
+    }
+  ]

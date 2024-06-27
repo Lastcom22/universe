@@ -1,0 +1,42 @@
+[
+    {
+      "id": 1,
+      "account_id": 1,
+      "created_at": "2022-12-14 15:42:40 UTC",
+      "updated_at": "2022-12-14 15:42:40 UTC",
+      "type_name": "copyrighted_material",
+      "name": "Copyrighted Material"
+    },
+    {
+      "id": 2,
+      "account_id": 1,
+      "created_at": "2022-12-14 15:42:40 UTC",
+      "updated_at": "2022-12-14 15:42:40 UTC",
+      "type_name": "inappropriate_content",
+      "name": "Inappropriate Content"
+    },
+    {
+      "id": 3,
+      "account_id": 1,
+      "created_at": "2022-12-14 15:42:40 UTC",
+      "updated_at": "2022-12-14 15:42:40 UTC",
+      "type_name": "offensive_content",
+      "name": "Offensive Content"
+    },
+    {
+      "id": 4,
+      "account_id": 1,
+      "created_at": "2022-12-14 15:42:40 UTC",
+      "updated_at": "2022-12-14 15:42:40 UTC",
+      "type_name": "fake",
+      "name": "Fake"
+    },
+    {
+      "id": 5,
+      "account_id": 1,
+      "created_at": "2022-12-14 15:42:40 UTC",
+      "updated_at": "2022-12-14 15:42:40 UTC",
+      "type_name": "advertising",
+      "name": "Advertising"
+    }
+  ]

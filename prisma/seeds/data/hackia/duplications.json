@@ -1,0 +1,20 @@
+[
+    {
+      "id": 1,
+      "original_id": 230,
+      "duplicate_id": 73,
+      "expert_id": 109,
+      "created_at": "2023-09-10 21:05:26 UTC",
+      "updated_at": "2023-09-10 21:05:26 UTC",
+      "account_id": 1
+    },
+    {
+      "id": 2,
+      "original_id": 230,
+      "duplicate_id": 71,
+      "expert_id": 109,
+      "created_at": "2023-09-10 21:06:42 UTC",
+      "updated_at": "2023-09-10 21:06:42 UTC",
+      "account_id": 1
+    }
+  ]

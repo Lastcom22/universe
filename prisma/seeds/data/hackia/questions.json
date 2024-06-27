@@ -1,0 +1,101 @@
+[
+    {
+      "id": 4,
+      "account_id": 1,
+      "name": "COSTE",
+      "weight": 1,
+      "created_at": "2022-12-22 14:08:44 UTC",
+      "updated_at": "2022-12-22 14:08:44 UTC",
+      "evaluation_questionnaire_id": 1
+    },
+    {
+      "id": 5,
+      "account_id": 1,
+      "name": "PLAZO",
+      "weight": 1,
+      "created_at": "2022-12-22 14:13:19 UTC",
+      "updated_at": "2022-12-22 14:13:19 UTC",
+      "evaluation_questionnaire_id": 1
+    },
+    {
+      "id": 6,
+      "account_id": 1,
+      "name": "BENEFICIO",
+      "weight": 1,
+      "created_at": "2022-12-22 14:14:11 UTC",
+      "updated_at": "2022-12-22 14:14:11 UTC",
+      "evaluation_questionnaire_id": 1
+    },
+    {
+      "id": 17,
+      "account_id": 1,
+      "name": "Posibilidad de sponsorización del reto por parte de la Dirección del Negocio",
+      "weight": 1,
+      "created_at": "2023-01-23 15:41:53 UTC",
+      "updated_at": "2023-01-23 15:41:53 UTC",
+      "evaluation_questionnaire_id": 1
+    },
+    {
+      "id": 18,
+      "account_id": 1,
+      "name": "Disponibilidad de un Product Owner con dedicación específica",
+      "weight": 1,
+      "created_at": "2023-01-23 15:47:41 UTC",
+      "updated_at": "2023-01-23 15:47:41 UTC",
+      "evaluation_questionnaire_id": 1
+    },
+    {
+      "id": 19,
+      "account_id": 1,
+      "name": "Madurez del área para cambiar su forma de trabajo y sustituir las herramientas, especialmente el Excel.",
+      "weight": 1,
+      "created_at": "2023-01-23 15:49:25 UTC",
+      "updated_at": "2023-01-23 15:49:25 UTC",
+      "evaluation_questionnaire_id": 1
+    },
+    {
+      "id": 20,
+      "account_id": 1,
+      "name": "Probabilidad de éxito y progresión MVP",
+      "weight": 1,
+      "created_at": "2023-01-23 15:50:48 UTC",
+      "updated_at": "2023-01-23 15:50:48 UTC",
+      "evaluation_questionnaire_id": 1
+    },
+    {
+      "id": 21,
+      "account_id": 1,
+      "name": "¿Necesidad de un modelo analítico avanzado (uso de Clasificación, Regresión, Time series / Forecasting, Computer Vision, NLP, Optimización, Clustering, etc.)?",
+      "weight": 1,
+      "created_at": "2023-01-23 15:52:59 UTC",
+      "updated_at": "2023-01-23 15:52:59 UTC",
+      "evaluation_questionnaire_id": 2
+    },
+    {
+      "id": 22,
+      "account_id": 1,
+      "name": "¿Necesidad de una solución de analítica descriptiva, por ejemplo Microsoft Power BI?",
+      "weight": 1,
+      "created_at": "2023-01-23 15:53:53 UTC",
+      "updated_at": "2023-01-23 15:53:53 UTC",
+      "evaluation_questionnaire_id": 2
+    },
+    {
+      "id": 23,
+      "account_id": 1,
+      "name": "Disponibilidad datos históricos suficientes para abordar el modelo",
+      "weight": 1,
+      "created_at": "2023-01-23 16:02:21 UTC",
+      "updated_at": "2023-01-23 16:02:21 UTC",
+      "evaluation_questionnaire_id": 2
+    },
+    {
+      "id": 24,
+      "account_id": 1,
+      "name": "Disponibilidad de permisos, conectores y/o extractores para obtener los datos",
+      "weight": 1,
+      "created_at": "2023-01-23 16:03:28 UTC",
+      "updated_at": "2023-01-23 16:03:28 UTC",
+      "evaluation_questionnaire_id": 2
+    }
+  ]

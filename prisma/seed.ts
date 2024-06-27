@@ -2,44 +2,40 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-import { PrismaClient, type Prisma } from '@prisma/client';
-import userToKarma from './seeds/data/hackia/userToKarma.json';
+import { type Prisma, PrismaClient } from '@prisma/client';
+import evaliations from './seeds/data/hackia/evaluations.json';
+import evaluation_comments from './seeds/data/hackia/evaluation_comments.json';
+import Answer from './seeds/data/hackia/expertAnswer.json';
+import newIdComments from './seeds/data/hackia/evaluation_comments_id_map.json';
 
 const prisma = new PrismaClient();
-const BATCH_SIZE = 100;
-
-const karmaInV2 = ['14', '15', '16', '22', '23', '24', '4', '42', '43', '49', '50', '6', '7', '8', '9'];
 
 async function main() {
-  const userToKarmaData: Prisma.UserToKarmaCreateManyInput[] = await Promise.all(
-    userToKarma
-      .filter((karma) => karmaInV2.includes(karma.karma_id.toString()))
-      .map(async (k) => {
-        const exists = k.origin_type === 'Idea'
-          ? await prisma.idea.findUnique({ where: { id: k.origin_id.toString() } })
-          : true; // Aquí puedes agregar más verificaciones según el tipo de origen
-        
-          return {
-            karmaId: k.karma_id.toString(),
-            userId: k.user_id.toString(),
-            createdAt: new Date(k.created_at),
-            originId: (k.origin_type === 'Idea' && exists) ? k.origin_id.toString() : null
-          };
-      })
+  const expertAnswerFormat: Prisma.ExpertAnswerCreateManyInput[] = Answer.map((a) => {
+    const evaliationsFind = evaliations.find((e) => e.id === a.evaluation_id);
+    const commentFind = evaluation_comments.find((c) => c.evaluation_id === a.evaluation_id);
+
+    return ({
+      ideaId: evaliationsFind?.idea_id.toString() ?? '',
+      commentId: newIdComments.find((newC) => newC.idAntiguo === commentFind?.id)?.nuevo ?? '17',
+      expertFieldId: a.question_option_id.toString(),
+      formId: evaliationsFind?.evaluation_questionnaire_id === 1 ? 'clxnjcvdf0042vesskvfhc9ka' : 'clxnjcsht003ivess69vkozw7',
+      userId: evaliationsFind?.user_id.toString() ?? '',
+      createdAt: new Date(a.created_at),
+      type: evaliationsFind?.evaluation_questionnaire_id === 1 ? 'VIABILITY' as const : 'TECH' as const
+    });
+  });
+
+  // Filtrar los duplicados
+  const uniqueExpertAnswers = expertAnswerFormat.filter((item, index, self) =>
+    index === self.findIndex((t) => (
+      t.ideaId === item.ideaId && t.userId === item.userId && t.expertFieldId === item.expertFieldId
+    ))
   );
 
-  const validUserToKarmaData = userToKarmaData.filter((data) => data !== null);
-
-  for (let i = 0; i < validUserToKarmaData.length; i += BATCH_SIZE) {
-    const batch = validUserToKarmaData.slice(i, i + BATCH_SIZE);
-
-    await prisma.userToKarma.createMany({
-      data: batch,
-      skipDuplicates: true,
-    });
-
-    console.log(`Processed batch ${i / BATCH_SIZE + 1}`);
-  }
+  const createExpertAnswer = await prisma.expertAnswer.createMany({
+    data: uniqueExpertAnswers
+  });
 
   console.log('Data migration completed.');
 }
