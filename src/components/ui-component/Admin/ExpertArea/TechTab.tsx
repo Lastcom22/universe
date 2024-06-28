@@ -46,7 +46,6 @@ const TechTab = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [openFlash]);
-  
 
   useEffect(() => {
     if (form && session?.user) {
@@ -65,13 +64,13 @@ const TechTab = ({
   }, [form, session]);
 
   const CreateComment = async () => {
-    if(Object.values(techOptions).every((value) => value !== null)){
-      setOpenFlash(false)
+    if (Object.values(techOptions).every((value) => value !== null)) {
+      setOpenFlash(false);
       try {
         if (!session?.user || !form) {
           return;
         }
-  
+
         setSaving(true);
         const commentObject = await commentCreate.mutateAsync({
           body: comment,
@@ -80,7 +79,7 @@ const TechTab = ({
           type: 'REVISION',
           userId: session.user.id
         });
-  
+
         await doAddRevision(commentObject!.id);
       } catch (error) {
         console.error(error);
@@ -88,10 +87,9 @@ const TechTab = ({
       } finally {
         setSaving(false);
       }
-    }else {
-      setOpenFlash(true)
+    } else {
+      setOpenFlash(true);
     }
-   
   };
 
   const doAddRevision = async (idComment: string) => {
@@ -133,13 +131,16 @@ const TechTab = ({
     <div>
       <h2>{form!.name}</h2>
       {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
-      <div className="my-5 flex w-full justify-center gap-10 max-sm:flex-col">
+      <div className="my-5 grid w-full grid-cols-1 gap-6 p-4 sm:grid-cols-2 md:grid-cols-3">
         {form!.questions.map((q) => {
           return (
-            <div key={q.id} className={'flex-1'}>
+            <div key={q.id} className="flex-1 rounded-lg p-2">
               <FormControl>
-                <FormLabel>{q.name}: {q.weight} ({getPercentage(q.weight, total, elems)})</FormLabel>
+                <FormLabel className="text-sm font-bold text-gray-700">
+                  {q.name}: {q.weight} ({getPercentage(q.weight, total, elems)})
+                </FormLabel>
                 <RadioGroup
+                  className="my-2"
                   value={techOptions[q.id] ?? ''}
                   onChange={(ev, val) => {
                     setTechOptions((prev) => ({ ...prev, [q.id]: val }));
@@ -148,7 +149,18 @@ const TechTab = ({
                   {q.fields
                     .sort((a, b) => b.weight - a.weight)
                     .map((f) => {
-                      return <FormControlLabel key={f.id} control={<Radio />} label={f.name} value={f.id} />;
+                      return (
+                        <FormControlLabel
+                          key={f.id}
+                          control={<Radio />}
+                          label={
+                            <Typography variant="body2" className="text-gray-500">
+                              {f.name}
+                            </Typography>
+                          }
+                          value={f.id}
+                        />
+                      );
                     })}
                 </RadioGroup>
               </FormControl>
@@ -173,10 +185,9 @@ const TechTab = ({
           <CircularProgress className="text-secondary" />
         </div>
       )}
-        <div className='flex justify-end my-5 mt-8'>
+      <div className="my-5 mt-8 flex justify-end">
         <Button disabled={saving} label={t('save')} onClick={CreateComment} />
-        </div>
-      
+      </div>
     </div>
   );
 };

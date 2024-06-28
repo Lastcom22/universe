@@ -2,7 +2,7 @@
 export const FormatDataChartjs = (EvaluationsData: ({ techAverage: number; FormatFromUser?: number } | undefined)[], formatFromUserNumber: number ) => {
     const rangeStart = 0;
     const rangeEnd = formatFromUserNumber;
-    const step = 20; // Definir el paso del rango (en este caso, 20)
+    const step = 20;
 
     const labels = [];
     for (let i = rangeStart; i <= rangeEnd; i += step) {

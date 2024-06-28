@@ -1297,6 +1297,9 @@ export const analyticsCSV = createTRPCRouter({
           },
           include: {
             revisions: {
+              where: {
+               type: 'TECH'
+              },
               include: {
                 expertField: {
                   include: {

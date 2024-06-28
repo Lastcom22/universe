@@ -13,8 +13,8 @@ export interface ExtendedIdentityProviderOptions extends IdentityProviderOptions
 const SSO_IDP_KEY = env.SSO_IDP_KEY?.replace(/\\n/g, '\n');
 
 export const identityProvider = new IdentityProvider({
-  sso_login_url: "https://login.uc3m.es/index.php/SAML2/SSOService.php",
-  sso_logout_url: "https://login.uc3m.es/index.php/SAML2/SLOService.php",
+  sso_login_url: env.SSO_LOGIN_URL,
+  sso_logout_url: env.SSO_LOGOUT_URL,
   certificates: [SSO_IDP_KEY]
 } as ExtendedIdentityProviderOptions);
 

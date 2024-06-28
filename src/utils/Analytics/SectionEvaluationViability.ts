@@ -13,7 +13,7 @@ export const FormatDataSectionViability = ({ideas}: {ideas: ideaQualityOfIdeas[]
     const viabilidad = () => {
         return ideas
           .map((idea) => {
-            const { viabilityAverage, FormatFromUserViabilityAverage } = FormatEvaluationsTech(idea, true) as {
+            const { viabilityAverage, FormatFromUserViabilityAverage } = FormatEvaluationsTech(idea) as unknown as {
               viabilityAverage: number;
               FormatFromUserViabilityAverage: (ExpertAnswer & {
                 expertField: FullField;
