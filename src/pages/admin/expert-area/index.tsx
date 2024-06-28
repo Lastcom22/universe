@@ -173,6 +173,8 @@ const AdminExpertArea = ({
         orderedFields: ['createdAt'],
         columnVisibilityModel: {
           revisions: false,
+          ['contest.name']: false,
+          ['room.name']: false,
           ideaToContest: false,
           Room: false,
           reportDuplicate: false,

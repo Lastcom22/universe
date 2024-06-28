@@ -240,14 +240,16 @@ export const ideasRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-      const userData = ctx.session?.user?.id ? await ctx.prisma.user.findFirst({
-        where: {
-          id: ctx.session?.user.id
-        },
-        include: {
-          contests: true
-        }
-      }) : undefined;
+      const userData = ctx.session?.user?.id
+        ? await ctx.prisma.user.findFirst({
+            where: {
+              id: ctx.session?.user.id
+            },
+            include: {
+              contests: true
+            }
+          })
+        : undefined;
       const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
       const results = await ctx.prisma.$transaction([
@@ -411,11 +413,10 @@ export const ideasRouter = createTRPCRouter({
 
       results[0].forEach((result) => {
         result.createdBy = nullifyPassword(result.createdBy);
-        result.authors.forEach((au)=> {
+        result.authors.forEach((au) => {
           nullifyPassword(au);
-        })
-
-      })
+        });
+      });
 
       return results;
     }),
@@ -646,7 +647,19 @@ export const ideasRouter = createTRPCRouter({
             include: {
               expertField: {
                 include: {
-                  questions: true
+                  questions: {
+                    include: {
+                      form: {
+                        include: {
+                          questions: {
+                            include: {
+                              fields: true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -732,7 +745,19 @@ export const ideasRouter = createTRPCRouter({
             include: {
               expertField: {
                 include: {
-                  questions: true
+                  questions: {
+                    include: {
+                      form: {
+                        include: {
+                          questions: {
+                            include: {
+                              fields: true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -1007,9 +1032,9 @@ export const ideasRouter = createTRPCRouter({
         }
       });
 
-      ideas.forEach((idea)=> {
+      ideas.forEach((idea) => {
         idea.createdBy = nullifyPassword(idea.createdBy);
-      })
+      });
 
       const filterIdeas = ideas.filter(
         (i) =>
@@ -1027,14 +1052,16 @@ export const ideasRouter = createTRPCRouter({
     }),
 
   getIdeasImplanted: protectedOrPublicProcedure.query(async ({ ctx }) => {
-    const userData = ctx.session?.user?.id ? await ctx.prisma.user.findFirst({
-      where: {
-        id: ctx.session?.user.id
-      },
-      include: {
-        contests: true
-      }
-    }): undefined;
+    const userData = ctx.session?.user?.id
+      ? await ctx.prisma.user.findFirst({
+          where: {
+            id: ctx.session?.user.id
+          },
+          include: {
+            contests: true
+          }
+        })
+      : undefined;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
 
@@ -1130,11 +1157,10 @@ export const ideasRouter = createTRPCRouter({
 
     results.forEach((result) => {
       result.createdBy = nullifyPassword(result.createdBy);
-      result.authors.forEach((au)=> {
+      result.authors.forEach((au) => {
         nullifyPassword(au);
-      })
-
-    })
+      });
+    });
 
     return results;
   }),
@@ -1272,11 +1298,10 @@ export const ideasRouter = createTRPCRouter({
 
       results[0].forEach((result) => {
         result.createdBy = nullifyPassword(result.createdBy);
-        result.authors.forEach((au)=> {
+        result.authors.forEach((au) => {
           nullifyPassword(au);
-        })
-
-      })
+        });
+      });
 
       return results;
     }),
@@ -1385,7 +1410,11 @@ export const ideasRouter = createTRPCRouter({
                 }
               }
             },
-            user: true,
+            user: {
+              include: {
+                details: true
+              }
+            },
             comment: true
           }
         }
@@ -1532,7 +1561,11 @@ export const ideasRouter = createTRPCRouter({
                 }
               }
             },
-            user: true,
+            user: {
+              include: {
+                details: true
+              }
+            },
             comment: true
           }
         },
@@ -1582,6 +1615,11 @@ export const ideasRouter = createTRPCRouter({
       result.revisions.forEach((r) => {
         r.user.name = null;
         r.user.email = null;
+        if (r.user.details) {
+          r.user.details.firstName = null;
+          r.user.details.secondLastName = null;
+          r.user.details.firstLastName = null;
+        }
       });
       result.comments.forEach((c) => {
         c.user.name = null;
@@ -1599,23 +1637,23 @@ export const ideasRouter = createTRPCRouter({
     }
 
     result.createdBy = nullifyPassword(result.createdBy);
-    result.authors.forEach((au)=> {
-      nullifyPassword(au)
+    result.authors.forEach((au) => {
+      nullifyPassword(au);
     });
     result.CategoryHistoric.forEach((c) => {
-      c.user = nullifyPassword(c.user)
+      c.user = nullifyPassword(c.user);
     });
     result.lifeCycleHistoric.forEach((s) => {
-      s.user = nullifyPassword(s.user)
+      s.user = nullifyPassword(s.user);
     });
     result.revisions.forEach((r) => {
-      r.user = nullifyPassword(r.user)
+      r.user = nullifyPassword(r.user);
     });
     result.comments.forEach((c) => {
-      c.user = nullifyPassword(c.user)
+      c.user = nullifyPassword(c.user);
     });
     result.contributor.forEach((c) => {
-      nullifyPassword(c)
+      nullifyPassword(c);
     });
 
     return result;
@@ -1661,19 +1699,19 @@ export const ideasRouter = createTRPCRouter({
         }
       });
 
-      if(contestId){
+      if (contestId) {
         const now = new Date();
         const contest = await ctx.prisma.contest.findUnique({
           where: {
-          id: contestId
+            id: contestId
           }
         });
 
-        if(!contest) throw new Error('error');
+        if (!contest) throw new Error('error');
 
         const endDate = contest.voteDate ?? contest.deliberationDate ?? contest.endDate;
 
-        if(!(contest.startDate <= now && endDate >= now)) {
+        if (!(contest.startDate <= now && endDate >= now)) {
           throw new Error('error');
         }
       }
@@ -2003,10 +2041,10 @@ export const ideasRouter = createTRPCRouter({
       return ctx.prisma.$transaction(async (tx) => {
         const oldIdea = await tx.idea.findUnique({
           where: { id: id },
-          include: { status: true, authors: true, ideaToContest: {include: {contest: true}}, bag: true }
+          include: { status: true, authors: true, ideaToContest: { include: { contest: true } }, bag: true }
         });
 
-        const EditIdea = AuthorizedToEdit({idea: oldIdea, user: {id: ctx.session.user.id ?? null} });
+        const EditIdea = AuthorizedToEdit({ idea: oldIdea, user: { id: ctx.session.user.id ?? null } });
 
         if (!contributionId && !EditIdea.Authorized) throw new Error('Error');
 
@@ -2181,7 +2219,6 @@ export const ideasRouter = createTRPCRouter({
         return returnValue;
       });
     }),
-
 
   increaseViews: protectedProcedure
     .input(
@@ -2508,7 +2545,7 @@ export const ideasRouter = createTRPCRouter({
         const oldIdea = await tx.idea.findUnique({ where: { id: input.id } });
         if (!oldIdea) return;
 
-        if(ctx.session.user.id !== oldIdea.createdById) return;
+        if (ctx.session.user.id !== oldIdea.createdById) return;
 
         await tx.idea.update({
           data: {

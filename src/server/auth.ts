@@ -21,17 +21,9 @@ import { serviceProvider } from '@/utils/serviceProvider';
 import { type IdentityProvider } from 'saml2-js';
 import { createUserUc3mWithSSO, type samlUser } from '@/utils/userSAML/uc3m/createUserSSO';
 import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
+import { createUserHackiaWithSSO, type samlUserHackia } from '@/utils/userSAML/hackia/createUserHackia';
 
 /**
- * BoxyHQSAMLProvider({
-      authorization: { params: { SAMLRequest: 'fZFRT4MwEMe/Cm99ggIDtzVAQraYLJnGbOqDL6aWI2tSWuy1ot9eYDHOh5nc0+V3v/v3WiDvVM9q7076AO8e0AU1Ilgnjd4Yjb4DewT7IQU8HfYlOTnXI6N0GIbIedk0wDECpJOHcoEk2I4Oqfkk+MVbjJBrx5UXkk88b1qkCikJdtuSvIJYr/N4wcMWljzM4C0P1/HNOmzyVbZcLZKUZ8mIInrYaXSjqiRpnGZhPFb+mGRskbE0eyHBM1icV6dRTILPTmlkU7iSeKuZ4SiRad4BMifYsb7bsxFk/OfNlyP9/zO9Nc4Io0hVTDSb09nqyoUKegkV57vfj9Ld9sEoKb6CWikzbCxwByVx1gMJbo3tuLseI4mSuSObsJ1R5jX2IGQroSG0Oi/9+7/VNw==' } },
-      issuer: `https://fs.santalucia.es/adfs/ls`,
-      clientId: 'dummy',
-      clientSecret: 'dummy',
-      httpOptions: {
-        timeout: 30000,
-      },
-    }),
  * 
  * 
  * 
@@ -160,9 +152,20 @@ export const authOptions: NextAuthOptions = {
           });
 
         try {
-          const { user } = (await postAssert(identityProvider, samlBody)) as { user: samlUser };
+          const { user } = (await postAssert(identityProvider, samlBody)) as { user: samlUser | samlUserHackia };
 
-          const userFound = await createUserUc3mWithSSO(user);
+          let userFound;
+          switch (env.NEXT_PUBLIC_CONFIG_CLIENT) {
+            case 'universe_hackia':
+              userFound = await createUserHackiaWithSSO(user as samlUserHackia);
+              break;
+            case 'universe_uc3m':
+              userFound = await createUserUc3mWithSSO(user as samlUser);
+              break;
+            default:
+              console.error('Cliente no reconocido');
+              return null;
+          }
 
           return userFound;
         } catch (error) {
@@ -175,23 +178,6 @@ export const authOptions: NextAuthOptions = {
       clientId: env.GOOGLE_CLIENT_ID,
       clientSecret: env.GOOGLE_CLIENT_SECRET
     }),
-    // BoxyHQSAMLProvider({
-    //   authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT } },
-    //   issuer: env.NEXTAUTH_ISSUER ?? 'https://',
-    //   clientId: 'dummy',
-    //   clientSecret: 'dummy',
-    //   httpOptions: {
-    //     timeout: 30000,
-    //     cert: fs.readFileSync('src/config/certs/universe-rtve/rtve-private.pem')
-    //     //key: fs.readFileSync('server_key.pem')
-    //   },
-    // }),
-    // OssoProvider({
-    //  issuer: env.NEXTAUTH_ISSUER ?? 'https://',
-    //  authorization: { params: { SAMLRequest: env.SAMLREQUEST_CLIENT, PartnerSpId: env.PARTNERSPID}},
-    //  clientId: 'dummy',
-    //  clientSecret: 'dummy'
-    // }),
     AzureProvider({
       clientId: env.AZURE_CLIENT_ID,
       clientSecret: env.AZURE_CLIENT_SECRET,

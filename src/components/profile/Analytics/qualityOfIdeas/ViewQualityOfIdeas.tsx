@@ -103,6 +103,8 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd, release_date }: PropsAnalytic
     );
   }
 
+  console.log(formatFromUserNumber);
+
   return (
     <div>
       <div className="mt-9">

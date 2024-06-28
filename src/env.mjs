@@ -8,9 +8,6 @@ const server = z.object({
   DATABASE_URL: z.string().url(),
   NODE_ENV: z.enum(['development', 'test', 'production']),
   NEXTAUTH_SECRET: process.env.NODE_ENV === 'production' ? z.string().min(1) : z.string().min(1).optional(),
-  SAMLREQUEST_CLIENT: z.string().optional(),
-  PARTNERSPID: z.string().optional(),
-  NEXTAUTH_ISSUER: z.string().optional(),
   NEXTAUTH_URL: z.preprocess(
     // This makes Vercel deployments not fail if you don't set NEXTAUTH_URL
     // Since NextAuth.js automatically uses the VERCEL_URL if present
@@ -47,7 +44,13 @@ const server = z.object({
 
   SSO_IDP_KEY: z.string().optional(),
   SSO_SP_KEY: z.string().optional(),
-  SSO_SP_CERT: z.string().optional()
+  SSO_SP_CERT: z.string().optional(),
+  SSO_LOGIN_URL: z.string().optional(),
+  SSO_LOGOUT_URL: z.string().optional(),
+  ENTITY_ID: z.string().optional(),
+  ASSERT_ENDPOINT: z.string().optional(),
+  PARTNERSPID: z.string().optional()
+
 });
 
 /**
@@ -101,15 +104,16 @@ const processEnv = {
   SSO_IDP_KEY: process.env.SSO_IDP_KEY,
   SSO_SP_KEY: process.env.SSO_SP_KEY,
   SSO_SP_CERT: process.env.SSO_SP_CERT,
+  SSO_LOGIN_URL: process.env.SSO_LOGIN_URL,
+  SSO_LOGOUT_URL: process.env.SSO_LOGOUT_URL,
+  ENTITY_ID: process.env.ENTITY_ID,
+  ASSERT_ENDPOINT: process.env.ASSERT_ENDPOINT,
+  PARTNERSPID: process.env.PARTNERSPID,
 
   DATABASE_URL: process.env.DATABASE_URL,
   NODE_ENV: process.env.NODE_ENV,
   NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET,
   NEXTAUTH_URL: process.env.NEXTAUTH_URL,
-
-  SAMLREQUEST_CLIENT: process.env.SAMLREQUEST_CLIENT,
-  NEXTAUTH_ISSUER: process.env.NEXTAUTH_ISSUER,
-  PARTNERSPID: process.env.PARTNERSPID,
 
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,

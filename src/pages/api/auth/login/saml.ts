@@ -1,13 +1,15 @@
+/* eslint-disable @typescript-eslint/restrict-template-expressions */
 /* eslint-disable import/no-anonymous-default-export */
 import type { NextApiRequest, NextApiResponse } from "next";
-import { identityProvider } from '@/utils/identityProvider'
+import { identityProvider } from '@/utils/identityProvider';
 import { serviceProvider } from "@/utils/serviceProvider";
 import { type IdentityProvider } from "saml2-js";
+import { env } from "@/env.mjs";
 
 export default async (req: NextApiRequest, res: NextApiResponse) => {
     if (req.method === "POST") {
         try {
-            const response = await fetch("https://ideasestrategia.uc3m.es/api/auth/csrf");
+            const response = await fetch(`${env.NEXTAUTH_URL}/api/auth/csrf`);
             if (!response.ok) {
                 throw new Error('Respuesta de red no fue ok.');
             }
@@ -57,11 +59,13 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
     
       try {
         const loginUrl = await createLoginRequestUrl(identityProvider);
-        return res.redirect(loginUrl as string);
+        const partnerSpId = env.PARTNERSPID ? encodeURIComponent(env.PARTNERSPID) : null;
+
+        const loginUrlWithPartnerSpId = partnerSpId ? `${loginUrl}&PartnerSpId=${partnerSpId}` : loginUrl;
+        
+        return res.redirect(loginUrlWithPartnerSpId as string);
       } catch (error) {
         console.error(error);
-        return res.send(500);
+        return res.status(500).send("Unexpected System Error");
       }
 }
-
-
