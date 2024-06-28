@@ -21,7 +21,6 @@ const LoginComponent = lazy(() => import('@/components/authentication/login'));
 const LoginRtve = lazy(() => import('@/components/authentication/login/loginRtve'));
 const LoginSantalucia = lazy(() => import('@/components/authentication/login/loginSantalucia'));
 const LoginDoleo = lazy(() => import('@/components/authentication/login/loginDeoleo'));
-const LoginHackiaAndRepsol = lazy(() => import('@/components/authentication/login/loginHackiaAndRepsol'));
 const LoginUC3M = lazy(() => import('@/components/authentication/login/loginUC3M'));
 
 const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
@@ -36,10 +35,6 @@ const Login = ({ providers, setting, tokenHash, skip_sso }: LoginProps) => {
     }
     case 'universe_deoleo': {
       return <LoginDoleo providers={providers} setting={setting.login} />;
-    }
-    case 'universe_hackia':
-    case 'universe_repsol': {
-      return <LoginHackiaAndRepsol providers={providers} setting={setting.login} />;
     }
     case 'universe_uc3m': {
       return <LoginUC3M settings={setting.login} providers={providers} />;
@@ -67,7 +62,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const userSession = await getServerAuthSession(context);
 
 
-  if (client === 'universe_uc3m' && !skip_sso && !userSession) {
+  if ((client === 'universe_uc3m' || client === 'universe_hackia' ) && !skip_sso && !userSession) {
     return {
       redirect: {
         permanent: false,

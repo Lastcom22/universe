@@ -173,6 +173,8 @@ const AdminExpertArea = ({
         orderedFields: ['createdAt'],
         columnVisibilityModel: {
           revisions: false,
+          ['contest.name']: false,
+          ['room.name']: false,
           ideaToContest: false,
           Room: false,
           reportDuplicate: false,
@@ -519,7 +521,7 @@ const AdminExpertArea = ({
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
-          rows={data?.ideas as ideaExpertArea[] ?? []}
+          rows={data?.ideas ?? []}
           loading={isLoading}
           columns={columns}
           initialState={initialState}

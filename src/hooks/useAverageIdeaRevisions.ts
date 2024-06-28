@@ -12,14 +12,24 @@ export const calculateAverage = (
     };
   })[]
 ) => {
-  return (
-    formAnswers.reduce((acc, item) => {
-      const swv = item.expertField.weight * item.expertField.questions.weight;
-      return acc + swv;
-    }, 0) / totalUsers
-  );
-};
+  if (totalUsers === 0) return 0;
 
+  const totalScore = formAnswers.reduce((acc, item) => {
+    return acc + item.expertField.weight; // Peso de la respuesta seleccionada (alta, media, baja)
+  }, 0);
+
+  // Obtener el valor máximo del formulario sin escalar
+  const maxWeightPerQuestion = 100;
+  const numberOfQuestions = formAnswers[0]!.expertField.questions.form.questions.length;
+  const totalMaxWeight = maxWeightPerQuestion * numberOfQuestions;
+
+   // Normalizar el puntaje total a 100
+   const normalizedScore = totalMaxWeight > 0 ? (totalScore / totalMaxWeight) * 100 : 0;
+
+   // Redondear utilizando redondeo personalizado
+   const score = normalizedScore / totalUsers;
+   return (score % 1 === 0.5) ? Math.floor(score) : Math.round(score);
+};
 const useAverageIdeaRevisions = () => {
   return (idea: FullIdea | ideaQualityOfIdeas) => {
     const revisions = idea.revisions.reduce(

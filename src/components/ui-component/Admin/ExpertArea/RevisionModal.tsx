@@ -189,7 +189,7 @@ const RevisionModal = ({
             </TabPanel>
             <TabPanel value={evaluationTab} index={3} className="border-gray mt-2 border border-solid">
               {isLoading && <Loader />}
-              {data && <RevisionTab idea={data} />}
+              {data && <RevisionTab idea={data} setting={setting}/>}
             </TabPanel>
             <TabPanel value={evaluationTab} index={4} className="border-gray mt-2 border border-solid">
               {isLoading && <Loader />}

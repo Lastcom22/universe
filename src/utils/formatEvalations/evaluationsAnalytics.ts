@@ -2,28 +2,16 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import {type ideaQualityOfIdeas } from '@/components/profile/Analytics/qualityOfIdeas/ViewQualityOfIdeas';
-import type { FormQuestion, FullField, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import { type ideaQualityOfIdeas } from '@/components/profile/Analytics/qualityOfIdeas/ViewQualityOfIdeas';
+import type { FullField, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
+import { getMaxValueOfForm } from '@/components/ui-component/Admin/ExpertArea/RevisionTab';
 import useAverageIdeaRevisions from '@/hooks/useAverageIdeaRevisions';
-import type { Comment, ExpertAnswer, ExpertFormField, User } from '@prisma/client';
+import type { Comment, ExpertAnswer, User } from '@prisma/client';
 
-const getMaxValueOfForm = (
-  formAnswers: (ExpertAnswer & {
-    expertField: ExpertFormField & {
-      questions: FormQuestion;
-    };
-  })[]
-) => {
-  if (formAnswers.length < 1) return 0;
-  return formAnswers[0]!.expertField.questions.form.questions.reduce((max, w) => {
-    return max + w.fields.sort((a, b) => b.weight - a.weight)[0]!.weight * w.weight;
-  }, 0);
-};
-
-export const FormatEvaluationsTech = (idea: FullIdea | ideaQualityOfIdeas, viabilidad?: boolean) => {
+export const FormatEvaluationsTech = (idea: FullIdea | ideaQualityOfIdeas) => {
   const calcAverage = useAverageIdeaRevisions();
 
-  const { techAverage, viabilityAverage, revisions } = calcAverage(idea);
+  const { techAverage, revisions } = calcAverage(idea);
 
   const revisionsByUserAndForm = Object.keys(revisions).reduce(
     (acc, user) => {
@@ -59,20 +47,7 @@ export const FormatEvaluationsTech = (idea: FullIdea | ideaQualityOfIdeas, viabi
 
     if (!userInfo) return [];
     return [...acc, maxValue];
-  }, []);
+  }, []) as number[];
 
-  const FormatFromUserViabilityAverage = Object.keys(revisionsByUserAndForm).reduce((acc: any, user) => {
-    const forms = revisionsByUserAndForm[user]!;
-    const userInfo = forms.viability[0]?.user;
-
-    if (!userInfo) return [];
-    return [...acc, forms.viability];
-  }, []);
-
-
-  if (viabilidad){
-    return { viabilityAverage, FormatFromUserViabilityAverage };
-  }else {
-    return { techAverage, FormatFromUser };
-  }
+  return { techAverage, FormatFromUser };
 };

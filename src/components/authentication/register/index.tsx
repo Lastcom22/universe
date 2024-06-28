@@ -22,6 +22,7 @@ import { stripHtml } from '@/pages/admin/ideas';
 export type dataCity = {
   formattedAddress: string;
   latitude: number;
+  country?: string;
   longitude: number;
 };
 

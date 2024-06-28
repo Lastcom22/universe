@@ -130,16 +130,16 @@ const ViabilityTab = ({
     <div>
       <h2>{form!.name}</h2>
       {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
-      <div className="my-5 flex w-full justify-center gap-10 max-sm:flex-col">
+      <div className="my-5 grid w-full grid-cols-1 gap-6 p-4 sm:grid-cols-2 md:grid-cols-3">
         {form!.questions.map((q) => {
           return (
-            <div key={q.id} className={'flex-1'}>
+            <div key={q.id} className="flex-1 rounded-lg p-2">
               <FormControl>
-                <FormLabel>
+                <FormLabel className="text-sm font-bold text-gray-700">
                   {q.name}: {q.weight} ({getPercentage(q.weight, total, elems)})
                 </FormLabel>
                 <RadioGroup
-                  className="text-xs"
+                  className="my-2"
                   value={viabilityOptions[q.id] ?? ''}
                   onChange={(ev, val) => {
                     setViabilityOptions((prev) => ({ ...prev, [q.id]: val }));
@@ -148,7 +148,18 @@ const ViabilityTab = ({
                   {q.fields
                     .sort((a, b) => b.weight - a.weight)
                     .map((f) => {
-                      return <FormControlLabel key={f.id} control={<Radio />} label={f.name} value={f.id} />;
+                      return (
+                        <FormControlLabel
+                          key={f.id}
+                          control={<Radio />}
+                          label={
+                            <Typography variant="body2" className="text-gray-500">
+                              {f.name}
+                            </Typography>
+                          }
+                          value={f.id}
+                        />
+                      );
                     })}
                 </RadioGroup>
               </FormControl>

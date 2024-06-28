@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-call */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import type { NextApiRequest, NextApiResponse } from 'next';
@@ -7,13 +8,14 @@ interface LocationData {
   formattedAddress: string;
   latitude: number;
   longitude: number;
+  country?: string;
 }
 
 const fetchNewCityData = async (newCity: string, NameCountry: string): Promise<LocationData> => {
   try {
   
     const apiKey = env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
-     const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(newCity + ' ' + NameCountry)}&key=${apiKey}&language=es`;
+     const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(newCity + ' ' + NameCountry)}&key=${apiKey}&language=en`;
      const response = await fetch(apiUrl);
      
      const data = await response.json();
@@ -22,11 +24,14 @@ const fetchNewCityData = async (newCity: string, NameCountry: string): Promise<L
     if (data.status === 'OK' && data.results.length > 0) {
       const result = data.results[0];
       const formattedAddress = result.formatted_address;
+      const countryComponent = result.address_components.find((component: { types: string | string[]; }) => component.types.includes('country'));
+      const country = countryComponent ? countryComponent.long_name : 'Unknown';
+
       const location = result.geometry.location;
       const latitude = location.lat;
       const longitude = location.lng;
 
-      return { formattedAddress, latitude, longitude };
+      return { formattedAddress, latitude, longitude, country };
     } else {
       throw new Error('No se encontraron resultados.');
     }
