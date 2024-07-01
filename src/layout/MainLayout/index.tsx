@@ -149,8 +149,8 @@ const MainLayout = ({
         )}
         {!widgets && (
           <main className="bg-background flex min-h-screen flex-col items-center">
-            <div className={`container flex ${fullWidth ? '': 'max-w-6xl'} flex-col items-center justify-center gap-12 py-16 sm:mt-20`}>
-              <div className={`mt-6 w-full  ${fullWidth ? '': 'p-4'} `}>
+            <div className={`${fullWidth ? 'max-w-[100rem] ': 'container flex max-w-6xl'} flex-col items-center justify-center gap-12 py-16 sm:mt-20`}>
+              <div className={`mt-6 w-full ${fullWidth ? '': 'p-4'} `}>
                 <div>{children}</div>
               </div>
             </div>

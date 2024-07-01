@@ -8,8 +8,10 @@ import Image from 'next/image';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faDownload, faFile } from '@fortawesome/free-solid-svg-icons';
+import { type EdgeConfig } from '@/types/edge_config';
+import NameUser from '@/utils/formatUserName/nameFormat';
 
-const InfoIdea = ({ idea }: { idea: FullIdea; }) => {
+const InfoIdea = ({ idea, settings }: { idea: FullIdea; settings: EdgeConfig }) => {
   const t = useTranslations('AdminExpertArea');
   const [hovered, setHovered] = useState<number | null>(null);
   return (
@@ -24,7 +26,7 @@ const InfoIdea = ({ idea }: { idea: FullIdea; }) => {
         <div>
           <Typography className="p-2 text-sm" variant="subtitle1">
             <b>{t('user')}: </b>
-            {idea.createdBy.name ?? ''}
+            {NameUser(idea.createdBy ?? '', settings)}
           </Typography>
           <Typography className="p-2 text-sm" variant="subtitle1">
             <b>{t('Votes')}: </b>
@@ -42,7 +44,7 @@ const InfoIdea = ({ idea }: { idea: FullIdea; }) => {
             <b>{t('Authors')}: </b>
             {idea?.authors?.map((author, index) => (
               <span key={index}>
-                {author.name}
+                {NameUser(author, settings)}
                 {index < idea.authors.length - 1 && ' - '}
               </span>
             ))}

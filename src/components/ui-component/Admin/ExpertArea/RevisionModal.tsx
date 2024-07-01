@@ -137,7 +137,7 @@ const RevisionModal = ({
           </DialogTitle>
           <Divider />
           <DialogContent>
-            {data && <InfoIdea idea={data} />}
+            {data && <InfoIdea idea={data} settings={setting}/>}
             <Tabs
               value={evaluationTab}
               onChange={(_, val: number) => setEvalutaionTab(val)}
