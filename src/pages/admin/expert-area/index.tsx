@@ -58,7 +58,8 @@ import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
-import { type CustomGridFilterModel } from '../ideas';
+import { stripHtml, type CustomGridFilterModel } from '../ideas';
+import NameUser from '@/utils/formatUserName/nameFormat';
 
 type ColumnVisibilityModel = Record<string, boolean>;
 
@@ -227,7 +228,7 @@ const AdminExpertArea = ({
     width: 100,
     valueGetter: (params: GridValueGetterParams<ideaExpertArea>) => {
       const userExtra = params.row.createdBy.valueExtraFields?.find((f) => f.userExtraFieldId === field.id);
-      return userExtra?.value ?? '';
+      return stripHtml(userExtra?.value ?? '');
     }
   }));
 
@@ -415,7 +416,8 @@ const AdminExpertArea = ({
       headerClassName: 'text-blue-500',
       filterable: true,
       valueGetter(params) {
-        return params.row.createdBy.name as string;
+        const user = NameUser(params.row.createdBy, setting)
+        return user
       }
     },
     {
@@ -427,7 +429,7 @@ const AdminExpertArea = ({
       headerClassName: 'text-blue-500',
       filterable: true,
       valueGetter(params) {
-        return params.value as string;
+        return stripHtml(params.value as string);
       }
     },
     {

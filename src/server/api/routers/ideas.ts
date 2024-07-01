@@ -960,7 +960,8 @@ export const ideasRouter = createTRPCRouter({
           },
           createdBy: {
             include: {
-              valueExtraFields: true
+              valueExtraFields: true,
+              details: true
             }
           },
           tag: true,
@@ -1379,8 +1380,16 @@ export const ideasRouter = createTRPCRouter({
             user: true
           }
         },
-        createdBy: true,
-        authors: true,
+        createdBy: {
+          include: {
+            details: true
+          }
+        },
+        authors: {
+          include: {
+            details: true
+          }
+        },
         tags: true,
         CategoryHistoric: {
           orderBy: {
