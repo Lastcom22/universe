@@ -1,0 +1,67 @@
+[
+    {
+      "id": 2883,
+      "attachment_file_name": "1000042778.jpg",
+      "attachment_content_type": "image/jpeg",
+      "attachment_file_size": 55327,
+      "attachment_updated_at": "2024-06-19 17:32:22 UTC",
+      "attachable_id": 5727,
+      "attachable_type": "Idea",
+      "account_id": 1,
+      "created_at": "2024-06-19 17:32:22 UTC",
+      "updated_at": "2024-06-19 17:32:22 UTC",
+      "function": "main_image"
+    },
+    {
+      "id": 2884,
+      "attachment_file_name": "1000042875.png",
+      "attachment_content_type": "image/png",
+      "attachment_file_size": 107099,
+      "attachment_updated_at": "2024-06-20 05:09:18 UTC",
+      "attachable_id": 5728,
+      "attachable_type": "Idea",
+      "account_id": 1,
+      "created_at": "2024-06-20 05:09:22 UTC",
+      "updated_at": "2024-06-20 05:09:22 UTC",
+      "function": "main_image"
+    },
+    {
+      "id": 2885,
+      "attachment_file_name": "1000045403.jpg",
+      "attachment_content_type": "image/jpeg",
+      "attachment_file_size": 55327,
+      "attachment_updated_at": "2024-06-28 18:15:35 UTC",
+      "attachable_id": 5729,
+      "attachable_type": "Idea",
+      "account_id": 1,
+      "created_at": "2024-06-28 18:15:39 UTC",
+      "updated_at": "2024-06-28 18:15:39 UTC",
+      "function": "main_image"
+    },
+    {
+      "id": 2886,
+      "attachment_file_name": "BALANCE.jpg",
+      "attachment_content_type": "image/jpeg",
+      "attachment_file_size": 1885235,
+      "attachment_updated_at": "2024-06-28 18:24:40 UTC",
+      "attachable_id": 5730,
+      "attachable_type": "Idea",
+      "account_id": 1,
+      "created_at": "2024-06-28 18:24:42 UTC",
+      "updated_at": "2024-06-28 18:24:42 UTC",
+      "function": "main_image"
+    },
+    {
+      "id": 2888,
+      "attachment_file_name": "SIESTA-HOTELES.jpg",
+      "attachment_content_type": "image/jpeg",
+      "attachment_file_size": 29378,
+      "attachment_updated_at": "2024-06-28 21:46:07 UTC",
+      "attachable_id": 5731,
+      "attachable_type": "Idea",
+      "account_id": 1,
+      "created_at": "2024-06-28 21:46:09 UTC",
+      "updated_at": "2024-06-28 21:46:09 UTC",
+      "function": "main_image"
+    }
+  ]

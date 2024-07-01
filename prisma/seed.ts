@@ -2,40 +2,47 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-import { type Prisma, PrismaClient } from '@prisma/client';
-import evaliations from './seeds/data/hackia/evaluations.json';
-import evaluation_comments from './seeds/data/hackia/evaluation_comments.json';
-import Answer from './seeds/data/hackia/expertAnswer.json';
-import newIdComments from './seeds/data/hackia/evaluation_comments_id_map.json';
+import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
+const BATCH_SIZE = 100; // Ajusta el tamaño del lote según sea necesario
 
 async function main() {
-  const expertAnswerFormat: Prisma.ExpertAnswerCreateManyInput[] = Answer.map((a) => {
-    const evaliationsFind = evaliations.find((e) => e.id === a.evaluation_id);
-    const commentFind = evaluation_comments.find((c) => c.evaluation_id === a.evaluation_id);
-
-    return ({
-      ideaId: evaliationsFind?.idea_id.toString() ?? '',
-      commentId: newIdComments.find((newC) => newC.idAntiguo === commentFind?.id)?.nuevo ?? '17',
-      expertFieldId: a.question_option_id.toString(),
-      formId: evaliationsFind?.evaluation_questionnaire_id === 1 ? 'clxnjcvdf0042vesskvfhc9ka' : 'clxnjcsht003ivess69vkozw7',
-      userId: evaliationsFind?.user_id.toString() ?? '',
-      createdAt: new Date(a.created_at),
-      type: evaliationsFind?.evaluation_questionnaire_id === 1 ? 'VIABILITY' as const : 'TECH' as const
-    });
+  // Obtener todas las ideas y contar las suscripciones con hard: true
+  const ideas = await prisma.idea.findMany({
+    select: {
+      id: true,
+      _count: {
+        select: {
+          subscriptions: {
+            where: {
+              hard: true,
+            },
+          },
+        },
+      },
+    },
   });
 
-  // Filtrar los duplicados
-  const uniqueExpertAnswers = expertAnswerFormat.filter((item, index, self) =>
-    index === self.findIndex((t) => (
-      t.ideaId === item.ideaId && t.userId === item.userId && t.expertFieldId === item.expertFieldId
-    ))
-  );
+  const updateData = ideas.map((idea) => ({
+    id: idea.id,
+    totalLikes: idea._count.subscriptions,
+  }));
 
-  const createExpertAnswer = await prisma.expertAnswer.createMany({
-    data: uniqueExpertAnswers
-  });
+  // Dividir las actualizaciones en lotes
+  for (let i = 0; i < updateData.length; i += BATCH_SIZE) {
+    const batch = updateData.slice(i, i + BATCH_SIZE);
+
+    const updatePromises = batch.map((idea) =>
+      prisma.idea.update({
+        where: { id: idea.id },
+        data: { totalLikes: idea.totalLikes },
+      })
+    );
+
+    await Promise.all(updatePromises);
+    console.log(`Processed batch ${i / BATCH_SIZE + 1}`);
+  }
 
   console.log('Data migration completed.');
 }

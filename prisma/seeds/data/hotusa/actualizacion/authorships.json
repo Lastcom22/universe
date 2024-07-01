@@ -1,0 +1,72 @@
+[
+    {
+      "id": 5751,
+      "idea_id": 5727,
+      "user_id": 33,
+      "created_at": "2024-06-19 17:32:22 UTC",
+      "updated_at": "2024-06-19 17:32:22 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 5752,
+      "idea_id": 5728,
+      "user_id": 33,
+      "created_at": "2024-06-20 05:09:17 UTC",
+      "updated_at": "2024-06-20 05:09:17 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 5753,
+      "idea_id": 5729,
+      "user_id": 33,
+      "created_at": "2024-06-28 18:15:35 UTC",
+      "updated_at": "2024-06-28 18:15:35 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 5754,
+      "idea_id": 5730,
+      "user_id": 82,
+      "created_at": "2024-06-28 18:24:39 UTC",
+      "updated_at": "2024-06-28 18:29:07 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-06-28 18:29:07 UTC"
+    },
+    {
+      "id": 5755,
+      "idea_id": 5731,
+      "user_id": 2283,
+      "created_at": "2024-06-28 21:46:06 UTC",
+      "updated_at": "2024-06-28 21:46:06 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 5756,
+      "idea_id": 5732,
+      "user_id": 2375,
+      "created_at": "2024-06-28 22:05:55 UTC",
+      "updated_at": "2024-06-28 22:05:55 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": null
+    },
+    {
+      "id": 5757,
+      "idea_id": 5733,
+      "user_id": 2436,
+      "created_at": "2024-06-29 13:27:35 UTC",
+      "updated_at": "2024-06-29 18:34:53 UTC",
+      "email": null,
+      "account_id": 1,
+      "idea_last_edited_at": "2024-06-29 18:34:53 UTC"
+    }
+  ]

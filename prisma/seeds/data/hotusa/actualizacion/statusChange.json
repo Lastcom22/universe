@@ -1,0 +1,79 @@
+[
+    {
+      "id": 5682,
+      "status_id": 1,
+      "idea_id": 5727,
+      "created_at": "2024-06-19 17:32:24 UTC",
+      "updated_at": "2024-06-19 17:32:24 UTC",
+      "account_id": 1,
+      "initial_status": true,
+      "user_id": 33,
+      "comment": null
+    },
+    {
+      "id": 5683,
+      "status_id": 1,
+      "idea_id": 5728,
+      "created_at": "2024-06-20 05:09:29 UTC",
+      "updated_at": "2024-06-20 05:09:29 UTC",
+      "account_id": 1,
+      "initial_status": true,
+      "user_id": 33,
+      "comment": null
+    },
+    {
+      "id": 5684,
+      "status_id": 1,
+      "idea_id": 5729,
+      "created_at": "2024-06-28 18:15:44 UTC",
+      "updated_at": "2024-06-28 18:15:44 UTC",
+      "account_id": 1,
+      "initial_status": true,
+      "user_id": 33,
+      "comment": null
+    },
+    {
+      "id": 5685,
+      "status_id": 1,
+      "idea_id": 5730,
+      "created_at": "2024-06-28 18:24:46 UTC",
+      "updated_at": "2024-06-28 18:24:46 UTC",
+      "account_id": 1,
+      "initial_status": true,
+      "user_id": 82,
+      "comment": null
+    },
+    {
+      "id": 5686,
+      "status_id": 1,
+      "idea_id": 5731,
+      "created_at": "2024-06-28 21:46:11 UTC",
+      "updated_at": "2024-06-28 21:46:11 UTC",
+      "account_id": 1,
+      "initial_status": true,
+      "user_id": 2283,
+      "comment": null
+    },
+    {
+      "id": 5687,
+      "status_id": 1,
+      "idea_id": 5732,
+      "created_at": "2024-06-28 22:06:00 UTC",
+      "updated_at": "2024-06-28 22:06:00 UTC",
+      "account_id": 1,
+      "initial_status": true,
+      "user_id": 2375,
+      "comment": null
+    },
+    {
+      "id": 5688,
+      "status_id": 1,
+      "idea_id": 5733,
+      "created_at": "2024-06-29 13:27:37 UTC",
+      "updated_at": "2024-06-29 13:27:37 UTC",
+      "account_id": 1,
+      "initial_status": true,
+      "user_id": 2436,
+      "comment": null
+    }
+  ]

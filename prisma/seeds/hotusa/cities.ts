@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import { type Prisma, PrismaClient } from '@prisma/client';
-import citiesData from '../data/hotusa/cities.json';
+import citiesData from '../data/hotusa/actualizacion/city.json';
 
 const prisma = new PrismaClient();
 
