@@ -1,0 +1,5177 @@
+[
+    {
+      "id": 9,
+      "account_id": 1,
+      "idea_id": 16,
+      "idea_extra_field_id": 1,
+      "value": "Synergi",
+      "created_at": "2023-01-30 20:38:25 UTC",
+      "updated_at": "2023-01-30 20:38:25 UTC"
+    },
+    {
+      "id": 10,
+      "account_id": 1,
+      "idea_id": 16,
+      "idea_extra_field_id": 2,
+      "value": "D4D2020.12",
+      "created_at": "2023-01-30 20:38:25 UTC",
+      "updated_at": "2023-01-30 20:38:25 UTC"
+    },
+    {
+      "id": 11,
+      "account_id": 1,
+      "idea_id": 17,
+      "idea_extra_field_id": 1,
+      "value": "Datos de compañía\r\nPresupuestos de años anteriores\r\nLínea estratégicas",
+      "created_at": "2023-02-07 14:53:24 UTC",
+      "updated_at": "2023-02-07 14:53:24 UTC"
+    },
+    {
+      "id": 13,
+      "account_id": 1,
+      "idea_id": 19,
+      "idea_extra_field_id": 1,
+      "value": "- CLAROTY\r\n- SIEM\r\n- CONSOLAS ANTIVIRUS",
+      "created_at": "2023-02-13 08:08:56 UTC",
+      "updated_at": "2023-02-13 08:08:56 UTC"
+    },
+    {
+      "id": 14,
+      "account_id": 1,
+      "idea_id": 19,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-13 08:08:56 UTC",
+      "updated_at": "2023-02-13 08:08:56 UTC"
+    },
+    {
+      "id": 15,
+      "account_id": 1,
+      "idea_id": 23,
+      "idea_extra_field_id": 1,
+      "value": "Geolocalización buques y velocidad de los mismos: Usando AIS (vesselfinder.com, marinetraffic.com,...)\r\nCondiciones meteorológicas de la ruta (Oceanweather.com) y puerto de destino: AEMET\r\nInventario de taques (PI) y Consumos de crudo (Plan de Producción)",
+      "created_at": "2023-02-15 16:17:53 UTC",
+      "updated_at": "2023-02-15 16:17:53 UTC"
+    },
+    {
+      "id": 16,
+      "account_id": 1,
+      "idea_id": 23,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.2",
+      "created_at": "2023-02-15 16:17:53 UTC",
+      "updated_at": "2023-03-24 10:30:26 UTC"
+    },
+    {
+      "id": 17,
+      "account_id": 1,
+      "idea_id": 24,
+      "idea_extra_field_id": 1,
+      "value": "Infoplus (software proceso Repsol Química Tarragona)",
+      "created_at": "2023-02-16 11:59:02 UTC",
+      "updated_at": "2023-02-16 11:59:02 UTC"
+    },
+    {
+      "id": 18,
+      "account_id": 1,
+      "idea_id": 24,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-16 11:59:02 UTC",
+      "updated_at": "2023-02-16 11:59:02 UTC"
+    },
+    {
+      "id": 19,
+      "account_id": 1,
+      "idea_id": 25,
+      "idea_extra_field_id": 1,
+      "value": "SCOT, QAQC tablas",
+      "created_at": "2023-02-17 09:48:21 UTC",
+      "updated_at": "2023-02-17 09:48:21 UTC"
+    },
+    {
+      "id": 20,
+      "account_id": 1,
+      "idea_id": 25,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-17 09:48:21 UTC",
+      "updated_at": "2023-02-17 09:48:21 UTC"
+    },
+    {
+      "id": 21,
+      "account_id": 1,
+      "idea_id": 26,
+      "idea_extra_field_id": 1,
+      "value": "Datos del propio software de las hidrolineras y Waylet.",
+      "created_at": "2023-02-21 14:29:11 UTC",
+      "updated_at": "2023-02-21 14:29:11 UTC"
+    },
+    {
+      "id": 22,
+      "account_id": 1,
+      "idea_id": 26,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-21 14:29:11 UTC",
+      "updated_at": "2023-02-21 14:29:11 UTC"
+    },
+    {
+      "id": 23,
+      "account_id": 1,
+      "idea_id": 27,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-21 19:19:37 UTC",
+      "updated_at": "2023-02-21 19:19:37 UTC"
+    },
+    {
+      "id": 24,
+      "account_id": 1,
+      "idea_id": 28,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-22 16:27:20 UTC",
+      "updated_at": "2023-02-22 16:27:20 UTC"
+    },
+    {
+      "id": 25,
+      "account_id": 1,
+      "idea_id": 28,
+      "idea_extra_field_id": 1,
+      "value": "TRITON y datos compartidos por la UN.",
+      "created_at": "2023-02-22 16:28:41 UTC",
+      "updated_at": "2023-02-22 16:28:41 UTC"
+    },
+    {
+      "id": 27,
+      "account_id": 1,
+      "idea_id": 30,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-23 12:16:35 UTC",
+      "updated_at": "2023-02-23 12:16:35 UTC"
+    },
+    {
+      "id": 28,
+      "account_id": 1,
+      "idea_id": 31,
+      "idea_extra_field_id": 1,
+      "value": "Las fuentes de datos serán las cámaras de seguridad de las estaciones de servicio de Repsol, que deben identificar cuándo hay un vehículo en la escena y de ahí, identificar las matrículas para proceder a permitir el repostaje con pago automático si se cum",
+      "created_at": "2023-02-23 20:08:04 UTC",
+      "updated_at": "2023-02-23 20:08:04 UTC"
+    },
+    {
+      "id": 29,
+      "account_id": 1,
+      "idea_id": 31,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-23 20:08:04 UTC",
+      "updated_at": "2023-02-23 20:08:04 UTC"
+    },
+    {
+      "id": 30,
+      "account_id": 1,
+      "idea_id": 32,
+      "idea_extra_field_id": 1,
+      "value": "Datos las muestras de sellados históricos del sistema de gestión de laboratorio (LabWare del CI de A Coruña)",
+      "created_at": "2023-02-24 08:21:12 UTC",
+      "updated_at": "2023-02-24 08:21:12 UTC"
+    },
+    {
+      "id": 31,
+      "account_id": 1,
+      "idea_id": 32,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-24 08:21:12 UTC",
+      "updated_at": "2023-02-24 08:21:12 UTC"
+    },
+    {
+      "id": 32,
+      "account_id": 1,
+      "idea_id": 33,
+      "idea_extra_field_id": 1,
+      "value": "- Billing/ cash call no operado. Desde L2S (portal industria Noruega). Formato .xml\r\n- Datos de producción de cada campo. Este dato está en Sharepoint de la UN\r\n- Cuestionario en el que se clasifican los campos por el tipo de plataforma. ",
+      "created_at": "2023-02-24 10:49:47 UTC",
+      "updated_at": "2023-02-24 10:49:47 UTC"
+    },
+    {
+      "id": 33,
+      "account_id": 1,
+      "idea_id": 33,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-24 10:49:47 UTC",
+      "updated_at": "2023-02-24 10:49:47 UTC"
+    },
+    {
+      "id": 34,
+      "account_id": 1,
+      "idea_id": 34,
+      "idea_extra_field_id": 1,
+      "value": "Visor PI\r\n\r\n",
+      "created_at": "2023-02-24 11:11:16 UTC",
+      "updated_at": "2023-02-24 11:11:16 UTC"
+    },
+    {
+      "id": 35,
+      "account_id": 1,
+      "idea_id": 34,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-24 11:11:16 UTC",
+      "updated_at": "2023-02-24 11:11:16 UTC"
+    },
+    {
+      "id": 36,
+      "account_id": 1,
+      "idea_id": 35,
+      "idea_extra_field_id": 1,
+      "value": "Los orígenes de datos son:\r\n=> CFIN (Central Finance)\r\n=> BFC (AFO)\r\n=> ficheros Excel.",
+      "created_at": "2023-02-24 12:06:00 UTC",
+      "updated_at": "2023-02-24 12:06:00 UTC"
+    },
+    {
+      "id": 37,
+      "account_id": 1,
+      "idea_id": 35,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-24 12:06:00 UTC",
+      "updated_at": "2023-02-24 12:06:00 UTC"
+    },
+    {
+      "id": 38,
+      "account_id": 1,
+      "idea_id": 36,
+      "idea_extra_field_id": 1,
+      "value": "PLC y TDC en tiempo real y apoyo de documentos de los sistemas de enclavamientos para definir  las clases",
+      "created_at": "2023-02-24 14:45:16 UTC",
+      "updated_at": "2023-02-24 14:45:16 UTC"
+    },
+    {
+      "id": 39,
+      "account_id": 1,
+      "idea_id": 36,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-24 14:45:16 UTC",
+      "updated_at": "2023-02-24 14:45:16 UTC"
+    },
+    {
+      "id": 40,
+      "account_id": 1,
+      "idea_id": 37,
+      "idea_extra_field_id": 1,
+      "value": "El origen de datos a utilizar es muy variado (Sharepoint, Servicenow, SAP, documentos Excel,…) y es imprescindible entender todo el proceso para dar con la solución adecuada.",
+      "created_at": "2023-02-24 16:12:18 UTC",
+      "updated_at": "2023-02-24 16:12:18 UTC"
+    },
+    {
+      "id": 41,
+      "account_id": 1,
+      "idea_id": 37,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-24 16:12:18 UTC",
+      "updated_at": "2023-02-24 16:12:18 UTC"
+    },
+    {
+      "id": 42,
+      "account_id": 1,
+      "idea_id": 38,
+      "idea_extra_field_id": 1,
+      "value": "Herramientas de detección de eventos de Cibersecuridad (SOC)\r\nDigiMind (herramienta de inteligencia de la D.Comunicación)",
+      "created_at": "2023-02-24 17:44:28 UTC",
+      "updated_at": "2023-02-24 17:44:28 UTC"
+    },
+    {
+      "id": 43,
+      "account_id": 1,
+      "idea_id": 38,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-24 17:44:28 UTC",
+      "updated_at": "2023-02-24 17:44:28 UTC"
+    },
+    {
+      "id": 44,
+      "account_id": 1,
+      "idea_id": 39,
+      "idea_extra_field_id": 1,
+      "value": "Red Eléctrica de España (REE)\r\nMibgas\r\nBloomberg\r\nMontel\r\nAgencia Estatal de Meteorología (AEMET)\r\nPlataforma EEX",
+      "created_at": "2023-02-25 11:44:27 UTC",
+      "updated_at": "2023-02-25 11:44:27 UTC"
+    },
+    {
+      "id": 45,
+      "account_id": 1,
+      "idea_id": 39,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-25 11:44:27 UTC",
+      "updated_at": "2023-02-25 11:44:27 UTC"
+    },
+    {
+      "id": 46,
+      "account_id": 1,
+      "idea_id": 40,
+      "idea_extra_field_id": 1,
+      "value": "https://www.ree.es/es/datos/aldia\r\nhttps://www.aemet.es/es/eltiempo/prediccion/espana?a=pb\r\nhttps://www.omie.es/es/market-results/daily/daily-market/daily-hourly-price?\r\nhttps://www.omip.pt/es\r\n",
+      "created_at": "2023-02-26 11:37:38 UTC",
+      "updated_at": "2023-02-26 11:37:38 UTC"
+    },
+    {
+      "id": 47,
+      "account_id": 1,
+      "idea_id": 40,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-26 11:37:38 UTC",
+      "updated_at": "2023-02-26 11:37:38 UTC"
+    },
+    {
+      "id": 48,
+      "account_id": 1,
+      "idea_id": 41,
+      "idea_extra_field_id": 1,
+      "value": "BBDD de ministerios, institutos/agencias de estadística oficiales.",
+      "created_at": "2023-02-26 13:01:42 UTC",
+      "updated_at": "2023-02-26 13:01:42 UTC"
+    },
+    {
+      "id": 49,
+      "account_id": 1,
+      "idea_id": 41,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-26 13:01:42 UTC",
+      "updated_at": "2023-02-26 13:01:42 UTC"
+    },
+    {
+      "id": 50,
+      "account_id": 1,
+      "idea_id": 42,
+      "idea_extra_field_id": 1,
+      "value": "Cámaras de la ES",
+      "created_at": "2023-02-27 07:47:05 UTC",
+      "updated_at": "2023-02-27 07:47:05 UTC"
+    },
+    {
+      "id": 51,
+      "account_id": 1,
+      "idea_id": 42,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-27 07:47:05 UTC",
+      "updated_at": "2023-02-27 07:47:05 UTC"
+    },
+    {
+      "id": 52,
+      "account_id": 1,
+      "idea_id": 43,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-27 09:06:15 UTC",
+      "updated_at": "2023-02-27 09:06:15 UTC"
+    },
+    {
+      "id": 53,
+      "account_id": 1,
+      "idea_id": 46,
+      "idea_extra_field_id": 1,
+      "value": "Los datos se extraerían de las bases de datos que son alimentadas desde las plantas FV en operación.",
+      "created_at": "2023-02-27 09:17:20 UTC",
+      "updated_at": "2023-02-27 09:17:20 UTC"
+    },
+    {
+      "id": 54,
+      "account_id": 1,
+      "idea_id": 46,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-27 09:17:20 UTC",
+      "updated_at": "2023-02-27 09:17:20 UTC"
+    },
+    {
+      "id": 55,
+      "account_id": 1,
+      "idea_id": 47,
+      "idea_extra_field_id": 1,
+      "value": "SCADA de la planta, estaciones meteorológicas cercanas, modelo teórico ",
+      "created_at": "2023-02-27 09:31:32 UTC",
+      "updated_at": "2023-02-27 09:31:32 UTC"
+    },
+    {
+      "id": 56,
+      "account_id": 1,
+      "idea_id": 47,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-27 09:31:32 UTC",
+      "updated_at": "2023-02-27 09:31:32 UTC"
+    },
+    {
+      "id": 57,
+      "account_id": 1,
+      "idea_id": 48,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-27 11:00:57 UTC",
+      "updated_at": "2023-02-27 11:00:57 UTC"
+    },
+    {
+      "id": 58,
+      "account_id": 1,
+      "idea_id": 49,
+      "idea_extra_field_id": 1,
+      "value": "Las principales fuentes de datos serían las páginas web de aquellas compañías susceptibles de análisis.",
+      "created_at": "2023-02-27 14:25:24 UTC",
+      "updated_at": "2023-02-27 14:25:24 UTC"
+    },
+    {
+      "id": 59,
+      "account_id": 1,
+      "idea_id": 49,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-27 14:25:24 UTC",
+      "updated_at": "2023-02-27 14:25:24 UTC"
+    },
+    {
+      "id": 60,
+      "account_id": 1,
+      "idea_id": 50,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-27 15:08:12 UTC",
+      "updated_at": "2023-02-27 15:08:12 UTC"
+    },
+    {
+      "id": 61,
+      "account_id": 1,
+      "idea_id": 50,
+      "idea_extra_field_id": 1,
+      "value": "GHG emissions inventory - operated assets from EC and non-op./Cop assets from excel; Latest yearly Production accounting from excel spreadsheet; Asset/Project development plans from multiple sources; GHG reduction opportunities from share point",
+      "created_at": "2023-02-27 15:20:29 UTC",
+      "updated_at": "2023-02-27 15:20:29 UTC"
+    },
+    {
+      "id": 62,
+      "account_id": 1,
+      "idea_id": 51,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-27 15:52:25 UTC",
+      "updated_at": "2023-02-27 15:52:25 UTC"
+    },
+    {
+      "id": 63,
+      "account_id": 1,
+      "idea_id": 52,
+      "idea_extra_field_id": 1,
+      "value": "Fuentes internas: SYNERGI, IAMS, ARIA, Excel de negocio.\r\nFuentes externas: bases de datos especializadas en riesgos (IHS, RepRisk, entre otras)",
+      "created_at": "2023-02-27 16:27:55 UTC",
+      "updated_at": "2023-02-27 16:27:55 UTC"
+    },
+    {
+      "id": 64,
+      "account_id": 1,
+      "idea_id": 52,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-27 16:27:55 UTC",
+      "updated_at": "2023-02-27 16:27:55 UTC"
+    },
+    {
+      "id": 65,
+      "account_id": 1,
+      "idea_id": 53,
+      "idea_extra_field_id": 1,
+      "value": "Anaplan de Planning y Performance Management y PBI de Portfolio",
+      "created_at": "2023-02-27 16:57:41 UTC",
+      "updated_at": "2023-02-27 16:57:41 UTC"
+    },
+    {
+      "id": 66,
+      "account_id": 1,
+      "idea_id": 53,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-27 16:57:41 UTC",
+      "updated_at": "2023-02-27 16:57:41 UTC"
+    },
+    {
+      "id": 67,
+      "account_id": 1,
+      "idea_id": 54,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-27 17:23:12 UTC",
+      "updated_at": "2023-02-27 17:23:12 UTC"
+    },
+    {
+      "id": 68,
+      "account_id": 1,
+      "idea_id": 55,
+      "idea_extra_field_id": 1,
+      "value": "PI - Plant Information\r\nSAP\r\nHojas de control de Producción/ Calidad (Excel)\r\nLabware",
+      "created_at": "2023-02-28 01:21:13 UTC",
+      "updated_at": "2023-02-28 01:21:13 UTC"
+    },
+    {
+      "id": 69,
+      "account_id": 1,
+      "idea_id": 56,
+      "idea_extra_field_id": 1,
+      "value": "Sistema de Gestión de Factorías, Sistema de Control, SAP, API's externas, etc.",
+      "created_at": "2023-02-28 08:55:25 UTC",
+      "updated_at": "2023-02-28 08:55:25 UTC"
+    },
+    {
+      "id": 70,
+      "account_id": 1,
+      "idea_id": 56,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 08:55:25 UTC",
+      "updated_at": "2023-02-28 08:55:25 UTC"
+    },
+    {
+      "id": 71,
+      "account_id": 1,
+      "idea_id": 58,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 10:37:48 UTC",
+      "updated_at": "2023-02-28 10:37:48 UTC"
+    },
+    {
+      "id": 72,
+      "account_id": 1,
+      "idea_id": 61,
+      "idea_extra_field_id": 1,
+      "value": "Existen dos posibles orígenes de los datos: \r\n*BW (SAP WP0 222), sistema original en el que se guardan los datos.\r\n*Aria - Data Driven CFO, plataforma a la que se ha migrado la información para desarrollar el informe en Power Bi",
+      "created_at": "2023-02-28 11:04:08 UTC",
+      "updated_at": "2023-02-28 11:04:08 UTC"
+    },
+    {
+      "id": 73,
+      "account_id": 1,
+      "idea_id": 61,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 11:04:08 UTC",
+      "updated_at": "2023-02-28 11:04:08 UTC"
+    },
+    {
+      "id": 74,
+      "account_id": 1,
+      "idea_id": 64,
+      "idea_extra_field_id": 1,
+      "value": "Repsol Corporate Digital Library search results\r\nUser pdfs, downloaded news and articles\r\nJournal article database or technical literature search results; \r\nScienceDirect, OnePetro, any other DB",
+      "created_at": "2023-02-28 11:10:09 UTC",
+      "updated_at": "2023-02-28 11:10:09 UTC"
+    },
+    {
+      "id": 75,
+      "account_id": 1,
+      "idea_id": 64,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 11:10:09 UTC",
+      "updated_at": "2023-02-28 11:10:09 UTC"
+    },
+    {
+      "id": 76,
+      "account_id": 1,
+      "idea_id": 65,
+      "idea_extra_field_id": 1,
+      "value": "Libros de reservas, bases de datos de producción y estimaciones de producción",
+      "created_at": "2023-02-28 12:00:41 UTC",
+      "updated_at": "2023-02-28 12:00:41 UTC"
+    },
+    {
+      "id": 77,
+      "account_id": 1,
+      "idea_id": 65,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 12:00:41 UTC",
+      "updated_at": "2023-02-28 12:00:41 UTC"
+    },
+    {
+      "id": 78,
+      "account_id": 1,
+      "idea_id": 66,
+      "idea_extra_field_id": 1,
+      "value": "- QAQC Events database: base de datos de 15 tablas interrelacionadas alojado en el TQM Sharepoint\r\n- SCOT (Power App) aplicación de gestión de órdenes de servicio",
+      "created_at": "2023-02-28 13:59:25 UTC",
+      "updated_at": "2023-02-28 13:59:25 UTC"
+    },
+    {
+      "id": 79,
+      "account_id": 1,
+      "idea_id": 66,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 13:59:25 UTC",
+      "updated_at": "2023-02-28 13:59:25 UTC"
+    },
+    {
+      "id": 80,
+      "account_id": 1,
+      "idea_id": 67,
+      "idea_extra_field_id": 1,
+      "value": "Webs de los diferentes organismos financiadores, donde publican sus anuncios, programas de trabajo y/o calendarios de convocatorias, p.ej.: \r\n\r\nhttps://planderecuperacion.gob.es/como-acceder-a-los-fondos/convocatorias \r\n\r\n",
+      "created_at": "2023-02-28 14:08:31 UTC",
+      "updated_at": "2023-02-28 14:08:31 UTC"
+    },
+    {
+      "id": 81,
+      "account_id": 1,
+      "idea_id": 67,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-28 14:08:31 UTC",
+      "updated_at": "2023-02-28 14:08:31 UTC"
+    },
+    {
+      "id": 82,
+      "account_id": 1,
+      "idea_id": 69,
+      "idea_extra_field_id": 1,
+      "value": "- Histórico de ventas clientes Spot (SAP UP2)\r\n- Histórico de ventas clientes Contrato (quizás haya correlación- A valorar) (SAP UP2)\r\n- Cotizaciones internacionales (ARIA)\r\n- Maestro de Clientes/Instalación/Centro de carga (SAP UP2 / Salesforce)\r\n- Meteo",
+      "created_at": "2023-02-28 15:02:43 UTC",
+      "updated_at": "2023-02-28 15:02:43 UTC"
+    },
+    {
+      "id": 83,
+      "account_id": 1,
+      "idea_id": 70,
+      "idea_extra_field_id": 1,
+      "value": "Datos extraidos de SACI y de alertas almacenadas en buzón de auditoría.",
+      "created_at": "2023-02-28 15:57:54 UTC",
+      "updated_at": "2023-02-28 15:57:54 UTC"
+    },
+    {
+      "id": 84,
+      "account_id": 1,
+      "idea_id": 70,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 15:57:54 UTC",
+      "updated_at": "2023-02-28 15:57:54 UTC"
+    },
+    {
+      "id": 85,
+      "account_id": 1,
+      "idea_id": 71,
+      "idea_extra_field_id": 1,
+      "value": "La fuente principal de información será el sistema de control distribuido pero también será necesario obtener información de SAP, Salesforce o incluso de la web de la AEMET",
+      "created_at": "2023-02-28 16:29:09 UTC",
+      "updated_at": "2023-02-28 16:29:09 UTC"
+    },
+    {
+      "id": 86,
+      "account_id": 1,
+      "idea_id": 71,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-28 16:29:09 UTC",
+      "updated_at": "2023-02-28 16:29:09 UTC"
+    },
+    {
+      "id": 87,
+      "account_id": 1,
+      "idea_id": 72,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 16:45:22 UTC",
+      "updated_at": "2023-02-28 16:45:22 UTC"
+    },
+    {
+      "id": 88,
+      "account_id": 1,
+      "idea_id": 73,
+      "idea_extra_field_id": 1,
+      "value": "los datos usados se encuentran en el SCF-control de almacenamiento de D GLP",
+      "created_at": "2023-02-28 16:50:42 UTC",
+      "updated_at": "2023-02-28 16:50:42 UTC"
+    },
+    {
+      "id": 89,
+      "account_id": 1,
+      "idea_id": 73,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 16:50:42 UTC",
+      "updated_at": "2023-02-28 16:50:42 UTC"
+    },
+    {
+      "id": 90,
+      "account_id": 1,
+      "idea_id": 74,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 17:00:44 UTC",
+      "updated_at": "2023-02-28 17:00:44 UTC"
+    },
+    {
+      "id": 91,
+      "account_id": 1,
+      "idea_id": 75,
+      "idea_extra_field_id": 1,
+      "value": "SACI, SAP y Power BI",
+      "created_at": "2023-02-28 17:39:28 UTC",
+      "updated_at": "2023-02-28 17:39:28 UTC"
+    },
+    {
+      "id": 92,
+      "account_id": 1,
+      "idea_id": 75,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-28 17:39:28 UTC",
+      "updated_at": "2023-02-28 17:39:28 UTC"
+    },
+    {
+      "id": 93,
+      "account_id": 1,
+      "idea_id": 76,
+      "idea_extra_field_id": 1,
+      "value": "1. Datos UN EESS brutos por EESS y combustible\r\n2. Histórico de datos web ministerio: https://geoportalgasolineras.es/geoportal-instalaciones/Inicio",
+      "created_at": "2023-02-28 17:48:15 UTC",
+      "updated_at": "2023-02-28 17:48:15 UTC"
+    },
+    {
+      "id": 94,
+      "account_id": 1,
+      "idea_id": 76,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 17:48:15 UTC",
+      "updated_at": "2023-02-28 17:48:15 UTC"
+    },
+    {
+      "id": 95,
+      "account_id": 1,
+      "idea_id": 77,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 17:58:07 UTC",
+      "updated_at": "2023-02-28 17:58:07 UTC"
+    },
+    {
+      "id": 96,
+      "account_id": 1,
+      "idea_id": 78,
+      "idea_extra_field_id": 1,
+      "value": "Web del Ministerio de Transición Ecológica y Reto Demográfico y webs de Consejerías de Medioambiente de las Comunidades Autónomas\r\n",
+      "created_at": "2023-02-28 19:13:21 UTC",
+      "updated_at": "2023-02-28 19:13:21 UTC"
+    },
+    {
+      "id": 97,
+      "account_id": 1,
+      "idea_id": 78,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 19:13:21 UTC",
+      "updated_at": "2023-02-28 19:13:21 UTC"
+    },
+    {
+      "id": 98,
+      "account_id": 1,
+      "idea_id": 79,
+      "idea_extra_field_id": 1,
+      "value": "Main sources: Brent/Henry Hub Price (websites), Transactions in the area (IHS, Enverus), Assets on the market (IHS), Country Risk (IHS), Internal Long-Range Plan (Repsol)",
+      "created_at": "2023-02-28 20:24:09 UTC",
+      "updated_at": "2023-02-28 20:24:09 UTC"
+    },
+    {
+      "id": 99,
+      "account_id": 1,
+      "idea_id": 79,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 20:24:09 UTC",
+      "updated_at": "2023-02-28 20:24:09 UTC"
+    },
+    {
+      "id": 100,
+      "account_id": 1,
+      "idea_id": 80,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-02-28 21:26:13 UTC",
+      "updated_at": "2023-02-28 21:26:13 UTC"
+    },
+    {
+      "id": 101,
+      "account_id": 1,
+      "idea_id": 81,
+      "idea_extra_field_id": 1,
+      "value": "ESFERA, Societas, SACI, Módulo consolidación SAP, otros.",
+      "created_at": "2023-02-28 22:04:14 UTC",
+      "updated_at": "2023-02-28 22:04:14 UTC"
+    },
+    {
+      "id": 102,
+      "account_id": 1,
+      "idea_id": 81,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-28 22:04:14 UTC",
+      "updated_at": "2023-02-28 22:04:14 UTC"
+    },
+    {
+      "id": 103,
+      "account_id": 1,
+      "idea_id": 82,
+      "idea_extra_field_id": 1,
+      "value": "1. Bases de datos de las Oficinas de Patentes de USA y Europa\r\n2. Herramientas gratuitas de búsquedas de patentes: Google Patents\r\n3. Herramientas profesionales de búsquedas de patentes: Patbase, Patsnap",
+      "created_at": "2023-02-28 22:04:23 UTC",
+      "updated_at": "2023-02-28 22:04:23 UTC"
+    },
+    {
+      "id": 104,
+      "account_id": 1,
+      "idea_id": 82,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.5",
+      "created_at": "2023-02-28 22:04:23 UTC",
+      "updated_at": "2023-02-28 22:04:23 UTC"
+    },
+    {
+      "id": 105,
+      "account_id": 1,
+      "idea_id": 83,
+      "idea_extra_field_id": 1,
+      "value": "Datos públicos online",
+      "created_at": "2023-02-28 22:25:23 UTC",
+      "updated_at": "2023-02-28 22:25:23 UTC"
+    },
+    {
+      "id": 106,
+      "account_id": 1,
+      "idea_id": 83,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 22:25:23 UTC",
+      "updated_at": "2023-02-28 22:25:23 UTC"
+    },
+    {
+      "id": 107,
+      "account_id": 1,
+      "idea_id": 84,
+      "idea_extra_field_id": 1,
+      "value": "Consultas con personal de mantenimiento, escuchar necesidades. Datos de \"Process History\".",
+      "created_at": "2023-02-28 23:00:18 UTC",
+      "updated_at": "2023-02-28 23:00:18 UTC"
+    },
+    {
+      "id": 108,
+      "account_id": 1,
+      "idea_id": 84,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-02-28 23:00:18 UTC",
+      "updated_at": "2023-02-28 23:00:18 UTC"
+    },
+    {
+      "id": 110,
+      "account_id": 1,
+      "idea_id": 86,
+      "idea_extra_field_id": 1,
+      "value": "Input: SAP modulo de compras y modulo de proyectos. Expectativas de desarrollo, puntos de abandono de pozos, instalaciones y tuberías.\r\n",
+      "created_at": "2023-03-02 17:33:31 UTC",
+      "updated_at": "2023-03-02 17:33:31 UTC"
+    },
+    {
+      "id": 111,
+      "account_id": 1,
+      "idea_id": 86,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-02 17:33:31 UTC",
+      "updated_at": "2023-03-02 17:33:31 UTC"
+    },
+    {
+      "id": 112,
+      "account_id": 1,
+      "idea_id": 87,
+      "idea_extra_field_id": 1,
+      "value": "Fuente de datos: imágenes en real time desde el CCTV de monitorización del rig.",
+      "created_at": "2023-03-03 14:18:21 UTC",
+      "updated_at": "2023-03-03 14:18:21 UTC"
+    },
+    {
+      "id": 113,
+      "account_id": 1,
+      "idea_id": 87,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-03-03 14:18:21 UTC",
+      "updated_at": "2023-03-03 14:18:21 UTC"
+    },
+    {
+      "id": 114,
+      "account_id": 1,
+      "idea_id": 88,
+      "idea_extra_field_id": 1,
+      "value": "Datos de producción en formato excel almacenados en la nube correspondiente al campo en producción",
+      "created_at": "2023-03-06 14:38:15 UTC",
+      "updated_at": "2023-03-06 14:38:15 UTC"
+    },
+    {
+      "id": 115,
+      "account_id": 1,
+      "idea_id": 88,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-06 14:38:15 UTC",
+      "updated_at": "2023-03-06 14:38:15 UTC"
+    },
+    {
+      "id": 116,
+      "account_id": 1,
+      "idea_id": 89,
+      "idea_extra_field_id": 1,
+      "value": "Perforación y Completación UN Venezuela:\r\nEOWR de los pozos existentes: Diagramas mecánicos; Longitudes de las secciones horizontales; Especificaciones de liner ranurados; Especificaciones del SILA (BCP).\r\nDDYY: Datos produccion; % arena neta contactada\r\n",
+      "created_at": "2023-03-10 15:17:46 UTC",
+      "updated_at": "2023-03-10 15:17:46 UTC"
+    },
+    {
+      "id": 117,
+      "account_id": 1,
+      "idea_id": 89,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-10 15:17:46 UTC",
+      "updated_at": "2023-03-13 19:46:20 UTC"
+    },
+    {
+      "id": 118,
+      "account_id": 1,
+      "idea_id": 91,
+      "idea_extra_field_id": 1,
+      "value": "Flujos de Buques y cargas: Vortexa-Diario.\r\nAlmacenamientos: Vortexa, EIA, Genscape, Platts.-Semanal.\r\nRefinerías: EA/Platts-Diario",
+      "created_at": "2023-03-13 15:11:21 UTC",
+      "updated_at": "2023-03-13 15:11:21 UTC"
+    },
+    {
+      "id": 119,
+      "account_id": 1,
+      "idea_id": 91,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-13 15:11:21 UTC",
+      "updated_at": "2023-03-13 15:11:21 UTC"
+    },
+    {
+      "id": 120,
+      "account_id": 1,
+      "idea_id": 92,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-03-13 16:41:16 UTC",
+      "updated_at": "2023-03-13 16:41:16 UTC"
+    },
+    {
+      "id": 121,
+      "account_id": 1,
+      "idea_id": 93,
+      "idea_extra_field_id": 1,
+      "value": "La fuente de datos del caso de uso sería SAP / Salesforce. Aquí se tienen todos los datos de avisos, inventario de los equipos y ventas de cada aparato surtidor.",
+      "created_at": "2023-03-15 09:51:21 UTC",
+      "updated_at": "2023-03-15 09:51:21 UTC"
+    },
+    {
+      "id": 122,
+      "account_id": 1,
+      "idea_id": 93,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-15 09:51:21 UTC",
+      "updated_at": "2023-03-15 09:51:21 UTC"
+    },
+    {
+      "id": 123,
+      "account_id": 1,
+      "idea_id": 95,
+      "idea_extra_field_id": 1,
+      "value": "Informes históricos Procesos: Histórico cambios, esquema carga, ciclo teórico vs. real./Smart Monitoring Tech-lab: datos históricos./PI: Caudal, tipo producto, caudal recirc, temperatura, presión parcial Hidrógeno.../Referencias fabricante catalizador.",
+      "created_at": "2023-03-22 12:43:18 UTC",
+      "updated_at": "2023-03-22 12:43:18 UTC"
+    },
+    {
+      "id": 124,
+      "account_id": 1,
+      "idea_id": 95,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-22 12:43:18 UTC",
+      "updated_at": "2023-03-22 12:43:18 UTC"
+    },
+    {
+      "id": 125,
+      "account_id": 1,
+      "idea_id": 96,
+      "idea_extra_field_id": 1,
+      "value": "Se trata de un modelo en el que no se ha trabajado con datos, sino con la idea de poder agilizar los tiempos de \"screening\" en la selección de candidatos para el CCS. También puede ser usada para monitorear variables clave en la inyección de CO2.",
+      "created_at": "2023-03-22 13:58:57 UTC",
+      "updated_at": "2023-03-22 13:58:57 UTC"
+    },
+    {
+      "id": 126,
+      "account_id": 1,
+      "idea_id": 96,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-22 13:58:57 UTC",
+      "updated_at": "2023-03-22 13:58:57 UTC"
+    },
+    {
+      "id": 127,
+      "account_id": 1,
+      "idea_id": 97,
+      "idea_extra_field_id": 1,
+      "value": "Excel publicado en Sap-Ariba\r\n",
+      "created_at": "2023-03-22 14:39:50 UTC",
+      "updated_at": "2023-03-22 14:39:50 UTC"
+    },
+    {
+      "id": 128,
+      "account_id": 1,
+      "idea_id": 97,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-22 14:39:50 UTC",
+      "updated_at": "2023-03-22 14:39:50 UTC"
+    },
+    {
+      "id": 129,
+      "account_id": 1,
+      "idea_id": 98,
+      "idea_extra_field_id": 1,
+      "value": "Módulo de Caracterización de Cargas (Habilitador)\r\nPI (Datos históricos y online de la unidad)\r\nDatos históricos de paradas de unidad.",
+      "created_at": "2023-03-24 10:57:43 UTC",
+      "updated_at": "2023-03-24 10:57:43 UTC"
+    },
+    {
+      "id": 130,
+      "account_id": 1,
+      "idea_id": 98,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-24 10:57:43 UTC",
+      "updated_at": "2023-03-24 10:57:43 UTC"
+    },
+    {
+      "id": 131,
+      "account_id": 1,
+      "idea_id": 99,
+      "idea_extra_field_id": 1,
+      "value": "Internal: SAP / DPO\r\nExternal: Datos población, Calendario anual y de partidos de fútbol, datos meteorológicos\r\n",
+      "created_at": "2023-03-24 11:53:36 UTC",
+      "updated_at": "2023-03-24 11:53:36 UTC"
+    },
+    {
+      "id": 132,
+      "account_id": 1,
+      "idea_id": 99,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-24 11:53:36 UTC",
+      "updated_at": "2023-03-24 11:53:36 UTC"
+    },
+    {
+      "id": 133,
+      "account_id": 1,
+      "idea_id": 100,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-26 08:23:29 UTC",
+      "updated_at": "2023-03-26 08:23:29 UTC"
+    },
+    {
+      "id": 134,
+      "account_id": 1,
+      "idea_id": 101,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-03-26 16:38:47 UTC",
+      "updated_at": "2023-03-26 16:38:47 UTC"
+    },
+    {
+      "id": 135,
+      "account_id": 1,
+      "idea_id": 102,
+      "idea_extra_field_id": 1,
+      "value": "MAXIMO (PROGRAMA DE TRABAJOS DE MANTENIMIENTO -ORDENES DE TRABAJO-)\r\nEVISION (COW) (PERMISOS DE TRABAJO)",
+      "created_at": "2023-03-27 07:07:22 UTC",
+      "updated_at": "2023-03-27 07:07:22 UTC"
+    },
+    {
+      "id": 136,
+      "account_id": 1,
+      "idea_id": 102,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-27 07:07:22 UTC",
+      "updated_at": "2023-03-27 07:07:22 UTC"
+    },
+    {
+      "id": 137,
+      "account_id": 1,
+      "idea_id": 103,
+      "idea_extra_field_id": 1,
+      "value": "MAXIMO (PROGRAMA DE TRABAJOS DE MANTENIMIENTO -ORDENES DE TRABAJO-)\r\nEVISION (COW) (PERMISOS DE TRABAJO)",
+      "created_at": "2023-03-27 07:08:26 UTC",
+      "updated_at": "2023-03-27 07:08:26 UTC"
+    },
+    {
+      "id": 138,
+      "account_id": 1,
+      "idea_id": 103,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-27 07:08:26 UTC",
+      "updated_at": "2023-03-27 07:08:26 UTC"
+    },
+    {
+      "id": 139,
+      "account_id": 1,
+      "idea_id": 104,
+      "idea_extra_field_id": 1,
+      "value": "SAP",
+      "created_at": "2023-03-27 07:25:25 UTC",
+      "updated_at": "2023-03-27 07:25:25 UTC"
+    },
+    {
+      "id": 140,
+      "account_id": 1,
+      "idea_id": 104,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-27 07:25:25 UTC",
+      "updated_at": "2023-03-27 07:25:25 UTC"
+    },
+    {
+      "id": 141,
+      "account_id": 1,
+      "idea_id": 105,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-27 07:52:23 UTC",
+      "updated_at": "2023-03-27 07:52:23 UTC"
+    },
+    {
+      "id": 142,
+      "account_id": 1,
+      "idea_id": 106,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-27 09:52:13 UTC",
+      "updated_at": "2023-03-27 09:52:13 UTC"
+    },
+    {
+      "id": 143,
+      "account_id": 1,
+      "idea_id": 106,
+      "idea_extra_field_id": 1,
+      "value": "Gestión de tiempos, tablas de conocimientos, partes de asistencia (GESPER)",
+      "created_at": "2023-03-27 09:56:26 UTC",
+      "updated_at": "2023-03-27 09:56:26 UTC"
+    },
+    {
+      "id": 145,
+      "account_id": 1,
+      "idea_id": 109,
+      "idea_extra_field_id": 1,
+      "value": "Los datos vendrán de los activos, tantos datos productivos como datos de la perforación",
+      "created_at": "2023-03-29 07:59:37 UTC",
+      "updated_at": "2023-03-29 07:59:37 UTC"
+    },
+    {
+      "id": 146,
+      "account_id": 1,
+      "idea_id": 109,
+      "idea_extra_field_id": 2,
+      "value": "D4D2021.5",
+      "created_at": "2023-03-29 07:59:37 UTC",
+      "updated_at": "2023-03-29 07:59:37 UTC"
+    },
+    {
+      "id": 147,
+      "account_id": 1,
+      "idea_id": 110,
+      "idea_extra_field_id": 1,
+      "value": "Hojas de calculo de Platts MOC enviadas diariamente por email para los diferentes productos. ",
+      "created_at": "2023-03-29 15:26:50 UTC",
+      "updated_at": "2023-03-29 15:26:50 UTC"
+    },
+    {
+      "id": 148,
+      "account_id": 1,
+      "idea_id": 111,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-29 15:58:48 UTC",
+      "updated_at": "2023-03-29 15:58:48 UTC"
+    },
+    {
+      "id": 149,
+      "account_id": 1,
+      "idea_id": 113,
+      "idea_extra_field_id": 1,
+      "value": "La fuente de datos proviene de las propias agencias que nos facilitan datos de viajes, tarifas y destinos por días.",
+      "created_at": "2023-03-30 06:45:58 UTC",
+      "updated_at": "2023-03-30 06:45:58 UTC"
+    },
+    {
+      "id": 150,
+      "account_id": 1,
+      "idea_id": 113,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-30 06:45:58 UTC",
+      "updated_at": "2023-03-30 06:45:58 UTC"
+    },
+    {
+      "id": 151,
+      "account_id": 1,
+      "idea_id": 115,
+      "idea_extra_field_id": 2,
+      "value": "D4D2021.5",
+      "created_at": "2023-03-30 08:06:42 UTC",
+      "updated_at": "2023-03-30 08:06:42 UTC"
+    },
+    {
+      "id": 154,
+      "account_id": 1,
+      "idea_id": 117,
+      "idea_extra_field_id": 1,
+      "value": "Google Analitics- y web BOX Repsol",
+      "created_at": "2023-03-30 11:08:48 UTC",
+      "updated_at": "2023-03-30 11:08:48 UTC"
+    },
+    {
+      "id": 155,
+      "account_id": 1,
+      "idea_id": 117,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-30 11:08:48 UTC",
+      "updated_at": "2023-03-30 11:08:48 UTC"
+    },
+    {
+      "id": 156,
+      "account_id": 1,
+      "idea_id": 118,
+      "idea_extra_field_id": 1,
+      "value": "NACE - SAP BP5 - EXPERIENCIA CLIENTE",
+      "created_at": "2023-03-30 11:09:19 UTC",
+      "updated_at": "2023-03-30 11:09:19 UTC"
+    },
+    {
+      "id": 157,
+      "account_id": 1,
+      "idea_id": 118,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-30 11:09:19 UTC",
+      "updated_at": "2023-03-30 11:09:19 UTC"
+    },
+    {
+      "id": 158,
+      "account_id": 1,
+      "idea_id": 120,
+      "idea_extra_field_id": 1,
+      "value": "Principalmente a tablas de SAP (y, por tamaño y periodicidad, principalmente tabla de partidas abiertas y otras de apoyo). Pero también a los Datawarehouse de los negocios. Mediante robotización o con conexiones a los sistemas transaccionales",
+      "created_at": "2023-03-30 14:38:28 UTC",
+      "updated_at": "2023-03-30 14:38:28 UTC"
+    },
+    {
+      "id": 159,
+      "account_id": 1,
+      "idea_id": 120,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-30 14:38:28 UTC",
+      "updated_at": "2023-03-30 14:38:28 UTC"
+    },
+    {
+      "id": 160,
+      "account_id": 1,
+      "idea_id": 121,
+      "idea_extra_field_id": 1,
+      "value": "Archivos Excel, generados por diferentes áreas de la UN",
+      "created_at": "2023-03-30 20:50:42 UTC",
+      "updated_at": "2023-03-30 20:50:42 UTC"
+    },
+    {
+      "id": 161,
+      "account_id": 1,
+      "idea_id": 121,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-30 20:50:42 UTC",
+      "updated_at": "2023-03-30 20:50:42 UTC"
+    },
+    {
+      "id": 162,
+      "account_id": 1,
+      "idea_id": 122,
+      "idea_extra_field_id": 1,
+      "value": "Archivos Excel, generados por diferentes áreas de la UN",
+      "created_at": "2023-03-30 20:51:12 UTC",
+      "updated_at": "2023-03-30 20:51:12 UTC"
+    },
+    {
+      "id": 163,
+      "account_id": 1,
+      "idea_id": 122,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-30 20:51:12 UTC",
+      "updated_at": "2023-03-30 20:51:12 UTC"
+    },
+    {
+      "id": 164,
+      "account_id": 1,
+      "idea_id": 123,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-31 06:37:20 UTC",
+      "updated_at": "2023-03-31 06:37:20 UTC"
+    },
+    {
+      "id": 165,
+      "account_id": 1,
+      "idea_id": 123,
+      "idea_extra_field_id": 1,
+      "value": "La fuente de datos sería el producto Central Data Point de la Función TI&D, ubicado en ARiA.",
+      "created_at": "2023-03-31 06:45:27 UTC",
+      "updated_at": "2023-03-31 06:45:27 UTC"
+    },
+    {
+      "id": 166,
+      "account_id": 1,
+      "idea_id": 124,
+      "idea_extra_field_id": 1,
+      "value": "El simulador debe conjugar múltiples fuentes de datos de todos los negocios y externas. Ejemplo: emisiones de los sites tras modificaciones industriales, inferencia de riesgos legislativos, inferencia del precio de los derechos de emisiones de CO2, etc.",
+      "created_at": "2023-03-31 11:52:32 UTC",
+      "updated_at": "2023-03-31 11:52:32 UTC"
+    },
+    {
+      "id": 167,
+      "account_id": 1,
+      "idea_id": 124,
+      "idea_extra_field_id": 2,
+      "value": "D4D2021.5",
+      "created_at": "2023-03-31 11:52:32 UTC",
+      "updated_at": "2023-03-31 11:52:32 UTC"
+    },
+    {
+      "id": 168,
+      "account_id": 1,
+      "idea_id": 125,
+      "idea_extra_field_id": 1,
+      "value": "U.S. Energy Administration (EIA), Kpler, Platts, Energy Aspects, Bloomberg, Reuters, IHS, OPIS, Argus",
+      "created_at": "2023-03-31 12:19:06 UTC",
+      "updated_at": "2023-03-31 12:19:06 UTC"
+    },
+    {
+      "id": 169,
+      "account_id": 1,
+      "idea_id": 125,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-31 12:19:06 UTC",
+      "updated_at": "2023-03-31 12:19:06 UTC"
+    },
+    {
+      "id": 170,
+      "account_id": 1,
+      "idea_id": 126,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.5",
+      "created_at": "2023-03-31 13:44:01 UTC",
+      "updated_at": "2023-03-31 13:44:01 UTC"
+    },
+    {
+      "id": 171,
+      "account_id": 1,
+      "idea_id": 127,
+      "idea_extra_field_id": 1,
+      "value": "Se utilizarán datos históricos de precios del petróleo, así como datos de diferentes factores que pueden afectar los precios del petróleo, como la oferta y la demanda global, las condiciones económicas mundiales, el clima y otros factores relevantes.",
+      "created_at": "2023-03-31 16:39:07 UTC",
+      "updated_at": "2023-03-31 16:39:07 UTC"
+    },
+    {
+      "id": 172,
+      "account_id": 1,
+      "idea_id": 127,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-03-31 16:39:07 UTC",
+      "updated_at": "2023-03-31 16:39:07 UTC"
+    },
+    {
+      "id": 173,
+      "account_id": 1,
+      "idea_id": 128,
+      "idea_extra_field_id": 1,
+      "value": "En ARiA ya hay muchos datos de los clientes Granel y UI350.\r\nSe podría completar esa información con datos adicionales desde SAP, NACE, Salesforce, Experiencia Cliente, INE etc...",
+      "created_at": "2023-03-31 17:32:42 UTC",
+      "updated_at": "2023-03-31 17:32:42 UTC"
+    },
+    {
+      "id": 174,
+      "account_id": 1,
+      "idea_id": 128,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-03-31 17:32:43 UTC",
+      "updated_at": "2023-03-31 17:32:43 UTC"
+    },
+    {
+      "id": 175,
+      "account_id": 1,
+      "idea_id": 134,
+      "idea_extra_field_id": 1,
+      "value": "Las fuentes de datos serían los procedimientos y manuales de operación que ahora mismo los departamentos de operación tienen en sus custodios. También, en lo comentado de la segunda fase, poder leer las variables de proceso en tiempo real, o históricos.",
+      "created_at": "2023-04-06 10:05:49 UTC",
+      "updated_at": "2023-04-06 10:05:49 UTC"
+    },
+    {
+      "id": 176,
+      "account_id": 1,
+      "idea_id": 134,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-04-06 10:05:49 UTC",
+      "updated_at": "2023-04-06 10:05:49 UTC"
+    },
+    {
+      "id": 177,
+      "account_id": 1,
+      "idea_id": 135,
+      "idea_extra_field_id": 1,
+      "value": "Por un lado, fuentes internas, para el caso de datos histórico, por cliente, provincia, sector, mes y otros muchos datos que tenemos a nivel cliente.\r\nPor otro lado, tendríamos datos que recopilaríamos de fuentes externas a Repsol como AEMET entre otras.",
+      "created_at": "2023-04-14 06:49:17 UTC",
+      "updated_at": "2023-04-14 06:49:17 UTC"
+    },
+    {
+      "id": 178,
+      "account_id": 1,
+      "idea_id": 136,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2023-04-18 08:22:13 UTC",
+      "updated_at": "2023-04-18 08:22:13 UTC"
+    },
+    {
+      "id": 180,
+      "account_id": 1,
+      "idea_id": 139,
+      "idea_extra_field_id": 1,
+      "value": "La base de datos a utilizar es la histórica de contratos que reside en Servicios Jurídicos, Negocios y Compras, en formatos Word y PDF, y a valorar documentos físicos.",
+      "created_at": "2023-04-18 14:57:20 UTC",
+      "updated_at": "2023-04-18 14:57:20 UTC"
+    },
+    {
+      "id": 181,
+      "account_id": 1,
+      "idea_id": 140,
+      "idea_extra_field_id": 1,
+      "value": "La fuente de datos de entrenamiento es la base de datos de Contratos y Pedidos de Compras (fundamentalmente BW, pero la mayor parte de datos relativos a Contratos y Pedidos ya en Aria).",
+      "created_at": "2023-04-18 15:21:42 UTC",
+      "updated_at": "2023-04-18 15:21:42 UTC"
+    },
+    {
+      "id": 182,
+      "account_id": 1,
+      "idea_id": 140,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.5",
+      "created_at": "2023-04-18 15:21:42 UTC",
+      "updated_at": "2023-04-18 15:21:42 UTC"
+    },
+    {
+      "id": 183,
+      "account_id": 1,
+      "idea_id": 141,
+      "idea_extra_field_id": 1,
+      "value": "Fuente de información: interna (base de datos de Compras y técnica de Negocio), y externa (internet, buscadores de proveedores, etc.).",
+      "created_at": "2023-04-18 16:28:07 UTC",
+      "updated_at": "2023-04-18 16:28:07 UTC"
+    },
+    {
+      "id": 184,
+      "account_id": 1,
+      "idea_id": 141,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.5",
+      "created_at": "2023-04-18 16:28:07 UTC",
+      "updated_at": "2023-04-18 16:28:07 UTC"
+    },
+    {
+      "id": 185,
+      "account_id": 1,
+      "idea_id": 142,
+      "idea_extra_field_id": 1,
+      "value": "La fuente de información es BW (contiene prácticamente todos los datos de Compras), los MM (información de detalle de pedidos, recepciones y facturas), y Aria (parte del BW de Compras está ya en Aria).",
+      "created_at": "2023-04-18 16:39:53 UTC",
+      "updated_at": "2023-04-18 16:39:53 UTC"
+    },
+    {
+      "id": 186,
+      "account_id": 1,
+      "idea_id": 142,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.5",
+      "created_at": "2023-04-18 16:39:53 UTC",
+      "updated_at": "2023-04-18 16:39:53 UTC"
+    },
+    {
+      "id": 187,
+      "account_id": 1,
+      "idea_id": 143,
+      "idea_extra_field_id": 1,
+      "value": "Diferentes áreas de Power BI, fuentes externas como páginas de internet, otras fuentes internas como presentaciones alojadas en diferentes SharePoint.",
+      "created_at": "2023-04-18 16:59:19 UTC",
+      "updated_at": "2023-04-18 16:59:19 UTC"
+    },
+    {
+      "id": 188,
+      "account_id": 1,
+      "idea_id": 143,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.5",
+      "created_at": "2023-04-18 16:59:19 UTC",
+      "updated_at": "2023-04-18 16:59:19 UTC"
+    },
+    {
+      "id": 189,
+      "account_id": 1,
+      "idea_id": 144,
+      "idea_extra_field_id": 1,
+      "value": "Webs internas\r\nWebs externas\r\nEvaluación de desempeño\r\nMails\r\nTeams\r\nReconocimiento facial\r\nDatos biométricos\r\netc",
+      "created_at": "2023-04-20 10:10:23 UTC",
+      "updated_at": "2023-04-20 10:10:23 UTC"
+    },
+    {
+      "id": 190,
+      "account_id": 1,
+      "idea_id": 144,
+      "idea_extra_field_id": 2,
+      "value": "D4D2020.12",
+      "created_at": "2023-04-20 10:10:23 UTC",
+      "updated_at": "2023-04-20 10:10:23 UTC"
+    },
+    {
+      "id": 191,
+      "account_id": 1,
+      "idea_id": 147,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-04-20 17:41:45 UTC",
+      "updated_at": "2023-04-20 17:41:45 UTC"
+    },
+    {
+      "id": 192,
+      "account_id": 1,
+      "idea_id": 148,
+      "idea_extra_field_id": 1,
+      "value": "Conversaciones en redes sociales, con carácter general y en abierto, así como en cerrado en activos propios de la compañía.",
+      "created_at": "2023-04-20 17:53:38 UTC",
+      "updated_at": "2023-04-20 17:53:38 UTC"
+    },
+    {
+      "id": 193,
+      "account_id": 1,
+      "idea_id": 148,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-04-20 17:53:38 UTC",
+      "updated_at": "2023-04-20 17:53:38 UTC"
+    },
+    {
+      "id": 194,
+      "account_id": 1,
+      "idea_id": 149,
+      "idea_extra_field_id": 1,
+      "value": "Plan de Auditorías\r\nCuerpo normativo\r\nInformes de Riesgos\r\nEstructura Organizativa\r\nInformación recopilada de auditorías en curso\r\nHistóricos:\r\n- Informes de Auditoría\r\n- Información de campo recopilada\r\n- Correos a/de los auditados\r\n- Registro en SACI",
+      "created_at": "2023-04-21 10:12:28 UTC",
+      "updated_at": "2023-04-21 10:12:28 UTC"
+    },
+    {
+      "id": 196,
+      "account_id": 1,
+      "idea_id": 151,
+      "idea_extra_field_id": 1,
+      "value": "Cuentas anuales e informes de gestión, notas de resultados, notas de prensa, hechos relevantes noticias externas.",
+      "created_at": "2023-04-21 16:07:08 UTC",
+      "updated_at": "2023-04-21 16:07:08 UTC"
+    },
+    {
+      "id": 197,
+      "account_id": 1,
+      "idea_id": 152,
+      "idea_extra_field_id": 1,
+      "value": "Synergi Life",
+      "created_at": "2023-04-24 08:58:48 UTC",
+      "updated_at": "2023-04-24 08:58:48 UTC"
+    },
+    {
+      "id": 198,
+      "account_id": 1,
+      "idea_id": 152,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-04-24 08:58:48 UTC",
+      "updated_at": "2023-04-24 08:58:48 UTC"
+    },
+    {
+      "id": 199,
+      "account_id": 1,
+      "idea_id": 153,
+      "idea_extra_field_id": 1,
+      "value": "Información de los proyectos de construcción de los activos, información del maestro de materiales de REPSOL E&P, información técnica de los fabricantes y proveedores de los equipos, etc.",
+      "created_at": "2023-04-24 10:42:22 UTC",
+      "updated_at": "2023-04-24 10:42:22 UTC"
+    },
+    {
+      "id": 200,
+      "account_id": 1,
+      "idea_id": 154,
+      "idea_extra_field_id": 1,
+      "value": "Procedimientos - Sharepoint\r\nNormativa adicional (dependiendo de cada país) - enlaces a páginas webs o a documentos en sharepoints\r\nLecciones aprendidas  - Openwells\r\nDatos de HSE - Openwells y Synergy\r\nDatos de performance y mejores prácticas - Openwells",
+      "created_at": "2023-04-24 10:52:37 UTC",
+      "updated_at": "2023-04-24 10:52:37 UTC"
+    },
+    {
+      "id": 201,
+      "account_id": 1,
+      "idea_id": 154,
+      "idea_extra_field_id": 2,
+      "value": "D4D2021.5",
+      "created_at": "2023-04-24 10:52:37 UTC",
+      "updated_at": "2023-04-24 10:52:37 UTC"
+    },
+    {
+      "id": 202,
+      "account_id": 1,
+      "idea_id": 155,
+      "idea_extra_field_id": 1,
+      "value": "SGD y/o Documentum",
+      "created_at": "2023-04-24 14:13:55 UTC",
+      "updated_at": "2023-04-24 14:13:55 UTC"
+    },
+    {
+      "id": 203,
+      "account_id": 1,
+      "idea_id": 156,
+      "idea_extra_field_id": 1,
+      "value": "Grabaciones de llamadas, o de conversaciones de chat ",
+      "created_at": "2023-04-24 14:18:42 UTC",
+      "updated_at": "2023-04-24 14:18:42 UTC"
+    },
+    {
+      "id": 204,
+      "account_id": 1,
+      "idea_id": 157,
+      "idea_extra_field_id": 1,
+      "value": "- Sistemas transaccionales/operacionales: operaciones e información de mercado\r\n- Brokers/ Agencias de noticias / Otras fuentes\r\n",
+      "created_at": "2023-04-24 14:34:12 UTC",
+      "updated_at": "2023-04-24 14:34:12 UTC"
+    },
+    {
+      "id": 205,
+      "account_id": 1,
+      "idea_id": 158,
+      "idea_extra_field_id": 1,
+      "value": "PI Osisoft\r\nSAP PM\r\nP&IDs\r\nLive\r\n...",
+      "created_at": "2023-04-24 14:40:25 UTC",
+      "updated_at": "2023-04-24 14:40:25 UTC"
+    },
+    {
+      "id": 206,
+      "account_id": 1,
+      "idea_id": 160,
+      "idea_extra_field_id": 1,
+      "value": "Buzones Outlook",
+      "created_at": "2023-04-24 15:57:27 UTC",
+      "updated_at": "2023-04-24 15:57:27 UTC"
+    },
+    {
+      "id": 207,
+      "account_id": 1,
+      "idea_id": 161,
+      "idea_extra_field_id": 1,
+      "value": "información que hay en la propia empresa de reporting de diferentes arreas sobre entorno y los resultados económicos de la propia empresa. Si se pudiera tomar información del exterior seria perfecto (reportings de agencias, publicaciones, noticias  etc)",
+      "created_at": "2023-04-24 17:16:39 UTC",
+      "updated_at": "2023-04-24 17:16:39 UTC"
+    },
+    {
+      "id": 208,
+      "account_id": 1,
+      "idea_id": 162,
+      "idea_extra_field_id": 1,
+      "value": "interna de Repsol",
+      "created_at": "2023-04-24 17:28:57 UTC",
+      "updated_at": "2023-04-24 17:28:57 UTC"
+    },
+    {
+      "id": 209,
+      "account_id": 1,
+      "idea_id": 163,
+      "idea_extra_field_id": 1,
+      "value": "Se usaría documentación de share point, correos archivados en carpetas compartidas, sales force, 3i sistemas de calidad y procedimientos en documentum, teams, cursos de workday, y cualquier otro  repositorios de información de la compañía. ",
+      "created_at": "2023-04-25 10:39:51 UTC",
+      "updated_at": "2023-04-25 10:39:51 UTC"
+    },
+    {
+      "id": 210,
+      "account_id": 1,
+      "idea_id": 166,
+      "idea_extra_field_id": 1,
+      "value": "Documentum/SGD/libro de relevos",
+      "created_at": "2023-04-25 10:48:25 UTC",
+      "updated_at": "2023-04-25 10:48:25 UTC"
+    },
+    {
+      "id": 211,
+      "account_id": 1,
+      "idea_id": 167,
+      "idea_extra_field_id": 1,
+      "value": "SAP BP5 España (mandante 032)",
+      "created_at": "2023-04-25 11:15:06 UTC",
+      "updated_at": "2023-04-25 11:15:06 UTC"
+    },
+    {
+      "id": 212,
+      "account_id": 1,
+      "idea_id": 167,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-04-25 11:15:06 UTC",
+      "updated_at": "2023-04-25 11:15:06 UTC"
+    },
+    {
+      "id": 213,
+      "account_id": 1,
+      "idea_id": 169,
+      "idea_extra_field_id": 1,
+      "value": "Libro de Relevos, SAP, PI",
+      "created_at": "2023-04-25 14:11:19 UTC",
+      "updated_at": "2023-04-25 14:11:19 UTC"
+    },
+    {
+      "id": 214,
+      "account_id": 1,
+      "idea_id": 172,
+      "idea_extra_field_id": 1,
+      "value": "QM ",
+      "created_at": "2023-04-25 14:52:20 UTC",
+      "updated_at": "2023-04-25 14:52:20 UTC"
+    },
+    {
+      "id": 215,
+      "account_id": 1,
+      "idea_id": 173,
+      "idea_extra_field_id": 1,
+      "value": "Synergi Life",
+      "created_at": "2023-04-25 15:25:56 UTC",
+      "updated_at": "2023-04-25 15:25:56 UTC"
+    },
+    {
+      "id": 216,
+      "account_id": 1,
+      "idea_id": 174,
+      "idea_extra_field_id": 1,
+      "value": "llamada en teams.",
+      "created_at": "2023-04-26 07:35:23 UTC",
+      "updated_at": "2023-04-26 07:35:23 UTC"
+    },
+    {
+      "id": 217,
+      "account_id": 1,
+      "idea_id": 175,
+      "idea_extra_field_id": 1,
+      "value": "Manual operativo E&P (documento pdf)\r\nWorkflows de cada activo (documentos powerpoint)\r\nMatrices RACI y RAPID (documentos excel)",
+      "created_at": "2023-04-26 09:00:43 UTC",
+      "updated_at": "2023-04-26 09:00:43 UTC"
+    },
+    {
+      "id": 218,
+      "account_id": 1,
+      "idea_id": 176,
+      "idea_extra_field_id": 1,
+      "value": "CRC",
+      "created_at": "2023-04-26 14:21:00 UTC",
+      "updated_at": "2023-04-26 14:21:00 UTC"
+    },
+    {
+      "id": 219,
+      "account_id": 1,
+      "idea_id": 177,
+      "idea_extra_field_id": 1,
+      "value": "Datos de ARiA (proyecto ya en piloto)\r\nDatos del KMS de Marketing (documentos pdf, word, ppt, excel, ...)\r\nA futuro, otras fuentes de datos",
+      "created_at": "2023-04-26 14:24:21 UTC",
+      "updated_at": "2023-04-26 14:24:21 UTC"
+    },
+    {
+      "id": 220,
+      "account_id": 1,
+      "idea_id": 178,
+      "idea_extra_field_id": 1,
+      "value": "Tickets de consumo, datos de meteorología, etc, catálogo de oferas por e.s.... (ARIA)",
+      "created_at": "2023-04-26 14:27:25 UTC",
+      "updated_at": "2023-04-26 14:27:25 UTC"
+    },
+    {
+      "id": 221,
+      "account_id": 1,
+      "idea_id": 179,
+      "idea_extra_field_id": 1,
+      "value": "Contratos y claúsulas existentes",
+      "created_at": "2023-04-26 14:30:38 UTC",
+      "updated_at": "2023-04-26 14:30:38 UTC"
+    },
+    {
+      "id": 222,
+      "account_id": 1,
+      "idea_id": 180,
+      "idea_extra_field_id": 1,
+      "value": "Normativa, Procedimientos, Legislación, Instrucción Técnicas. ",
+      "created_at": "2023-04-26 14:33:53 UTC",
+      "updated_at": "2023-04-26 14:33:53 UTC"
+    },
+    {
+      "id": 223,
+      "account_id": 1,
+      "idea_id": 181,
+      "idea_extra_field_id": 1,
+      "value": "Datos de cliente contenidos en los sistemas de Atención al Cliente (SF, telefonía..)",
+      "created_at": "2023-04-26 14:38:59 UTC",
+      "updated_at": "2023-04-26 14:38:59 UTC"
+    },
+    {
+      "id": 224,
+      "account_id": 1,
+      "idea_id": 182,
+      "idea_extra_field_id": 1,
+      "value": "Datos de cliente contenidos en los sistemas de Atención al Cliente (SF, telefonía..)",
+      "created_at": "2023-04-26 14:50:19 UTC",
+      "updated_at": "2023-04-26 14:50:19 UTC"
+    },
+    {
+      "id": 225,
+      "account_id": 1,
+      "idea_id": 183,
+      "idea_extra_field_id": 1,
+      "value": "Órdenes de trabajo.\r\nPedidos, albaranes y hojas de entrega.\r\nLogs de los sistemas y herramientas involucrados en las operaciones de mantenimiento de las EES y de las plantas.\r\n\r\nTodo es texto procesable.",
+      "created_at": "2023-04-26 15:03:32 UTC",
+      "updated_at": "2023-04-26 15:03:32 UTC"
+    },
+    {
+      "id": 226,
+      "account_id": 1,
+      "idea_id": 184,
+      "idea_extra_field_id": 1,
+      "value": "SF + speech to text de las llamadas + Ficha 360º\r\nNo me permite seleccionar varias áreas de la compañía aplica a ATC de Nuevos negocios y a ATC de Electricidad y Gas ",
+      "created_at": "2023-04-26 15:19:48 UTC",
+      "updated_at": "2023-04-26 15:19:48 UTC"
+    },
+    {
+      "id": 227,
+      "account_id": 1,
+      "idea_id": 185,
+      "idea_extra_field_id": 1,
+      "value": "Salesforce / SAP",
+      "created_at": "2023-04-26 15:23:41 UTC",
+      "updated_at": "2023-04-26 15:23:41 UTC"
+    },
+    {
+      "id": 228,
+      "account_id": 1,
+      "idea_id": 186,
+      "idea_extra_field_id": 1,
+      "value": "Fuente del mercado, pública.\r\nFuente Repsol: productos (información de cada uno de los productos Repsol), cada negocio debería compartir esta fuente con sus productos.\r\nEstrategia de Repsol y particularmente Estrategia de cada negocio comercial.",
+      "created_at": "2023-04-26 16:47:08 UTC",
+      "updated_at": "2023-04-26 16:47:08 UTC"
+    },
+    {
+      "id": 229,
+      "account_id": 1,
+      "idea_id": 187,
+      "idea_extra_field_id": 1,
+      "value": "Fuentes públicas, datos de mercado.\r\nFuentes Repsol de cada producto, negocio (origen indicado por cada negocio).\r\nEstrategia Repsol y Estrategia de los diferentes negocios.\r\nCostes y márgenes de productos Repsol (con apoyo del margen integrado).",
+      "created_at": "2023-04-26 16:55:33 UTC",
+      "updated_at": "2023-04-26 16:55:33 UTC"
+    },
+    {
+      "id": 230,
+      "account_id": 1,
+      "idea_id": 188,
+      "idea_extra_field_id": 1,
+      "value": "En los procesos de atención se cuenta con las siguientes fuentes de datos:\r\n1. Llamadas telefónicas => Genesys Cloud\r\n2. Casos (tickets) de atención por todos los canales: RRSS, Mail, Formularios, Teléfono => Salesforce\r\n",
+      "created_at": "2023-04-27 07:20:44 UTC",
+      "updated_at": "2023-04-27 07:20:44 UTC"
+    },
+    {
+      "id": 231,
+      "account_id": 1,
+      "idea_id": 189,
+      "idea_extra_field_id": 1,
+      "value": "Procedimientos en Texto. ",
+      "created_at": "2023-04-28 08:29:30 UTC",
+      "updated_at": "2023-04-28 08:29:30 UTC"
+    },
+    {
+      "id": 232,
+      "account_id": 1,
+      "idea_id": 190,
+      "idea_extra_field_id": 1,
+      "value": "Puedo proporcionaros el ejemplo de la información que recibimos para revisiones técnicas, y los reportes que emitimos. Por favor, contactadme para más detalles. Sé que MicroSoft está trabajando en esto con Repsol, y querría probar esto cuando se pueda.",
+      "created_at": "2023-04-28 11:01:25 UTC",
+      "updated_at": "2023-04-28 11:01:25 UTC"
+    },
+    {
+      "id": 233,
+      "account_id": 1,
+      "idea_id": 190,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-04-28 11:01:25 UTC",
+      "updated_at": "2023-04-28 11:01:25 UTC"
+    },
+    {
+      "id": 234,
+      "account_id": 1,
+      "idea_id": 192,
+      "idea_extra_field_id": 1,
+      "value": "Cuentas de Estados Financieros de las gestiones de las gestiones fiscalizadas\r\nDetalle de registro de facturas declaradas en el Libro de compras IVA de gestiones fiscalizadas\r\nComposición de cargos notificados por la Administración Tributaria",
+      "created_at": "2023-04-28 15:12:52 UTC",
+      "updated_at": "2023-04-28 15:12:52 UTC"
+    },
+    {
+      "id": 235,
+      "account_id": 1,
+      "idea_id": 193,
+      "idea_extra_field_id": 1,
+      "value": "Cuentas de Estados Financieros de las gestiones de las gestiones fiscalizadas\r\nDetalle de registro de facturas declaradas en el Libro de compras IVA de gestiones fiscalizadas\r\nComposición de cargos notificados por la Administración Tributaria",
+      "created_at": "2023-04-28 15:13:25 UTC",
+      "updated_at": "2023-04-28 15:13:25 UTC"
+    },
+    {
+      "id": 236,
+      "account_id": 1,
+      "idea_id": 193,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-04-28 15:14:33 UTC",
+      "updated_at": "2023-04-28 15:14:33 UTC"
+    },
+    {
+      "id": 237,
+      "account_id": 1,
+      "idea_id": 195,
+      "idea_extra_field_id": 1,
+      "value": "Proyección de Liquidez y Deuda: Ingresos Operativos y Administrativos, Gastos Operativos e Impuestos\r\nCaja de Inversiones y Desinversiones: \r\nMovimientos Financieros: Dividendos(cobrados y pagados), Ampliación/Reducción de Capital, Financiación (Ext/Int).",
+      "created_at": "2023-04-28 15:27:54 UTC",
+      "updated_at": "2023-04-28 15:27:54 UTC"
+    },
+    {
+      "id": 238,
+      "account_id": 1,
+      "idea_id": 195,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2023-04-28 15:27:54 UTC",
+      "updated_at": "2023-04-28 15:27:54 UTC"
+    },
+    {
+      "id": 239,
+      "account_id": 1,
+      "idea_id": 196,
+      "idea_extra_field_id": 1,
+      "value": "Se puede entrenar a CHATGPT con las descripciones de la propia aplicación de Permisos de Trabajo, incluso con las preferencias de cada autorizante.",
+      "created_at": "2023-05-04 09:03:43 UTC",
+      "updated_at": "2023-05-04 09:03:43 UTC"
+    },
+    {
+      "id": 240,
+      "account_id": 1,
+      "idea_id": 196,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-05-04 09:03:43 UTC",
+      "updated_at": "2023-05-04 09:03:43 UTC"
+    },
+    {
+      "id": 241,
+      "account_id": 1,
+      "idea_id": 197,
+      "idea_extra_field_id": 1,
+      "value": "Estándares y procedimientos de Repsol\r\nEstándares internacionales disponibles a través de la suscripción de IHS",
+      "created_at": "2023-05-05 09:20:12 UTC",
+      "updated_at": "2023-05-05 09:20:12 UTC"
+    },
+    {
+      "id": 242,
+      "account_id": 1,
+      "idea_id": 198,
+      "idea_extra_field_id": 1,
+      "value": "Estándares y procedimientos de Repsol\r\nEstándares internacionales disponibles a través de la suscripción de IHS",
+      "created_at": "2023-05-05 09:20:30 UTC",
+      "updated_at": "2023-05-05 09:20:30 UTC"
+    },
+    {
+      "id": 243,
+      "account_id": 1,
+      "idea_id": 199,
+      "idea_extra_field_id": 1,
+      "value": "SAP//CORREO//ETC",
+      "created_at": "2023-05-08 10:48:53 UTC",
+      "updated_at": "2023-05-08 10:48:53 UTC"
+    },
+    {
+      "id": 244,
+      "account_id": 1,
+      "idea_id": 200,
+      "idea_extra_field_id": 1,
+      "value": "Historic data stored in PI Processbook.\r\nRCA/DIFA (failure analysis of PCP systems)\r\n",
+      "created_at": "2023-05-08 13:10:47 UTC",
+      "updated_at": "2023-05-08 13:10:47 UTC"
+    },
+    {
+      "id": 245,
+      "account_id": 1,
+      "idea_id": 200,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-05-08 13:10:47 UTC",
+      "updated_at": "2023-05-08 13:10:47 UTC"
+    },
+    {
+      "id": 246,
+      "account_id": 1,
+      "idea_id": 201,
+      "idea_extra_field_id": 1,
+      "value": "Salesfoce",
+      "created_at": "2023-05-08 14:42:23 UTC",
+      "updated_at": "2023-05-08 14:42:23 UTC"
+    },
+    {
+      "id": 247,
+      "account_id": 1,
+      "idea_id": 202,
+      "idea_extra_field_id": 1,
+      "value": "El origen de datos sería interno (escritos de Demandas, Reclamaciones Económico-Administrativas, Recursos, contestación a consultas previas) y externo (legislación, jurisprudencia y doctrina de fuentes oficiales) ",
+      "created_at": "2023-05-09 17:00:52 UTC",
+      "updated_at": "2023-05-09 17:00:52 UTC"
+    },
+    {
+      "id": 248,
+      "account_id": 1,
+      "idea_id": 203,
+      "idea_extra_field_id": 1,
+      "value": "SAP",
+      "created_at": "2023-05-18 12:43:20 UTC",
+      "updated_at": "2023-05-18 12:43:20 UTC"
+    },
+    {
+      "id": 249,
+      "account_id": 1,
+      "idea_id": 206,
+      "idea_extra_field_id": 1,
+      "value": "Main data sources: Share point (Reserves,TEP Repsol One Way Operated, RCM Manuals), Geoscience Training Material. Others: BU SharePoint or departmental disks, TKS Group Material, Current Structured E&P Databases",
+      "created_at": "2023-07-04 10:07:09 UTC",
+      "updated_at": "2023-07-04 10:07:09 UTC"
+    },
+    {
+      "id": 250,
+      "account_id": 1,
+      "idea_id": 206,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.9 EN",
+      "created_at": "2023-07-04 10:07:09 UTC",
+      "updated_at": "2023-07-04 10:07:09 UTC"
+    },
+    {
+      "id": 251,
+      "account_id": 1,
+      "idea_id": 207,
+      "idea_extra_field_id": 1,
+      "value": "Datos históricos de la operación de la planta (PI). Medias horarias.\r\nAnálisis periódicos de seguimiento (Labware). Periodicidad semanal.\r\nAnálisis del estado del catalizador (TechLab). Normalmente una vez por ciclo.\r\nSharePoint de catalizadores.",
+      "created_at": "2023-07-13 12:16:13 UTC",
+      "updated_at": "2023-07-13 12:16:13 UTC"
+    },
+    {
+      "id": 252,
+      "account_id": 1,
+      "idea_id": 207,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-07-13 12:16:13 UTC",
+      "updated_at": "2023-07-13 12:16:13 UTC"
+    },
+    {
+      "id": 253,
+      "account_id": 1,
+      "idea_id": 208,
+      "idea_extra_field_id": 1,
+      "value": "SAT",
+      "created_at": "2023-07-18 06:58:04 UTC",
+      "updated_at": "2023-07-18 06:58:04 UTC"
+    },
+    {
+      "id": 254,
+      "account_id": 1,
+      "idea_id": 209,
+      "idea_extra_field_id": 1,
+      "value": "Control of Works (CoW)",
+      "created_at": "2023-07-19 07:32:31 UTC",
+      "updated_at": "2023-07-19 07:32:31 UTC"
+    },
+    {
+      "id": 255,
+      "account_id": 1,
+      "idea_id": 209,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.10",
+      "created_at": "2023-07-19 07:32:31 UTC",
+      "updated_at": "2023-07-19 07:32:31 UTC"
+    },
+    {
+      "id": 256,
+      "account_id": 1,
+      "idea_id": 210,
+      "idea_extra_field_id": 1,
+      "value": "Datos del proceso disponible en PI.\r\nDatos de otras fuentes como resultados de laboratorio, análisis y reportes específicos de entes externos (que deberán ser transformados  previamente para poder ser consumidos).\r\n",
+      "created_at": "2023-07-20 19:06:28 UTC",
+      "updated_at": "2023-07-20 19:06:28 UTC"
+    },
+    {
+      "id": 257,
+      "account_id": 1,
+      "idea_id": 211,
+      "idea_extra_field_id": 1,
+      "value": "Datos del proceso disponible en PI.\r\nDatos de otras fuentes como resultados de laboratorio, análisis y reportes específicos de entes externos (que deberán ser transformados  previamente para poder ser consumidos).\r\n",
+      "created_at": "2023-07-20 19:10:22 UTC",
+      "updated_at": "2023-07-20 19:10:22 UTC"
+    },
+    {
+      "id": 258,
+      "account_id": 1,
+      "idea_id": 212,
+      "idea_extra_field_id": 1,
+      "value": "Energy Component (production data)\r\nSubsurface team (Reservoir model data)\r\nField planned activities (Asset Manager)",
+      "created_at": "2023-07-26 15:11:19 UTC",
+      "updated_at": "2023-07-26 15:11:19 UTC"
+    },
+    {
+      "id": 259,
+      "account_id": 1,
+      "idea_id": 212,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.9 EN",
+      "created_at": "2023-07-26 15:11:19 UTC",
+      "updated_at": "2023-07-26 15:11:19 UTC"
+    },
+    {
+      "id": 260,
+      "account_id": 1,
+      "idea_id": 213,
+      "idea_extra_field_id": 1,
+      "value": "Openwells for operated assets, daily drilling reports in .pdf format for non operated ones (usually received by email, than can be storaged in a specific repository)",
+      "created_at": "2023-07-27 11:40:27 UTC",
+      "updated_at": "2023-07-27 11:40:27 UTC"
+    },
+    {
+      "id": 261,
+      "account_id": 1,
+      "idea_id": 213,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.9 EN",
+      "created_at": "2023-07-27 11:40:27 UTC",
+      "updated_at": "2023-07-27 11:40:27 UTC"
+    },
+    {
+      "id": 262,
+      "account_id": 1,
+      "idea_id": 214,
+      "idea_extra_field_id": 1,
+      "value": "1. Energy Components\r\n2. Excel Files (Hysys Factors)\r\n3. Cygnet (Other useful operating data) or PI - This data source can be extremely helpful for a second phase\r\n4. OVS (Well models): This will be used for certain predictions and in certain scenarios \r\n",
+      "created_at": "2023-07-31 01:01:00 UTC",
+      "updated_at": "2023-07-31 04:12:27 UTC"
+    },
+    {
+      "id": 263,
+      "account_id": 1,
+      "idea_id": 214,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.9 EN",
+      "created_at": "2023-07-31 01:01:00 UTC",
+      "updated_at": "2023-07-31 01:01:00 UTC"
+    },
+    {
+      "id": 264,
+      "account_id": 1,
+      "idea_id": 215,
+      "idea_extra_field_id": 1,
+      "value": "Principales fuentes de datos descritas en el documento adjunto.\r\n- BBDD internas\r\n- SAP\r\n- Plataformas externas",
+      "created_at": "2023-07-31 06:53:39 UTC",
+      "updated_at": "2023-07-31 06:53:39 UTC"
+    },
+    {
+      "id": 265,
+      "account_id": 1,
+      "idea_id": 215,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-07-31 06:53:39 UTC",
+      "updated_at": "2023-07-31 06:53:39 UTC"
+    },
+    {
+      "id": 266,
+      "account_id": 1,
+      "idea_id": 216,
+      "idea_extra_field_id": 1,
+      "value": "SCADA/CYGNET\r\nEC (Energy Components)\r\nOpenWells\r\nOVS\r\nRecommend using a SMART plunger on critical and/or each type of wells to calibrate the model",
+      "created_at": "2023-07-31 14:11:41 UTC",
+      "updated_at": "2023-07-31 14:17:17 UTC"
+    },
+    {
+      "id": 267,
+      "account_id": 1,
+      "idea_id": 216,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.10",
+      "created_at": "2023-07-31 14:11:42 UTC",
+      "updated_at": "2023-07-31 14:11:42 UTC"
+    },
+    {
+      "id": 268,
+      "account_id": 1,
+      "idea_id": 217,
+      "idea_extra_field_id": 1,
+      "value": "Monthly Production History\r\nEnergy Components System (Internal)\r\nIHS (External)\r\n\r\nWell Information/ Subsurface information\r\nWell Formation\r\nWell Type (horizontal, vertical)\r\nWell Coordinates\r\nGeological data\r\nValnav \r\nFrac Database ",
+      "created_at": "2023-08-01 00:34:46 UTC",
+      "updated_at": "2023-08-01 00:34:46 UTC"
+    },
+    {
+      "id": 269,
+      "account_id": 1,
+      "idea_id": 217,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.10",
+      "created_at": "2023-08-01 00:34:46 UTC",
+      "updated_at": "2023-08-01 00:34:46 UTC"
+    },
+    {
+      "id": 270,
+      "account_id": 1,
+      "idea_id": 218,
+      "idea_extra_field_id": 1,
+      "value": "Anaplan (LRP)  + Wood Mackenzie + Casos sintéticos -> Excels",
+      "created_at": "2023-08-02 08:58:53 UTC",
+      "updated_at": "2023-08-02 08:58:53 UTC"
+    },
+    {
+      "id": 271,
+      "account_id": 1,
+      "idea_id": 218,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-08-02 08:58:53 UTC",
+      "updated_at": "2023-08-02 08:58:53 UTC"
+    },
+    {
+      "id": 272,
+      "account_id": 1,
+      "idea_id": 219,
+      "idea_extra_field_id": 1,
+      "value": "Los datos han sido suministrados por el proveedor, aunque se dispone de estos mismo en Salesforce.",
+      "created_at": "2023-08-02 09:54:10 UTC",
+      "updated_at": "2023-08-02 09:54:10 UTC"
+    },
+    {
+      "id": 273,
+      "account_id": 1,
+      "idea_id": 219,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-08-02 09:54:10 UTC",
+      "updated_at": "2023-08-02 09:54:10 UTC"
+    },
+    {
+      "id": 274,
+      "account_id": 1,
+      "idea_id": 220,
+      "idea_extra_field_id": 1,
+      "value": "Internal Repsol data as the initial data source from the Edson Gas Field in Alberta, Canada.\r\n\r\nIHS, TGS, Accumap, RRC, BOEM, internal Repsol databases with field production and field parameters.",
+      "created_at": "2023-08-02 19:34:34 UTC",
+      "updated_at": "2023-08-02 19:34:34 UTC"
+    },
+    {
+      "id": 275,
+      "account_id": 1,
+      "idea_id": 220,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.10",
+      "created_at": "2023-08-02 19:34:34 UTC",
+      "updated_at": "2023-08-02 19:34:34 UTC"
+    },
+    {
+      "id": 276,
+      "account_id": 1,
+      "idea_id": 221,
+      "idea_extra_field_id": 1,
+      "value": "Cotizaciones productos Oil, tipo de cambio $/€",
+      "created_at": "2023-08-09 11:48:22 UTC",
+      "updated_at": "2023-08-09 11:48:22 UTC"
+    },
+    {
+      "id": 277,
+      "account_id": 1,
+      "idea_id": 222,
+      "idea_extra_field_id": 1,
+      "value": "- Informes financieros \r\n- Bases de datos de energía \r\n- Agencia Internacional de Energía (AIE) y la Asociación Global de Energía Eólica (GWEC).\r\n- Informes nacionales sobre emisiones de gases de efecto invernadero\r\n",
+      "created_at": "2023-08-10 13:53:21 UTC",
+      "updated_at": "2023-08-10 13:53:21 UTC"
+    },
+    {
+      "id": 278,
+      "account_id": 1,
+      "idea_id": 222,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-08-10 13:53:21 UTC",
+      "updated_at": "2023-08-10 13:53:21 UTC"
+    },
+    {
+      "id": 279,
+      "account_id": 1,
+      "idea_id": 223,
+      "idea_extra_field_id": 1,
+      "value": "Curvas horarias de consumo eléctrico\r\nInventario de equipos presentes en la estación \r\nVentas (tanto de carburante, lavados como tickets de tienda)\r\nInformación meteorológica\r\nHistórico de generación fotovoltaica",
+      "created_at": "2023-08-14 10:41:19 UTC",
+      "updated_at": "2023-08-14 10:41:19 UTC"
+    },
+    {
+      "id": 280,
+      "account_id": 1,
+      "idea_id": 223,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-08-14 10:43:38 UTC",
+      "updated_at": "2023-08-14 10:43:38 UTC"
+    },
+    {
+      "id": 281,
+      "account_id": 1,
+      "idea_id": 224,
+      "idea_extra_field_id": 1,
+      "value": "Cámara de reconocimiento de EPIs y/o facial. Receptores de radiofrecuencia. Datos existentes en SAP, Synergi, Evision.",
+      "created_at": "2023-08-16 11:04:56 UTC",
+      "updated_at": "2023-08-16 11:04:56 UTC"
+    },
+    {
+      "id": 282,
+      "account_id": 1,
+      "idea_id": 224,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-08-16 11:04:56 UTC",
+      "updated_at": "2023-08-16 11:04:56 UTC"
+    },
+    {
+      "id": 283,
+      "account_id": 1,
+      "idea_id": 226,
+      "idea_extra_field_id": 1,
+      "value": "La principal fuente de datos para ello es Maximo. ",
+      "created_at": "2023-08-21 16:24:17 UTC",
+      "updated_at": "2023-08-21 16:24:17 UTC"
+    },
+    {
+      "id": 284,
+      "account_id": 1,
+      "idea_id": 226,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-08-21 16:24:17 UTC",
+      "updated_at": "2023-08-21 16:24:17 UTC"
+    },
+    {
+      "id": 285,
+      "account_id": 1,
+      "idea_id": 227,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-09-01 10:55:55 UTC",
+      "updated_at": "2023-09-01 10:55:55 UTC"
+    },
+    {
+      "id": 286,
+      "account_id": 1,
+      "idea_id": 228,
+      "idea_extra_field_id": 1,
+      "value": "Datos internos de distintos departamentos ( Energy Assessment, OyM..)",
+      "created_at": "2023-09-04 08:00:28 UTC",
+      "updated_at": "2023-09-04 08:00:28 UTC"
+    },
+    {
+      "id": 287,
+      "account_id": 1,
+      "idea_id": 228,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-04 08:00:28 UTC",
+      "updated_at": "2023-09-04 08:00:28 UTC"
+    },
+    {
+      "id": 288,
+      "account_id": 1,
+      "idea_id": 229,
+      "idea_extra_field_id": 1,
+      "value": "Datos de proveedores de UCO\r\nIdentificar nuevas fuentes para completar toda la información requerida\r\n",
+      "created_at": "2023-09-04 17:01:51 UTC",
+      "updated_at": "2023-09-04 17:01:51 UTC"
+    },
+    {
+      "id": 289,
+      "account_id": 1,
+      "idea_id": 229,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-09-04 17:01:51 UTC",
+      "updated_at": "2023-09-04 17:01:51 UTC"
+    },
+    {
+      "id": 290,
+      "account_id": 1,
+      "idea_id": 230,
+      "idea_extra_field_id": 1,
+      "value": "Datos analizadores de red del Sistema de control de las factorías de GLP\r\nProducción Fotovoltaica ( integración datos con el sistema de control de factorías GLP)\r\nSistemas de Gestión de factorías de GLP para datos de actividad y producción botellas\r\n",
+      "created_at": "2023-09-05 11:33:09 UTC",
+      "updated_at": "2023-09-05 11:33:09 UTC"
+    },
+    {
+      "id": 291,
+      "account_id": 1,
+      "idea_id": 230,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-05 11:33:10 UTC",
+      "updated_at": "2023-09-05 11:33:10 UTC"
+    },
+    {
+      "id": 292,
+      "account_id": 1,
+      "idea_id": 231,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-12 07:20:07 UTC",
+      "updated_at": "2023-09-12 07:20:07 UTC"
+    },
+    {
+      "id": 293,
+      "account_id": 1,
+      "idea_id": 232,
+      "idea_extra_field_id": 1,
+      "value": "Partiendo de SACI (SAP) y del Sistema de Gestión Integrada de Riesgos (PBI), se conectarían distintas fuentes según indicador: Societas, Synergi, IAMS, etc.",
+      "created_at": "2023-09-17 18:36:45 UTC",
+      "updated_at": "2023-09-17 18:36:45 UTC"
+    },
+    {
+      "id": 294,
+      "account_id": 1,
+      "idea_id": 232,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-17 18:36:45 UTC",
+      "updated_at": "2023-09-17 18:36:45 UTC"
+    },
+    {
+      "id": 295,
+      "account_id": 1,
+      "idea_id": 234,
+      "idea_extra_field_id": 1,
+      "value": "Public domain data: satellite image of the water bottom and velocity information from hundreds of wells (check shot files and/or sonic logs) spanning a few decades\r\n",
+      "created_at": "2023-09-18 19:57:16 UTC",
+      "updated_at": "2023-09-18 19:57:16 UTC"
+    },
+    {
+      "id": 296,
+      "account_id": 1,
+      "idea_id": 234,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.10",
+      "created_at": "2023-09-18 19:57:16 UTC",
+      "updated_at": "2023-09-18 19:57:16 UTC"
+    },
+    {
+      "id": 297,
+      "account_id": 1,
+      "idea_id": 235,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-19 12:58:06 UTC",
+      "updated_at": "2023-09-19 12:58:06 UTC"
+    },
+    {
+      "id": 298,
+      "account_id": 1,
+      "idea_id": 236,
+      "idea_extra_field_id": 1,
+      "value": "- Repsol GIS pipeline network (REPINE)\r\n- Chemical Injection spreadsheets from 3rd party vendors",
+      "created_at": "2023-09-19 14:24:49 UTC",
+      "updated_at": "2023-09-19 14:24:49 UTC"
+    },
+    {
+      "id": 299,
+      "account_id": 1,
+      "idea_id": 236,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.9 EN",
+      "created_at": "2023-09-19 14:24:49 UTC",
+      "updated_at": "2023-09-19 14:24:49 UTC"
+    },
+    {
+      "id": 300,
+      "account_id": 1,
+      "idea_id": 237,
+      "idea_extra_field_id": 1,
+      "value": "We have a rich repository of digital logs, core data, well tops, and production data, and we have subscription to S&P digital log and core databases. \r\nInternal databases for data are Geolog projects, Petrel projects, and corporate log repository – Recall",
+      "created_at": "2023-09-19 15:43:06 UTC",
+      "updated_at": "2023-09-19 15:43:06 UTC"
+    },
+    {
+      "id": 301,
+      "account_id": 1,
+      "idea_id": 237,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.9 EN",
+      "created_at": "2023-09-19 15:43:06 UTC",
+      "updated_at": "2023-09-19 15:43:06 UTC"
+    },
+    {
+      "id": 302,
+      "account_id": 1,
+      "idea_id": 238,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-19 15:46:24 UTC",
+      "updated_at": "2023-09-19 15:46:24 UTC"
+    },
+    {
+      "id": 303,
+      "account_id": 1,
+      "idea_id": 239,
+      "idea_extra_field_id": 1,
+      "value": "Repositorio en Sharepoint.",
+      "created_at": "2023-09-20 09:32:28 UTC",
+      "updated_at": "2023-09-20 09:32:28 UTC"
+    },
+    {
+      "id": 304,
+      "account_id": 1,
+      "idea_id": 240,
+      "idea_extra_field_id": 1,
+      "value": "Repositorio en Sharepoint.",
+      "created_at": "2023-09-20 09:32:32 UTC",
+      "updated_at": "2023-09-20 09:32:32 UTC"
+    },
+    {
+      "id": 305,
+      "account_id": 1,
+      "idea_id": 241,
+      "idea_extra_field_id": 1,
+      "value": "Fomrularios ",
+      "created_at": "2023-09-22 09:37:28 UTC",
+      "updated_at": "2023-09-22 09:37:28 UTC"
+    },
+    {
+      "id": 307,
+      "account_id": 1,
+      "idea_id": 243,
+      "idea_extra_field_id": 1,
+      "value": "Origen de datos:\r\n-SAP: Pedidos históricos, stock MMPP, recetas de producción, plazos de entrega de MMPP\r\n-Emails: nº de incidencias reportadas, nº correos urgentes.\r\n",
+      "created_at": "2023-09-22 19:59:56 UTC",
+      "updated_at": "2023-09-22 19:59:56 UTC"
+    },
+    {
+      "id": 308,
+      "account_id": 1,
+      "idea_id": 243,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-09-22 19:59:56 UTC",
+      "updated_at": "2023-09-22 19:59:56 UTC"
+    },
+    {
+      "id": 309,
+      "account_id": 1,
+      "idea_id": 244,
+      "idea_extra_field_id": 1,
+      "value": "Partidas abiertas de clientes de los sistemas comerciales (SAP,  Sistema de Medios de Pago y en un futuro Central Finance) - serie diaria. Datos de clientes de los modelos de scoring del sistema de riesgo de crédito, alertas de Zero Risky Business",
+      "created_at": "2023-09-24 20:11:37 UTC",
+      "updated_at": "2023-09-24 20:11:37 UTC"
+    },
+    {
+      "id": 310,
+      "account_id": 1,
+      "idea_id": 244,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-24 20:11:37 UTC",
+      "updated_at": "2023-09-24 20:11:37 UTC"
+    },
+    {
+      "id": 311,
+      "account_id": 1,
+      "idea_id": 245,
+      "idea_extra_field_id": 1,
+      "value": "- (Int.) OSIsoft PI de Centro Industrial\r\n- (Int.) Documentos internos\r\n- (Ext.) World Crude Oil Data https://www.jodidata.org/oil/, ...\r\n- (Ext.) AEMET",
+      "created_at": "2023-09-25 08:12:43 UTC",
+      "updated_at": "2023-09-25 08:12:43 UTC"
+    },
+    {
+      "id": 312,
+      "account_id": 1,
+      "idea_id": 245,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-25 08:12:43 UTC",
+      "updated_at": "2023-09-25 08:12:43 UTC"
+    },
+    {
+      "id": 313,
+      "account_id": 1,
+      "idea_id": 246,
+      "idea_extra_field_id": 1,
+      "value": "Cotizaciones diarias de las commodities empleadas actualmente y registradas en el sistema de Trading de Repsol (Tritón).",
+      "created_at": "2023-09-25 12:11:34 UTC",
+      "updated_at": "2023-09-25 12:11:34 UTC"
+    },
+    {
+      "id": 314,
+      "account_id": 1,
+      "idea_id": 246,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-25 12:11:34 UTC",
+      "updated_at": "2023-09-25 12:11:34 UTC"
+    },
+    {
+      "id": 315,
+      "account_id": 1,
+      "idea_id": 247,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-25 13:27:56 UTC",
+      "updated_at": "2023-09-25 13:27:56 UTC"
+    },
+    {
+      "id": 316,
+      "account_id": 1,
+      "idea_id": 248,
+      "idea_extra_field_id": 1,
+      "value": "1. Datos de variables de la planta de procesamiento en tiempo real (Osisoft PI)\r\n2. Análisis de laboratorio de viscosidad y penetración del asfalto (Labware)\r\n3. Características y propiedades de los crudos que son procesados (Assays)",
+      "created_at": "2023-09-25 13:55:27 UTC",
+      "updated_at": "2023-09-25 13:55:27 UTC"
+    },
+    {
+      "id": 317,
+      "account_id": 1,
+      "idea_id": 248,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-09-25 13:55:27 UTC",
+      "updated_at": "2023-09-25 13:55:27 UTC"
+    },
+    {
+      "id": 318,
+      "account_id": 1,
+      "idea_id": 251,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-09-27 07:44:34 UTC",
+      "updated_at": "2023-09-27 07:44:34 UTC"
+    },
+    {
+      "id": 319,
+      "account_id": 1,
+      "idea_id": 252,
+      "idea_extra_field_id": 1,
+      "value": "API ESIOS y OMIE. Web Pública\r\nDATOS PROPIOS AREA (GBC).",
+      "created_at": "2023-09-27 12:32:26 UTC",
+      "updated_at": "2023-09-27 12:32:26 UTC"
+    },
+    {
+      "id": 320,
+      "account_id": 1,
+      "idea_id": 252,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-09-27 12:32:26 UTC",
+      "updated_at": "2023-09-27 12:32:26 UTC"
+    },
+    {
+      "id": 321,
+      "account_id": 1,
+      "idea_id": 253,
+      "idea_extra_field_id": 1,
+      "value": "Datos de producción de la refinería.\r\nSensores en tiempo real de variables de proceso.\r\nDatos de calidad de los lubricantes producidos.\r\nComposición del petróleo crudo de entrada.\r\nDatos de mantenimiento y paradas de la planta.\r\n",
+      "created_at": "2023-09-27 13:50:25 UTC",
+      "updated_at": "2023-09-27 13:50:25 UTC"
+    },
+    {
+      "id": 322,
+      "account_id": 1,
+      "idea_id": 253,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-27 13:50:25 UTC",
+      "updated_at": "2023-09-27 13:50:25 UTC"
+    },
+    {
+      "id": 323,
+      "account_id": 1,
+      "idea_id": 254,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-09-27 14:19:18 UTC",
+      "updated_at": "2023-09-27 14:19:18 UTC"
+    },
+    {
+      "id": 324,
+      "account_id": 1,
+      "idea_id": 255,
+      "idea_extra_field_id": 1,
+      "value": "Datos de diseño de las etapas de tratamiento, consumos de energía e insumos de químicos, datos de cantidad, composición y propiedades del agua, tipos de crudos procesados, eventos panificados y no planificados, meteorología a nivel local, etc.",
+      "created_at": "2023-09-28 07:40:21 UTC",
+      "updated_at": "2023-09-28 07:40:21 UTC"
+    },
+    {
+      "id": 325,
+      "account_id": 1,
+      "idea_id": 255,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-28 07:40:21 UTC",
+      "updated_at": "2023-09-28 07:40:21 UTC"
+    },
+    {
+      "id": 326,
+      "account_id": 1,
+      "idea_id": 256,
+      "idea_extra_field_id": 1,
+      "value": "Conjunto de señales recogidas en los sensores de ensuciamiento e instrumentación adicional (estaciones meteorológicas) que están siendo instalados en las diferentes PSFV del porfolio de Repsol Renovables, ya disponibles en las plantas del clúster Kappa.",
+      "created_at": "2023-09-28 08:40:42 UTC",
+      "updated_at": "2023-09-28 08:40:42 UTC"
+    },
+    {
+      "id": 327,
+      "account_id": 1,
+      "idea_id": 256,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-09-28 08:40:42 UTC",
+      "updated_at": "2023-09-28 08:40:42 UTC"
+    },
+    {
+      "id": 328,
+      "account_id": 1,
+      "idea_id": 257,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-28 08:55:04 UTC",
+      "updated_at": "2023-09-28 08:55:04 UTC"
+    },
+    {
+      "id": 329,
+      "account_id": 1,
+      "idea_id": 258,
+      "idea_extra_field_id": 1,
+      "value": "Salesforce / Teradata",
+      "created_at": "2023-09-28 09:04:17 UTC",
+      "updated_at": "2023-09-28 09:04:17 UTC"
+    },
+    {
+      "id": 330,
+      "account_id": 1,
+      "idea_id": 258,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-09-28 09:04:17 UTC",
+      "updated_at": "2023-09-28 09:04:17 UTC"
+    },
+    {
+      "id": 331,
+      "account_id": 1,
+      "idea_id": 260,
+      "idea_extra_field_id": 1,
+      "value": "Fuente de datos:\r\n- Sistema de información de planta (PI)\r\n- BBDD Mantenimiento (MAXIMO/SAP)\r\n- Especificaciones técnicas y de diseño\r\n- Enriquecimiento de la información con datos externos\r\n",
+      "created_at": "2023-09-28 10:54:13 UTC",
+      "updated_at": "2023-09-28 10:54:13 UTC"
+    },
+    {
+      "id": 332,
+      "account_id": 1,
+      "idea_id": 260,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-09-28 10:54:13 UTC",
+      "updated_at": "2023-09-28 10:54:13 UTC"
+    },
+    {
+      "id": 333,
+      "account_id": 1,
+      "idea_id": 261,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-09-28 11:19:53 UTC",
+      "updated_at": "2023-09-28 11:19:53 UTC"
+    },
+    {
+      "id": 334,
+      "account_id": 1,
+      "idea_id": 262,
+      "idea_extra_field_id": 1,
+      "value": "Forms",
+      "created_at": "2023-09-28 11:24:08 UTC",
+      "updated_at": "2023-09-28 11:24:08 UTC"
+    },
+    {
+      "id": 335,
+      "account_id": 1,
+      "idea_id": 263,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-28 11:36:37 UTC",
+      "updated_at": "2023-09-28 11:36:37 UTC"
+    },
+    {
+      "id": 336,
+      "account_id": 1,
+      "idea_id": 264,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-28 17:50:40 UTC",
+      "updated_at": "2023-09-28 17:50:40 UTC"
+    },
+    {
+      "id": 337,
+      "account_id": 1,
+      "idea_id": 265,
+      "idea_extra_field_id": 1,
+      "value": "Ariba - Excel",
+      "created_at": "2023-09-29 06:28:17 UTC",
+      "updated_at": "2023-09-29 06:28:17 UTC"
+    },
+    {
+      "id": 338,
+      "account_id": 1,
+      "idea_id": 265,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-09-29 06:28:17 UTC",
+      "updated_at": "2023-09-29 06:28:17 UTC"
+    },
+    {
+      "id": 339,
+      "account_id": 1,
+      "idea_id": 266,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-09-29 08:29:22 UTC",
+      "updated_at": "2023-09-29 08:29:22 UTC"
+    },
+    {
+      "id": 340,
+      "account_id": 1,
+      "idea_id": 267,
+      "idea_extra_field_id": 1,
+      "value": "WORDAY, SAP, ARIA (PEOPLE4ALL), PEOPLE INSIGHT, ARCHIVOS EN SHP PYO",
+      "created_at": "2023-09-29 11:01:59 UTC",
+      "updated_at": "2023-09-29 11:01:59 UTC"
+    },
+    {
+      "id": 341,
+      "account_id": 1,
+      "idea_id": 267,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-29 11:01:59 UTC",
+      "updated_at": "2023-09-29 11:01:59 UTC"
+    },
+    {
+      "id": 342,
+      "account_id": 1,
+      "idea_id": 268,
+      "idea_extra_field_id": 1,
+      "value": "ARIA\r\nBigQuery\r\nFuentes externas",
+      "created_at": "2023-09-29 11:16:39 UTC",
+      "updated_at": "2023-09-29 11:16:39 UTC"
+    },
+    {
+      "id": 343,
+      "account_id": 1,
+      "idea_id": 268,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-29 11:16:39 UTC",
+      "updated_at": "2023-09-29 11:16:39 UTC"
+    },
+    {
+      "id": 344,
+      "account_id": 1,
+      "idea_id": 264,
+      "idea_extra_field_id": 1,
+      "value": "Qualtrics (XM Engage) Encuestas\r\nQualtrics (XM Engage) Tickets\r\nQualtrics (XM Discover) Sentimientos\r\nFicha Cliente 360\r\nQuejas/Reclamaciones Salesforce Cloud\r\nBBDD Transacciones\r\nPrecios Carburantes\r\nBBDD Estaciones\r\n...\r\n",
+      "created_at": "2023-09-29 11:30:36 UTC",
+      "updated_at": "2023-09-29 11:30:36 UTC"
+    },
+    {
+      "id": 347,
+      "account_id": 1,
+      "idea_id": 271,
+      "idea_extra_field_id": 1,
+      "value": "SHAREPOINT de lecciones aprendidas, Synergi, Aria, Normativa y SP Negocios de procedimientos y especificaciones, Workday Learning, Diagnósticos a empleados, estudios de riesgo, PtW, MoC, barreras, mantenimiento e integridad de activos, Kpis, lecciones ext",
+      "created_at": "2023-09-29 13:28:26 UTC",
+      "updated_at": "2023-09-29 13:28:26 UTC"
+    },
+    {
+      "id": 348,
+      "account_id": 1,
+      "idea_id": 271,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-29 13:28:26 UTC",
+      "updated_at": "2023-09-29 13:28:26 UTC"
+    },
+    {
+      "id": 351,
+      "account_id": 1,
+      "idea_id": 273,
+      "idea_extra_field_id": 1,
+      "value": "SHAREPOINT lecciones, Synergi, Aria, Normativa y SP Negocios de procedimientos y especificaciones, Workday Learning, Diagnósticos a empleados, estudios de riesgo, PtW, MoC, barreras, mantenimiento e integridad de activos, Kpis, Información web externa.",
+      "created_at": "2023-09-29 14:00:21 UTC",
+      "updated_at": "2023-09-29 14:00:21 UTC"
+    },
+    {
+      "id": 352,
+      "account_id": 1,
+      "idea_id": 273,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-29 14:00:21 UTC",
+      "updated_at": "2023-09-29 14:00:21 UTC"
+    },
+    {
+      "id": 353,
+      "account_id": 1,
+      "idea_id": 274,
+      "idea_extra_field_id": 1,
+      "value": "Medidores de caudal inalámbrico que realicen un chequeo en tiempo real de las características del flujo de combustible en el interior de las tuberías.",
+      "created_at": "2023-09-29 21:24:46 UTC",
+      "updated_at": "2023-09-29 21:24:46 UTC"
+    },
+    {
+      "id": 354,
+      "account_id": 1,
+      "idea_id": 274,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2023-09-29 21:24:46 UTC",
+      "updated_at": "2023-09-29 21:24:46 UTC"
+    },
+    {
+      "id": 355,
+      "account_id": 1,
+      "idea_id": 275,
+      "idea_extra_field_id": 1,
+      "value": "API de esios, web services de esios, AEMET opendata API, Fuentes de datos internas de REPSB",
+      "created_at": "2023-09-30 16:11:40 UTC",
+      "updated_at": "2023-09-30 16:11:40 UTC"
+    },
+    {
+      "id": 356,
+      "account_id": 1,
+      "idea_id": 275,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-09-30 16:11:40 UTC",
+      "updated_at": "2023-09-30 16:11:40 UTC"
+    },
+    {
+      "id": 357,
+      "account_id": 1,
+      "idea_id": 276,
+      "idea_extra_field_id": 1,
+      "value": "Bases de datos, sobretodo en formato excel o PDF del complejo Industrial de Tarragona.",
+      "created_at": "2023-09-30 17:42:17 UTC",
+      "updated_at": "2023-09-30 17:42:17 UTC"
+    },
+    {
+      "id": 358,
+      "account_id": 1,
+      "idea_id": 276,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-09-30 17:42:17 UTC",
+      "updated_at": "2023-09-30 17:42:17 UTC"
+    },
+    {
+      "id": 359,
+      "account_id": 1,
+      "idea_id": 277,
+      "idea_extra_field_id": 1,
+      "value": "Inputs técnicos de las plantas eólicas y fotovoltaicas junto con datos SCADA disponibles en BBDD.",
+      "created_at": "2023-09-30 17:44:10 UTC",
+      "updated_at": "2023-09-30 17:44:10 UTC"
+    },
+    {
+      "id": 360,
+      "account_id": 1,
+      "idea_id": 278,
+      "idea_extra_field_id": 1,
+      "value": "Fuentes externas Ministerio, Databricks, Salesforce, SAP, Repsolver",
+      "created_at": "2023-09-30 20:47:00 UTC",
+      "updated_at": "2023-09-30 20:47:00 UTC"
+    },
+    {
+      "id": 361,
+      "account_id": 1,
+      "idea_id": 278,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.10",
+      "created_at": "2023-09-30 20:47:00 UTC",
+      "updated_at": "2023-09-30 20:47:00 UTC"
+    },
+    {
+      "id": 362,
+      "account_id": 1,
+      "idea_id": 279,
+      "idea_extra_field_id": 1,
+      "value": "La fuentes de datos son SAP, información de MM y FI, además es necesario tener información de la gestión que hacen los proveedores con los bancos, dicha información se dispone en Excel.",
+      "created_at": "2023-10-01 20:09:25 UTC",
+      "updated_at": "2023-10-01 20:09:25 UTC"
+    },
+    {
+      "id": 363,
+      "account_id": 1,
+      "idea_id": 279,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2023-10-01 20:09:25 UTC",
+      "updated_at": "2023-10-01 20:09:25 UTC"
+    },
+    {
+      "id": 364,
+      "account_id": 1,
+      "idea_id": 280,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2023-10-02 07:02:15 UTC",
+      "updated_at": "2023-10-02 07:02:15 UTC"
+    },
+    {
+      "id": 365,
+      "account_id": 1,
+      "idea_id": 292,
+      "idea_extra_field_id": 1,
+      "value": "Repsol internal database in Harmony (Data from the Marcellus and Eagle Ford assets in the USA). Petrel models and numerical simulation models in Harmony software. ",
+      "created_at": "2023-10-05 05:16:24 UTC",
+      "updated_at": "2023-10-05 05:16:24 UTC"
+    },
+    {
+      "id": 366,
+      "account_id": 1,
+      "idea_id": 292,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-05 05:16:24 UTC",
+      "updated_at": "2023-10-05 05:16:24 UTC"
+    },
+    {
+      "id": 367,
+      "account_id": 1,
+      "idea_id": 294,
+      "idea_extra_field_id": 1,
+      "value": "Datos PI Química\r\nSAP\r\nAEMET",
+      "created_at": "2023-10-06 09:49:18 UTC",
+      "updated_at": "2023-10-06 09:49:18 UTC"
+    },
+    {
+      "id": 368,
+      "account_id": 1,
+      "idea_id": 294,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-06 09:49:18 UTC",
+      "updated_at": "2023-10-06 09:49:18 UTC"
+    },
+    {
+      "id": 369,
+      "account_id": 1,
+      "idea_id": 295,
+      "idea_extra_field_id": 1,
+      "value": "Los ficheros serán recibidos tanto de los negocios, como de descargas de las propias web de cada una de las contrapartes.\r\nEstos ficheros, serán enviados o introducidos en un repositorio para su tratamiento individualizado.\r\n",
+      "created_at": "2023-10-06 11:00:11 UTC",
+      "updated_at": "2023-10-06 11:20:41 UTC"
+    },
+    {
+      "id": 370,
+      "account_id": 1,
+      "idea_id": 295,
+      "idea_extra_field_id": 2,
+      "value": "D4D2021.5",
+      "created_at": "2023-10-06 11:21:50 UTC",
+      "updated_at": "2023-10-06 11:21:50 UTC"
+    },
+    {
+      "id": 371,
+      "account_id": 1,
+      "idea_id": 296,
+      "idea_extra_field_id": 1,
+      "value": "Curvas o well log data de los sondeos del Golfo de Cádiz. \r\n\r\nDatos disponibles en el proyecto de Paradigm ES_GOC_INT",
+      "created_at": "2023-10-09 08:09:17 UTC",
+      "updated_at": "2023-10-09 08:09:17 UTC"
+    },
+    {
+      "id": 372,
+      "account_id": 1,
+      "idea_id": 296,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-09 08:09:17 UTC",
+      "updated_at": "2023-10-09 08:09:17 UTC"
+    },
+    {
+      "id": 373,
+      "account_id": 1,
+      "idea_id": 297,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.1",
+      "created_at": "2023-10-11 14:21:34 UTC",
+      "updated_at": "2023-10-11 14:21:34 UTC"
+    },
+    {
+      "id": 374,
+      "account_id": 1,
+      "idea_id": 298,
+      "idea_extra_field_id": 1,
+      "value": "SAP BFC (AFO)\r\nESFERA\r\nExcels Reporting\r\nRepsol Data\r\nInternational Energy Agency\r\n",
+      "created_at": "2023-10-13 10:04:46 UTC",
+      "updated_at": "2023-10-13 10:04:46 UTC"
+    },
+    {
+      "id": 375,
+      "account_id": 1,
+      "idea_id": 298,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-13 10:04:46 UTC",
+      "updated_at": "2023-10-13 10:04:46 UTC"
+    },
+    {
+      "id": 376,
+      "account_id": 1,
+      "idea_id": 299,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-17 08:06:27 UTC",
+      "updated_at": "2023-10-17 08:06:27 UTC"
+    },
+    {
+      "id": 377,
+      "account_id": 1,
+      "idea_id": 300,
+      "idea_extra_field_id": 1,
+      "value": "Different data sources:\r\n- Drilling and geosteering data from INwell\r\n- Completion data from PowerBI \r\n- Geophysics data from Petrel projects.\r\n-Reservoir eng data from excel spreadsheets.",
+      "created_at": "2023-10-17 08:29:00 UTC",
+      "updated_at": "2023-10-17 08:29:00 UTC"
+    },
+    {
+      "id": 378,
+      "account_id": 1,
+      "idea_id": 300,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-17 08:29:00 UTC",
+      "updated_at": "2023-10-17 08:29:00 UTC"
+    },
+    {
+      "id": 380,
+      "account_id": 1,
+      "idea_id": 305,
+      "idea_extra_field_id": 1,
+      "value": "Datos históricos de ventas y demanda de productos refinados (PME)\r\nDatos de inventario de productos refinados en la refinería y ubicaciones de almacenamiento (SIO)\r\nDatos meteorológicos, económicos y estacionales relevantes (NOAA)\r\nDatos de sensores",
+      "created_at": "2023-10-19 07:57:17 UTC",
+      "updated_at": "2023-10-19 07:57:17 UTC"
+    },
+    {
+      "id": 381,
+      "account_id": 1,
+      "idea_id": 306,
+      "idea_extra_field_id": 1,
+      "value": "Base de datos de producción de los campos, generalmente almacenada en OFM.",
+      "created_at": "2023-10-20 09:54:14 UTC",
+      "updated_at": "2023-10-20 09:54:14 UTC"
+    },
+    {
+      "id": 382,
+      "account_id": 1,
+      "idea_id": 306,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-20 09:54:14 UTC",
+      "updated_at": "2023-10-20 09:54:14 UTC"
+    },
+    {
+      "id": 383,
+      "account_id": 1,
+      "idea_id": 307,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-20 11:00:39 UTC",
+      "updated_at": "2023-10-20 11:00:39 UTC"
+    },
+    {
+      "id": 384,
+      "account_id": 1,
+      "idea_id": 308,
+      "idea_extra_field_id": 1,
+      "value": "Teradata: Tren de operaciones\r\nKlikin: información de clientes Waylet",
+      "created_at": "2023-10-20 13:58:36 UTC",
+      "updated_at": "2023-10-20 13:58:36 UTC"
+    },
+    {
+      "id": 385,
+      "account_id": 1,
+      "idea_id": 309,
+      "idea_extra_field_id": 1,
+      "value": "Tags PI\r\nSistema Gestión Movimientos\r\nLabware\r\nNominaciones\r\nDatos Índices de Mezcla (por construir)\r\n",
+      "created_at": "2023-10-20 14:13:16 UTC",
+      "updated_at": "2023-10-20 14:13:16 UTC"
+    },
+    {
+      "id": 386,
+      "account_id": 1,
+      "idea_id": 309,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-20 14:13:16 UTC",
+      "updated_at": "2023-10-20 14:13:16 UTC"
+    },
+    {
+      "id": 387,
+      "account_id": 1,
+      "idea_id": 310,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-21 10:57:28 UTC",
+      "updated_at": "2023-10-21 10:57:28 UTC"
+    },
+    {
+      "id": 388,
+      "account_id": 1,
+      "idea_id": 311,
+      "idea_extra_field_id": 1,
+      "value": "Pipelogix, Enverus, Rystad, Baker Hughes Rig Count, BLS. (external)\r\n\r\nSAP MM ERP-100 (internal)\r\n",
+      "created_at": "2023-10-22 13:12:05 UTC",
+      "updated_at": "2023-10-22 13:12:05 UTC"
+    },
+    {
+      "id": 389,
+      "account_id": 1,
+      "idea_id": 311,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-22 13:12:05 UTC",
+      "updated_at": "2023-10-22 13:12:05 UTC"
+    },
+    {
+      "id": 390,
+      "account_id": 1,
+      "idea_id": 312,
+      "idea_extra_field_id": 1,
+      "value": "NA",
+      "created_at": "2023-10-23 09:41:36 UTC",
+      "updated_at": "2023-10-23 09:41:36 UTC"
+    },
+    {
+      "id": 391,
+      "account_id": 1,
+      "idea_id": 312,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-23 09:41:36 UTC",
+      "updated_at": "2023-10-23 09:41:36 UTC"
+    },
+    {
+      "id": 392,
+      "account_id": 1,
+      "idea_id": 313,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-23 11:56:55 UTC",
+      "updated_at": "2023-10-23 11:56:55 UTC"
+    },
+    {
+      "id": 393,
+      "account_id": 1,
+      "idea_id": 315,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-24 13:30:04 UTC",
+      "updated_at": "2023-10-24 13:30:04 UTC"
+    },
+    {
+      "id": 394,
+      "account_id": 1,
+      "idea_id": 317,
+      "idea_extra_field_id": 1,
+      "value": "Los datos de producción se obtendrían de la base de datos de Energy Components.\r\nLos datos de característica de pozo de la herramienta de Drilling que tenga esa información. ahora mismo la desconozco ya que mi ámbito de trabajo es la producción.\r\n",
+      "created_at": "2023-10-25 06:21:32 UTC",
+      "updated_at": "2023-10-25 06:21:32 UTC"
+    },
+    {
+      "id": 395,
+      "account_id": 1,
+      "idea_id": 318,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-25 16:31:04 UTC",
+      "updated_at": "2023-10-25 16:31:04 UTC"
+    },
+    {
+      "id": 396,
+      "account_id": 1,
+      "idea_id": 319,
+      "idea_extra_field_id": 1,
+      "value": "Histórico de W consumidos en los PDR de las estaciones de servicio. \r\nInformación meteorológica\r\nCategorización estación de servicio urbano/autovía base de datos EES.\r\nMatriculaciones vehículos eléctricos recargables.\r\nPrecio del mercado eléctrico diario.",
+      "created_at": "2023-10-25 18:41:26 UTC",
+      "updated_at": "2023-10-25 18:41:26 UTC"
+    },
+    {
+      "id": 397,
+      "account_id": 1,
+      "idea_id": 319,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-25 18:41:26 UTC",
+      "updated_at": "2023-10-25 18:41:26 UTC"
+    },
+    {
+      "id": 398,
+      "account_id": 1,
+      "idea_id": 320,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-26 10:26:00 UTC",
+      "updated_at": "2023-10-26 10:26:00 UTC"
+    },
+    {
+      "id": 399,
+      "account_id": 1,
+      "idea_id": 321,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-26 10:32:07 UTC",
+      "updated_at": "2023-10-26 10:32:07 UTC"
+    },
+    {
+      "id": 400,
+      "account_id": 1,
+      "idea_id": 322,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-26 16:09:16 UTC",
+      "updated_at": "2023-10-26 16:09:16 UTC"
+    },
+    {
+      "id": 401,
+      "account_id": 1,
+      "idea_id": 323,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-27 09:11:22 UTC",
+      "updated_at": "2023-10-27 09:11:22 UTC"
+    },
+    {
+      "id": 402,
+      "account_id": 1,
+      "idea_id": 325,
+      "idea_extra_field_id": 1,
+      "value": "Se emplearían fuentes de datos conocidas como la navegación web, tracking de comunicaciones enviadas, datos de cliente, productos y servicios, uso en Waylet, entre otros.",
+      "created_at": "2023-10-27 10:16:57 UTC",
+      "updated_at": "2023-10-27 10:16:57 UTC"
+    },
+    {
+      "id": 403,
+      "account_id": 1,
+      "idea_id": 325,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-27 10:16:57 UTC",
+      "updated_at": "2023-10-27 10:16:57 UTC"
+    },
+    {
+      "id": 404,
+      "account_id": 1,
+      "idea_id": 326,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-27 10:40:16 UTC",
+      "updated_at": "2023-10-27 10:40:16 UTC"
+    },
+    {
+      "id": 405,
+      "account_id": 1,
+      "idea_id": 327,
+      "idea_extra_field_id": 1,
+      "value": "Bloomberg",
+      "created_at": "2023-10-27 11:09:53 UTC",
+      "updated_at": "2023-10-27 11:09:53 UTC"
+    },
+    {
+      "id": 406,
+      "account_id": 1,
+      "idea_id": 327,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-27 11:09:53 UTC",
+      "updated_at": "2023-10-27 11:09:53 UTC"
+    },
+    {
+      "id": 407,
+      "account_id": 1,
+      "idea_id": 328,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-27 12:02:52 UTC",
+      "updated_at": "2023-10-27 12:02:52 UTC"
+    },
+    {
+      "id": 408,
+      "account_id": 1,
+      "idea_id": 329,
+      "idea_extra_field_id": 1,
+      "value": "- Workday\r\n- Fraternidad Muprespa\r\n- Quironprevención\r\n- Asepeyo \r\n- Medtra\r\n",
+      "created_at": "2023-10-27 12:25:02 UTC",
+      "updated_at": "2023-10-27 12:25:02 UTC"
+    },
+    {
+      "id": 409,
+      "account_id": 1,
+      "idea_id": 329,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-27 12:25:02 UTC",
+      "updated_at": "2023-10-27 12:25:02 UTC"
+    },
+    {
+      "id": 410,
+      "account_id": 1,
+      "idea_id": 330,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-27 12:53:18 UTC",
+      "updated_at": "2023-10-27 12:53:18 UTC"
+    },
+    {
+      "id": 411,
+      "account_id": 1,
+      "idea_id": 331,
+      "idea_extra_field_id": 1,
+      "value": "Hysys, PI process Data, API 932-B",
+      "created_at": "2023-10-27 14:07:21 UTC",
+      "updated_at": "2023-10-27 14:07:21 UTC"
+    },
+    {
+      "id": 412,
+      "account_id": 1,
+      "idea_id": 331,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-27 14:07:21 UTC",
+      "updated_at": "2023-10-27 14:07:21 UTC"
+    },
+    {
+      "id": 417,
+      "account_id": 1,
+      "idea_id": 334,
+      "idea_extra_field_id": 1,
+      "value": "- PI Vision.\r\n- Labware\r\n- Assays.\r\n- ASPEM PIMS",
+      "created_at": "2023-10-27 17:12:44 UTC",
+      "updated_at": "2023-10-27 17:12:44 UTC"
+    },
+    {
+      "id": 418,
+      "account_id": 1,
+      "idea_id": 335,
+      "idea_extra_field_id": 1,
+      "value": "SAP, SGF, SharePoint.",
+      "created_at": "2023-10-27 21:22:29 UTC",
+      "updated_at": "2023-10-27 21:22:29 UTC"
+    },
+    {
+      "id": 419,
+      "account_id": 1,
+      "idea_id": 335,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-27 21:22:29 UTC",
+      "updated_at": "2023-10-27 21:22:29 UTC"
+    },
+    {
+      "id": 420,
+      "account_id": 1,
+      "idea_id": 336,
+      "idea_extra_field_id": 1,
+      "value": "SAP, SharePoint, excel, etc.",
+      "created_at": "2023-10-29 17:28:45 UTC",
+      "updated_at": "2023-10-29 17:28:45 UTC"
+    },
+    {
+      "id": 421,
+      "account_id": 1,
+      "idea_id": 336,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-29 17:28:45 UTC",
+      "updated_at": "2023-10-29 17:28:45 UTC"
+    },
+    {
+      "id": 422,
+      "account_id": 1,
+      "idea_id": 337,
+      "idea_extra_field_id": 1,
+      "value": "Consumos:  analizadores de redes instalados y comunicados (no todos los circuitores estan comunicados) en factoria de GLP\r\nProduccion: Datos de placa fotovoltaica, monitorización en plataforma EyG. \r\nCostes: Precios compañia electrica suministradora\r\n",
+      "created_at": "2023-10-29 18:44:05 UTC",
+      "updated_at": "2023-10-29 18:44:05 UTC"
+    },
+    {
+      "id": 423,
+      "account_id": 1,
+      "idea_id": 337,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-29 18:44:05 UTC",
+      "updated_at": "2023-10-29 18:44:05 UTC"
+    },
+    {
+      "id": 424,
+      "account_id": 1,
+      "idea_id": 338,
+      "idea_extra_field_id": 1,
+      "value": "Los datos requeridos para el desarrollo del modelo consistirían en el histórico de ventas de los compuestos, diferentes parámetros macroeconómicos y, para el cálculo de materias primas, las recetas de fabricación de cada uno de los compuestos.\r\n",
+      "created_at": "2023-10-29 19:32:57 UTC",
+      "updated_at": "2023-10-29 19:32:57 UTC"
+    },
+    {
+      "id": 425,
+      "account_id": 1,
+      "idea_id": 338,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-29 19:32:57 UTC",
+      "updated_at": "2023-10-30 15:26:14 UTC"
+    },
+    {
+      "id": 426,
+      "account_id": 1,
+      "idea_id": 339,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-30 07:47:39 UTC",
+      "updated_at": "2023-10-30 07:47:39 UTC"
+    },
+    {
+      "id": 427,
+      "account_id": 1,
+      "idea_id": 340,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-30 07:58:38 UTC",
+      "updated_at": "2023-10-30 07:58:38 UTC"
+    },
+    {
+      "id": 428,
+      "account_id": 1,
+      "idea_id": 342,
+      "idea_extra_field_id": 1,
+      "value": "Información propia: Costes de proyectos propios de abandono, volumen total de pozos y plataformas a decomisionar\r\nBenchmark de fuentes oficiales\r\nBenchmark de servicios de información (WoodMac, McKinsey…)\r\n",
+      "created_at": "2023-10-30 11:54:23 UTC",
+      "updated_at": "2023-10-30 11:54:23 UTC"
+    },
+    {
+      "id": 429,
+      "account_id": 1,
+      "idea_id": 342,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-30 11:54:23 UTC",
+      "updated_at": "2023-10-30 11:54:23 UTC"
+    },
+    {
+      "id": 430,
+      "account_id": 1,
+      "idea_id": 344,
+      "idea_extra_field_id": 1,
+      "value": "PI OSISOFT\r\nOcularis. Sistema de cámaras del complejo\r\nCámaras para monitorización en continuo de las antorchas (tecnología a instalar)",
+      "created_at": "2023-10-30 13:54:07 UTC",
+      "updated_at": "2023-10-30 13:54:07 UTC"
+    },
+    {
+      "id": 431,
+      "account_id": 1,
+      "idea_id": 344,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-30 13:54:07 UTC",
+      "updated_at": "2023-10-30 13:54:07 UTC"
+    },
+    {
+      "id": 432,
+      "account_id": 1,
+      "idea_id": 345,
+      "idea_extra_field_id": 1,
+      "value": "Repsol Web, Synergi, DD Sostenibilidad, SharePoint de Sostenibilidad, SharePoint lecciones aprendidas, normativa, Planes sostenibilidad, READS, Análisis de materialidad, ODS, Simulador escenarios transición energética, informes de analistas, …",
+      "created_at": "2023-10-30 14:48:19 UTC",
+      "updated_at": "2023-10-30 16:25:56 UTC"
+    },
+    {
+      "id": 433,
+      "account_id": 1,
+      "idea_id": 345,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-30 14:48:19 UTC",
+      "updated_at": "2023-10-30 14:48:19 UTC"
+    },
+    {
+      "id": 434,
+      "account_id": 1,
+      "idea_id": 346,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-30 15:33:36 UTC",
+      "updated_at": "2023-10-30 15:33:36 UTC"
+    },
+    {
+      "id": 435,
+      "account_id": 1,
+      "idea_id": 347,
+      "idea_extra_field_id": 1,
+      "value": "SAP, OpenWells, P1, Sinergy.",
+      "created_at": "2023-10-30 15:44:06 UTC",
+      "updated_at": "2023-10-30 15:44:06 UTC"
+    },
+    {
+      "id": 436,
+      "account_id": 1,
+      "idea_id": 347,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-30 15:44:06 UTC",
+      "updated_at": "2023-10-30 15:44:06 UTC"
+    },
+    {
+      "id": 437,
+      "account_id": 1,
+      "idea_id": 349,
+      "idea_extra_field_id": 1,
+      "value": "Base de datos de pozos de E&P. IM_Subsurface. CDS-Power explorer se almacenan los datos de pozo. Los logs en Recall. Los registros eléctricos de pozos también se encuentran cargados en los proyectos de Geociencias en Paradigm o en Petrel.",
+      "created_at": "2023-10-30 15:53:04 UTC",
+      "updated_at": "2023-10-30 15:53:04 UTC"
+    },
+    {
+      "id": 438,
+      "account_id": 1,
+      "idea_id": 349,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-30 15:53:04 UTC",
+      "updated_at": "2023-10-30 15:53:04 UTC"
+    },
+    {
+      "id": 439,
+      "account_id": 1,
+      "idea_id": 351,
+      "idea_extra_field_id": 1,
+      "value": "Histórico de ventas de las instalaciones.\r\nDatos de llenado de los depósitos de las instalaciones obtenidos por el sistema Telemedida.\r\nDatos climatológicos de AEMET.\r\nDatos de las instalaciones: sector, subsector, Delegación Comercial, Área Comercial...",
+      "created_at": "2023-10-30 16:49:46 UTC",
+      "updated_at": "2023-10-30 16:49:46 UTC"
+    },
+    {
+      "id": 440,
+      "account_id": 1,
+      "idea_id": 351,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-30 16:49:46 UTC",
+      "updated_at": "2023-10-30 16:49:46 UTC"
+    },
+    {
+      "id": 441,
+      "account_id": 1,
+      "idea_id": 352,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-30 16:56:36 UTC",
+      "updated_at": "2023-10-30 16:56:36 UTC"
+    },
+    {
+      "id": 442,
+      "account_id": 1,
+      "idea_id": 353,
+      "idea_extra_field_id": 1,
+      "value": "- ubicación jaulas\r\n- capacidad jaulas\r\n- rotación bombonas\r\n- venta bombonas\r\n- unidades devueltas\r\n- productos almacenados en jaula: NEL, UD125, k6",
+      "created_at": "2023-10-30 17:40:40 UTC",
+      "updated_at": "2023-10-30 17:40:40 UTC"
+    },
+    {
+      "id": 443,
+      "account_id": 1,
+      "idea_id": 353,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-30 17:40:40 UTC",
+      "updated_at": "2023-10-30 17:40:40 UTC"
+    },
+    {
+      "id": 444,
+      "account_id": 1,
+      "idea_id": 354,
+      "idea_extra_field_id": 1,
+      "value": "Datos usado en InWell  como puede ser la información dada de alta en OpenWells, que se encontrará contemplada en:\r\ninformes de perforación diarios (DDR), \r\ninformes de lodo diarios (DMR), \r\ninformes de pozo final (FWR) y \r\nregistros de lodo.",
+      "created_at": "2023-10-30 18:23:41 UTC",
+      "updated_at": "2023-10-30 18:23:41 UTC"
+    },
+    {
+      "id": 445,
+      "account_id": 1,
+      "idea_id": 354,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-30 18:23:41 UTC",
+      "updated_at": "2023-10-30 18:23:41 UTC"
+    },
+    {
+      "id": 446,
+      "account_id": 1,
+      "idea_id": 355,
+      "idea_extra_field_id": 1,
+      "value": "SAP \r\nPara el histórico de fallas. Utilizando transacciones correspondientes a Ordenes de Trabajo de tipo Correctivo. \r\nOsisoft PI \r\nPara el registro de parámetros operativos, descargando datos desde PI Vision o Asset Framework",
+      "created_at": "2023-10-30 21:04:20 UTC",
+      "updated_at": "2023-10-31 19:00:17 UTC"
+    },
+    {
+      "id": 447,
+      "account_id": 1,
+      "idea_id": 355,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-30 21:04:20 UTC",
+      "updated_at": "2023-10-30 21:04:20 UTC"
+    },
+    {
+      "id": 448,
+      "account_id": 1,
+      "idea_id": 356,
+      "idea_extra_field_id": 1,
+      "value": "Las fuentes de datos principales que podrían dar una primera estimación para el modelo serían:\r\n\r\nDemanda de combustibles\r\nSynergi\r\nMáximo (gestión de Mantenimiento)",
+      "created_at": "2023-10-30 22:52:21 UTC",
+      "updated_at": "2023-10-30 22:52:21 UTC"
+    },
+    {
+      "id": 449,
+      "account_id": 1,
+      "idea_id": 356,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-30 22:52:21 UTC",
+      "updated_at": "2023-10-30 22:52:21 UTC"
+    },
+    {
+      "id": 450,
+      "account_id": 1,
+      "idea_id": 357,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-31 07:11:44 UTC",
+      "updated_at": "2023-10-31 07:11:44 UTC"
+    },
+    {
+      "id": 451,
+      "account_id": 1,
+      "idea_id": 358,
+      "idea_extra_field_id": 1,
+      "value": "Actualmente la información se extrae de AFO, aunque en un futuro también se podrá extraer de ARIA.",
+      "created_at": "2023-10-31 08:48:44 UTC",
+      "updated_at": "2023-10-31 08:48:44 UTC"
+    },
+    {
+      "id": 452,
+      "account_id": 1,
+      "idea_id": 358,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-31 08:48:44 UTC",
+      "updated_at": "2023-10-31 08:48:44 UTC"
+    },
+    {
+      "id": 453,
+      "account_id": 1,
+      "idea_id": 359,
+      "idea_extra_field_id": 1,
+      "value": "La fuente de datos serán las lecturas de los contadores en línea recogidas en VisorPI",
+      "created_at": "2023-10-31 09:49:51 UTC",
+      "updated_at": "2023-10-31 09:49:51 UTC"
+    },
+    {
+      "id": 454,
+      "account_id": 1,
+      "idea_id": 359,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-31 09:49:51 UTC",
+      "updated_at": "2023-10-31 09:49:51 UTC"
+    },
+    {
+      "id": 455,
+      "account_id": 1,
+      "idea_id": 360,
+      "idea_extra_field_id": 1,
+      "value": "Se utilizará la base de datos de VisorPI ya que es dónde quedan registradas las medidas de los contadores en línea de agua, vapor y condensado",
+      "created_at": "2023-10-31 09:51:40 UTC",
+      "updated_at": "2023-10-31 09:51:40 UTC"
+    },
+    {
+      "id": 456,
+      "account_id": 1,
+      "idea_id": 360,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-31 09:51:40 UTC",
+      "updated_at": "2023-10-31 09:51:40 UTC"
+    },
+    {
+      "id": 457,
+      "account_id": 1,
+      "idea_id": 361,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-31 10:52:45 UTC",
+      "updated_at": "2023-10-31 10:52:45 UTC"
+    },
+    {
+      "id": 458,
+      "account_id": 1,
+      "idea_id": 362,
+      "idea_extra_field_id": 1,
+      "value": "Hay varias fuentes de datos:\r\n1) Especificaciones técnicas de los materiales químicos.\r\n2) Ensayos experimentales de los materiales químicos.\r\n3) Sondas de detección en motor.\r\n4) Sondas de detección en laboratorio de motores.\r\n",
+      "created_at": "2023-10-31 11:57:43 UTC",
+      "updated_at": "2023-10-31 11:57:43 UTC"
+    },
+    {
+      "id": 459,
+      "account_id": 1,
+      "idea_id": 310,
+      "idea_extra_field_id": 1,
+      "value": "Los datos provendrían de la tabla V_WORKORDER de la base de datos de Máximo MEMAXREL.",
+      "created_at": "2023-10-31 13:49:24 UTC",
+      "updated_at": "2023-10-31 13:49:24 UTC"
+    },
+    {
+      "id": 460,
+      "account_id": 1,
+      "idea_id": 363,
+      "idea_extra_field_id": 1,
+      "value": "SCADA \r\nProveedores meteorológicos externos (ej: AEMET, Vortex)\r\n",
+      "created_at": "2023-10-31 14:38:10 UTC",
+      "updated_at": "2023-10-31 14:38:10 UTC"
+    },
+    {
+      "id": 461,
+      "account_id": 1,
+      "idea_id": 363,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-31 14:38:10 UTC",
+      "updated_at": "2023-10-31 14:38:10 UTC"
+    },
+    {
+      "id": 462,
+      "account_id": 1,
+      "idea_id": 365,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-31 15:14:57 UTC",
+      "updated_at": "2023-10-31 15:14:57 UTC"
+    },
+    {
+      "id": 463,
+      "account_id": 1,
+      "idea_id": 366,
+      "idea_extra_field_id": 1,
+      "value": "Pdfs, Excel, base de datos públicas o privadas, archivos dlis, las , asci, lis.",
+      "created_at": "2023-10-31 15:53:19 UTC",
+      "updated_at": "2023-10-31 15:53:19 UTC"
+    },
+    {
+      "id": 464,
+      "account_id": 1,
+      "idea_id": 366,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-31 15:53:19 UTC",
+      "updated_at": "2023-10-31 15:53:19 UTC"
+    },
+    {
+      "id": 465,
+      "account_id": 1,
+      "idea_id": 367,
+      "idea_extra_field_id": 1,
+      "value": "SNOW",
+      "created_at": "2023-10-31 15:56:26 UTC",
+      "updated_at": "2023-10-31 15:56:26 UTC"
+    },
+    {
+      "id": 466,
+      "account_id": 1,
+      "idea_id": 367,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-31 15:56:26 UTC",
+      "updated_at": "2023-10-31 15:56:26 UTC"
+    },
+    {
+      "id": 467,
+      "account_id": 1,
+      "idea_id": 368,
+      "idea_extra_field_id": 1,
+      "value": "Propias de Repsol (Aria):\r\n-Cartera de clientes.\r\n-Ofertas disponibles.\r\n-Energía disponible.\r\n-Productos.\r\n-Churn histórico.\r\n-…\r\n\r\nExternas:\r\n-Precio Kwh\r\n-Precio Gas\r\n-Futuros\r\n-Benchmark de ofertas.\r\n-Temperatura.\r\n-…\r\n",
+      "created_at": "2023-10-31 16:01:08 UTC",
+      "updated_at": "2023-10-31 16:01:08 UTC"
+    },
+    {
+      "id": 468,
+      "account_id": 1,
+      "idea_id": 368,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-31 16:01:08 UTC",
+      "updated_at": "2023-10-31 16:01:08 UTC"
+    },
+    {
+      "id": 469,
+      "account_id": 1,
+      "idea_id": 369,
+      "idea_extra_field_id": 1,
+      "value": "Ventas/redenciones Klikin, Worldline y ARIA\r\nEquipos de lavado UP2\r\nCatálogo servicios y precios DP0 y Web de Precios  (Saleforce)\r\nFestivos (BOE) y meteorología (NOAA)",
+      "created_at": "2023-10-31 16:40:13 UTC",
+      "updated_at": "2023-10-31 16:40:13 UTC"
+    },
+    {
+      "id": 470,
+      "account_id": 1,
+      "idea_id": 369,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-10-31 16:40:13 UTC",
+      "updated_at": "2023-10-31 16:40:13 UTC"
+    },
+    {
+      "id": 471,
+      "account_id": 1,
+      "idea_id": 370,
+      "idea_extra_field_id": 1,
+      "value": "-Propiedades y calidades de crudos\r\n-Rendimiento y calidad de productos\r\n-Medición de temperaturas (PI Vision)\r\n-Rendimiento y calidad de productos del programa (PIMS)\r\n-Data de laboratorio (Labware)ñ",
+      "created_at": "2023-10-31 18:04:50 UTC",
+      "updated_at": "2023-10-31 18:04:50 UTC"
+    },
+    {
+      "id": 472,
+      "account_id": 1,
+      "idea_id": 371,
+      "idea_extra_field_id": 1,
+      "value": "SAP\r\nMAXIMO\r\nCalendario de Paradas de los Complejos Industriales\r\nÍndices nacionales e internacionales (precios materias primas, coste de energía...)",
+      "created_at": "2023-10-31 18:11:36 UTC",
+      "updated_at": "2023-10-31 18:11:36 UTC"
+    },
+    {
+      "id": 473,
+      "account_id": 1,
+      "idea_id": 371,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-31 18:11:36 UTC",
+      "updated_at": "2023-10-31 18:11:36 UTC"
+    },
+    {
+      "id": 474,
+      "account_id": 1,
+      "idea_id": 372,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-31 18:54:23 UTC",
+      "updated_at": "2023-10-31 18:54:23 UTC"
+    },
+    {
+      "id": 475,
+      "account_id": 1,
+      "idea_id": 373,
+      "idea_extra_field_id": 1,
+      "value": "Variables de proceso y datos de laboratorio de afectación a las torres de refrigeración.",
+      "created_at": "2023-10-31 18:54:35 UTC",
+      "updated_at": "2023-10-31 18:54:35 UTC"
+    },
+    {
+      "id": 476,
+      "account_id": 1,
+      "idea_id": 373,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-31 18:54:35 UTC",
+      "updated_at": "2023-10-31 18:54:35 UTC"
+    },
+    {
+      "id": 477,
+      "account_id": 1,
+      "idea_id": 375,
+      "idea_extra_field_id": 1,
+      "value": "Los datos de demanda y distancia al punto de descarga se sacarán de SIGMA (herramienta usada por Repsol) para tener el histórico de demandas, los datos de climatología de la base de datos de la AEMET.\r\nLos datos de disponibilidad se sacarán de Maximo 7.",
+      "created_at": "2023-10-31 20:19:12 UTC",
+      "updated_at": "2023-10-31 20:19:12 UTC"
+    },
+    {
+      "id": 478,
+      "account_id": 1,
+      "idea_id": 375,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-10-31 20:19:12 UTC",
+      "updated_at": "2023-10-31 20:19:12 UTC"
+    },
+    {
+      "id": 479,
+      "account_id": 1,
+      "idea_id": 380,
+      "idea_extra_field_id": 1,
+      "value": "Informes de pedidos pendientes e Informes de suministros de granel (SAP)\r\nDatos meteorológicos (NOAA)\r\nCalendario de festivos (BOE)",
+      "created_at": "2023-10-31 22:52:42 UTC",
+      "updated_at": "2023-10-31 22:52:42 UTC"
+    },
+    {
+      "id": 480,
+      "account_id": 1,
+      "idea_id": 380,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2023-10-31 22:52:42 UTC",
+      "updated_at": "2023-10-31 22:52:42 UTC"
+    },
+    {
+      "id": 481,
+      "account_id": 1,
+      "idea_id": 381,
+      "idea_extra_field_id": 1,
+      "value": "Para Bolivia:\r\n> SAP\r\n> WORKDAY\r\n> Data Warehouse Personal Expenses",
+      "created_at": "2023-10-31 23:17:06 UTC",
+      "updated_at": "2023-10-31 23:17:06 UTC"
+    },
+    {
+      "id": 482,
+      "account_id": 1,
+      "idea_id": 381,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-10-31 23:17:06 UTC",
+      "updated_at": "2023-10-31 23:17:06 UTC"
+    },
+    {
+      "id": 483,
+      "account_id": 1,
+      "idea_id": 382,
+      "idea_extra_field_id": 1,
+      "value": "1.Bases de datos de yacimientos Operados en campos maduros. \r\n2.Datos que se puedan recopilar de los yacimientos en campos maduros No Operados.\r\n3.Bases de datos externas de yacimientos maduros de todo el mundo (C&C Reservoirs).",
+      "created_at": "2023-11-01 13:25:37 UTC",
+      "updated_at": "2023-11-01 13:25:37 UTC"
+    },
+    {
+      "id": 484,
+      "account_id": 1,
+      "idea_id": 383,
+      "idea_extra_field_id": 1,
+      "value": "IP:  los registros petrofísicos tomados en los pozos verticales, los módulos elásticos provenientes de un modelo de física de rocas.\r\n\r\nExcel:  la data de núcleo existente , las interpretaciones de Build Up’s y los registros de presiones.",
+      "created_at": "2023-11-01 13:27:27 UTC",
+      "updated_at": "2023-11-01 13:27:27 UTC"
+    },
+    {
+      "id": 485,
+      "account_id": 1,
+      "idea_id": 383,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-11-01 13:27:27 UTC",
+      "updated_at": "2023-11-01 13:27:27 UTC"
+    },
+    {
+      "id": 486,
+      "account_id": 1,
+      "idea_id": 384,
+      "idea_extra_field_id": 1,
+      "value": "Bases de datos de Repsol Exploración de todos los pozos perforados con sus estimaciones geológicas, de riesgo y de éxito. Y si fueron comerciales o no. \r\nDatos que se puedan recopilar de otras experiencias exploratorias fuera de Repsol a nivel mundial",
+      "created_at": "2023-11-01 13:31:58 UTC",
+      "updated_at": "2023-11-01 13:31:58 UTC"
+    },
+    {
+      "id": 487,
+      "account_id": 1,
+      "idea_id": 384,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-11-01 13:31:58 UTC",
+      "updated_at": "2023-11-01 13:31:58 UTC"
+    },
+    {
+      "id": 488,
+      "account_id": 1,
+      "idea_id": 382,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-11-01 13:33:09 UTC",
+      "updated_at": "2023-11-01 13:33:09 UTC"
+    },
+    {
+      "id": 489,
+      "account_id": 1,
+      "idea_id": 385,
+      "idea_extra_field_id": 1,
+      "value": "- SAP : Importes reales por mes (tx KSB1)\r\n- Control de Gestión TID Central: Tipo de cambio\r\n- Base de datos interna: Históricos de ejercicios presupuestales, cantidad de FTE por servicio, % de distribución por LLNN y cantidad de equipos para soporte.",
+      "created_at": "2023-11-01 14:24:28 UTC",
+      "updated_at": "2023-11-01 14:24:28 UTC"
+    },
+    {
+      "id": 490,
+      "account_id": 1,
+      "idea_id": 385,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-11-01 14:24:28 UTC",
+      "updated_at": "2023-11-01 14:24:28 UTC"
+    },
+    {
+      "id": 491,
+      "account_id": 1,
+      "idea_id": 386,
+      "idea_extra_field_id": 1,
+      "value": "1) Sistema de monitoreo de parámetros de performance de los compresores\r\n2) Instalación de sensores de emisiones GEI en compresores\r\n",
+      "created_at": "2023-11-01 15:26:52 UTC",
+      "updated_at": "2023-11-01 15:26:52 UTC"
+    },
+    {
+      "id": 492,
+      "account_id": 1,
+      "idea_id": 386,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2023-11-01 15:26:52 UTC",
+      "updated_at": "2023-11-01 15:26:52 UTC"
+    },
+    {
+      "id": 493,
+      "account_id": 1,
+      "idea_id": 387,
+      "idea_extra_field_id": 1,
+      "value": "Fuente de datos oficiales y principales páginas de pronóstico del clima:\r\nMarina de Guerra del Perú, IMARPE, Senhami, etc.",
+      "created_at": "2023-11-02 13:29:05 UTC",
+      "updated_at": "2023-11-02 13:29:05 UTC"
+    },
+    {
+      "id": 494,
+      "account_id": 1,
+      "idea_id": 387,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-11-02 13:29:05 UTC",
+      "updated_at": "2023-11-02 13:29:05 UTC"
+    },
+    {
+      "id": 495,
+      "account_id": 1,
+      "idea_id": 388,
+      "idea_extra_field_id": 1,
+      "value": "Información macroeconómica de ficheros publicados por organismos oficiales (BCE, INE, etc)\r\nInformación commodities de Market View o cotizaciones ingestadas en Aria.\r\nInformación de resultados del Grupo de información ya ingestada en Aria",
+      "created_at": "2023-11-02 14:10:54 UTC",
+      "updated_at": "2023-11-02 14:10:54 UTC"
+    },
+    {
+      "id": 496,
+      "account_id": 1,
+      "idea_id": 388,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-11-02 14:10:54 UTC",
+      "updated_at": "2023-11-02 14:10:54 UTC"
+    },
+    {
+      "id": 497,
+      "account_id": 1,
+      "idea_id": 389,
+      "idea_extra_field_id": 1,
+      "value": "Mapa de posiciones de riesgo de mercado de los negocios de Trading y WGT que recibe de forma diaria el área de Riesgos de Mercado.\r\n\r\nDatos de precios del repositorio oficial corporativo de riesgo de mercado Hermes",
+      "created_at": "2023-11-05 12:38:13 UTC",
+      "updated_at": "2023-11-05 12:38:13 UTC"
+    },
+    {
+      "id": 498,
+      "account_id": 1,
+      "idea_id": 389,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-11-05 12:38:13 UTC",
+      "updated_at": "2023-11-05 12:38:13 UTC"
+    },
+    {
+      "id": 499,
+      "account_id": 1,
+      "idea_id": 390,
+      "idea_extra_field_id": 1,
+      "value": "Diseños de arquitectura, documentación técnica, almacenada en el Sharepoint del área de Arquitectura.",
+      "created_at": "2023-11-14 09:49:25 UTC",
+      "updated_at": "2023-11-14 09:49:25 UTC"
+    },
+    {
+      "id": 501,
+      "account_id": 1,
+      "idea_id": 392,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.1",
+      "created_at": "2023-11-14 16:42:01 UTC",
+      "updated_at": "2023-11-14 16:42:01 UTC"
+    },
+    {
+      "id": 502,
+      "account_id": 1,
+      "idea_id": 393,
+      "idea_extra_field_id": 1,
+      "value": "Actualmente SAP, Microstrategy, ARIA, Klikin (Waylet) y proveedores (Nespresso y Starbucks). A futuro incorporar otras como DGT, AEMET, calendarios festivos...",
+      "created_at": "2023-11-28 17:56:13 UTC",
+      "updated_at": "2023-11-28 17:56:13 UTC"
+    },
+    {
+      "id": 503,
+      "account_id": 1,
+      "idea_id": 393,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2023-11-28 17:56:13 UTC",
+      "updated_at": "2023-11-28 17:56:13 UTC"
+    },
+    {
+      "id": 504,
+      "account_id": 1,
+      "idea_id": 398,
+      "idea_extra_field_id": 1,
+      "value": "Todos los datos de operación y de proceso se encuentran en la base de datos que gestiona Oficina Técnica en cada complejo\r\nToda la información de mantenimiento y fiabilidad de los equipos se encuentran en SAP\r\nInformación de los paneles de control.",
+      "created_at": "2023-12-27 09:19:20 UTC",
+      "updated_at": "2023-12-27 09:19:20 UTC"
+    },
+    {
+      "id": 505,
+      "account_id": 1,
+      "idea_id": 398,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.1",
+      "created_at": "2023-12-27 09:19:20 UTC",
+      "updated_at": "2023-12-27 09:19:20 UTC"
+    },
+    {
+      "id": 508,
+      "account_id": 1,
+      "idea_id": 401,
+      "idea_extra_field_id": 1,
+      "value": "Repsol Sinopec Brasil",
+      "created_at": "2024-02-02 02:25:41 UTC",
+      "updated_at": "2024-02-02 02:25:41 UTC"
+    },
+    {
+      "id": 509,
+      "account_id": 1,
+      "idea_id": 401,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11b",
+      "created_at": "2024-02-02 02:25:41 UTC",
+      "updated_at": "2024-02-02 02:25:41 UTC"
+    },
+    {
+      "id": 510,
+      "account_id": 1,
+      "idea_id": 402,
+      "idea_extra_field_id": 1,
+      "value": "PI DE LA PLANTAS INDUSTRIALES",
+      "created_at": "2024-03-03 17:14:20 UTC",
+      "updated_at": "2024-03-03 17:14:20 UTC"
+    },
+    {
+      "id": 511,
+      "account_id": 1,
+      "idea_id": 402,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-03 17:17:29 UTC",
+      "updated_at": "2024-03-03 17:17:29 UTC"
+    },
+    {
+      "id": 512,
+      "account_id": 1,
+      "idea_id": 403,
+      "idea_extra_field_id": 1,
+      "value": "Enersight (Eagle Ford y Marcellus)",
+      "created_at": "2024-03-05 13:45:29 UTC",
+      "updated_at": "2024-03-05 13:45:29 UTC"
+    },
+    {
+      "id": 513,
+      "account_id": 1,
+      "idea_id": 404,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-15 09:35:15 UTC",
+      "updated_at": "2024-03-15 09:35:15 UTC"
+    },
+    {
+      "id": 514,
+      "account_id": 1,
+      "idea_id": 404,
+      "idea_extra_field_id": 1,
+      "value": "IHS, Wood Mackenzie, ",
+      "created_at": "2024-03-15 10:34:50 UTC",
+      "updated_at": "2024-03-15 10:34:50 UTC"
+    },
+    {
+      "id": 515,
+      "account_id": 1,
+      "idea_id": 405,
+      "idea_extra_field_id": 1,
+      "value": "Datos de sondeos de Marcellus en PowerBI y Excel del Excellence Center de no convencionales.",
+      "created_at": "2024-03-18 11:30:22 UTC",
+      "updated_at": "2024-03-18 11:30:22 UTC"
+    },
+    {
+      "id": 516,
+      "account_id": 1,
+      "idea_id": 405,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-18 11:30:22 UTC",
+      "updated_at": "2024-03-18 11:30:22 UTC"
+    },
+    {
+      "id": 517,
+      "account_id": 1,
+      "idea_id": 406,
+      "idea_extra_field_id": 1,
+      "value": "INE Portugal, cotizaciones del precio crudo tipo Brent y tipo de cambio dólar/euro, Agencia Internacional de la Energía",
+      "created_at": "2024-03-18 16:19:11 UTC",
+      "updated_at": "2024-03-18 16:19:11 UTC"
+    },
+    {
+      "id": 518,
+      "account_id": 1,
+      "idea_id": 406,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-18 16:19:11 UTC",
+      "updated_at": "2024-03-18 16:19:11 UTC"
+    },
+    {
+      "id": 525,
+      "account_id": 1,
+      "idea_id": 412,
+      "idea_extra_field_id": 1,
+      "value": "SAP (granel) /NACE (envasado) /FIELDSERVICE(mtto.): Datos instalaciones, clientes y aparatos de consumo, histórico de suministros, plan de mantenimiento. SOLUCIONES ENERGÉTICAS GLP: histórico de gasodomésticos instalados y comprados por el canal de GLP.",
+      "created_at": "2024-03-20 09:13:08 UTC",
+      "updated_at": "2024-03-20 09:13:08 UTC"
+    },
+    {
+      "id": 526,
+      "account_id": 1,
+      "idea_id": 412,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-20 09:13:08 UTC",
+      "updated_at": "2024-03-20 09:13:08 UTC"
+    },
+    {
+      "id": 527,
+      "account_id": 1,
+      "idea_id": 413,
+      "idea_extra_field_id": 1,
+      "value": "Kornsberg (SItecom) y Openwells",
+      "created_at": "2024-03-20 12:11:55 UTC",
+      "updated_at": "2024-03-20 12:11:55 UTC"
+    },
+    {
+      "id": 528,
+      "account_id": 1,
+      "idea_id": 413,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-20 12:11:55 UTC",
+      "updated_at": "2024-03-20 12:11:55 UTC"
+    },
+    {
+      "id": 529,
+      "account_id": 1,
+      "idea_id": 414,
+      "idea_extra_field_id": 1,
+      "value": "https://github.com/AgaMiko/waste-datasets-review",
+      "created_at": "2024-03-20 21:41:26 UTC",
+      "updated_at": "2024-03-20 21:41:26 UTC"
+    },
+    {
+      "id": 530,
+      "account_id": 1,
+      "idea_id": 414,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-20 21:41:26 UTC",
+      "updated_at": "2024-03-20 21:41:26 UTC"
+    },
+    {
+      "id": 531,
+      "account_id": 1,
+      "idea_id": 415,
+      "idea_extra_field_id": 1,
+      "value": "SAP for hana",
+      "created_at": "2024-03-21 07:43:31 UTC",
+      "updated_at": "2024-03-21 07:43:31 UTC"
+    },
+    {
+      "id": 532,
+      "account_id": 1,
+      "idea_id": 416,
+      "idea_extra_field_id": 1,
+      "value": "FLEXERA, MS INTUNE, SCCM, ACTIVE DIRECTORY, SERVICENOW, POWER BI\r\n",
+      "created_at": "2024-03-21 10:45:07 UTC",
+      "updated_at": "2024-03-21 10:45:07 UTC"
+    },
+    {
+      "id": 533,
+      "account_id": 1,
+      "idea_id": 416,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-21 10:45:07 UTC",
+      "updated_at": "2024-03-21 10:45:07 UTC"
+    },
+    {
+      "id": 534,
+      "account_id": 1,
+      "idea_id": 417,
+      "idea_extra_field_id": 1,
+      "value": "Fuente Interna - Repsol -histórico de volúmenes transportados en los últimos años, previsiones de venta en base al plan estratégico, etc.\r\nFuentes externas - Precio del petróleo, Precio del producto, IPC, precio combustible, IPRI, nº de clientes, etc.",
+      "created_at": "2024-03-21 13:06:17 UTC",
+      "updated_at": "2024-03-21 13:06:17 UTC"
+    },
+    {
+      "id": 535,
+      "account_id": 1,
+      "idea_id": 417,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-21 13:06:17 UTC",
+      "updated_at": "2024-03-21 13:06:17 UTC"
+    },
+    {
+      "id": 536,
+      "account_id": 1,
+      "idea_id": 419,
+      "idea_extra_field_id": 1,
+      "value": "Datos históricos de todos los KPI's indicados en el documento.",
+      "created_at": "2024-03-21 13:23:10 UTC",
+      "updated_at": "2024-03-21 13:23:10 UTC"
+    },
+    {
+      "id": 537,
+      "account_id": 1,
+      "idea_id": 419,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-21 13:23:10 UTC",
+      "updated_at": "2024-03-21 13:23:10 UTC"
+    },
+    {
+      "id": 538,
+      "account_id": 1,
+      "idea_id": 420,
+      "idea_extra_field_id": 1,
+      "value": "OpenWells & Kornsberg  con los datos referentes a la perforación.\r\nPor la parte geológica, los datos están en la base de datos de Oracle de Predict. \r\nLos parámetros de roca se calculan en Geosmart\r\nAdicionalmente se puede conectar con Geolog. ",
+      "created_at": "2024-03-21 13:24:22 UTC",
+      "updated_at": "2024-03-21 13:24:22 UTC"
+    },
+    {
+      "id": 539,
+      "account_id": 1,
+      "idea_id": 420,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-21 13:24:22 UTC",
+      "updated_at": "2024-03-21 13:24:22 UTC"
+    },
+    {
+      "id": 540,
+      "account_id": 1,
+      "idea_id": 421,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-21 22:08:52 UTC",
+      "updated_at": "2024-03-21 22:08:52 UTC"
+    },
+    {
+      "id": 541,
+      "account_id": 1,
+      "idea_id": 422,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-21 22:12:38 UTC",
+      "updated_at": "2024-03-21 22:12:38 UTC"
+    },
+    {
+      "id": 542,
+      "account_id": 1,
+      "idea_id": 423,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-22 07:17:18 UTC",
+      "updated_at": "2024-03-22 07:17:18 UTC"
+    },
+    {
+      "id": 543,
+      "account_id": 1,
+      "idea_id": 424,
+      "idea_extra_field_id": 1,
+      "value": "E&P Projects & Facilities Power BI",
+      "created_at": "2024-03-22 13:26:54 UTC",
+      "updated_at": "2024-03-22 13:26:54 UTC"
+    },
+    {
+      "id": 544,
+      "account_id": 1,
+      "idea_id": 424,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-22 13:26:54 UTC",
+      "updated_at": "2024-03-22 13:26:54 UTC"
+    },
+    {
+      "id": 545,
+      "account_id": 1,
+      "idea_id": 425,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-22 13:33:08 UTC",
+      "updated_at": "2024-03-22 13:33:08 UTC"
+    },
+    {
+      "id": 546,
+      "account_id": 1,
+      "idea_id": 426,
+      "idea_extra_field_id": 1,
+      "value": "Imágenes training y test: generar red de voluntarios centros de trabajo para creación de BBDD residuos generados en el día a día\r\nClasific imágenes: códigos de Lista Europea de Residuos \r\nOutput app: categorías gestión directiva Marco residuos",
+      "created_at": "2024-03-22 14:02:15 UTC",
+      "updated_at": "2024-03-22 14:02:15 UTC"
+    },
+    {
+      "id": 547,
+      "account_id": 1,
+      "idea_id": 426,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.5",
+      "created_at": "2024-03-22 14:02:15 UTC",
+      "updated_at": "2024-03-22 14:02:15 UTC"
+    },
+    {
+      "id": 548,
+      "account_id": 1,
+      "idea_id": 428,
+      "idea_extra_field_id": 1,
+      "value": "Sistema de control.",
+      "created_at": "2024-04-12 11:26:40 UTC",
+      "updated_at": "2024-04-12 11:26:40 UTC"
+    },
+    {
+      "id": 549,
+      "account_id": 1,
+      "idea_id": 428,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.3",
+      "created_at": "2024-04-12 11:26:40 UTC",
+      "updated_at": "2024-04-12 11:26:40 UTC"
+    },
+    {
+      "id": 551,
+      "account_id": 1,
+      "idea_id": 431,
+      "idea_extra_field_id": 1,
+      "value": "Share point, PI, Labware",
+      "created_at": "2024-04-22 09:56:57 UTC",
+      "updated_at": "2024-04-22 09:56:57 UTC"
+    },
+    {
+      "id": 552,
+      "account_id": 1,
+      "idea_id": 432,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.2",
+      "created_at": "2024-04-23 11:03:29 UTC",
+      "updated_at": "2024-04-23 11:03:29 UTC"
+    },
+    {
+      "id": 555,
+      "account_id": 1,
+      "idea_id": 434,
+      "idea_extra_field_id": 1,
+      "value": "Sharepoint\r\nMaximo\r\nGESIP\r\n\r\nNo me deja añadir coautores en el diseño:\r\nMONSTERRAT VILLAJOS MORENO",
+      "created_at": "2024-04-25 07:11:04 UTC",
+      "updated_at": "2024-04-25 07:11:04 UTC"
+    },
+    {
+      "id": 556,
+      "account_id": 1,
+      "idea_id": 434,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2024-04-25 07:11:04 UTC",
+      "updated_at": "2024-04-25 07:11:04 UTC"
+    },
+    {
+      "id": 557,
+      "account_id": 1,
+      "idea_id": 435,
+      "idea_extra_field_id": 1,
+      "value": "Archivos csvs agregados",
+      "created_at": "2024-04-25 13:33:26 UTC",
+      "updated_at": "2024-04-25 13:33:26 UTC"
+    },
+    {
+      "id": 558,
+      "account_id": 1,
+      "idea_id": 435,
+      "idea_extra_field_id": 2,
+      "value": "D4B2022.2",
+      "created_at": "2024-04-25 13:33:26 UTC",
+      "updated_at": "2024-04-25 13:33:26 UTC"
+    },
+    {
+      "id": 559,
+      "account_id": 1,
+      "idea_id": 436,
+      "idea_extra_field_id": 1,
+      "value": "Data providers: Rystad Energy and Energy Intelligence\r\nUS EPA (United States Environmental Protection Agency)\r\nEU EEA (European Environment Agency)",
+      "created_at": "2024-04-26 08:26:47 UTC",
+      "updated_at": "2024-04-26 08:26:47 UTC"
+    },
+    {
+      "id": 560,
+      "account_id": 1,
+      "idea_id": 437,
+      "idea_extra_field_id": 1,
+      "value": "OSI / AVEVA PI (datos calculados)\r\n\r\nEnlace:\r\nhttps://app.powerbi.com/reportEmbed?reportId=f4442af2-bf19-4004-bb76-aca76aff8851&appId=38991446-f7ae-46a7-afb0-776230977d3b&autoAuth=true&ctid=0a25214f-ee52-483c-b96b-dc79f3227a6f",
+      "created_at": "2024-05-08 07:00:25 UTC",
+      "updated_at": "2024-05-16 19:29:31 UTC"
+    },
+    {
+      "id": 561,
+      "account_id": 1,
+      "idea_id": 437,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.3",
+      "created_at": "2024-05-08 07:00:25 UTC",
+      "updated_at": "2024-05-09 08:17:07 UTC"
+    },
+    {
+      "id": 562,
+      "account_id": 1,
+      "idea_id": 438,
+      "idea_extra_field_id": 1,
+      "value": "Sharepoint Lists\r\nExcel",
+      "created_at": "2024-05-12 21:24:21 UTC",
+      "updated_at": "2024-05-12 21:24:21 UTC"
+    },
+    {
+      "id": 563,
+      "account_id": 1,
+      "idea_id": 432,
+      "idea_extra_field_id": 1,
+      "value": "Adaptando el origen de datos del informe al Data Driven de Sostenibilidad para simplificar el modelo y funciones DAX.",
+      "created_at": "2024-05-13 09:58:51 UTC",
+      "updated_at": "2024-05-13 09:58:51 UTC"
+    },
+    {
+      "id": 564,
+      "account_id": 1,
+      "idea_id": 439,
+      "idea_extra_field_id": 1,
+      "value": "Excel \r\nSharepoint lists",
+      "created_at": "2024-05-13 12:03:50 UTC",
+      "updated_at": "2024-05-13 12:03:50 UTC"
+    },
+    {
+      "id": 565,
+      "account_id": 1,
+      "idea_id": 440,
+      "idea_extra_field_id": 1,
+      "value": "Copias de las BBDD de los libros de relevos de Refinería/Cracker y de Química Derivada del CI Tarragona.\r\nNo lee directamente sobre el Libro de Relevos para no saturar la aplicación oficial.",
+      "created_at": "2024-05-13 13:00:59 UTC",
+      "updated_at": "2024-05-13 13:00:59 UTC"
+    },
+    {
+      "id": 566,
+      "account_id": 1,
+      "idea_id": 440,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2024-05-13 13:00:59 UTC",
+      "updated_at": "2024-05-13 13:00:59 UTC"
+    },
+    {
+      "id": 568,
+      "account_id": 1,
+      "idea_id": 442,
+      "idea_extra_field_id": 1,
+      "value": "Teradata Campsared, Teradata Solred a través de flujos de datos, PBI CdM RCPP v2 (Leads), PBI IDC Waylet Prescripción EESS, distintos archivos ubicados en SharePoint ",
+      "created_at": "2024-05-14 10:48:41 UTC",
+      "updated_at": "2024-05-14 10:48:41 UTC"
+    },
+    {
+      "id": 569,
+      "account_id": 1,
+      "idea_id": 442,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.3",
+      "created_at": "2024-05-14 10:48:41 UTC",
+      "updated_at": "2024-05-14 10:48:41 UTC"
+    },
+    {
+      "id": 570,
+      "account_id": 1,
+      "idea_id": 443,
+      "idea_extra_field_id": 1,
+      "value": "- Contabilidad SAP.\r\n- Información (ficheros) de Middle Office Trading. \r\n- Información de la Dirección Financiera. \r\n- Información de la Dirección Económico- Administrativa. ",
+      "created_at": "2024-05-14 11:20:45 UTC",
+      "updated_at": "2024-05-14 11:20:45 UTC"
+    },
+    {
+      "id": 571,
+      "account_id": 1,
+      "idea_id": 444,
+      "idea_extra_field_id": 1,
+      "value": "SAP PM, Excel in sharepoint, Aria ( synergy data)",
+      "created_at": "2024-05-14 12:39:31 UTC",
+      "updated_at": "2024-05-14 12:39:31 UTC"
+    },
+    {
+      "id": 572,
+      "account_id": 1,
+      "idea_id": 444,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.5",
+      "created_at": "2024-05-14 12:39:31 UTC",
+      "updated_at": "2024-05-14 12:39:31 UTC"
+    },
+    {
+      "id": 573,
+      "account_id": 1,
+      "idea_id": 445,
+      "idea_extra_field_id": 1,
+      "value": "Plantillas que se usan para el reporte a corporación",
+      "created_at": "2024-05-14 14:46:58 UTC",
+      "updated_at": "2024-05-14 14:46:58 UTC"
+    },
+    {
+      "id": 574,
+      "account_id": 1,
+      "idea_id": 446,
+      "idea_extra_field_id": 1,
+      "value": "Información específica del módulo de Activos Fijos en SAP.\r\nDiferentes maestros o mapeos por sociedad, complejo industrial y unidades productivas. ",
+      "created_at": "2024-05-14 14:51:47 UTC",
+      "updated_at": "2024-05-14 14:51:47 UTC"
+    },
+    {
+      "id": 575,
+      "account_id": 1,
+      "idea_id": 448,
+      "idea_extra_field_id": 1,
+      "value": "Woodmak, baltic, vortexa, EIA, CFTC, ...etc\r\nServer\r\nwtispread01psqlserver.database.windows.net\r\nDatabase\r\nwtispread01pdb",
+      "created_at": "2024-05-14 15:12:41 UTC",
+      "updated_at": "2024-05-14 15:12:41 UTC"
+    },
+    {
+      "id": 576,
+      "account_id": 1,
+      "idea_id": 449,
+      "idea_extra_field_id": 1,
+      "value": "Excel a modo de bases con toda la información de proyectos digitales gestionado por los coordinadores de digitalización del CI Tarragona",
+      "created_at": "2024-05-14 22:17:09 UTC",
+      "updated_at": "2024-05-14 22:17:09 UTC"
+    },
+    {
+      "id": 577,
+      "account_id": 1,
+      "idea_id": 449,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2024-05-14 22:17:09 UTC",
+      "updated_at": "2024-05-14 22:17:09 UTC"
+    },
+    {
+      "id": 578,
+      "account_id": 1,
+      "idea_id": 450,
+      "idea_extra_field_id": 1,
+      "value": "Excel a modo de bases con toda la información de proyectos digitales gestionado por los coordinadores de digitalización del CI Tarragona",
+      "created_at": "2024-05-14 22:23:06 UTC",
+      "updated_at": "2024-05-14 22:23:06 UTC"
+    },
+    {
+      "id": 579,
+      "account_id": 1,
+      "idea_id": 450,
+      "idea_extra_field_id": 2,
+      "value": "D4D2023.2",
+      "created_at": "2024-05-14 22:23:06 UTC",
+      "updated_at": "2024-05-14 22:23:06 UTC"
+    },
+    {
+      "id": 581,
+      "account_id": 1,
+      "idea_id": 452,
+      "idea_extra_field_id": 1,
+      "value": "Se usan datos de Argus Biofuels (licencia nominal), Platts (corporativo) y SquareCommodities (corporativo?).",
+      "created_at": "2024-05-15 11:41:15 UTC",
+      "updated_at": "2024-05-15 11:41:15 UTC"
+    },
+    {
+      "id": 582,
+      "account_id": 1,
+      "idea_id": 452,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2024-05-15 11:41:15 UTC",
+      "updated_at": "2024-05-15 11:41:15 UTC"
+    },
+    {
+      "id": 583,
+      "account_id": 1,
+      "idea_id": 453,
+      "idea_extra_field_id": 1,
+      "value": "Se usan datos de Argus Biofuels (licencia nominal), Platts (corporativo) y SquareCommodities (corporativo?).",
+      "created_at": "2024-05-15 11:42:27 UTC",
+      "updated_at": "2024-05-15 11:42:27 UTC"
+    },
+    {
+      "id": 584,
+      "account_id": 1,
+      "idea_id": 453,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.11a",
+      "created_at": "2024-05-15 11:42:27 UTC",
+      "updated_at": "2024-05-15 11:42:27 UTC"
+    },
+    {
+      "id": 585,
+      "account_id": 1,
+      "idea_id": 455,
+      "idea_extra_field_id": 1,
+      "value": "Teradata Campsared, Teradata Solred a través de flujos de datos, PBI CdM RCPP v2 (Leads), PBI IDC Waylet Prescripción EESS, distintos archivos ubicados en SharePoint",
+      "created_at": "2024-05-16 07:39:00 UTC",
+      "updated_at": "2024-05-16 07:39:00 UTC"
+    },
+    {
+      "id": 586,
+      "account_id": 1,
+      "idea_id": 455,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2024-05-16 07:39:00 UTC",
+      "updated_at": "2024-05-16 07:39:00 UTC"
+    },
+    {
+      "id": 587,
+      "account_id": 1,
+      "idea_id": 458,
+      "idea_extra_field_id": 1,
+      "value": "SAP UP2 y DP0\r\nAFO Report",
+      "created_at": "2024-05-16 13:08:11 UTC",
+      "updated_at": "2024-05-16 13:08:11 UTC"
+    },
+    {
+      "id": 588,
+      "account_id": 1,
+      "idea_id": 458,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.11",
+      "created_at": "2024-05-16 13:08:11 UTC",
+      "updated_at": "2024-05-16 13:08:11 UTC"
+    },
+    {
+      "id": 589,
+      "account_id": 1,
+      "idea_id": 459,
+      "idea_extra_field_id": 1,
+      "value": "Las fuentes de datos utilizadas son la plataforma ARiA y el catálogo de datos MyCatalog",
+      "created_at": "2024-05-16 16:12:50 UTC",
+      "updated_at": "2024-05-16 16:12:50 UTC"
+    },
+    {
+      "id": 590,
+      "account_id": 1,
+      "idea_id": 460,
+      "idea_extra_field_id": 1,
+      "value": "Flujo de datos- Informe suministros granel de WP0 (pendiente cambiar al informe de ARIA)\r\nFlujo de datos- Informes excel de datos maestros Logística.\r\nConexiones a carpetas Sharepoint para combinar archivos excel de las empresas transportistas\r\n\r\n",
+      "created_at": "2024-05-16 16:35:10 UTC",
+      "updated_at": "2024-05-17 11:02:47 UTC"
+    },
+    {
+      "id": 591,
+      "account_id": 1,
+      "idea_id": 460,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.2",
+      "created_at": "2024-05-16 16:35:10 UTC",
+      "updated_at": "2024-05-16 16:35:10 UTC"
+    },
+    {
+      "id": 592,
+      "account_id": 1,
+      "idea_id": 461,
+      "idea_extra_field_id": 1,
+      "value": "SAP QP0 ( mediante robots que extraen información con Automation Anywhere)\r\nMáximo ( base de datos de Oracle)\r\nAriba ( Flujos de datos)",
+      "created_at": "2024-05-16 18:43:23 UTC",
+      "updated_at": "2024-05-16 18:43:23 UTC"
+    },
+    {
+      "id": 593,
+      "account_id": 1,
+      "idea_id": 462,
+      "idea_extra_field_id": 1,
+      "value": "SAP QP0 ( mediante bots de automation anywhere que descargan la información de sistemas)\r\nMáximo ( Base de datos de Oracle)\r\nAriba ( Flujos de datos)",
+      "created_at": "2024-05-16 18:50:21 UTC",
+      "updated_at": "2024-05-16 18:50:21 UTC"
+    },
+    {
+      "id": 595,
+      "account_id": 1,
+      "idea_id": 465,
+      "idea_extra_field_id": 1,
+      "value": "Fuente/Origen de Datos usados OSI / AVEVA PI (datos calculados ) \r\n",
+      "created_at": "2024-05-16 20:11:02 UTC",
+      "updated_at": "2024-05-16 20:11:02 UTC"
+    },
+    {
+      "id": 596,
+      "account_id": 1,
+      "idea_id": 465,
+      "idea_extra_field_id": 2,
+      "value": "D4B2021.3",
+      "created_at": "2024-05-16 20:11:02 UTC",
+      "updated_at": "2024-05-16 20:11:02 UTC"
+    },
+    {
+      "id": 597,
+      "account_id": 1,
+      "idea_id": 466,
+      "idea_extra_field_id": 1,
+      "value": "Toda la información incluida en este cuadro de mando se alimenta diariamente desde la plataforma ARIA, que a su vez recibe las ingestas desde el sistema SAP BP5.",
+      "created_at": "2024-05-17 06:56:35 UTC",
+      "updated_at": "2024-05-17 06:56:35 UTC"
+    },
+    {
+      "id": 598,
+      "account_id": 1,
+      "idea_id": 466,
+      "idea_extra_field_id": 2,
+      "value": "D4D2022.10",
+      "created_at": "2024-05-17 06:56:35 UTC",
+      "updated_at": "2024-05-17 06:56:35 UTC"
+    },
+    {
+      "id": 599,
+      "account_id": 1,
+      "idea_id": 469,
+      "idea_extra_field_id": 1,
+      "value": "Sobre todo: Norton Lilly, Autoridades del Canal de Panamá y Kpler.",
+      "created_at": "2024-05-17 12:43:11 UTC",
+      "updated_at": "2024-05-17 12:43:11 UTC"
+    },
+    {
+      "id": 601,
+      "account_id": 1,
+      "idea_id": 473,
+      "idea_extra_field_id": 1,
+      "value": "Gestión de Identidades:\r\nZ0EUW1WPSQL158.rg.repsol.com\\IDENTIDADES:56305\r\n\r\n\r\nLink al informe: https://app.powerbi.com/links/vtlwZgzDFD?ctid=0a25214f-ee52-483c-b96b-dc79f3227a6f&pbi_source=linkShare\r\n",
+      "created_at": "2024-05-17 17:32:15 UTC",
+      "updated_at": "2024-05-17 17:32:15 UTC"
+    },
+    {
+      "id": 602,
+      "account_id": 1,
+      "idea_id": 474,
+      "idea_extra_field_id": 1,
+      "value": "https://repsol365.sharepoint.com/sites/TM_OPERACIONESLUBRICANTES/Documentos%20compartidos/General/Cuadro%20de%20mando%20Op.%20Lubricantes/INDICADORES%202024.xlsx?web=1",
+      "created_at": "2024-05-17 18:07:14 UTC",
+      "updated_at": "2024-05-17 18:07:14 UTC"
+    },
+    {
+      "id": 603,
+      "account_id": 1,
+      "idea_id": 475,
+      "idea_extra_field_id": 1,
+      "value": "Los datos provienen de la fuente original de Service Now, con la migración de datos y transformación de los indicadores en Aria. https://app.powerbi.com/groups/me/apps/d2e557d1-bcae-4f60-bcc8-1b157dfb0b7a/reports/3b742905-719f-4f9f-812f-28bca9181a50/Repor",
+      "created_at": "2024-05-20 06:19:29 UTC",
+      "updated_at": "2024-05-20 06:22:39 UTC"
+    },
+    {
+      "id": 604,
+      "account_id": 1,
+      "idea_id": 475,
+      "idea_extra_field_id": 2,
+      "value": "D4D2021.5",
+      "created_at": "2024-05-20 06:19:29 UTC",
+      "updated_at": "2024-05-20 06:19:29 UTC"
+    },
+    {
+      "id": 605,
+      "account_id": 1,
+      "idea_id": 476,
+      "idea_extra_field_id": 1,
+      "value": "https://app.powerbi.com/links/AEi2K6aFL7?ctid=0a25214f-ee52-483c-b96b-dc79f3227a6f&pbi_source=linkShare",
+      "created_at": "2024-05-20 14:25:56 UTC",
+      "updated_at": "2024-05-20 14:25:56 UTC"
+    },
+    {
+      "id": 608,
+      "account_id": 1,
+      "idea_id": 479,
+      "idea_extra_field_id": 1,
+      "value": "IHS, Platts, Vortexa, Energy Aspect, Wood Mackenzie",
+      "created_at": "2024-05-20 14:50:22 UTC",
+      "updated_at": "2024-05-20 15:37:47 UTC"
+    },
+    {
+      "id": 609,
+      "account_id": 1,
+      "idea_id": 481,
+      "idea_extra_field_id": 1,
+      "value": "https://app.powerbi.com/links/AHXHFeW8pP?ctid=0a25214f-ee52-483c-b96b-dc79f3227a6f&pbi_source=linkShare",
+      "created_at": "2024-05-20 14:56:35 UTC",
+      "updated_at": "2024-05-20 14:56:35 UTC"
+    },
+    {
+      "id": 610,
+      "account_id": 1,
+      "idea_id": 482,
+      "idea_extra_field_id": 1,
+      "value": "https://app.powerbi.com/Redirect?action=OpenReport&appId=5a4741b7-1f1f-435a-88ad-b516c4a27fc3&reportObjectId=184db827-e825-4621-8c67-637bbf32c591&ctid=0a25214f-ee52-483c-b96b-dc79f3227a6f&reportPage=ReportSection3f7d8b3373258c2dbd2e&pbi_source=appShareLin",
+      "created_at": "2024-05-20 15:06:05 UTC",
+      "updated_at": "2024-05-20 15:06:05 UTC"
+    },
+    {
+      "id": 611,
+      "account_id": 1,
+      "idea_id": 483,
+      "idea_extra_field_id": 1,
+      "value": "https://app.powerbi.com/groups/24275505-a46a-41c9-ab6e-b1323e78df73/reports/4cf06ec0-671f-4808-9171-b9baf7d628e3/ReportSectionff4161216ee009a25048?experience=power-bi",
+      "created_at": "2024-05-20 15:25:06 UTC",
+      "updated_at": "2024-05-20 15:25:06 UTC"
+    },
+    {
+      "id": 612,
+      "account_id": 1,
+      "idea_id": 484,
+      "idea_extra_field_id": 1,
+      "value": "https://app.powerbi.com/groups/75875552-2300-4b9d-b81f-bc312ec8e46f/reports/4a7bb998-a29f-4e85-b9ef-2618d33a9ea5/ReportSection21b3c24d80875de10a46?experience=power-bi",
+      "created_at": "2024-05-20 15:30:22 UTC",
+      "updated_at": "2024-05-20 15:30:22 UTC"
+    },
+    {
+      "id": 613,
+      "account_id": 1,
+      "idea_id": 486,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.9",
+      "created_at": "2024-06-10 09:21:51 UTC",
+      "updated_at": "2024-06-10 09:21:51 UTC"
+    },
+    {
+      "id": 614,
+      "account_id": 1,
+      "idea_id": 487,
+      "idea_extra_field_id": 1,
+      "value": "Condiciones climáticas, Precio commodities, regulaciones gubernamentales, estado de los equipos, demanda y oferta de productos refinaldos",
+      "created_at": "2024-06-11 10:40:01 UTC",
+      "updated_at": "2024-06-11 10:40:01 UTC"
+    },
+    {
+      "id": 615,
+      "account_id": 1,
+      "idea_id": 487,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.9",
+      "created_at": "2024-06-11 10:40:01 UTC",
+      "updated_at": "2024-06-11 10:40:01 UTC"
+    },
+    {
+      "id": 616,
+      "account_id": 1,
+      "idea_id": 488,
+      "idea_extra_field_id": 1,
+      "value": "SAP, SharePoint y repositorios de la UN, Enablon (herramienta ePtW)",
+      "created_at": "2024-06-26 10:24:54 UTC",
+      "updated_at": "2024-06-26 10:24:54 UTC"
+    },
+    {
+      "id": 617,
+      "account_id": 1,
+      "idea_id": 488,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.11",
+      "created_at": "2024-06-26 10:24:54 UTC",
+      "updated_at": "2024-06-26 10:24:54 UTC"
+    },
+    {
+      "id": 618,
+      "account_id": 1,
+      "idea_id": 489,
+      "idea_extra_field_id": 1,
+      "value": "Diferentes PBI obtenidos a través de Vista Cliente de Movilidad Iberia",
+      "created_at": "2024-06-27 10:04:36 UTC",
+      "updated_at": "2024-06-27 10:04:36 UTC"
+    },
+    {
+      "id": 619,
+      "account_id": 1,
+      "idea_id": 489,
+      "idea_extra_field_id": 2,
+      "value": "D4B2023.11",
+      "created_at": "2024-06-27 10:04:36 UTC",
+      "updated_at": "2024-06-27 10:04:36 UTC"
+    }
+  ]
