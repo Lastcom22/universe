@@ -117,6 +117,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             passwordUpdatedAt: x.passwordUpdatedAt?.getTime() ?? null
           };
         }),
+        bag: null,
         userInteractions: ideaDb.userInteractions.map((x) => {
           return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime()};
         }),
