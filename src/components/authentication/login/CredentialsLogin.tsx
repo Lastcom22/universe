@@ -48,7 +48,7 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
 
   const doLogin = () => {
     if (userTypeLogin) {
-      const isValidUsername = /^[A-Za-z0-9_-]+$/.test(userName) && !userName.includes('@');
+      const isValidUsername = /^[A-Za-z0-9_-]+( [A-Za-z0-9_-]+)*$/.test(userName) && !userName.includes('@');
       if (!isValidUsername) {
         setUserNameError(t('InvalidUserName'));
         return;
