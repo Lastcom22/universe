@@ -60,7 +60,7 @@ const IdeaEvaluations = ({ idea, settings }: { idea: FullIdea; settings: EdgeCon
           <AccordionDetails>
             <div className="flex justify-end">
               <div className="rounded bg-secondary px-4 py-2 text-sm text-white">
-                {t('average_viability_revision')} <b>{!isNaN(viabilityAverage) ? viabilityAverage : 0}</b>
+                {t('average_viability_revision')} <b>{!isNaN(viabilityAverage ?? NaN) ? viabilityAverage : 0}</b>
               </div>
             </div>
             {Object.keys(revisionsByUserAndForm).length <= 0 && <>{t('no-evaluations')}</>}
@@ -92,7 +92,7 @@ const IdeaEvaluations = ({ idea, settings }: { idea: FullIdea; settings: EdgeCon
           <AccordionDetails>
             <div className="flex justify-end">
               <div className="rounded bg-secondary px-4 py-2 text-sm text-white">
-                {t('average_tech_revision')} <b>{!isNaN(techAverage) ? techAverage : 0}</b>
+                {t('average_tech_revision')} <b>{!isNaN(techAverage ?? NaN) ? techAverage : 0}</b>
               </div>
             </div>
 
