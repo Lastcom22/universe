@@ -9,11 +9,13 @@ import {
   useKeepGroupedColumnsHidden,
   GridActionsCellItem,
   GridToolbarContainer,
-  GridToolbar,
   type GridValueGetterParams,
   type GridFilterModel,
   getGridStringOperators,
-  getGridNumericOperators
+  getGridNumericOperators,
+  GridToolbarDensitySelector,
+  GridToolbarFilterButton,
+  GridToolbarColumnsButton
 } from '@mui/x-data-grid-premium';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
@@ -60,6 +62,7 @@ import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { stripHtml, type CustomGridFilterModel } from '../ideas';
 import NameUser from '@/utils/formatUserName/nameFormat';
+import ExportIdeaaExpertAreaButton from '@/components/admin/idea/ExportIdeasInAreaExpert';
 
 type ColumnVisibilityModel = Record<string, boolean>;
 
@@ -72,7 +75,7 @@ type ideaExpertArea = Idea & {
     valueExtraFields?: ValueExtraField[];
   };
   tag: Tags | null;
-  Room?: Room & { roomInfo: (RoomToLanguage & { language: Language })[] } | null;
+  Room?: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] }) | null;
   status: LifeCycle;
   ideaToContest?: (IdeaToContest & { contest: Contest & { contestInfo: (ContestToLanguage & { language: Language })[] } })[];
   category: Category;
@@ -89,7 +92,8 @@ const AdminExpertArea = ({
   status,
   contest,
   room,
-  userExtraFields
+  userExtraFields,
+  userIsAdmin
 }: {
   setting: EdgeConfig;
   categories: Category[];
@@ -97,13 +101,14 @@ const AdminExpertArea = ({
   contest: (Contest & { contestInfo: (ContestToLanguage & { language: Language })[] })[];
   room: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] })[];
   userExtraFields: UserExtraField[];
+  userIsAdmin: boolean;
 }) => {
   const router = useRouter();
   const langUser = useUserLanguage();
 
   const [open, setOpen] = useState(false);
   const localeText = LangDataGrid();
-  const [openManger, setOpenManager] = useState(false)
+  const [openManger, setOpenManager] = useState(false);
   const [evaluatingIdea, setEvaluatingIdea] = useState<string | null>(null);
   const [managerIdea, setManagerIdea] = useState<string | null>(null);
   const calcAverage = useAverageIdeaRevisions();
@@ -124,7 +129,7 @@ const AdminExpertArea = ({
   });
 
   const similarFilter = router.query.search as string;
-  const statusFilter = decodeURIComponent(router.query.status as string || '');
+  const statusFilter = decodeURIComponent((router.query.status as string) || '');
   const evaluateIdeaQuery = router.query.evaluate as string;
 
   const apiRef = useGridApiRef();
@@ -134,35 +139,34 @@ const AdminExpertArea = ({
     return model;
   }, {} as ColumnVisibilityModel);
 
-
   const getDefaultFilters = () => {
     const defaultFilters = [];
-  
+
     if (statusFilter) {
       defaultFilters.push({
         field: 'status.name',
         operator: 'is' as const,
-        value: statusFilter,
+        value: statusFilter
       });
     }
-  
+
     if (similarFilter) {
       defaultFilters.push({
         field: 'reportDuplicate',
         operator: 'is' as const,
-        value: 'true',
+        value: 'true'
       });
     }
-  
+
     return defaultFilters;
   };
-  
+
   useEffect(() => {
     const defaultFilters = getDefaultFilters();
     if (defaultFilters.length > 0) {
       setFilterModel((prevModel) => ({
         ...prevModel,
-        items: defaultFilters,
+        items: defaultFilters
       }));
     }
   }, [statusFilter, similarFilter]);
@@ -233,7 +237,14 @@ const AdminExpertArea = ({
   }));
 
   const columns: GridColDef<ideaExpertArea>[] = [
-    { field: 'id', headerName: 'ID', filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'), headerClassName: 'text-blue-500', width: 100, pinnable: true },
+    {
+      field: 'id',
+      headerName: 'ID',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
+      headerClassName: 'text-blue-500',
+      width: 100,
+      pinnable: true
+    },
     {
       field: 'title',
       headerName: ttitle,
@@ -282,7 +293,7 @@ const AdminExpertArea = ({
       },
       valueGetter(params) {
         const { viabilityAverage } = calcAverage(params.row);
-        return !isNaN(viabilityAverage) ? viabilityAverage : 0;
+        return !isNaN(viabilityAverage ?? NaN) ? viabilityAverage : 0;
       }
     },
     {
@@ -299,7 +310,7 @@ const AdminExpertArea = ({
       },
       valueGetter(params) {
         const { techAverage } = calcAverage(params.row);
-        return !isNaN(techAverage) ? techAverage : 0;
+        return !isNaN(techAverage ?? NaN) ? techAverage : 0;
       }
     },
     {
@@ -416,8 +427,8 @@ const AdminExpertArea = ({
       headerClassName: 'text-blue-500',
       filterable: true,
       valueGetter(params) {
-        const user = NameUser(params.row.createdBy, setting)
-        return user
+        const user = NameUser(params.row.createdBy, setting);
+        return user;
       }
     },
     {
@@ -512,7 +523,10 @@ const AdminExpertArea = ({
   const CustomToolbar = () => {
     return (
       <GridToolbarContainer>
-        <GridToolbar />
+        <GridToolbarColumnsButton />
+        <GridToolbarFilterButton />
+        <GridToolbarDensitySelector />
+        {userIsAdmin && <ExportIdeaaExpertAreaButton userExtraFields={userExtraFields} langUser={langUser} t={t} />}
       </GridToolbarContainer>
     );
   };
@@ -582,6 +596,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const status = await prisma.lifeCycle.findMany({
     where: {
       active: true
+    },
+    orderBy: {
+      order: 'asc'
     }
   });
 
@@ -624,6 +641,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: cat.createdAt.getTime()
       })),
       status,
+      userIsAdmin: userSession.user.role?.name === 'ADMIN',
       contest,
       room,
       userExtraFields: userExtraFields.map((extra) => ({

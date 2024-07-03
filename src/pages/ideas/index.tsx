@@ -134,7 +134,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     },
     orderBy: {
       ideas: {
-        _count: 'asc'
+        _count: 'desc'
       }
     },
     take: 30

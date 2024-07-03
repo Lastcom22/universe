@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-floating-promises */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
@@ -101,7 +102,6 @@ const UpdateIdea = ({
   });
   const { data: tagData } = api.tagToIdea.getAll.useQuery();
   const { data: usersData, isLoading: userIsLoading } = api.users.getAll.useQuery({ where: filtersUser, take: 4 });
-  const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
 
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
@@ -129,9 +129,9 @@ const UpdateIdea = ({
   const deleteIdeaMutation = api.ideas.delete.useMutation();
 
   useEffect(() => {
-    if (valuesExtraFromIdeas) {
+    if (idea.valueExtraField) {
       setExtraField(
-        valuesExtraFromIdeas?.map((val) => {
+        idea.valueExtraField.map((val) => {
           return {
             ideaExtraFieldId: val.ideaExtraFieldId,
             id: val.id,
@@ -142,7 +142,7 @@ const UpdateIdea = ({
         })
       );
     }
-  }, [valuesExtraFromIdeas, ideaExtraFields]);
+  }, []);
 
   const categories: SelectInput[] =
     categoryData
@@ -566,7 +566,7 @@ const UpdateIdea = ({
                               ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
                               {
                                 ideaExtraFieldId: extra.id,
-                                id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
+                                id: idea.valueExtraField?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
                                 ideaId: idea.id,
                                 value: val as string,
                                 type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER

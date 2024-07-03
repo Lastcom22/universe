@@ -779,6 +779,124 @@ export const ideasRouter = createTRPCRouter({
       };
     }),
 
+  getAllInExpertAreaPaginated: protectedProcedureAdmin
+    .input(
+      z.object({
+        page: z.number().min(0).default(0),
+        pageSize: z.number().min(1).max(1000).default(100)
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input;
+
+      const ideas = await ctx.prisma.idea.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        where: {
+          active: true,
+          state: 'PUBLISHED'
+        },
+        orderBy: {
+          createdAt: 'desc'
+        },
+        include: {
+          _count: {
+            select: {
+              lifeCycleHistoric: {
+                where: {
+                  comment: {
+                    not: null
+                  }
+                }
+              },
+              comments: {
+                where: {
+                  active: true,
+                  type: 'IDEA',
+                  isContribution: true
+                }
+              }
+            }
+          },
+          createdBy: {
+            include: {
+              valueExtraFields: true,
+              details: true
+            }
+          },
+          tag: true,
+          Room: {
+            include: {
+              roomInfo: {
+                include: {
+                  language: true
+                }
+              }
+            }
+          },
+          status: true,
+          ideaToContest: {
+            include: {
+              contest: {
+                include: {
+                  contestInfo: {
+                    include: {
+                      language: true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          category: true,
+          revisions: {
+            include: {
+              expertField: {
+                include: {
+                  questions: {
+                    include: {
+                      form: {
+                        include: {
+                          questions: {
+                            include: {
+                              fields: true
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              user: {
+                include: {
+                  details: true
+                }
+              },
+              comment: true
+            }
+          }
+        }
+      });
+
+      ideas.forEach((idea) => {
+        idea.createdBy = nullifyPassword(idea.createdBy);
+      });
+
+      const totalIdeas = await ctx.prisma.idea.count({
+        where: {
+          active: true,
+          state: 'PUBLISHED'
+        }
+      });
+
+      return {
+        ideas,
+        totalIdeas,
+        totalPages: Math.ceil(totalIdeas / pageSize)
+      };
+    }),
+
   getIdeasInExpertAreaAdmin: protectedProcedure
     .input(
       z.object({
@@ -926,9 +1044,44 @@ export const ideasRouter = createTRPCRouter({
         return {};
       });
 
+      const userMe = await ctx.prisma.user.findUniqueOrThrow({
+        where: {
+          id: ctx.session.user.id
+        },
+        include: {
+          categories: {
+            select: {
+              id: true
+            }
+          },
+          contests: {
+            select: {
+              id: true
+            }
+          }
+        }
+      });
+
       const finalWhereCondition = {
         active: true,
         state: IdeaState.PUBLISHED,
+        ...(ctx.session.user.role?.name !== 'ADMIN' ? {
+          OR: [
+            {
+              AND: [
+                { categoryId: { in: userMe?.categories.map((cat) => cat.id) } },
+                { ideaToContest: { none: {} } }
+              ]
+            },
+            {
+              ideaToContest: {
+                some: {
+                  contestId: { in: userMe?.contests.map((con) => con.id) }
+                }
+              }
+            }
+          ]
+        } : {}),
         [logicOperator.toUpperCase()]: whereConditions
       };
 
@@ -1015,40 +1168,18 @@ export const ideasRouter = createTRPCRouter({
         }
       });
 
-      const userMe = await ctx.prisma.user.findUniqueOrThrow({
-        where: {
-          id: ctx.session.user.id
-        },
-        include: {
-          categories: {
-            select: {
-              id: true
-            }
-          },
-          contests: {
-            select: {
-              id: true
-            }
-          }
-        }
-      });
-
       ideas.forEach((idea) => {
         idea.createdBy = nullifyPassword(idea.createdBy);
       });
 
-      const filterIdeas = ideas.filter(
-        (i) =>
-          (userMe?.categories.some((cat) => cat.id === i.categoryId) && i.ideaToContest.length <= 0) ||
-          userMe?.contests.some((con) => i.ideaToContest?.some((ideaC) => ideaC.contestId === con.id))
-      );
+     
 
       const totalIdeas = await ctx.prisma.idea.count({ where: finalWhereCondition });
 
       return {
-        ideas: ctx.session.user.role?.name === 'ADMIN' ? ideas : filterIdeas,
-        totalIdeas,
-        totalPages: Math.ceil(totalIdeas / pageSize)
+        ideas: ideas,
+        totalIdeas: totalIdeas,
+        totalPages: Math.ceil(( totalIdeas) / pageSize)
       };
     }),
 
