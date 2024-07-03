@@ -274,7 +274,7 @@ const AdminIdeas = ({
       },
       valueGetter(params) {
         const { viabilityAverage } = calcAverage(params.row);
-        return !isNaN(viabilityAverage) ? viabilityAverage : 0;
+        return !isNaN(viabilityAverage ?? NaN) ? viabilityAverage : 0;
       }
     },
     {
@@ -290,7 +290,7 @@ const AdminIdeas = ({
       },
       valueGetter(params) {
         const { techAverage } = calcAverage(params.row);
-        return !isNaN(techAverage) ? techAverage : 0;
+        return !isNaN(techAverage ?? NaN) ? techAverage : 0;
       }
     },
     {
@@ -614,6 +614,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const status = await prisma.lifeCycle.findMany({
     where: {
       active: true
+    },
+    orderBy: {
+      order: 'asc'
     }
   });
 

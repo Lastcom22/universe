@@ -4,7 +4,7 @@ import type { User, UserDetails } from "@prisma/client";
 
 
 const NameUser = (user?: (User & { details?: UserDetails | null } | null) | userOnLyNames, settings?: EdgeConfig | undefined, requiredName?: boolean) => {
-   const showComplete = settings?.login.show_complete_name_instead_of_login === 'true';
+   const showComplete = settings ? settings.login.show_complete_name_instead_of_login === 'true' : true;
    const userAnonymize = (settings?.profile.anonymize_users === 'true' && !requiredName);
 
     const firstName = user?.details?.firstName ?? '';

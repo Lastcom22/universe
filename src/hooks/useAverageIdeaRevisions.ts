@@ -12,7 +12,7 @@ export const calculateAverage = (
     };
   })[]
 ) => {
-  if (totalUsers === 0) return 0;
+  if (totalUsers === 0 || !formAnswers[0]?.expertField) return undefined;
 
   const totalScore = formAnswers.reduce((acc, item) => {
     return acc + item.expertField.weight; // Peso de la respuesta seleccionada (alta, media, baja)

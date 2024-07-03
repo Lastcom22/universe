@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { type ReactNode, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import Alert from '@mui/material/Alert';
 import type { Comment, ExpertAnswer, ExpertFormField, User } from '@prisma/client';
@@ -165,10 +165,10 @@ const RevisionTab = ({ idea, setting }: { idea: FullIdea; setting: EdgeConfig })
       <h1>{t('all_revisions')}</h1>
       <div className="my-3">
         <Alert variant="filled" className="item-center my-2 flex justify-center" severity="info">
-          {t('average_viability_revision')}: <b>{!isNaN(viabilityAverage) ? viabilityAverage : 0}</b>
+          {t('average_viability_revision')}: <b>{!isNaN(viabilityAverage ?? NaN) ? viabilityAverage : 0}</b>
         </Alert>
         <Alert variant="filled" severity="info" className="item-center flex justify-center">
-          {t('average_tech_revision')}: <b>{!isNaN(techAverage) ? techAverage : 0}</b>
+          {t('average_tech_revision')}: <b>{!isNaN(techAverage ?? NaN) ? techAverage : 0}</b>
         </Alert>
       </div>
       <p>
@@ -179,32 +179,41 @@ const RevisionTab = ({ idea, setting }: { idea: FullIdea; setting: EdgeConfig })
           const forms = revisionsByUserAndForm[user]!;
           const userInfo = forms.tech[0]?.user || forms.viability[0]?.user;
           const commentViability = forms.viability[0]?.comment.body as string;
-          const commentTechy = forms.tech[0]?.comment.body as string;
+          const commentTech = forms.tech[0]?.comment.body as string;
           const createdAt = forms.tech[0]?.createdAt || forms.viability[0]?.createdAt;
 
-          if (!userInfo) return [];
-          return [
-            ...acc,
-            <EvaluationEntry
-              key={`${user}_tech`}
-              createdAt={createdAt}
-              type="tech_revision"
-              setting={setting}
-              comment={commentTechy}
-              user={userInfo}
-              form={forms.tech}
-            />,
-            <EvaluationEntry
-              key={`${user}_viability`}
-              createdAt={createdAt}
-              setting={setting}
-              type="viability_revision"
-              comment={commentViability}
-              user={userInfo}
-              form={forms.viability}
-            />
-          ];
-        }, [] as ReactNode[])}
+          if (!userInfo) return acc;
+
+          if (forms.tech.length > 0) {
+            acc.push(
+              <EvaluationEntry
+                key={`${user}_tech`}
+                createdAt={createdAt}
+                type="tech_revision"
+                setting={setting}
+                comment={commentTech}
+                user={userInfo}
+                form={forms.tech}
+              />
+            );
+          }
+
+          if (forms.viability) {
+            acc.push(
+              <EvaluationEntry
+                key={`${user}_viability`}
+                createdAt={createdAt}
+                type="viability_revision"
+                setting={setting}
+                comment={commentViability}
+                user={userInfo}
+                form={forms.viability}
+              />
+            );
+          }
+
+          return acc;
+        }, [] as React.ReactNode[])}
       </div>
     </>
   );

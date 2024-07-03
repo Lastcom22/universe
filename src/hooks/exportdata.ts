@@ -27,12 +27,12 @@ const useExportData = (pageSize: number, utils: utilsPropsExel) => {
 
   const averageViability = (idea: FullIdea) => {
     const { viabilityAverage } = calcAverage(idea);
-    return !isNaN(viabilityAverage) ? viabilityAverage : 0;
+    return !isNaN(viabilityAverage ?? NaN) ? viabilityAverage : 0;
   };
 
   const averageTech = (idea: FullIdea) => {
     const { techAverage } = calcAverage(idea);
-    return !isNaN(techAverage) ? techAverage : 0;
+    return !isNaN(techAverage ?? NaN) ? techAverage : 0;
   };
 
   const formatTags = (idea: FullIdea) => {
