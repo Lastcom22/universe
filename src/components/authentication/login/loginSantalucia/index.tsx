@@ -9,6 +9,7 @@ import { type Provider } from 'next-auth/providers';
 import { signIn } from 'next-auth/react';
 import { type EdgeConfig } from '@/types/edge_config';
 import Link from 'next/link';
+import { GoogleButton } from '..';
 
 const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; settings: EdgeConfig['login'] }) => {
   const [loginCredentials, setLoginCredentials] = useState(false);
@@ -20,7 +21,7 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
   const credentialsProvider: Provider | undefined = providersList.find((provider) => provider.id === 'credentials');
 
   const SamlProvider: Provider | undefined = providersList.find((p) => p.id === 'boxyhq-saml');
-
+  const GoogleProvider: Provider | undefined = providersList.find((p) => p.id === 'google');
 
   useEffect(() => {
     if (loginCredentials && credentialsProvider && settings) {
@@ -31,6 +32,9 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [loginCredentials, credentialsProvider, settings]);
+
+  
+  if(!GoogleProvider) return <>..</>;
 
   return (
     <div className="sm:w-1/4">
@@ -60,6 +64,7 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
         {isVisible && (
           <div>
             <CredentialsLogin provider={credentialsProvider!} settings={settings} />
+            <GoogleButton key={GoogleProvider.id} provider={GoogleProvider} />
           </div>
         )}
       </div>

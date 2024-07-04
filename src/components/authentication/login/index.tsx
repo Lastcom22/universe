@@ -14,7 +14,7 @@ import { env } from '@/env.mjs';
 const Google = '/assets/images/icons/social-google.svg';
 const Azure = '/assets/images/icons/social-azure.svg';
 
-const GoogleButton = ({ provider }: { provider: Provider }) => {
+export const GoogleButton = ({ provider }: { provider: Provider }) => {
   const t = useTranslations('Login');
   return (
     <Grid item xs={12} className="my-3">
