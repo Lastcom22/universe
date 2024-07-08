@@ -1,6 +1,6 @@
 import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { z } from 'zod';
-import { RoomAccess } from '@prisma/client';
+import { RoleName, RoomAccess } from '@prisma/client';
 import createObjectLog from '@/utils/logs/createObjectLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import { nullifyPassword } from '@/utils/excludePassword';
@@ -110,179 +110,191 @@ export const roomRouter = createTRPCRouter({
       });
     }),
 
-  get: protectedProcedure.input(z.object({ id: z.string() })).query(async({ ctx, input }) => {
-    const result = await ctx.prisma.room.findFirstOrThrow({
-      where: {
-        id: input.id,
-        OR: [
-          {
-            users: {
-              some: {
-                id: ctx.session.user.id
+  get: protectedProcedure
+    .input(z.object({ id: z.string(), take: z.number().optional(), skip: z.number().optional() }))
+    .query(async ({ ctx, input }) => {
+      let whereCondition = {};
+
+      if (ctx.session.user.role && ctx.session.user.role.name === RoleName.ADMIN) {
+        whereCondition = {
+          id: input.id
+        };
+      } else {
+        whereCondition = {
+          id: input.id,
+          OR: [
+            {
+              users: {
+                some: {
+                  id: ctx.session.user.id
+                }
+              }
+            },
+            {
+              access: 'DIRECT'
+            }
+          ]
+        };
+      }
+      const result = await ctx.prisma.room.findFirstOrThrow({
+        where: whereCondition,
+        include: {
+          categories: true,
+          roomInfo: true,
+          _count: {
+            select: {
+              users: true,
+              ideas: {
+                where: {
+                  active: true,
+                  state: 'PUBLISHED'
+                }
               }
             }
           },
-          {
-            access: 'DIRECT'
-          }
-        ]
-      },
-      include: {
-        categories: true,
-        roomInfo: true,
-        _count: {
-          select: {
-            users: true,
-            ideas: {
-              where: {
-                active: true,
-                state: 'PUBLISHED'
-              }
-            }
-          }
-        },
-        ideas: {
-          where: {
-            active: true,
-            state: 'PUBLISHED',
-            AND: [
-              {
-                OR: [{ bagId: null }, { bag: { ideavisible: true } }]
+          ideas: {
+            take: input?.take ?? 10,
+            skip: input?.skip ?? 0,
+            where: {
+              active: true,
+              state: 'PUBLISHED',
+              AND: [
+                {
+                  OR: [{ bagId: null }, { bag: { ideavisible: true } }]
+                },
+                {
+                  OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
+                }
+              ]
+            },
+            include: {
+              attachments: true,
+              authors: true,
+              createdBy: {
+                include: {
+                  details: true
+                }
               },
-              {
-                OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
-              }
-            ]
-          },
-          include: {
-            attachments: true,
-            authors: true,
-            createdBy: {
-              include: {
-                details: true
-              }
-            },
-            tag: true,
-            bag: true,
-            comments: true,
-            category: true,
-            status: true,
-            tags: true,
-            lifeCycleHistoric: {
-              include: {
-                user: true,
-                status: true
-              }
-            },
-            userInteractions: true,
-            valueExtraField: {
-              include: {
-                ideaExtraField: true
-              }
-            },
-            ideaToContest: {
-              include: {
-                contest: {
-                  include: {
-                    contestInfo: true
+              tag: true,
+              bag: true,
+              comments: true,
+              category: true,
+              status: true,
+              tags: true,
+              lifeCycleHistoric: {
+                include: {
+                  user: true,
+                  status: true
+                }
+              },
+              userInteractions: true,
+              valueExtraField: {
+                include: {
+                  ideaExtraField: true
+                }
+              },
+              ideaToContest: {
+                include: {
+                  contest: {
+                    include: {
+                      contestInfo: true
+                    }
                   }
                 }
               }
             }
-          }
-        },
-        users: {
-          take: 3,
-          orderBy: {
-            createdAt: 'desc'
           },
-          include: {
-            ideas: {
-              where: {
-                active: true
-              }
+          users: {
+            take: 3,
+            orderBy: {
+              createdAt: 'desc'
             },
-            details: {
-              include: {
-                cities: {
-                  include: {
-                    Countries: true
+            include: {
+              ideas: {
+                where: {
+                  active: true
+                }
+              },
+              details: {
+                include: {
+                  cities: {
+                    include: {
+                      Countries: true
+                    }
                   }
                 }
               }
             }
-          }
-        },//
-        contest: {
-          where: {
-            active: true
-          },
-          include: {
-            contestInfo: true,
-            room: {
-              include: {
-                roomInfo: true
-              }
+          }, //
+          contest: {
+            where: {
+              active: true
             },
-            ideas: {
-              include: {
-                idea: {
-                  include: {
-                    createdBy: true,
-                    category: true,
-                    status: true,
-                    comments: true,
-                    userInteractions: true,
-                    valueExtraField: {
-                      include: {
-                        ideaExtraField: true
-                      }
-                    },
-                    ideaToContest: {
-                      include: {
-                        contest: true
-                      }
-                    },
-                    authors: true,
-                    tags: true
+            include: {
+              contestInfo: true,
+              room: {
+                include: {
+                  roomInfo: true
+                }
+              },
+              ideas: {
+                include: {
+                  idea: {
+                    include: {
+                      createdBy: true,
+                      category: true,
+                      status: true,
+                      comments: true,
+                      userInteractions: true,
+                      valueExtraField: {
+                        include: {
+                          ideaExtraField: true
+                        }
+                      },
+                      ideaToContest: {
+                        include: {
+                          contest: true
+                        }
+                      },
+                      authors: true,
+                      tags: true
+                    }
                   }
                 }
-              }
-            },
-            categories: {
-              where: {
-                active: true
+              },
+              categories: {
+                where: {
+                  active: true
+                }
               }
             }
           }
         }
-      }
-    });
-
-    result.ideas.forEach((idea) => {
-      idea.createdBy = nullifyPassword(idea.createdBy);
-      idea.authors.forEach((au) => {
-        nullifyPassword(au);
       });
-      idea.lifeCycleHistoric.forEach((lif) => {
-        lif.user = nullifyPassword(lif.user)
-      })
-    });
-    result.users.forEach((user) => {
-      nullifyPassword(user);
-    });
-    result.contest.forEach((contest)=> {
-     contest.ideas.forEach((idea)=> {
-      idea.idea.createdBy = nullifyPassword(idea.idea.createdBy)
-      idea.idea.authors.forEach((au)=> {
-        nullifyPassword(au);
-      })
-     })
-    });
 
-    return result;
+      result.ideas.forEach((idea) => {
+        idea.createdBy = nullifyPassword(idea.createdBy);
+        idea.authors.forEach((au) => {
+          nullifyPassword(au);
+        });
+        idea.lifeCycleHistoric.forEach((lif) => {
+          lif.user = nullifyPassword(lif.user);
+        });
+      });
+      result.users.forEach((user) => {
+        nullifyPassword(user);
+      });
+      result.contest.forEach((contest) => {
+        contest.ideas.forEach((idea) => {
+          idea.idea.createdBy = nullifyPassword(idea.idea.createdBy);
+          idea.idea.authors.forEach((au) => {
+            nullifyPassword(au);
+          });
+        });
+      });
 
-  }),
+      return result;
+    }),
 
   getRoomsByUser: protectedProcedure
     .input(z.object({ userId: z.string(), take: z.number().optional(), skip: z.number().optional() }))
@@ -350,7 +362,7 @@ export const roomRouter = createTRPCRouter({
         })
       ]);
 
-      return results
+      return results;
     }),
 
   getRoomsListUser: protectedProcedure
