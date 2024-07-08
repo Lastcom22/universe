@@ -1,0 +1,14 @@
+[
+    {
+      "id": 11,
+      "account_id": 11,
+      "canonical_name": "heard_about",
+      "position": 0,
+      "kind": "list",
+      "raw_options": "Me invito un amigo,Por CIDi+,Vimeo,linkedin,Facebook",
+      "required": false,
+      "enabled": true,
+      "user_fillable": true,
+      "name": "¿Dónde nos conociste?"
+    }
+  ]
