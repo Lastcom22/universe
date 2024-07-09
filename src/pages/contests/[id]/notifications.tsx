@@ -7,6 +7,7 @@ import type { Contest, ContestToLanguage, Notification, NotificationUser } from 
 import ViewNotificationsToContest from '@/components/contest/NotificationsToContest';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
+import { getServerAuthSession } from '@/server/auth';
 export type NotificationToContest = NotificationUser & { notification: Notification };
 
 function Page({ contestId, contestName, uniqueNotifications }: { uniqueNotifications: NotificationToContest[]; contestId: string; contestName?: string  }) {
@@ -24,6 +25,7 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const userSession = await getServerAuthSession(context);
 
   const { id } = context.query;
 
@@ -44,6 +46,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
+  const isAdmin = userSession?.user.role?.name === 'ADMIN';
+
+  if (!isAdmin) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/402'
+      }
+    };
+  }
+
   const uniqueNotifications = Object.values(
     notificationsToContest?.reduce((acc, { notification, ...rest }) => {
       const code = notification.code;
@@ -61,7 +74,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       messages,
       setting,
       contestId: id,
-      contestName: uniqueNotifications[0]?.Contest?.contestInfo[0]?.title,
+      contestName: uniqueNotifications[0]?.Contest?.contestInfo[0]?.title ?? null,
       uniqueNotifications: uniqueNotifications.map((noti) => ({
         ...noti,
         createdAt: noti.createdAt.getTime(),
