@@ -7,6 +7,7 @@ import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { prisma } from '@/server/db';
+import { getServerAuthSession } from '@/server/auth';
 
 function Page({ setting }: { setting: EdgeConfig }) {
   return <DetailIdea setting={setting} />;
@@ -38,22 +39,98 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const userSession = await getServerAuthSession(context);
+
+  const userId = userSession?.user.id ?? '';
 
   const idIdea = context.query.id as string;
 
-  const idea = await prisma.idea.findFirst({
-    where: {
-      id: idIdea,
-      OR: [
-        {
-          active: true
-        },
-        {
-          state: 'DRAFT'
+  const userExpert = userId
+    ? await prisma.user.findFirst({
+        where: {
+          id: userId,
+          OR: [
+            {
+              categories: {
+                some: {
+                  ideas: {
+                    some: {
+                      id: idIdea ?? ''
+                    }
+                  }
+                }
+              }
+            },
+            {
+              contests: {
+                some: {
+                  ideas: {
+                    some: {
+                      ideaId: idIdea ?? ''
+                    }
+                  }
+                }
+              }
+            }
+          ]
         }
-      ]
-    }
-  });
+      })
+    : undefined;
+
+  const userAdmin = userSession?.user.role?.name === 'ADMIN';
+
+  const idea = idIdea
+    ? await prisma.idea.findFirst({
+        where: {
+          id: idIdea,
+          AND: [
+            ...(!userAdmin && !userExpert
+              ? [
+                  {
+                    OR: [
+                      { roomId: null },
+                      ...(userId
+                        ? [
+                            { authors: { some: { id: userId } } },
+                            {
+                              Room: {
+                                users: {
+                                  some: {
+                                    id: userId
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        : [])
+                    ]
+                  },
+                  {
+                    OR: [{ bagId: null }, { bag: { ideavisible: true } }, ...(userId ? [{ authors: { some: { id: userId } } }] : [])]
+                  },
+                  {
+                    OR: [
+                      { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+                      ...(userId ? [{ authors: { some: { id: userId } } }] : [])
+                    ]
+                  },
+                  {
+                    OR: [{ status: { hideIdeas: false } }, ...(userId ? [{ authors: { some: { id: userId } } }] : [])]
+                  }
+                ]
+              : [])
+          ],
+          OR: [
+            {
+              active: true
+            },
+            {
+              state: 'DRAFT'
+            }
+          ]
+        }
+      })
+    : undefined;
 
   if (!idea) {
     return {

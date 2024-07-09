@@ -26,9 +26,10 @@ export const roomRouter = createTRPCRouter({
       })
     )
     .query(({ ctx, input }) => {
+      const isAdmin = ctx.session.user.role?.name === 'ADMIN';
       return ctx.prisma.$transaction([
         ctx.prisma.room.findMany({
-          where: { access: input.filter, active: true },
+          where: { AND: [{ access: input.filter }, { active: true }, ...(!isAdmin ? [{ secret: false }] : [])] },
           take: input.take ?? 100,
           skip: input.skip ?? 0,
           include: {
@@ -71,7 +72,7 @@ export const roomRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.room.count({
-          where: { access: input.filter, active: true }
+          where: { AND: [{ access: input.filter }, { active: true }, ...(!isAdmin ? [{ secret: false }] : [])] },
         })
       ]);
     }),
@@ -136,6 +137,25 @@ export const roomRouter = createTRPCRouter({
           ]
         };
       }
+
+      const additionalAndConditionsIdea = [];
+
+      if (!(ctx.session.user.role && ctx.session.user.role.name === RoleName.ADMIN)) {
+        additionalAndConditionsIdea.push(
+          {
+            OR: [{ bagId: null }, { bag: { ideavisible: true } }]
+          },
+          {
+            OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
+          },
+          {
+            OR: [
+              { ideaToContest: { every: { contest: { privateIdeation: false } } } },
+              ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])
+            ]
+          }
+        );
+      }
       const result = await ctx.prisma.room.findFirstOrThrow({
         where: whereCondition,
         include: {
@@ -158,14 +178,7 @@ export const roomRouter = createTRPCRouter({
             where: {
               active: true,
               state: 'PUBLISHED',
-              AND: [
-                {
-                  OR: [{ bagId: null }, { bag: { ideavisible: true } }]
-                },
-                {
-                  OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
-                }
-              ]
+              ...(additionalAndConditionsIdea.length > 0 && { AND: additionalAndConditionsIdea })
             },
             include: {
               attachments: true,
@@ -232,41 +245,6 @@ export const roomRouter = createTRPCRouter({
             },
             include: {
               contestInfo: true,
-              room: {
-                include: {
-                  roomInfo: true
-                }
-              },
-              ideas: {
-                include: {
-                  idea: {
-                    include: {
-                      createdBy: true,
-                      category: true,
-                      status: true,
-                      comments: true,
-                      userInteractions: true,
-                      valueExtraField: {
-                        include: {
-                          ideaExtraField: true
-                        }
-                      },
-                      ideaToContest: {
-                        include: {
-                          contest: true
-                        }
-                      },
-                      authors: true,
-                      tags: true
-                    }
-                  }
-                }
-              },
-              categories: {
-                where: {
-                  active: true
-                }
-              }
             }
           }
         }
@@ -283,14 +261,6 @@ export const roomRouter = createTRPCRouter({
       });
       result.users.forEach((user) => {
         nullifyPassword(user);
-      });
-      result.contest.forEach((contest) => {
-        contest.ideas.forEach((idea) => {
-          idea.idea.createdBy = nullifyPassword(idea.idea.createdBy);
-          idea.idea.authors.forEach((au) => {
-            nullifyPassword(au);
-          });
-        });
       });
 
       return result;
@@ -368,10 +338,32 @@ export const roomRouter = createTRPCRouter({
   getRoomsListUser: protectedProcedure
     .input(z.object({ id: z.string(), take: z.number().optional(), skip: z.number().optional() }))
     .query(async ({ ctx, input }) => {
-      const roomWithUsers = await ctx.prisma.room.findUnique({
-        where: {
+      let whereCondition = {};
+
+      if (ctx.session.user.role && ctx.session.user.role.name === RoleName.ADMIN) {
+        whereCondition = {
           id: input.id
-        },
+        };
+      } else {
+        whereCondition = {
+          id: input.id,
+          OR: [
+            {
+              users: {
+                some: {
+                  id: ctx.session.user.id
+                }
+              }
+            },
+            {
+              access: 'DIRECT'
+            }
+          ]
+        };
+      }
+
+      const roomWithUsers = await ctx.prisma.room.findFirstOrThrow({
+        where: whereCondition,
         select: {
           access: true,
           users: {

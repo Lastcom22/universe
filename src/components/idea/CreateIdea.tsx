@@ -61,6 +61,7 @@ const CreateIdea = ({
   contestId,
   contestInfo,
   setting,
+  contestRoomId,
   userId,
   toggleToast,
   uploadFn,
@@ -71,6 +72,7 @@ const CreateIdea = ({
   contestId?: string;
   setting: EdgeConfig;
   userId: string | undefined;
+  contestRoomId?: string | null;
   contestInfo?: ContestToLanguage[] | undefined;
 } & WithSnackbarProps &
   WithUploadFileProps &
@@ -275,7 +277,7 @@ const CreateIdea = ({
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((x) => x.id),
           image: imageUrl,
-          roomId: roomId,
+          roomId: roomId ?? contestRoomId,
           attachments: processedFiles,
           listExtraFields: extraField.map((field) => {
             return {

@@ -8,9 +8,21 @@ import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { getServerAuthSession } from '@/server/auth';
 import { prisma } from '@/server/db';
-import { type ContestToLanguage } from '@prisma/client';
-function Page({ setting, contestId, userId, contestInfo }: { setting: EdgeConfig; contestId?: string; contestInfo?: ContestToLanguage[] | undefined; userId: string | undefined }) {
-  return <CreateIdea contestInfo={contestInfo} contestId={contestId?.length ? contestId : undefined} setting={setting} userId={userId} />;
+import { RoleName, type ContestToLanguage } from '@prisma/client';
+function Page({
+  setting,
+  contestId,
+  contestRoomId,
+  userId,
+  contestInfo
+}: {
+  setting: EdgeConfig;
+  contestId?: string;
+  contestRoomId?: string | null;
+  contestInfo?: ContestToLanguage[] | undefined;
+  userId: string | undefined;
+}) {
+  return <CreateIdea contestInfo={contestInfo} contestRoomId={contestRoomId} contestId={contestId?.length ? contestId : undefined} setting={setting} userId={userId} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -38,12 +50,42 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
+  let whereCondition = {};
+
+  const userAdmin = userSession?.user?.role?.name === RoleName.ADMIN;
+
+  const userMe = userSession?.user?.id ?? undefined;
+
+  if (userAdmin) {
+    whereCondition = {
+      id: contestId
+    };
+  } else {
+    whereCondition = {
+      id: contestId,
+        OR: [
+          {
+            room: {
+              users: {
+                some: {
+                  id: userMe
+                }
+              }
+            }
+          },
+          {
+            room: {
+              access: 'DIRECT'
+            }
+          }
+        ]
+    };
+  }
+
   if (contestId) {
     const now = new Date();
     const contest = await prisma.contest.findFirst({
-      where: {
-        id: contestId,
-      },
+      where: whereCondition,
       include: {
         contestInfo: true
       }
@@ -52,25 +94,26 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     if (contest) {
       const endDate = contest.voteDate ?? contest.deliberationDate ?? contest.endDate;
 
-      if(!(contest.startDate <= now && endDate >= now)) {
+      if (!(contest.startDate <= now && endDate >= now)) {
         return {
           redirect: {
             permanent: false,
             destination: '/404'
           }
         };
-      }else {
+      } else {
         return {
           props: {
             messages,
-            contestId: contestId ?? '', 
+            contestRoomId: contest.roomId ?? null,
+            contestId: contestId ?? '',
             contestInfo: contest.contestInfo,
             userId: userSession?.user.id,
             setting
           }
         };
       }
-    }else {
+    } else {
       return {
         redirect: {
           permanent: false,
@@ -83,7 +126,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      contestId: '', 
+      contestId: '',
       userId: userSession?.user.id,
       setting
     }
