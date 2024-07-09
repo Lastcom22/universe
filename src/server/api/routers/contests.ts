@@ -64,57 +64,73 @@ export const contestRouter = createTRPCRouter({
               id: ctx.session?.user.id
             },
             include: {
-              rooms: true
+              rooms: {
+                select: {
+                  id: true
+                }
+              }
             }
           })
         : undefined;
-      const result = await ctx.prisma.contest
-        .findMany({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }] },
-          orderBy: { startDate: 'desc' },
-          take: input?.take ?? 1000,
-          skip: input?.skip ?? 0,
-          include: {
-            contestInfo: true,
-            ideas: {
-              where: {
-                idea: {
-                  active: true,
-                  state: 'PUBLISHED'
-                }
-              },
-              include: {
-                idea: {
-                  select: {
-                    id: true,
-                    totalComments: true,
-                    totalViews: true,
-                    totalVotes: true
+
+      const additionalWhereConditions = [];
+
+      if (!userAdmin) {
+        additionalWhereConditions.push({
+          AND: [
+            { visibility: 'PUBLIC' as const },
+            {
+              OR: [
+                {
+                  room: {
+                    id: {
+                      in: userMe?.rooms.map((room) => room.id)
+                    }
                   }
+                },
+                { room: { is: null } }
+              ]
+            }
+          ]
+        });
+      }
+
+      const result = await ctx.prisma.contest.findMany({
+        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }, ...additionalWhereConditions] },
+        orderBy: { startDate: 'desc' },
+        take: input?.take ?? 1000,
+        skip: input?.skip ?? 0,
+        include: {
+          contestInfo: true,
+          ideas: {
+            where: {
+              idea: {
+                active: true,
+                state: 'PUBLISHED'
+              }
+            },
+            include: {
+              idea: {
+                select: {
+                  id: true,
+                  totalComments: true,
+                  totalViews: true,
+                  totalVotes: true
                 }
               }
-            },
-            room: {
-              include: {
-                roomInfo: true
-              }
-            },
-            categories: true
-          }
-        })
-        .then((contest) => {
-          const contestFilters = contest.filter((c) => !c.room || userMe?.rooms.some((r) => r.id === c.room?.id));
-          if (userAdmin) {
-            return contest;
-          } else {
-            return contestFilters.filter((cont) => cont.visibility === 'PUBLIC');
-          }
-        });
+            }
+          },
+          room: {
+            include: {
+              roomInfo: true
+            }
+          },
+          categories: true
+        }
+      });
 
       const countContest = await ctx.prisma.contest.count({
-        where: {
-          active: true
-        }
+        where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true }, ...additionalWhereConditions] }
       });
 
       return { contest: result, count: countContest };
@@ -130,6 +146,30 @@ export const contestRouter = createTRPCRouter({
         },
         active: true,
         state: 'PUBLISHED',
+        AND: [
+          {
+            OR: [
+              { status: { hideIdeas: false } },
+              ...(ctx.session.user ? [{ authors: { some: { id: ctx.session?.user?.id } } }] : []) // Condición para el autor
+            ]
+          },
+          {
+            OR: [{ bagId: null }, { bag: { ideavisible: true } }]
+          },
+          {
+            OR: [
+              {
+                ideaToContest: { some: { contest: { privateIdeation: false } } }
+              },
+              {
+                OR: [
+                  { ideaToContest: { some: { contest: { users: { some: { id: ctx.session?.user?.id } } } } } },
+                  { authors: { some: { id: ctx.session?.user?.id } } }
+                ]
+              }
+            ]
+          }
+        ],
         OR: [
           {
             tag: {

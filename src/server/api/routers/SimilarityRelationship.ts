@@ -128,13 +128,13 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
               OR: [{ ideaAId: id }, { ideaBId: id }]
             },
             {
-              OR: [{ ideaA: { roomId: null } }, { ideaA: { Room: { secret: false } } }]
+              ideaA: { roomId: null }
             },
             {
               OR: [{ ideaA: { bagId: null } }, { ideaA: { bag: { ideavisible: true } } }]
             },
             {
-              OR: [{ ideaB: { roomId: null } }, { ideaB: { Room: { secret: false } } }]
+              ideaB: { roomId: null }
             },
             {
               OR: [{ ideaB: { bagId: null } }, { ideaB: { bag: { ideavisible: true } } }]

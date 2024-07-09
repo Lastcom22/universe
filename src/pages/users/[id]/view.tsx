@@ -108,7 +108,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               ]
             },
             {
-              OR: [{ roomId: null }, { Room: { secret: false } }]
+              roomId: null 
             },
             {
               OR: [{ status: { hideIdeas: false } }, ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])]
@@ -253,6 +253,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const contributionsAcceptedCount = await prisma.comment.count({
     where: {
       active: true,
+      userId: id as string,
       accepted: true
     }
   });

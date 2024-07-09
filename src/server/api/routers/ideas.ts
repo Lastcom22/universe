@@ -275,7 +275,7 @@ export const ideasRouter = createTRPCRouter({
                   ]
                 : []),
               {
-                OR: [{ roomId: null }, { Room: { secret: false } }]
+                roomId: null
               },
               {
                 OR: [{ bagId: null }, { bag: { ideavisible: true } }]
@@ -358,7 +358,7 @@ export const ideasRouter = createTRPCRouter({
                   ]
                 : []),
               {
-                OR: [{ roomId: null }, { Room: { secret: false } }]
+                roomId: null
               },
               {
                 OR: [{ bagId: null }, { bag: { ideavisible: true } }]
@@ -1065,23 +1065,22 @@ export const ideasRouter = createTRPCRouter({
       const finalWhereCondition = {
         active: true,
         state: IdeaState.PUBLISHED,
-        ...(ctx.session.user.role?.name !== 'ADMIN' ? {
-          OR: [
-            {
-              AND: [
-                { categoryId: { in: userMe?.categories.map((cat) => cat.id) } },
-                { ideaToContest: { none: {} } }
-              ]
-            },
-            {
-              ideaToContest: {
-                some: {
-                  contestId: { in: userMe?.contests.map((con) => con.id) }
+        ...(ctx.session.user.role?.name !== 'ADMIN'
+          ? {
+              OR: [
+                {
+                  AND: [{ categoryId: { in: userMe?.categories.map((cat) => cat.id) } }, { ideaToContest: { none: {} } }]
+                },
+                {
+                  ideaToContest: {
+                    some: {
+                      contestId: { in: userMe?.contests.map((con) => con.id) }
+                    }
+                  }
                 }
-              }
+              ]
             }
-          ]
-        } : {}),
+          : {}),
         [logicOperator.toUpperCase()]: whereConditions
       };
 
@@ -1172,14 +1171,12 @@ export const ideasRouter = createTRPCRouter({
         idea.createdBy = nullifyPassword(idea.createdBy);
       });
 
-     
-
       const totalIdeas = await ctx.prisma.idea.count({ where: finalWhereCondition });
 
       return {
         ideas: ideas,
         totalIdeas: totalIdeas,
-        totalPages: Math.ceil(( totalIdeas) / pageSize)
+        totalPages: Math.ceil(totalIdeas / pageSize)
       };
     }),
 
@@ -1208,7 +1205,7 @@ export const ideasRouter = createTRPCRouter({
           { active: true, state: 'PUBLISHED' },
           { status: { name: { in: ['implanted', 'implantado', 'implantato'] } } },
           {
-            OR: [{ roomId: null }, { Room: { secret: false } }]
+            roomId: null
           },
           ...(!userAdmin
             ? [

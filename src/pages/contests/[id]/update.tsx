@@ -8,6 +8,7 @@ import UpdateContest from "@/components/contest/UpdateContest";
 import {type EdgeConfig } from "@/types/edge_config";
 import { env } from "@/env.mjs";
 import { get } from "@vercel/edge-config";
+import { getServerAuthSession } from "@/server/auth";
 
 export type ContestUpdateType = Contest & {contestInfo: ContestToLanguage[], room: Room & {roomInfo: RoomToLanguage[]}, categories: Category[]}
 
@@ -26,10 +27,13 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const userSession = await getServerAuthSession(context);
+
+  const isAdmin = userSession?.user.role?.name === 'ADMIN';
   
   const { id } = context.query;
   
-  const contestDb = await prisma.contest.findUnique({
+  const contestDb = isAdmin ? await prisma.contest.findUnique({
     where: {id: id as string},
     include: {
       contestInfo: true,
@@ -41,7 +45,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       categories: true
     }
   
-  })
+  }) : undefined;
 
   if (!contestDb) {
     return {
