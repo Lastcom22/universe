@@ -32,6 +32,9 @@ export const roomRouter = createTRPCRouter({
           where: { AND: [{ access: input.filter }, { active: true }, ...(!isAdmin ? [{ secret: false }] : [])] },
           take: input.take ?? 100,
           skip: input.skip ?? 0,
+          orderBy: {
+            createdAt: 'asc'
+          },
           include: {
             roomInfo: true,
             _count: {

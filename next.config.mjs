@@ -27,7 +27,8 @@ const config = {
       "imagenes.diariodenavarra.es",
       "www.google.com",
       "ideas4all-hackia.s3.eu-west-1.amazonaws.com",
-      "ideas4all-hotusa.s3.eu-west-1.amazonaws.com"
+      "ideas4all-hotusa.s3.eu-west-1.amazonaws.com",
+      "ideas4all-santalucia.s3.eu-west-1.amazonaws.com"
     ],
     minimumCacheTTL: 1500000
   }
