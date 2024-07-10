@@ -10,12 +10,26 @@ import membershipData from '../data/santalucia/roomsUser.json';
 const prisma = new PrismaClient();
 
 async function main() {
-  const membershipPromises = membershipData.map(async (membership) => {
-    await prisma.room.update({
+  for (const membership of membershipData) {
+    const roomExists = await prisma.room.findUnique({
       where: { id: membership.room_id.toString() },
-      data: { users: { connect: { id: membership.user_id.toString() } } }
     });
-  });
+
+    const userExists = await prisma.user.findUnique({
+      where: { id: membership.user_id.toString() },
+    });
+
+    if (roomExists && userExists) {
+      await prisma.room.update({
+        where: { id: membership.room_id.toString() },
+        data: { users: { connect: { id: membership.user_id.toString() } } },
+      });
+    } else {
+      console.log(
+        `Skipping: Room ID ${membership.room_id} or User ID ${membership.user_id} does not exist.`
+      );
+    }
+  }
   console.log('Data migration completed.');
 }
 
