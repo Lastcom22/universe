@@ -33,7 +33,7 @@ export const roomRouter = createTRPCRouter({
           take: input.take ?? 100,
           skip: input.skip ?? 0,
           orderBy: {
-            createdAt: 'asc'
+            createdAt: 'desc'
           },
           include: {
             roomInfo: true,
