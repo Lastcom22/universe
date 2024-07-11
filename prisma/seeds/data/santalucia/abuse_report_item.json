@@ -1,0 +1,1064 @@
+[
+    {
+      "id": 1,
+      "abuse_report_id": 1,
+      "abuse_report_type_id": 3,
+      "user_id": 1,
+      "reason": "Contenido ofensivo",
+      "created_at": "2011-11-16 10:33:49 UTC",
+      "updated_at": "2011-11-16 10:33:49 UTC"
+    },
+    {
+      "id": 2,
+      "abuse_report_id": 4,
+      "abuse_report_type_id": 9,
+      "user_id": 13,
+      "reason": "Prueba",
+      "created_at": "2012-02-06 22:20:50 UTC",
+      "updated_at": "2012-02-06 22:20:50 UTC"
+    },
+    {
+      "id": 3,
+      "abuse_report_id": 5,
+      "abuse_report_type_id": 7,
+      "user_id": 80,
+      "reason": "Creo que este no es el canal adecuado para este tipo se comentarios con independencia de que sea o no acertado",
+      "created_at": "2012-02-26 09:04:42 UTC",
+      "updated_at": "2012-02-26 09:04:42 UTC"
+    },
+    {
+      "id": 4,
+      "abuse_report_id": 7,
+      "abuse_report_type_id": 8,
+      "user_id": 245,
+      "reason": "La idea 365, también de Rodrigo, es la misma, debió ser un error.",
+      "created_at": "2012-02-29 16:07:15 UTC",
+      "updated_at": "2012-02-29 16:07:15 UTC"
+    },
+    {
+      "id": 5,
+      "abuse_report_id": 8,
+      "abuse_report_type_id": 9,
+      "user_id": 1327,
+      "reason": "Não sei que conteudo é inapropriado.",
+      "created_at": "2012-05-08 15:33:52 UTC",
+      "updated_at": "2012-05-08 15:33:52 UTC"
+    },
+    {
+      "id": 6,
+      "abuse_report_id": 9,
+      "abuse_report_type_id": 9,
+      "user_id": 266,
+      "reason": "Adriel,\r\n\r\nesto me parece de lo más inapropiado ;-)\r\n",
+      "created_at": "2012-05-10 13:53:30 UTC",
+      "updated_at": "2012-05-10 13:53:30 UTC"
+    },
+    {
+      "id": 7,
+      "abuse_report_id": 10,
+      "abuse_report_type_id": 7,
+      "user_id": 254,
+      "reason": "No es una aportación o idea que es el objetivo de esta herramienta.",
+      "created_at": "2012-05-18 20:30:50 UTC",
+      "updated_at": "2012-05-18 20:30:50 UTC"
+    },
+    {
+      "id": 8,
+      "abuse_report_id": 11,
+      "abuse_report_type_id": 3,
+      "user_id": 2024,
+      "reason": "La red CIDI+ deberia de publicar ideas con base cientifica, no? ",
+      "created_at": "2012-05-28 18:27:29 UTC",
+      "updated_at": "2012-05-28 18:27:29 UTC"
+    },
+    {
+      "id": 9,
+      "abuse_report_id": 12,
+      "abuse_report_type_id": 7,
+      "user_id": 254,
+      "reason": "Esto no es una idea.",
+      "created_at": "2012-05-29 16:26:48 UTC",
+      "updated_at": "2012-05-29 16:26:48 UTC"
+    },
+    {
+      "id": 12,
+      "abuse_report_id": 17,
+      "abuse_report_type_id": 14,
+      "user_id": 2959,
+      "reason": "prueba",
+      "created_at": "2012-07-31 10:12:26 UTC",
+      "updated_at": "2012-07-31 10:12:26 UTC"
+    },
+    {
+      "id": 13,
+      "abuse_report_id": 18,
+      "abuse_report_type_id": 9,
+      "user_id": 2687,
+      "reason": "Porque razão a Revolução Criativa considera a minha ideia inapropriada?\r\n\r\nObrigada, \r\n\r\n:)",
+      "created_at": "2013-01-29 14:11:06 UTC",
+      "updated_at": "2013-01-29 14:11:06 UTC"
+    },
+    {
+      "id": 14,
+      "abuse_report_id": 21,
+      "abuse_report_type_id": 18,
+      "user_id": 5712,
+      "reason": "Post de prueba, que entiendo debería de eliminarse",
+      "created_at": "2013-02-22 12:35:27 UTC",
+      "updated_at": "2013-02-22 12:35:27 UTC"
+    },
+    {
+      "id": 15,
+      "abuse_report_id": 22,
+      "abuse_report_type_id": 18,
+      "user_id": 7199,
+      "reason": "Veo que los botos y accesos no se registran correctamente, o bien no detecta las veces y los botos realizados, o no debo estar debidament registrado.",
+      "created_at": "2013-03-25 11:49:46 UTC",
+      "updated_at": "2013-03-25 11:49:46 UTC"
+    },
+    {
+      "id": 16,
+      "abuse_report_id": 24,
+      "abuse_report_type_id": 36,
+      "user_id": 10284,
+      "reason": "jajaja",
+      "created_at": "2013-08-28 16:27:42 UTC",
+      "updated_at": "2013-08-28 16:27:42 UTC"
+    },
+    {
+      "id": 17,
+      "abuse_report_id": 25,
+      "abuse_report_type_id": 38,
+      "user_id": 10323,
+      "reason": "Existe una idea similar de Ruben Dario en la parte de yo trabajo aqui",
+      "created_at": "2013-09-09 09:46:19 UTC",
+      "updated_at": "2013-09-09 09:46:19 UTC"
+    },
+    {
+      "id": 18,
+      "abuse_report_id": 26,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "No tiene sentido empresarial",
+      "created_at": "2013-09-10 05:44:04 UTC",
+      "updated_at": "2013-09-10 05:44:04 UTC"
+    },
+    {
+      "id": 19,
+      "abuse_report_id": 27,
+      "abuse_report_type_id": 38,
+      "user_id": 10284,
+      "reason": "Duplicado",
+      "created_at": "2013-09-11 10:06:59 UTC",
+      "updated_at": "2013-09-11 10:06:59 UTC"
+    },
+    {
+      "id": 20,
+      "abuse_report_id": 28,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "No es una idea",
+      "created_at": "2013-09-11 13:16:54 UTC",
+      "updated_at": "2013-09-11 13:16:54 UTC"
+    },
+    {
+      "id": 21,
+      "abuse_report_id": 29,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "No aporta iddea",
+      "created_at": "2013-09-12 13:17:51 UTC",
+      "updated_at": "2013-09-12 13:17:51 UTC"
+    },
+    {
+      "id": 22,
+      "abuse_report_id": 30,
+      "abuse_report_type_id": 38,
+      "user_id": 10323,
+      "reason": "Creo que ya podemos leer esta idea en la publucada por Francisco j. Muriel del 6 de septiembre, se podrían juntar\r\nSaludos",
+      "created_at": "2013-09-13 18:02:58 UTC",
+      "updated_at": "2013-09-13 18:02:58 UTC"
+    },
+    {
+      "id": 23,
+      "abuse_report_id": 32,
+      "abuse_report_type_id": 38,
+      "user_id": 10250,
+      "reason": "aaaa",
+      "created_at": "2013-09-20 07:17:26 UTC",
+      "updated_at": "2013-09-20 07:17:26 UTC"
+    },
+    {
+      "id": 24,
+      "abuse_report_id": 33,
+      "abuse_report_type_id": 38,
+      "user_id": 10250,
+      "reason": "asdasd",
+      "created_at": "2013-09-20 07:21:30 UTC",
+      "updated_at": "2013-09-20 07:21:30 UTC"
+    },
+    {
+      "id": 25,
+      "abuse_report_id": 34,
+      "abuse_report_type_id": 37,
+      "user_id": 10284,
+      "reason": "INSULTOS...",
+      "created_at": "2013-09-24 10:10:12 UTC",
+      "updated_at": "2013-09-24 10:10:12 UTC"
+    },
+    {
+      "id": 26,
+      "abuse_report_id": 35,
+      "abuse_report_type_id": 37,
+      "user_id": 10284,
+      "reason": "No es una iddea",
+      "created_at": "2013-09-30 10:30:27 UTC",
+      "updated_at": "2013-09-30 10:30:27 UTC"
+    },
+    {
+      "id": 27,
+      "abuse_report_id": 36,
+      "abuse_report_type_id": 38,
+      "user_id": 10323,
+      "reason": "Existe una idea ´mía similar sobre proyectores y ordenador",
+      "created_at": "2013-09-30 10:55:17 UTC",
+      "updated_at": "2013-09-30 10:55:17 UTC"
+    },
+    {
+      "id": 28,
+      "abuse_report_id": 37,
+      "abuse_report_type_id": 38,
+      "user_id": 10284,
+      "reason": "duplicado",
+      "created_at": "2013-10-01 11:59:26 UTC",
+      "updated_at": "2013-10-01 11:59:26 UTC"
+    },
+    {
+      "id": 29,
+      "abuse_report_id": 38,
+      "abuse_report_type_id": 38,
+      "user_id": 10384,
+      "reason": "Idea duplicada por David el 5/9/12 ",
+      "created_at": "2013-10-02 17:42:54 UTC",
+      "updated_at": "2013-10-02 17:42:54 UTC"
+    },
+    {
+      "id": 30,
+      "abuse_report_id": 39,
+      "abuse_report_type_id": 38,
+      "user_id": 10340,
+      "reason": "Muy buena idea, pero me temo, que Artalejo, ya lo había propuesto.",
+      "created_at": "2013-10-03 10:52:50 UTC",
+      "updated_at": "2013-10-03 10:52:50 UTC"
+    },
+    {
+      "id": 31,
+      "abuse_report_id": 40,
+      "abuse_report_type_id": 38,
+      "user_id": 10330,
+      "reason": "Iddea repetida",
+      "created_at": "2013-10-03 11:43:37 UTC",
+      "updated_at": "2013-10-03 11:43:37 UTC"
+    },
+    {
+      "id": 32,
+      "abuse_report_id": 41,
+      "abuse_report_type_id": 38,
+      "user_id": 10330,
+      "reason": "Iddea repetida",
+      "created_at": "2013-10-03 13:07:28 UTC",
+      "updated_at": "2013-10-03 13:07:28 UTC"
+    },
+    {
+      "id": 33,
+      "abuse_report_id": 42,
+      "abuse_report_type_id": 37,
+      "user_id": 10284,
+      "reason": "No es una iddea",
+      "created_at": "2013-10-03 18:19:50 UTC",
+      "updated_at": "2013-10-03 18:19:50 UTC"
+    },
+    {
+      "id": 34,
+      "abuse_report_id": 43,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "la empresa",
+      "created_at": "2013-10-04 08:16:15 UTC",
+      "updated_at": "2013-10-04 08:16:15 UTC"
+    },
+    {
+      "id": 35,
+      "abuse_report_id": 45,
+      "abuse_report_type_id": 40,
+      "user_id": 10317,
+      "reason": "No es una idea positiva y es incorrecto el contenido.",
+      "created_at": "2013-10-04 10:24:08 UTC",
+      "updated_at": "2013-10-04 10:24:08 UTC"
+    },
+    {
+      "id": 36,
+      "abuse_report_id": 46,
+      "abuse_report_type_id": 40,
+      "user_id": 10317,
+      "reason": "No es una idea positiva y además el contenido es inadecuado. Son pactos internos entre empresa y trabajador (el turno) y los 5 minutos pausa de prevención de riesgo.",
+      "created_at": "2013-10-04 10:59:26 UTC",
+      "updated_at": "2013-10-04 10:59:26 UTC"
+    },
+    {
+      "id": 37,
+      "abuse_report_id": 47,
+      "abuse_report_type_id": 36,
+      "user_id": 10284,
+      "reason": "No es una iddea",
+      "created_at": "2013-10-04 17:22:25 UTC",
+      "updated_at": "2013-10-04 17:22:25 UTC"
+    },
+    {
+      "id": 38,
+      "abuse_report_id": 48,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "No es una iddea",
+      "created_at": "2013-10-07 06:21:47 UTC",
+      "updated_at": "2013-10-07 06:21:47 UTC"
+    },
+    {
+      "id": 39,
+      "abuse_report_id": 49,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "Contenido poco apropiado",
+      "created_at": "2013-10-07 06:30:13 UTC",
+      "updated_at": "2013-10-07 06:30:13 UTC"
+    },
+    {
+      "id": 40,
+      "abuse_report_id": 50,
+      "abuse_report_type_id": 40,
+      "user_id": 11154,
+      "reason": "No creo que esto pueda mejorar y destacarnos de la competencia",
+      "created_at": "2013-10-07 06:33:26 UTC",
+      "updated_at": "2013-10-07 06:33:26 UTC"
+    },
+    {
+      "id": 41,
+      "abuse_report_id": 48,
+      "abuse_report_type_id": 40,
+      "user_id": 11426,
+      "reason": "Se refleja una opinión muy subjetiva poniendo en duda el buen hacer del agente de ASIST. ",
+      "created_at": "2013-10-07 06:58:05 UTC",
+      "updated_at": "2013-10-07 06:58:05 UTC"
+    },
+    {
+      "id": 42,
+      "abuse_report_id": 51,
+      "abuse_report_type_id": 41,
+      "user_id": 10284,
+      "reason": "Menciona que en esta empresa motivación brilla por su ausencia...",
+      "created_at": "2013-10-07 10:35:52 UTC",
+      "updated_at": "2013-10-07 10:35:52 UTC"
+    },
+    {
+      "id": 43,
+      "abuse_report_id": 52,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "Critica la rapidez sin aportar soluciones",
+      "created_at": "2013-10-07 10:37:48 UTC",
+      "updated_at": "2013-10-07 10:37:48 UTC"
+    },
+    {
+      "id": 45,
+      "abuse_report_id": 54,
+      "abuse_report_type_id": 38,
+      "user_id": 10407,
+      "reason": "Idea duplicada \"Caramelos en Cabalgata de Reyes\" ó algo así",
+      "created_at": "2013-10-08 10:52:24 UTC",
+      "updated_at": "2013-10-08 10:52:24 UTC"
+    },
+    {
+      "id": 46,
+      "abuse_report_id": 55,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "pagas extra clara reivindicación",
+      "created_at": "2013-10-08 16:19:40 UTC",
+      "updated_at": "2013-10-08 16:19:40 UTC"
+    },
+    {
+      "id": 47,
+      "abuse_report_id": 56,
+      "abuse_report_type_id": 37,
+      "user_id": 10284,
+      "reason": "sin contenido innovador o empresarial",
+      "created_at": "2013-10-08 18:05:26 UTC",
+      "updated_at": "2013-10-08 18:05:26 UTC"
+    },
+    {
+      "id": 48,
+      "abuse_report_id": 57,
+      "abuse_report_type_id": 38,
+      "user_id": 10284,
+      "reason": "Multiproducto creo q ya existía",
+      "created_at": "2013-10-08 21:33:23 UTC",
+      "updated_at": "2013-10-08 21:33:23 UTC"
+    },
+    {
+      "id": 49,
+      "abuse_report_id": 58,
+      "abuse_report_type_id": 40,
+      "user_id": 10920,
+      "reason": "Considero una idea que puede resultar ofensiva para algunos compañeros con enfermedades y me sorprende que se permitan este tipo de debates",
+      "created_at": "2013-10-09 13:32:31 UTC",
+      "updated_at": "2013-10-09 13:32:31 UTC"
+    },
+    {
+      "id": 51,
+      "abuse_report_id": 60,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "VENGA VA?",
+      "created_at": "2013-10-10 09:51:09 UTC",
+      "updated_at": "2013-10-10 09:51:09 UTC"
+    },
+    {
+      "id": 52,
+      "abuse_report_id": 61,
+      "abuse_report_type_id": 36,
+      "user_id": 10284,
+      "reason": "Publicidad del libro",
+      "created_at": "2013-10-11 13:02:51 UTC",
+      "updated_at": "2013-10-11 13:02:51 UTC"
+    },
+    {
+      "id": 53,
+      "abuse_report_id": 62,
+      "abuse_report_type_id": 40,
+      "user_id": 11722,
+      "reason": "CONSIDERO QUE ESTE NO ES EL SITIO PARA RECLAMAR ESTO. ",
+      "created_at": "2013-10-14 06:07:12 UTC",
+      "updated_at": "2013-10-14 06:07:12 UTC"
+    },
+    {
+      "id": 54,
+      "abuse_report_id": 62,
+      "abuse_report_type_id": 40,
+      "user_id": 11171,
+      "reason": "Buenos dias,el motivo del abuso es porque considero que el tema que se trata en el mensaje no es apropiado para ponerlo en esta red social,considero que lo apropiado es ser tratado por otros medios que tiene a su disposicion.Gracias",
+      "created_at": "2013-10-14 06:22:35 UTC",
+      "updated_at": "2013-10-14 06:22:35 UTC"
+    },
+    {
+      "id": 55,
+      "abuse_report_id": 63,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "No propone innovaciones",
+      "created_at": "2013-10-14 12:31:06 UTC",
+      "updated_at": "2013-10-14 12:31:06 UTC"
+    },
+    {
+      "id": 56,
+      "abuse_report_id": 63,
+      "abuse_report_type_id": 40,
+      "user_id": 11546,
+      "reason": "En el 24h todas las llamadas pasan por un filtro (lo que conocemos por Front), lo que posibilita un control de llamadas en espera de cada área y que supervisión/coordinación envíe dichas llamadas al trabajador que en ese momento no tenga llamada activa (e",
+      "created_at": "2013-10-14 20:38:55 UTC",
+      "updated_at": "2013-10-14 20:38:55 UTC"
+    },
+    {
+      "id": 57,
+      "abuse_report_id": 64,
+      "abuse_report_type_id": 41,
+      "user_id": 10330,
+      "reason": "Se pasa con el pasan",
+      "created_at": "2013-10-16 16:31:56 UTC",
+      "updated_at": "2013-10-16 16:31:56 UTC"
+    },
+    {
+      "id": 58,
+      "abuse_report_id": 66,
+      "abuse_report_type_id": 36,
+      "user_id": 10390,
+      "reason": "Idea repetida",
+      "created_at": "2013-10-16 22:26:30 UTC",
+      "updated_at": "2013-10-16 22:26:30 UTC"
+    },
+    {
+      "id": 59,
+      "abuse_report_id": 67,
+      "abuse_report_type_id": 38,
+      "user_id": 10390,
+      "reason": "Idea repetida",
+      "created_at": "2013-10-16 22:27:28 UTC",
+      "updated_at": "2013-10-16 22:27:28 UTC"
+    },
+    {
+      "id": 60,
+      "abuse_report_id": 68,
+      "abuse_report_type_id": 38,
+      "user_id": 10330,
+      "reason": "repetidisima",
+      "created_at": "2013-10-17 07:03:24 UTC",
+      "updated_at": "2013-10-17 07:03:24 UTC"
+    },
+    {
+      "id": 61,
+      "abuse_report_id": 69,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "No es una iddea",
+      "created_at": "2013-10-17 07:06:35 UTC",
+      "updated_at": "2013-10-17 07:06:35 UTC"
+    },
+    {
+      "id": 62,
+      "abuse_report_id": 70,
+      "abuse_report_type_id": 40,
+      "user_id": 10408,
+      "reason": "CONTENIDO CONTRA LA EMPRESA Y VALORACIÓN.",
+      "created_at": "2013-10-17 07:39:52 UTC",
+      "updated_at": "2013-10-17 07:39:52 UTC"
+    },
+    {
+      "id": 64,
+      "abuse_report_id": 72,
+      "abuse_report_type_id": 38,
+      "user_id": 10330,
+      "reason": "otro más",
+      "created_at": "2013-10-18 09:11:05 UTC",
+      "updated_at": "2013-10-18 09:11:05 UTC"
+    },
+    {
+      "id": 65,
+      "abuse_report_id": 73,
+      "abuse_report_type_id": 38,
+      "user_id": 10323,
+      "reason": "Existe ya otra idea similar, lo que no sé cual es anterior. Deberían juntarse",
+      "created_at": "2013-10-18 11:36:20 UTC",
+      "updated_at": "2013-10-18 11:36:20 UTC"
+    },
+    {
+      "id": 66,
+      "abuse_report_id": 75,
+      "abuse_report_type_id": 36,
+      "user_id": 10390,
+      "reason": "Iddea repetida",
+      "created_at": "2013-10-20 21:10:51 UTC",
+      "updated_at": "2013-10-20 21:10:51 UTC"
+    },
+    {
+      "id": 67,
+      "abuse_report_id": 76,
+      "abuse_report_type_id": 22,
+      "user_id": 5910,
+      "reason": "1234",
+      "created_at": "2013-10-22 08:18:08 UTC",
+      "updated_at": "2013-10-22 08:18:08 UTC"
+    },
+    {
+      "id": 68,
+      "abuse_report_id": 77,
+      "abuse_report_type_id": 22,
+      "user_id": 5910,
+      "reason": "1234",
+      "created_at": "2013-10-22 10:12:04 UTC",
+      "updated_at": "2013-10-22 10:12:04 UTC"
+    },
+    {
+      "id": 69,
+      "abuse_report_id": 78,
+      "abuse_report_type_id": 22,
+      "user_id": 5910,
+      "reason": "1234",
+      "created_at": "2013-10-22 10:34:28 UTC",
+      "updated_at": "2013-10-22 10:34:28 UTC"
+    },
+    {
+      "id": 70,
+      "abuse_report_id": 79,
+      "abuse_report_type_id": 22,
+      "user_id": 5910,
+      "reason": "1234",
+      "created_at": "2013-10-22 10:39:46 UTC",
+      "updated_at": "2013-10-22 10:39:46 UTC"
+    },
+    {
+      "id": 71,
+      "abuse_report_id": 80,
+      "abuse_report_type_id": 38,
+      "user_id": 10323,
+      "reason": "El Sr. Velaz tiene esta idea con muchos votos ya recogidos. Deberían juntarse",
+      "created_at": "2013-10-23 13:39:59 UTC",
+      "updated_at": "2013-10-23 13:39:59 UTC"
+    },
+    {
+      "id": 72,
+      "abuse_report_id": 81,
+      "abuse_report_type_id": 38,
+      "user_id": 11431,
+      "reason": "Hola! Esta iddea es repetida. La primera sobre el mismo tema fue publicada por Enrique Rodríguez Posada \"CORREO ELECTRONICO EXTERNO \"",
+      "created_at": "2013-10-25 10:41:57 UTC",
+      "updated_at": "2013-10-25 10:41:57 UTC"
+    },
+    {
+      "id": 73,
+      "abuse_report_id": 82,
+      "abuse_report_type_id": 7,
+      "user_id": 12,
+      "reason": "test",
+      "created_at": "2013-10-30 11:15:58 UTC",
+      "updated_at": "2013-10-30 11:15:58 UTC"
+    },
+    {
+      "id": 74,
+      "abuse_report_id": 83,
+      "abuse_report_type_id": 38,
+      "user_id": 10348,
+      "reason": "Duplicada la idea con la iddea:\r\nDesde Siinet grabar la fecha de cargo en banco de recibos reenviados para su cobro",
+      "created_at": "2013-11-05 20:19:15 UTC",
+      "updated_at": "2013-11-05 20:19:15 UTC"
+    },
+    {
+      "id": 75,
+      "abuse_report_id": 84,
+      "abuse_report_type_id": 36,
+      "user_id": 10410,
+      "reason": "Iddea duplicada, ya hay otra de este tema",
+      "created_at": "2013-11-08 10:46:10 UTC",
+      "updated_at": "2013-11-08 10:46:10 UTC"
+    },
+    {
+      "id": 76,
+      "abuse_report_id": 85,
+      "abuse_report_type_id": 38,
+      "user_id": 10284,
+      "reason": "duplicada",
+      "created_at": "2013-11-22 09:44:02 UTC",
+      "updated_at": "2013-11-22 09:44:02 UTC"
+    },
+    {
+      "id": 77,
+      "abuse_report_id": 86,
+      "abuse_report_type_id": 38,
+      "user_id": 10330,
+      "reason": "Iddea ya puesta por Miguel Martinez",
+      "created_at": "2013-12-04 13:06:48 UTC",
+      "updated_at": "2013-12-04 13:06:48 UTC"
+    },
+    {
+      "id": 78,
+      "abuse_report_id": 87,
+      "abuse_report_type_id": 36,
+      "user_id": 10284,
+      "reason": "a",
+      "created_at": "2013-12-18 12:16:51 UTC",
+      "updated_at": "2013-12-18 12:16:51 UTC"
+    },
+    {
+      "id": 79,
+      "abuse_report_id": 89,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "Negativo",
+      "created_at": "2013-12-27 13:20:50 UTC",
+      "updated_at": "2013-12-27 13:20:50 UTC"
+    },
+    {
+      "id": 81,
+      "abuse_report_id": 91,
+      "abuse_report_type_id": 36,
+      "user_id": 11783,
+      "reason": "no es la misma idea en la que indicas es en relcacion de solucionar los problemas de la agencia en relación a la administracion, mi idea es un area destinado a solucionar y controlar los siniestros que estan pendiente de solucinar al asegurado por la nece",
+      "created_at": "2014-03-21 10:35:40 UTC",
+      "updated_at": "2014-03-21 10:35:40 UTC"
+    },
+    {
+      "id": 82,
+      "abuse_report_id": 92,
+      "abuse_report_type_id": 43,
+      "user_id": 15417,
+      "reason": "Prueba",
+      "created_at": "2014-03-27 18:30:50 UTC",
+      "updated_at": "2014-03-27 18:30:50 UTC"
+    },
+    {
+      "id": 83,
+      "abuse_report_id": 93,
+      "abuse_report_type_id": 40,
+      "user_id": 10284,
+      "reason": "incumple las normas de comunidad",
+      "created_at": "2014-07-30 08:45:05 UTC",
+      "updated_at": "2014-07-30 08:45:05 UTC"
+    },
+    {
+      "id": 84,
+      "abuse_report_id": 94,
+      "abuse_report_type_id": 36,
+      "user_id": 11496,
+      "reason": "Disculpad, pero mas que una incidencia, comunicaros que esta idea ha sido implementada recientemente. Ya podemos emitir duplicados de ciertos ramos. Un saludo",
+      "created_at": "2014-10-08 12:34:28 UTC",
+      "updated_at": "2014-10-08 12:34:28 UTC"
+    },
+    {
+      "id": 85,
+      "abuse_report_id": 95,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "hay una iddea de Elena Blanco de 2013, que hace referencia a este aspecto.",
+      "created_at": "2014-10-27 07:07:09 UTC",
+      "updated_at": "2014-10-27 07:07:09 UTC"
+    },
+    {
+      "id": 86,
+      "abuse_report_id": 96,
+      "abuse_report_type_id": 38,
+      "user_id": 10250,
+      "reason": "Creo que ya hay una parecida",
+      "created_at": "2014-11-14 07:10:28 UTC",
+      "updated_at": "2014-11-14 07:10:28 UTC"
+    },
+    {
+      "id": 87,
+      "abuse_report_id": 97,
+      "abuse_report_type_id": 37,
+      "user_id": 10250,
+      "reason": "Esta creo que ya esta 100% implantada Natalia",
+      "created_at": "2014-11-15 08:10:12 UTC",
+      "updated_at": "2014-11-15 08:10:12 UTC"
+    },
+    {
+      "id": 88,
+      "abuse_report_id": 98,
+      "abuse_report_type_id": 37,
+      "user_id": 10250,
+      "reason": "Natalia esta iddea no creo que este implantada!",
+      "created_at": "2014-11-15 08:13:38 UTC",
+      "updated_at": "2014-11-15 08:13:38 UTC"
+    },
+    {
+      "id": 89,
+      "abuse_report_id": 99,
+      "abuse_report_type_id": 37,
+      "user_id": 10250,
+      "reason": "Existe un piloto de esto que se esta desarrollando Natalia, y quizás sería ponerla en gestiación. Habla con el impulsor de la categoría pero creo que RRHH o formación tiene que saber algo.",
+      "created_at": "2014-11-15 08:15:30 UTC",
+      "updated_at": "2014-11-15 08:15:30 UTC"
+    },
+    {
+      "id": 90,
+      "abuse_report_id": 100,
+      "abuse_report_type_id": 37,
+      "user_id": 10250,
+      "reason": "Natalia esta iddea no esta implantada, no hay normas y no se adapta la vestimenta",
+      "created_at": "2014-11-15 08:17:35 UTC",
+      "updated_at": "2014-11-15 08:17:35 UTC"
+    },
+    {
+      "id": 91,
+      "abuse_report_id": 102,
+      "abuse_report_type_id": 36,
+      "user_id": 10250,
+      "reason": "Creo que esta repe",
+      "created_at": "2014-11-15 08:22:12 UTC",
+      "updated_at": "2014-11-15 08:22:12 UTC"
+    },
+    {
+      "id": 92,
+      "abuse_report_id": 103,
+      "abuse_report_type_id": 37,
+      "user_id": 10250,
+      "reason": "Natalia este usuario es baja en la compañia desde hace varias semanas, era un becario del área Comercial de nuestra planta y ya trabaja en otra compañia.",
+      "created_at": "2014-11-28 07:33:33 UTC",
+      "updated_at": "2014-11-28 07:33:33 UTC"
+    },
+    {
+      "id": 93,
+      "abuse_report_id": 104,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Hay una idddea de Rubén Darío \"sepelio para no cristianos\", que dice lo mismo",
+      "created_at": "2014-12-01 07:26:04 UTC",
+      "updated_at": "2014-12-01 07:26:04 UTC"
+    },
+    {
+      "id": 94,
+      "abuse_report_id": 105,
+      "abuse_report_type_id": 38,
+      "user_id": 10250,
+      "reason": "Es muy parecida a la de alejandro",
+      "created_at": "2014-12-04 07:18:21 UTC",
+      "updated_at": "2014-12-04 07:18:21 UTC"
+    },
+    {
+      "id": 95,
+      "abuse_report_id": 106,
+      "abuse_report_type_id": 40,
+      "user_id": 10478,
+      "reason": "No es impulsor como para decidir categoria que yo he decidido",
+      "created_at": "2014-12-04 14:16:15 UTC",
+      "updated_at": "2014-12-04 14:16:15 UTC"
+    },
+    {
+      "id": 96,
+      "abuse_report_id": 107,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Hola, la iddea es muy parecida a:\r\nhttps://www.tuiddeas.es/ideas/5374-uniformidad-de-los-reparadores-y-o-rotulacion-de-sus-vehiculos",
+      "created_at": "2014-12-22 06:40:07 UTC",
+      "updated_at": "2014-12-22 06:40:07 UTC"
+    },
+    {
+      "id": 97,
+      "abuse_report_id": 108,
+      "abuse_report_type_id": 37,
+      "user_id": 10250,
+      "reason": "No se cuál es la iddea...creo q es poner ideas para ganar tuiddis",
+      "created_at": "2014-12-31 20:22:17 UTC",
+      "updated_at": "2014-12-31 20:22:17 UTC"
+    },
+    {
+      "id": 98,
+      "abuse_report_id": 109,
+      "abuse_report_type_id": 40,
+      "user_id": 10250,
+      "reason": "No entiendo esto la verdad, entonces que el departamento lo vea...",
+      "created_at": "2015-01-13 08:13:06 UTC",
+      "updated_at": "2015-01-13 08:13:06 UTC"
+    },
+    {
+      "id": 99,
+      "abuse_report_id": 110,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Es una idea muy parecida https://www.tuiddeas.es/ideas/9709-lista-spotify",
+      "created_at": "2015-01-20 06:37:08 UTC",
+      "updated_at": "2015-01-20 06:37:08 UTC"
+    },
+    {
+      "id": 100,
+      "abuse_report_id": 112,
+      "abuse_report_type_id": 36,
+      "user_id": 11487,
+      "reason": "No parece estar realmente implantada en todas las sociedades",
+      "created_at": "2015-02-12 13:30:01 UTC",
+      "updated_at": "2015-02-12 13:30:01 UTC"
+    },
+    {
+      "id": 101,
+      "abuse_report_id": 113,
+      "abuse_report_type_id": 40,
+      "user_id": 10250,
+      "reason": "No se puede hablar de agenda de vencimientos en la herramienta. Era algo que nos comentó jurídico por lo que consúltalo con ellos.",
+      "created_at": "2015-03-07 20:48:59 UTC",
+      "updated_at": "2015-03-07 20:48:59 UTC"
+    },
+    {
+      "id": 102,
+      "abuse_report_id": 114,
+      "abuse_report_type_id": 36,
+      "user_id": 16784,
+      "reason": "No puede acceder a Salas",
+      "created_at": "2015-04-09 10:10:27 UTC",
+      "updated_at": "2015-04-09 10:10:27 UTC"
+    },
+    {
+      "id": 103,
+      "abuse_report_id": 115,
+      "abuse_report_type_id": 38,
+      "user_id": 17245,
+      "reason": "Se repite",
+      "created_at": "2015-10-28 13:34:18 UTC",
+      "updated_at": "2015-10-28 13:34:18 UTC"
+    },
+    {
+      "id": 104,
+      "abuse_report_id": 116,
+      "abuse_report_type_id": 38,
+      "user_id": 10250,
+      "reason": "Duplicado",
+      "created_at": "2015-10-28 13:37:45 UTC",
+      "updated_at": "2015-10-28 13:37:45 UTC"
+    },
+    {
+      "id": 105,
+      "abuse_report_id": 117,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Esta iddea esta duplicada por la iddea https://www.tuiddeas.es/ideas/9713-felicitacion-navidena",
+      "created_at": "2015-11-12 13:29:09 UTC",
+      "updated_at": "2015-11-12 13:29:09 UTC"
+    },
+    {
+      "id": 106,
+      "abuse_report_id": 118,
+      "abuse_report_type_id": 40,
+      "user_id": 10390,
+      "reason": "No entiendo el comentario. ",
+      "created_at": "2015-11-23 17:03:11 UTC",
+      "updated_at": "2015-11-23 17:03:11 UTC"
+    },
+    {
+      "id": 107,
+      "abuse_report_id": 119,
+      "abuse_report_type_id": 38,
+      "user_id": 11772,
+      "reason": "Creo que la idea no es repetida, y que no deberían descalificarme del RETO, si e repetida podrían indicarme con cual para poder ver similitudes.",
+      "created_at": "2015-12-09 12:30:36 UTC",
+      "updated_at": "2015-12-09 12:30:36 UTC"
+    },
+    {
+      "id": 108,
+      "abuse_report_id": 120,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Esta iddea es muy parecida https://www.tuiddeas.es/ideas/5404-buenos-dias-y-una-sonrisa",
+      "created_at": "2015-12-30 12:31:00 UTC",
+      "updated_at": "2015-12-30 12:31:00 UTC"
+    },
+    {
+      "id": 109,
+      "abuse_report_id": 121,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Creo que esta duplicada https://www.tuiddeas.es/ideas/10736-corbata-santalucia",
+      "created_at": "2015-12-30 12:35:09 UTC",
+      "updated_at": "2015-12-30 12:35:09 UTC"
+    },
+    {
+      "id": 110,
+      "abuse_report_id": 122,
+      "abuse_report_type_id": 40,
+      "user_id": 10729,
+      "reason": "sale la foto girada cuando yo la he colgado recta",
+      "created_at": "2016-01-13 13:54:42 UTC",
+      "updated_at": "2016-01-13 13:54:42 UTC"
+    },
+    {
+      "id": 111,
+      "abuse_report_id": 123,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Duplicado con esta iddea https://www.tuiddeas.es/ideas/5755-practiquemos-deporte",
+      "created_at": "2016-03-02 08:16:51 UTC",
+      "updated_at": "2016-03-02 08:16:51 UTC"
+    },
+    {
+      "id": 112,
+      "abuse_report_id": 124,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Es una iddea muy parecida a esta: https://www.tuiddeas.es/ideas/12653-todos-iguales",
+      "created_at": "2016-03-02 08:19:17 UTC",
+      "updated_at": "2016-03-02 08:19:17 UTC"
+    },
+    {
+      "id": 113,
+      "abuse_report_id": 125,
+      "abuse_report_type_id": 36,
+      "user_id": 15455,
+      "reason": "por error lo he duplicado, el otro esta mejor expuesto",
+      "created_at": "2016-07-12 16:28:37 UTC",
+      "updated_at": "2016-07-12 16:28:37 UTC"
+    },
+    {
+      "id": 114,
+      "abuse_report_id": 126,
+      "abuse_report_type_id": 36,
+      "user_id": 16640,
+      "reason": "No me deja publicar mi idea",
+      "created_at": "2016-09-11 13:39:45 UTC",
+      "updated_at": "2016-09-11 13:39:45 UTC"
+    },
+    {
+      "id": 115,
+      "abuse_report_id": 127,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Creo que esta duplicada la iddea con estas dos: \r\nhttps://www.tuiddeas.es/ideas/11098-pulsera-de-actividad-en-seguro-de-salud\r\nhttps://www.tuiddeas.es/ideas/13096-app-seguimiento",
+      "created_at": "2016-10-18 09:04:10 UTC",
+      "updated_at": "2016-10-18 09:04:10 UTC"
+    },
+    {
+      "id": 116,
+      "abuse_report_id": 128,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Creo que esta duplicado con esta iddea:\r\nhttps://www.tuiddeas.es/ideas/11078-hilo-musical-en-las-agencias-y-diferentes-empresas-de-santalucia",
+      "created_at": "2016-12-09 10:24:08 UTC",
+      "updated_at": "2016-12-09 10:24:08 UTC"
+    },
+    {
+      "id": 117,
+      "abuse_report_id": 130,
+      "abuse_report_type_id": 36,
+      "user_id": 11801,
+      "reason": "Me parece la mejor idea , igualdad y en epoca calurosa, mas comoda, ya que cuando se esta en la calle, no gusta que entremos a un domicilio muy acalorados, ya que se nos nota en la cara el brillo del calor.",
+      "created_at": "2017-02-01 18:19:01 UTC",
+      "updated_at": "2017-02-01 18:19:01 UTC"
+    },
+    {
+      "id": 118,
+      "abuse_report_id": 131,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Se parece mucho a esta iddea https://www.tuiddeas.es/ideas/13701-seguridad-en-el-hogar",
+      "created_at": "2017-02-02 07:35:08 UTC",
+      "updated_at": "2017-02-02 07:35:08 UTC"
+    },
+    {
+      "id": 119,
+      "abuse_report_id": 132,
+      "abuse_report_type_id": 36,
+      "user_id": 16901,
+      "reason": "Ni n los cinco años que llevo en decesos ni anteriormente se ha prestado ese servicio a ningún empleado",
+      "created_at": "2017-03-06 20:24:30 UTC",
+      "updated_at": "2017-03-06 20:24:30 UTC"
+    },
+    {
+      "id": 120,
+      "abuse_report_id": 133,
+      "abuse_report_type_id": 39,
+      "user_id": 11240,
+      "reason": "Está prohibido el uso de WhatsApp en los dispositivos corporativos",
+      "created_at": "2017-03-08 19:08:03 UTC",
+      "updated_at": "2017-03-08 19:08:03 UTC"
+    },
+    {
+      "id": 121,
+      "abuse_report_id": 134,
+      "abuse_report_type_id": 40,
+      "user_id": 10478,
+      "reason": "Tuiddeas no es una herramienta para quejas o denuncias",
+      "created_at": "2017-03-14 08:22:49 UTC",
+      "updated_at": "2017-03-14 08:22:49 UTC"
+    },
+    {
+      "id": 122,
+      "abuse_report_id": 135,
+      "abuse_report_type_id": 38,
+      "user_id": 10410,
+      "reason": "Hola, se parece mucho a esta iddea\r\nhttps://www.tuiddeas.es/ideas/7585-regalar-santalucia",
+      "created_at": "2017-10-03 09:47:13 UTC",
+      "updated_at": "2017-10-03 09:47:13 UTC"
+    },
+    {
+      "id": 123,
+      "abuse_report_id": 136,
+      "abuse_report_type_id": 38,
+      "user_id": 16601,
+      "reason": "Idea Dada de alta en el portal en fecha 12.09.2016 y clasificada como ya trabajada por el area",
+      "created_at": "2017-10-09 11:36:53 UTC",
+      "updated_at": "2017-10-09 11:36:53 UTC"
+    },
+    {
+      "id": 124,
+      "abuse_report_id": 137,
+      "abuse_report_type_id": 38,
+      "user_id": 10341,
+      "reason": "Hola,\r\n\r\nSoy el creador de esta idea que se implantó en su día...\r\n\r\nNo entiendo porque figura como que ya existe cuando la creé al poco de iniciar esta herramienta y de hecho en los comentarios el CM de la plataforma indicó que se daba luz verde a la misma.\r\n\r\nEstá mal revisada o categorizada actualmente. Por lo demás, un saludo.",
+      "created_at": "2019-03-01 11:09:12 UTC",
+      "updated_at": "2019-03-01 11:09:12 UTC"
+    }
+  ]

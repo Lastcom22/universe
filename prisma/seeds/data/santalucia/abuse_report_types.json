@@ -1,0 +1,50 @@
+[
+    {
+      "id": 36,
+      "account_id": 11,
+      "created_at": "2013-08-08 17:22:29 UTC",
+      "updated_at": "2013-09-26 11:38:02 UTC",
+      "type_name": "advertising",
+      "name": "Publicidad"
+    },
+    {
+      "id": 37,
+      "account_id": 11,
+      "created_at": "2013-08-08 17:22:29 UTC",
+      "updated_at": "2013-09-26 11:38:20 UTC",
+      "type_name": "fake",
+      "name": "No es una idea"
+    },
+    {
+      "id": 38,
+      "account_id": 11,
+      "created_at": "2013-08-08 17:22:29 UTC",
+      "updated_at": "2013-09-26 11:38:32 UTC",
+      "type_name": null,
+      "name": "Duplicada"
+    },
+    {
+      "id": 39,
+      "account_id": 11,
+      "created_at": "2013-08-08 17:22:29 UTC",
+      "updated_at": "2013-09-26 11:38:52 UTC",
+      "type_name": "copyrighted_material",
+      "name": "Contenido con Copyright"
+    },
+    {
+      "id": 40,
+      "account_id": 11,
+      "created_at": "2013-08-08 17:22:29 UTC",
+      "updated_at": "2013-09-26 11:39:18 UTC",
+      "type_name": "inappropriate_content",
+      "name": "Contenido inapropiado"
+    },
+    {
+      "id": 41,
+      "account_id": 11,
+      "created_at": "2013-08-08 17:22:29 UTC",
+      "updated_at": "2013-09-26 11:39:36 UTC",
+      "type_name": "offensive_content",
+      "name": "Contenido ofensivo"
+    }
+  ]
