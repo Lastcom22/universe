@@ -1634,6 +1634,11 @@ export const ideasRouter = createTRPCRouter({
           }
         },
         valueExtraField: {
+          where: {
+            ideaExtraField: {
+              hide: false
+            }
+          },
           orderBy: {
             ideaExtraField: {
               position: 'asc'

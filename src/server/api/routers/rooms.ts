@@ -49,7 +49,8 @@ export const roomRouter = createTRPCRouter({
             },
             roomInvitations: {
               where: {
-                managed: false
+                managed: false,
+                userId: ctx.session.user.id
               },
               include: {
                 user: {
@@ -278,6 +279,7 @@ export const roomRouter = createTRPCRouter({
           skip: input?.skip ?? 0,
           where: {
             active: true,
+            secret: false,
             users: {
               some: {
                 id: input.userId
@@ -298,7 +300,8 @@ export const roomRouter = createTRPCRouter({
             },
             roomInvitations: {
               where: {
-                managed: false
+                managed: false,
+                userId: ctx.session.user.id
               },
               include: {
                 user: {
