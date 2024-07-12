@@ -76,15 +76,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const { id } = context.query;
 
-  const userData = userSession?.user.id ? await prisma.user.findFirst({
-    where: {
-      id: userSession?.user.id ?? ''
-    },
-    include: {
-      contests: true,
-      role: true
-    }
-  }): undefined;
+  const userData = userSession?.user.id
+    ? await prisma.user.findFirst({
+        where: {
+          id: userSession?.user.id ?? ''
+        },
+        include: {
+          contests: true,
+          role: true
+        }
+      })
+    : undefined;
 
   const userAdmin = userData?.role?.name === RoleName.ADMIN;
 
@@ -108,7 +110,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
               ]
             },
             {
-              roomId: null 
+              roomId: null
             },
             {
               OR: [{ status: { hideIdeas: false } }, ...(userSession ? [{ authors: { some: { id: userData?.id } } }] : [])]
@@ -152,6 +154,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       },
       valueExtraFields: {
+        where: {
+          userExtraField: {
+            hide: false
+          }
+        },
         orderBy: {
           userExtraField: {
             position: 'asc'
@@ -196,13 +203,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }
       }
     }
-  })
+  });
 
   const isFollowing = await prisma.follows.findFirst({
     where: {
       followerId: userSession?.user.id ?? '',
       followingId: id as string
-    },
+    }
   });
 
   const ideasCount = await prisma.idea.groupBy({

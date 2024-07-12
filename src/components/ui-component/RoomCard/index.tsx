@@ -159,7 +159,7 @@ const RoomCard = ({
         <HTMLEllipsis unsafeHTML={roomInfo?.name} maxLine={1} ellipsis="..." basedOn="letters" className="text-lg text-secondary" />
         <HTMLEllipsis unsafeHTML={roomInfo?.description ?? ''} maxLine={2} ellipsis="..." basedOn="letters" className="mb-20 mt-3" />
       </div>
-      <div className="absolute bottom-0 grid w-full grid-cols-[4fr,1fr] bg-neutral-100 px-4 py-4 text-sm">
+      <div className="absolute bottom-0 grid w-full grid-cols-[3fr,2fr] bg-neutral-100 px-4 py-4 text-sm">
         <div className="pt-2">
           <span className="mr-2 max-sm:block">
             <FontAwesomeIcon icon={faLightbulb as IconProp} size="xs" />
