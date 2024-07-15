@@ -6,10 +6,10 @@ import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
 import { useEffect, useRef, useState } from 'react';
 import CredentialsLogin from '../CredentialsLogin';
 import { type Provider } from 'next-auth/providers';
-import { signIn } from 'next-auth/react';
 import { type EdgeConfig } from '@/types/edge_config';
 import Link from 'next/link';
 import { GoogleButton } from '..';
+import { useRouter } from 'next/router';
 
 const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; settings: EdgeConfig['login'] }) => {
   const [loginCredentials, setLoginCredentials] = useState(false);
@@ -17,10 +17,10 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
   const providersList = Object.values(providers);
 
   const [isVisible, setIsVisible] = useState(false);
+  const router = useRouter();
   const scrollRef = useRef<HTMLDivElement>(null);
   const credentialsProvider: Provider | undefined = providersList.find((provider) => provider.id === 'credentials');
 
-  const SamlProvider: Provider | undefined = providersList.find((p) => p.id === 'boxyhq-saml');
   const GoogleProvider: Provider | undefined = providersList.find((p) => p.id === 'google');
 
   useEffect(() => {
@@ -40,7 +40,7 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
     <div className="sm:w-1/4">
       <div className="mb-20">
         <h3 className="ont-medium my-6 font-serif text-3xl no-underline">Accede sin contraseña</h3>
-        <Button label="Acceso a túiddeas" classButton="w-full" onClick={()=> signIn(SamlProvider?.id)}/>
+        <Button label="Acceso a túiddeas" classButton="w-full" onClick={()=> router.push('/api/auth/login/saml')}/>
       </div>
       <div className="mb-6">
         <div className="flex">
