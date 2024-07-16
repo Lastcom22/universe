@@ -37,7 +37,7 @@ export async function createUserSantaLuciaWithSSO(samlUser: SAMLAttributesSantal
       userFound = await prisma.user.create({
         data: {
           email: userFormat.email,
-          name: userFormat.sap_id ?? '',
+          name: userFormat.login ?? '',
           confirmed: true,
           emailVerified: new Date(),
           role: {

@@ -2026,6 +2026,7 @@
         "descriptionComment": "Add your comment about the feasibility of the contribution. It will only be visible by other ambassadors"
       },
       "commentHistoric": {
+        "commentsEvaluation": "Evaluation comments",
         "commentsExpert": "State change comment",
         "commentsUser": "Comment the Users",
         "Comments": "New comment",

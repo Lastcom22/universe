@@ -115,7 +115,7 @@ const NewPassword = ({
         <div className="pb-1">
           <div className="flex w-full flex-col gap-3">
             <div>
-              <label htmlFor={t('password')} className="mb-1 block text-sm font-bold text-gray-700">
+              <label htmlFor={t('changePassword')} className="mb-1 block text-sm font-bold text-gray-700">
                 <abbr title="necesario" className="cursor-help">
                   *
                 </abbr>
@@ -133,7 +133,7 @@ const NewPassword = ({
               />
             </div>
             <div>
-              <label htmlFor={t('password')} className="mb-1 block text-sm font-bold text-gray-700">
+              <label htmlFor={t('changePassword')} className="mb-1 block text-sm font-bold text-gray-700">
                 <abbr title="necesario" className="cursor-help">
                   *
                 </abbr>

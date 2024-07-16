@@ -91,6 +91,9 @@ const IdeaDetail = ({
       setIsLoadingTranslations(false);
     }
   };
+
+  const description = idea?.description ? cleanDescription(idea.description) : '';
+
   return (
     <>
       <div className="mr-5 flex w-3/4 flex-col max-sm:w-full">
@@ -107,7 +110,7 @@ const IdeaDetail = ({
             />
           </div>
           <div className="rounded-b p-10">
-            <div className="mb-5 quill-content">{parse(idea?.description ?? '')}</div>
+            <div className="mb-5 quill-content">{parse(description ?? '')}</div>
           </div>
           {possibleTranslation &&
             (isTranslations ? (
@@ -205,3 +208,21 @@ const IdeaDetail = ({
 };
 
 export default withLanguage(IdeaDetail);
+
+const cleanDescription = (description: string): string => {
+  // Expresión regular para eliminar el token y la fecha de expiración de las URLs
+  const urlPattern = /https:\/\/[^ ]+\/uploads\/attachments\/[^ ]+\?(?:[^"]+)/g;
+  // Expresión regular para reemplazar las barras invertidas con comillas dobles
+  const backslashPattern = /\\\"/g;
+  // Expresión regular para eliminar caracteres de nueva línea
+  const newlinePattern = /\\r\\n/g;
+
+  // Eliminar token y fecha de expiración de las URLs
+  let cleanedDescription = description.replace(urlPattern, (url) => url.split('?')[0] || url);
+  // Reemplazar barras invertidas con comillas dobles
+  cleanedDescription = cleanedDescription.replace(backslashPattern, '"');
+  // Eliminar caracteres de nueva línea
+  cleanedDescription = cleanedDescription.replace(newlinePattern, ' ');
+
+  return cleanedDescription;
+};

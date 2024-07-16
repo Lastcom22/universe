@@ -134,6 +134,32 @@ const CommentHistoric = ({
             </ListItem>
           ))}
       </List>
+      <List>
+        {idea?.comments && idea?.comments?.length > 0 && <Typography variant="h6">{t('commentsEvaluation')}</Typography>}
+        {idea?.comments
+          ?.filter((re) => re.type === 'REVISION' && re.body)
+          .map((comment, index) => (
+            <ListItem key={index}>
+              <ListItemAvatar>
+                <Avatar alt={comment.user.name ?? ''} src={comment.user.image ?? ''} />
+              </ListItemAvatar>
+              <ListItemText
+                primary={comment.user.name ?? ''}
+                secondary={
+                  <span className="my-2">
+                    <React.Fragment>
+                      <Typography variant="body2" color="text.secondary">
+                        {new Date(comment.createdAt ?? '').toLocaleString()}
+                      </Typography>
+                      {comment.body ?? ''}
+                    </React.Fragment>
+                    <Divider className="mt-4" />
+                  </span>
+                }
+              />
+            </ListItem>
+          ))}
+      </List>
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
           <CircularProgress className="text-secondary" />
