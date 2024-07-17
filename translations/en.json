@@ -2011,6 +2011,7 @@
     "commentHistoric": {
       "commentsExpert": "State change comment",
       "commentsUser": "Comment the Users",
+      "commentsEvaluation": "Evaluation comments",
       "Comments": "New comment",
       "placeholderComment": "Write your comment here...",
       "descriptionComment": "Comment visible by all users who can see the idea",

@@ -70,10 +70,16 @@ const IdeaEvaluations = ({ idea, settings }: { idea: FullIdea; settings: EdgeCon
               const userInfo = forms.viability[0]?.user;
               const commentViability = forms.viability[0]?.comment.body as string;
 
-              if (!userInfo) return [];
+              if (!userInfo) return [...acc];
               return [
                 ...acc,
-                <AccordionEvaluate key={`${user}_viability`} settings={settings} comment={commentViability} user={userInfo} form={forms.viability} />
+                <AccordionEvaluate
+                  key={`${user}_viability`}
+                  settings={settings}
+                  comment={commentViability}
+                  user={userInfo}
+                  form={forms.viability}
+                />
               ];
             }, [] as ReactNode[])}
           </AccordionDetails>
@@ -103,8 +109,11 @@ const IdeaEvaluations = ({ idea, settings }: { idea: FullIdea; settings: EdgeCon
               const userInfo = forms.tech[0]?.user;
               const commentTechy = forms.tech[0]?.comment.body as string;
 
-              if (!userInfo) return [];
-              return [...acc, <AccordionEvaluate key={`${user}_tech`} settings={settings} comment={commentTechy} user={userInfo} form={forms.tech} />];
+              if (!userInfo) return [...acc];
+              return [
+                ...acc,
+                <AccordionEvaluate key={`${user}_tech`} settings={settings} comment={commentTechy} user={userInfo} form={forms.tech} />
+              ];
             }, [] as ReactNode[])}
           </AccordionDetails>
         </Accordion>

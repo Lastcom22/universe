@@ -192,7 +192,11 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                   active: true
                 }
               },
-              userInteractions: true,
+              userInteractions: {
+                where: {
+                  userId: ctx.session.user?.id ?? ''
+                }
+              },
               valueExtraField: {
                 include: {
                   ideaExtraField: true
@@ -238,7 +242,11 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                   active: true
                 }
               },
-              userInteractions: true,
+              userInteractions: {
+                where: {
+                  userId: ctx.session.user?.id ?? ''
+                }
+              },
               valueExtraField: {
                 include: {
                   ideaExtraField: true

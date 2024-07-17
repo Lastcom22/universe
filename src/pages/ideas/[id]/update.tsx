@@ -39,7 +39,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       comments: true,
       tags: true,
       attachments: true,
-      userInteractions: true,
+      userInteractions: {
+        where: {
+          userId: userSession?.user.id
+        }
+      },
       valueExtraField: {
         include: {
           ideaExtraField: true
