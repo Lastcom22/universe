@@ -204,7 +204,11 @@ export const roomRouter = createTRPCRouter({
                   status: true
                 }
               },
-              userInteractions: true,
+              userInteractions: {
+                where: {
+                  userId: ctx.session.user?.id ?? ''
+                }
+              },
               valueExtraField: {
                 include: {
                   ideaExtraField: true

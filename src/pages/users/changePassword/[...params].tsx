@@ -80,15 +80,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const [token, id] = params as string[];
 
-  const validateToken = await prisma.passwordResetToken.findFirst({
+  const validateToken = token && id ? await prisma.passwordResetToken.findFirst({
     where: {
-      token: token,
-      userId: id
+      token: token ?? '',
+      userId: id ?? ''
     },
     include: {
       user: true
     }
-  });
+  }): undefined;
 
   if (validateToken) {
     return {

@@ -205,7 +205,11 @@ export const contestRouter = createTRPCRouter({
             status: true
           }
         },
-        userInteractions: true,
+        userInteractions: {
+          where: {
+            userId: ctx.session.user?.id ?? ''
+          }
+        },
         valueExtraField: {
           include: {
             ideaExtraField: true
@@ -285,7 +289,11 @@ export const contestRouter = createTRPCRouter({
                     status: true
                   }
                 },
-                userInteractions: true,
+                userInteractions: {
+                  where: {
+                    userId: ctx.session.user?.id ?? ''
+                  }
+                },
                 valueExtraField: {
                   include: {
                     ideaExtraField: true

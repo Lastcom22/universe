@@ -12,6 +12,8 @@ import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/interval
 import { type typeObjetsItemsGeneral } from '@/components/profile/Analytics/GeneralView/GeneralView';
 import type { IdeaState, User, UserDetails } from '@prisma/client';
 import { nullifyPassword } from '@/utils/excludePassword';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const zRelatedFilter = {
   some: z
@@ -795,18 +797,56 @@ export const usersRouter = createTRPCRouter({
         const newSalt = generateSalt();
         const hashedNewPassword = hashPassword(input.password, newSalt);
 
-        await tx.user.update({
-          where: {
-            id: input.userId
-          },
-          data: {
-            salt: newSalt,
-            password: hashedNewPassword,
-            passwordUpdatedAt: now
-          }
-        });
 
-        if (!input.activationAccount) {
+        if (input.activationAccount && input.userId){
+          const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+          const userActivation = await tx.user.findUnique({
+            where: {
+              id: input.userId
+            }
+          })
+          if(userActivation && !userActivation.passwordUpdatedAt && settings.login.force_user_to_change_password === 'true' && !userActivation.emailVerified) {
+            await tx.user.update({
+              where: {
+                id: userActivation.id
+              },
+              data: {
+                salt: newSalt,
+                password: hashedNewPassword,
+                passwordUpdatedAt: now
+              }
+            });
+            return true;
+          }else {
+            throw new Error('Error');
+          }
+        }
+
+        const tokenChangePassWord = input.token && input.userId ? await tx.passwordResetToken.findFirst({
+          where: {
+            token: input.token,
+            userId: input.userId,
+            used: false,
+            expiresAt: {
+              gt: new Date()
+            }
+          }
+        }) : undefined
+
+        if(tokenChangePassWord) {
+
+          await tx.user.update({
+            where: {
+              id: input.userId
+            },
+            data: {
+              salt: newSalt,
+              password: hashedNewPassword,
+              passwordUpdatedAt: now
+            }
+          });
+
           await tx.passwordResetToken.update({
             where: {
               token: input.token
@@ -815,7 +855,11 @@ export const usersRouter = createTRPCRouter({
               used: true
             }
           });
+          return true;
+        }else {
+          throw new Error('Error');
         }
+
       });
     }),
 

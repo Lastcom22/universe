@@ -2024,6 +2024,7 @@
         "descriptionComment": "Añade tu comentario sobre la viabilidad de la aportación. Sólo será visible por otros embajadores"
       },
       "commentHistoric": {
+        "commentsEvaluation": "Comentarios de evaluacion",
         "commentsExpert": "Comentario de cambio de estado",
         "commentsUser": "Comentarios de usuario",
         "Comments": "Nuevo comentario",

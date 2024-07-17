@@ -52,7 +52,7 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
     return null;
   }
 
-  const experCatgory = userMe?.categories.some((c)=> c.id === ideaData.id);
+  const experCatgory = userMe?.categories.some((c)=> c.id === ideaData.categoryId);
 
   const userExpert = userMe?.contests?.some((userContest) =>
     ideaData.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)

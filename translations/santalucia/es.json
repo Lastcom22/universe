@@ -2007,6 +2007,7 @@
         "descriptionComment": "Añade tu comentario sobre la viabilidad de la iddea. Sólo será visible por otros expertos"
       },
       "commentHistoric": {
+        "commentsEvaluation": "Comentarios de evaluacion",
         "commentsExpert": "Comentario de cambio de estado",
         "commentsUser": "Comentarios de usuario",
         "Comments": "Nuevo comentario",

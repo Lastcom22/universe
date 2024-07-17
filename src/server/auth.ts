@@ -22,16 +22,17 @@ import { type IdentityProvider } from 'saml2-js';
 import { createUserUc3mWithSSO, type samlUser } from '@/utils/userSAML/uc3m/createUserSSO';
 import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
 import { createUserHackiaWithSSO, type samlUserHackia } from '@/utils/userSAML/hackia/createUserHackia';
+import { createUserSantaLuciaWithSSO, type SAMLAttributesSantalucia } from '@/utils/userSAML/santalucia/createUserSantalucia';
 
 /**
- * 
- * 
- * 
- * 
- * 
- * 
- * 
- * 
+ *
+ *
+ *
+ *
+ *
+ *
+ *
+ *
  * Module augmentation for `next-auth` types. Allows us to add custom properties to the `session`
  * object and keep type safety.
  *
@@ -152,7 +153,7 @@ export const authOptions: NextAuthOptions = {
           });
 
         try {
-          const { user } = (await postAssert(identityProvider, samlBody)) as { user: samlUser | samlUserHackia };
+          const { user } = (await postAssert(identityProvider, samlBody)) as { user: samlUser | SAMLAttributesSantalucia | samlUserHackia };
 
           let userFound;
           switch (env.NEXT_PUBLIC_CONFIG_CLIENT) {
@@ -161,6 +162,9 @@ export const authOptions: NextAuthOptions = {
               break;
             case 'universe_uc3m':
               userFound = await createUserUc3mWithSSO(user as samlUser);
+              break;
+            case 'universe_santalucia':
+              userFound = await createUserSantaLuciaWithSSO(user as SAMLAttributesSantalucia);
               break;
             default:
               console.error('Cliente no reconocido');

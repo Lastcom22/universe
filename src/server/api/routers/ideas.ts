@@ -9,6 +9,9 @@ import CreateNotificationRepsol from '@/utils/notifications/createNotificationRe
 import { env } from '@/env.mjs';
 import AuthorizedToEdit from '@/utils/IdeasActions/AuthorizedToEdit';
 import { nullifyPassword } from '@/utils/excludePassword';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
+import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
 
 export const ideasRouter = createTRPCRouter({
   // getAllMap: publicProcedure.query(async ({ ctx }) => {
@@ -312,7 +315,11 @@ export const ideasRouter = createTRPCRouter({
                 LifeCycleGroup: true
               }
             },
-            userInteractions: true,
+            userInteractions: {
+              where: {
+                userId: ctx.session.user?.id ?? ''
+              }
+            },
             ideaToContest: {
               include: {
                 contest: {
@@ -1236,7 +1243,11 @@ export const ideasRouter = createTRPCRouter({
         },
         bag: true,
         tag: true,
-        userInteractions: true,
+        userInteractions: {
+          where: {
+            userId: ctx.session.user?.id ?? ''
+          }
+        },
         ideaToContest: {
           include: {
             contest: {
@@ -1366,7 +1377,11 @@ export const ideasRouter = createTRPCRouter({
                 LifeCycleGroup: true
               }
             },
-            userInteractions: true,
+            userInteractions: {
+              where: {
+                userId: ctx.session.user?.id ?? ''
+              }
+            },
             createdBy: {
               include: {
                 details: {
@@ -1465,7 +1480,11 @@ export const ideasRouter = createTRPCRouter({
             user: true
           }
         },
-        userInteractions: true,
+        userInteractions: {
+          where: {
+            userId: ctx.session.user?.id ?? ''
+          }
+        },
         valueExtraField: {
           include: {
             ideaExtraField: true
@@ -1601,7 +1620,9 @@ export const ideasRouter = createTRPCRouter({
   get: protectedOrPublicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-    const result = await ctx.prisma.idea.findUniqueOrThrow({
+    const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+    const awaitResult = await ctx.prisma.idea.findUniqueOrThrow({
       where: {
         id: input.id
       },
@@ -1723,6 +1744,37 @@ export const ideasRouter = createTRPCRouter({
         }
       }
     });
+
+    const userMe = ctx.session.user ? await ctx.prisma.user.findUniqueOrThrow({
+      where: {
+        id: ctx.session.user.id
+      },
+      include: {
+        categories: {
+          select: {
+            id: true
+          }
+        },
+        contests: {
+          select: {
+            id: true
+          }
+        }
+      }
+    }): undefined;
+
+    const userAutors = awaitResult.authors.some((aut) => aut.id === userMe?.id);
+
+    const experCatgory = userMe ? userMe.categories.some((c)=> c.id === awaitResult.categoryId) : undefined;
+
+    const userExpert = userMe?.contests?.some((userContest) =>
+      awaitResult.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)
+    );
+
+    const result = {
+      ...awaitResult,
+      revisions: (userMe && ShowEvaluation(!!awaitResult.ideaToContest, userExpert, experCatgory, userAutors, settings.evaluation_idea)) ? awaitResult.revisions : []
+    };
 
     if (isUc3m) {
       result.createdBy.name = null;
