@@ -73,7 +73,7 @@ export const authOptions: NextAuthOptions = {
       }
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, account }) {
       if (user) {
         token.role = user.role;
         token.userid = user.id;
@@ -89,7 +89,7 @@ export const authOptions: NextAuthOptions = {
         });
       }
 
-      if (userInDB && !userInDB?.confirmed && userInDB.isSSO) {
+      if (userInDB && !userInDB?.confirmed && account?.provider === "google") {
         await prisma.user.update({
           where: { id: userInDB.id },
           data: {
@@ -98,6 +98,7 @@ export const authOptions: NextAuthOptions = {
           }
         });
       }
+
       return token;
     },
     async session({ session, user, token }) {
