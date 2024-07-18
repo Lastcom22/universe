@@ -7,7 +7,7 @@ export const ParceHtmlDOMPurify = (data: string) => {
         ALLOWED_TAGS: [
           'a', 'abbr', 'b', 'blockquote', 'br', 'caption', 'code', 'col', 'colgroup', 'div', 'em', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 
           'hr', 'i', 'img', 'li', 'ol', 'p', 'pre', 'span', 'strong', 'table', 'tbody', 'td', 'tfoot', 'th', 'thead', 'tr', 'ul', 
-          'button', 'video', 'svg', 'g', 'path'
+          'video', 'svg','iframe', 'g', 'path'
         ],
         ALLOWED_ATTR: [
           'abbr', 'align', 'alt', 'axis', 'border', 'cellpadding', 'cellspacing', 'cite', 'class', 'clear', 'color', 'cols', 'colspan', 
@@ -17,7 +17,7 @@ export const ParceHtmlDOMPurify = (data: string) => {
           'height', 'onmouseover', 'controls','onmouseout', 'stroke-linecap', 'd', 'stroke-linejoin', 'transform', 'stroke', 'stroke-width', 'version', 'xml:space', 'xmlns:xlink'
         ],
         FORBID_ATTR: ['onclick', 'onerror', 'onload', 'onchange'],
-        FORBID_TAGS: ['script', 'iframe', 'object', 'embed']
+        FORBID_TAGS: ['script', 'object', 'embed', 'button']
       });
       return parse(sanitizedHtml ?? '')
 }

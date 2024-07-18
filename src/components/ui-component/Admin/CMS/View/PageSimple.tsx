@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-misused-promises */
 import React, { useEffect } from 'react';
@@ -9,7 +10,6 @@ import type {
   PageCollectionItemAttachment,
   pageToLanguage,
 } from '@prisma/client';
-import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import Widgets from '@/components/widgets';
 import { type EdgeConfig } from '@/types/edge_config';
@@ -25,7 +25,7 @@ export type FullPage = Page & {
   PagesCollectionItems: CollectionItemFull[];
 };
 
-const ViewPageSimple = ({ page, settings, isHackia, slug, getLanguageId }: { page: FullPage; settings: EdgeConfig; slug: string; isHackia: boolean; } & WithLanguageProps) => {
+const ViewPageSimple = ({ page, settings, outBackground, slug, getLanguageId }: { page: FullPage; settings: EdgeConfig; slug: string; outBackground: boolean; } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
 
@@ -59,23 +59,27 @@ const ViewPageSimple = ({ page, settings, isHackia, slug, getLanguageId }: { pag
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
 
   return (
-    <div className={`${isHackia ? '' : 'p-2 shadow-md'}`}>
-      <div className="h-300 flex items-center justify-center">
-        {page.image && (
-          <div className="max-w-full">
-            <Image src={page.image ?? ''} width={700} height={100} alt="Descripción de la imagen" />
-          </div>
-        )}
-      </div>
-      <div className="mx-auto">
-        <div>
-          <div className="mx-auto quill-content">{ParceHtmlDOMPurify(info?.description ?? '')}</div>
+    <div className={`${outBackground ? '' : 'p-2 shadow-md'}`}>
+    <div className="flex items-center justify-center">
+      {page.image && (
+        <div className="w-full mb-10" style={{ height: '300px', position: 'relative' }}>
+          <img 
+            src={page.image ?? ''} 
+            alt={page.title} 
+            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+          />
         </div>
-      </div>
-      <div className="mx-auto w-full max-w-6xl p-9">
-         <Widgets slug={slug} settings={settings}/>
+      )}
+    </div>
+    <div className="mx-auto">
+      <div>
+        <div className="mx-auto quill-content">{ParceHtmlDOMPurify(info?.description ?? '')}</div>
       </div>
     </div>
+    <div className="mx-auto w-full max-w-6xl p-9">
+      <Widgets slug={slug} settings={settings} />
+    </div>
+  </div>
   );
 };
 
