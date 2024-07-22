@@ -1111,7 +1111,16 @@
       "accept_contributtion": "Aceptar la contribución y editar la aportación",
       "reject_contribution": "Ignorar contribución"
     },
+    "Breadcrumbs": {
+      "home": "Inicio",
+      "contests": "Retos",
+      "rooms":"Salas",
+      "view": "Ver",
+      "notifications": "Notificaciones",
+      "admin": "Área de administración"
+    },
     "Home": {
+      "contestActive": "Reto Activo",
       "IdeaImplantada": "Aportación Implantada",
       "seeIdeas": "Ver Aportaciones",
       "ranking": {
@@ -1941,6 +1950,7 @@
         "title": "Debe completar toda la evaluación."
       },
       "type": {
+        "title": "Tipo de aportación:",
         "idea": "Aportación",
         "positive": "Experiencia Positiva",
         "improvable": "Experiencia Mejorable"
