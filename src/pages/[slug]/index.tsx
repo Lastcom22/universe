@@ -66,7 +66,7 @@ const CmsPage = ({
   checkPermission
 }: { slug: string; page: FullPage; setting: EdgeConfig; bucketName: string } & WithPermissionProps) => {
   const isAllowed = checkPermission('create_page');
-  const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
+  const outBackground = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const handleOpenNewWindow = () => {
     const pageId = page.id ?? '';
@@ -79,18 +79,15 @@ const CmsPage = ({
   return (
     <div className="w-full" style={{ position: 'relative' }}>
       {isAllowed && (
-        <div className="flex justify-end">
-          <div className="absolute sm:-mt-4 right-9">
-            <IconButton
-              className="h-9 w-9 rounded-full text-secondary shadow-lg hover:bg-secondary hover:text-white"
-              aria-label="delete"
-              size="small"
-              style={{ position: 'absolute', top: 0, right: 0 }}
-              onClick={handleOpenNewWindow}
-            >
-              <EditIcon fontSize="inherit" />
-            </IconButton>
-          </div>
+        <div className="fixed top-40 sm:right-32 z-30">
+          <IconButton
+            className="h-9 w-9 rounded-full text-secondary bg-white shadow-lg hover:bg-secondary hover:text-white"
+            aria-label="edit"
+            size="small"
+            onClick={handleOpenNewWindow}
+          >
+            <EditIcon fontSize="inherit" />
+          </IconButton>
         </div>
       )}
       <div className="pb-1">
@@ -98,7 +95,7 @@ const CmsPage = ({
         {page.type === 'PAGE' && <Widgets slug={slug} settings={setting}/>}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} settings={setting}  />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName}  settings={setting}/>}
-        <div className={`${isHackia ? '' : 'bg-white'}`}>{page.type === 'SIMPLE' && <ViewPageSimple isHackia={isHackia} page={page} slug={slug} settings={setting} />}</div>
+        <div className={`${outBackground ? '' : 'bg-white'}`}>{page.type === 'SIMPLE' && <ViewPageSimple outBackground={outBackground} page={page} slug={slug} settings={setting} />}</div>
       </div>
     </div>
   );

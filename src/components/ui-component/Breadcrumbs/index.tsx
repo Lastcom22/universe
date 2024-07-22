@@ -1,6 +1,7 @@
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Link from '@mui/material/Link';
 import Typography from '@mui/material/Typography';
+import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import React from 'react';
 
@@ -62,15 +63,21 @@ interface ValuesCrumb {
 
 // Each individual "crumb" in the breadcrumbs list
 function Crumb({ text, href, last=false } : ValuesCrumb) {
+
+    const t = useTranslations('Breadcrumbs');
 // The last crumb is rendered as normal text since we are already on the page
+
+const translatePaths = ["Home", "view", "contests", "admin", "rooms", "notifications"].map(path => path.toLowerCase());
+const translatedText = translatePaths.includes(text.toLowerCase()) ? t(text.toLowerCase()) : text;
+
     if (last) {
-        return <Typography className='uppercase font-light text-xs'>{text}</Typography>
+        return <Typography className='uppercase font-light text-xs'>{translatedText}</Typography>
     }
 
     // All other crumbs will be rendered as links that can be visited 
     return (
         <Link className='uppercase no-underline font-light text-xs text-gray-500 hover:text-secondary' href={href}>
-        {text}
+        {translatedText}
         </Link>
     );
 }

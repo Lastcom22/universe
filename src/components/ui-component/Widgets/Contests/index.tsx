@@ -4,6 +4,7 @@ import { api } from '@/utils/api';
 import Loader from '../../Loader';
 import { type WidgetType } from '@/components/widgets';
 import { type Prisma } from '@prisma/client';
+import { useTranslations } from 'next-intl';
 
 export interface ContestContent {
   contestId: string;
@@ -14,6 +15,7 @@ const Contests = ({ widget, config }: { widget: WidgetType & { content: Prisma.J
     filters: { OR: [{ id: (widget.content as unknown as ContestContent).contestId }] }
   });
 
+  const t = useTranslations('Home');
   const contest = data?.contest.length ? data.contest[0] : undefined;
   const now = new Date();
 
@@ -28,6 +30,7 @@ const Contests = ({ widget, config }: { widget: WidgetType & { content: Prisma.J
 
   return (
     <div className="container mx-auto max-w-6xl items-center justify-center gap-12 py-16 max-sm:px-4">
+       <h2 className="my-6 max-sm:mx-2">{t('contestActive')}</h2>
       {data && (
         <PresentContestComponent
           key={`contest-${contest?.id ?? 0}`}

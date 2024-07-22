@@ -1107,7 +1107,16 @@
       "accept_contributtion": "Aceptar la contribución y editar la idea",
       "reject_contribution": "Ignorar contribución"
     },
+    "Breadcrumbs": {
+      "home": "Inicio",
+      "contests":"Concursos",
+      "view": "Ver",
+      "rooms":"Salas",
+      "notifications": "Notificaciones",
+      "admin": "Área de administración"
+    },
     "Home": {
+      "contestActive": "Concurso Activo",
       "IdeaImplantada": "Idea Implantada",
       "seeIdeas": "Ver Ideas",
       "ranking": {

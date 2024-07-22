@@ -61,7 +61,7 @@ const TechTab = ({
       const commentBody = revision?.comment?.body ?? '';
       setComment(commentBody);
     }
-  }, [form, session]);
+  }, []);
 
   const CreateComment = async () => {
     if (Object.values(techOptions).every((value) => value !== null)) {

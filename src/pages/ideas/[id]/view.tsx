@@ -23,6 +23,7 @@ Page.messages = [
   'ModalReportDuplicateIdea',
   'Ideacontributor',
   'IdeaDetail',
+  'Breadcrumbs',
   'IdeaComponent',
   'IdeaInfoAuthor',
   'IdeaLifeCycle',

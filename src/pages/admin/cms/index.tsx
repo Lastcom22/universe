@@ -302,7 +302,7 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
 };
 
 export default AdminCms;
-AdminCms.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
+AdminCms.messages = ['AdminCms', 'Breadcrumbs', ...Admin.messages, ...Layout.messages];
 AdminCms.getLayout = function getLayout(page: ReactElement) {
   return (
     <Layout namePage='paginas' variant={LAYOUT.cms} guard={GUARDS.CMS}>
