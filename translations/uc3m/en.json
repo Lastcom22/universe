@@ -1113,7 +1113,16 @@
       "accept_contributtion": "Accept the contribution and edit the idea",
       "reject_contribution": "Ignore conttribution"
     },
+    "Breadcrumbs": {
+      "home": "Inicio",
+      "view": "Ver",
+      "rooms":"Rooms",
+      "contests":"Challenges",
+      "notifications": "Notifications",
+      "admin": "Área de administración"
+    },
     "Home": {
+      "contestActive": "Active Challenge",
       "IdeaImplantada": "Implemented Idea",
       "seeIdeas": "See Ideas",
       "ranking": {

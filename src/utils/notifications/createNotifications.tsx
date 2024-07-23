@@ -51,6 +51,7 @@ const replaceNotificationInfo = ({
   icon,
   defaultText,
   nameServer,
+  contestImg,
   defaultEmailText,
   defaultSubject,
   userName,
@@ -63,6 +64,7 @@ const replaceNotificationInfo = ({
   comment?: string;
   token?: string;
   icon?: string;
+  contestImg?: string;
   secondObjectName?: string;
   nameServer?: string;
   secondObjectId?: string;
@@ -73,6 +75,7 @@ const replaceNotificationInfo = ({
   return [defaultText ?? '', defaultEmailText ?? '', defaultSubject ?? '', defaultLink ?? ''].map((text) =>
     replace(text, [
       { initial: '%secondid', final: secondObjectId },
+      { initial: '%contestImg', final: contestImg },
       { initial: '%id', final: objectId },
       { initial: '%title', final: objectName },
       { initial: '%user', final: userName },
@@ -94,6 +97,7 @@ const createNotificationSending = async ({
   token,
   contest,
   icon,
+  contestImg,
   secondObjectId,
   secondObjectType,
   sendDate,
@@ -108,6 +112,7 @@ const createNotificationSending = async ({
   secondObjectType?: string;
   comment?: string;
   token?: string;
+  contestImg?: string;
   icon?: string;
   objectType?: string;
   sendDate: Date;
@@ -141,6 +146,7 @@ const createNotificationSending = async ({
           comment: comment,
           token: token,
           icon: icon,
+          contestImg: contestImg,
 
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -203,6 +209,7 @@ const createNotificationSending = async ({
           comment: comment,
           token: token,
           icon: icon,
+          contestImg: contestImg,
 
           defaultText: notInfo?.defaultText ?? '',
           defaultEmailText: notInfo?.defaultEmailText ?? '',
@@ -236,6 +243,8 @@ const createNotificationSending = async ({
           comment: comment,
           token: token,
           icon: icon,
+          contestImg: contestImg,
+
           defaultSubject: notInfo?.defaultSubject ?? '',
           defaultLink: notInfo?.defaultLink ?? ''
         });
@@ -266,6 +275,9 @@ const createNotificationSending = async ({
         comment: comment,
         token: token,
         icon: icon,
+        contestImg: contestImg,
+
+
         defaultEmailText: notInfo?.defaultEmailText ?? '',
         defaultSubject: notInfo?.defaultSubject ?? '',
         defaultLink: notInfo?.defaultLink ?? ''
@@ -382,6 +394,7 @@ const createNotification = async ({
         comment: comment,
         token: token,
         icon: icon,
+        contestImg: contest?.image ?? '',
 
         ofUser: ofUser,
         sendDate: sendingDate ?? sendDateDefault
@@ -398,6 +411,7 @@ const createNotification = async ({
         comment: comment,
         token: token,
         icon: icon,
+        contestImg: contest?.image ?? '',
 
         users: NewUsers,
         ofUser: ofUser,

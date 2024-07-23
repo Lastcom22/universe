@@ -1116,7 +1116,16 @@
       "accept_contributtion": "Accept the contribution and edit the contribution",
       "reject_contribution": "Ignore conttribution"
     },
+    "Breadcrumbs": {
+      "home": "Home",
+      "view": "view",
+      "rooms":"Rooms",
+      "contests":"Challenges",
+      "notifications": "Notifications",
+      "admin": "Administration Area"
+    },
     "Home": {
+      "contestActive": "Active Challenge",
       "IdeaImplantada": "Implemented Contribution",
       "seeIdeas": "See Contributions",
       "ranking": {
@@ -1943,6 +1952,7 @@
        "title": "You must complete the entire assessment."
       },
       "type": {
+        "title": "Contribution Type:",
         "idea": "Contribution",
         "positive": "Positive Experience",
         "improvable": "Improvable Experience"
