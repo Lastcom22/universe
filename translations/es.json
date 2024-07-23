@@ -534,6 +534,7 @@
     "filter_status": "Filtrar por estado",
     "description": "Explorar ideas",
     "openMap": "Ver mapa de ideas",
+    "Search": "Buscar Ideas",
     "closeMap": "Cerrar Mapa de ideas",
     "filters": {
       "bags": "Sacos",

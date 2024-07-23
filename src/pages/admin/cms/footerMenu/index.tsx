@@ -162,6 +162,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     where: {
       active: true
     },
+    orderBy: {
+      position: 'asc'
+    },
     include: {
       translations: {
         include: {

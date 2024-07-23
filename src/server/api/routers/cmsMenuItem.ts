@@ -8,7 +8,7 @@ import { z } from 'zod';
 
 export const cmsMenuItemRouter = createTRPCRouter({
   getAll: publicProcedure.query(({ ctx }) => {
-    return ctx.prisma.cmsMenuItem.findMany({ where: { active: true } });
+    return ctx.prisma.cmsMenuItem.findMany({ where: { active: true }, orderBy: { position: 'asc' } });
   }),
   getAllMenuItems: publicProcedure.query(({ ctx }) => {
     return ctx.prisma.cmsMenuItem.findMany({
@@ -200,6 +200,9 @@ export const cmsMenuItemRouter = createTRPCRouter({
     return ctx.prisma.cmsFooterMenuItem.findMany({
       where: {
         active: true
+      },
+      orderBy: {
+         position: 'asc'
       },
       include: {
         translations: {
