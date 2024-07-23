@@ -11,8 +11,9 @@ import dynamic from 'next/dynamic';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faFilePdf, faFileWord, faFileExcel, faFileArchive, faFilePowerpoint } from '@fortawesome/free-solid-svg-icons';
-import parse from 'html-react-parser';
 import Link from 'next/link';
+import { replaceHtmlEntities } from '@/utils/replaceHtmlEntities';
+import { stripHtml } from '@/pages/admin/ideas';
 
 type props = PagesCollectionItems & {
   translations: (PageItemToTranslation & { lang: Language })[];
@@ -59,6 +60,12 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
   const PdfViewer = dynamic(() => import('@/components/ui-component/PdfViewer'));
 
   const info = page.translations.find((x) => x.langId === languageId) ?? page.translations[0];
+
+
+  const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
+  const cleanText = replaceHtmlEntities(stripHtml(info?.body ?? ''));
+
+
   return (
     <div>
       <Link href={page.attachments[0]?.path ?? ''} target="_blank">
@@ -74,10 +81,10 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
                 <CardMedia component="img" image="/assets/images/cms_file.png" alt="green" className="w-full h-40 rounded-t-lg object-cover" />
               )}
               <CardContent className="z-10 flex flex-grow flex-col justify-between hover:bg-white">
-                <Typography gutterBottom variant="h6" component="div" className="line-clamp-1 overflow-hidden quill-content">
-                  {parse(info?.title ?? '')}
+                <Typography gutterBottom variant="h6" component="div" className="hover:bg-white line-clamp-1 overflow-hidden quill-content">
+                  {cleanTitle}
                 </Typography>
-                <Typography className="line-clamp-4 overflow-hidden text-2xl leading-4 quill-content">{parse(info?.body ?? '')}</Typography>
+                <Typography className="line-clamp-4 overflow-hidden text-gray-500 text-sm leading-5 quill-content">{cleanText}</Typography>
               </CardContent>
             </div>
           </CardActionArea>

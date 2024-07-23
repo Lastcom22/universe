@@ -15,6 +15,8 @@ import { faNewspaper } from '@fortawesome/free-solid-svg-icons';
 import parse from 'html-react-parser';
 import Image from 'next/image';
 import { env } from '@/env.mjs';
+import { replaceHtmlEntities } from '@/utils/replaceHtmlEntities';
+import { stripHtml } from '@/pages/admin/ideas';
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
   '& .MuiDialogContent-root': {
@@ -30,7 +32,7 @@ type props = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
 };
 
-const ViewItemModal = ({ page: item, languageId, isHackia }: { page: props; languageId: string; isHackia: boolean }) => {
+const ViewItemModal = ({ page: item, languageId, isRepsol }: { page: props; languageId: string; isRepsol: boolean }) => {
   const [open, setOpen] = useState(false);
 
   const handleClickOpen = () => {
@@ -42,6 +44,7 @@ const ViewItemModal = ({ page: item, languageId, isHackia }: { page: props; lang
 
   const info = item.translations.find((x) => x.langId === languageId) ?? item.translations[0];
 
+  const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
   return (
     <div>
       <Card className="my-8 h-80">
@@ -54,13 +57,13 @@ const ViewItemModal = ({ page: item, languageId, isHackia }: { page: props; lang
           </div>
           <CardContent className="z-10">
             <Typography gutterBottom variant="h6" component="div" className={`line-clamp-3 overflow-hidden quill-content`}>
-              {parse(info?.title ?? '')}
+              {cleanTitle}
             </Typography>
           </CardContent>
         </CardActionArea>
       </Card>
       <BootstrapDialog onClose={handleClose} open={open} >
-        <DialogTitle className='quill-content' sx={{ m: 0, p: 2, color: isHackia ? '#ff6200' : env.NEXT_PUBLIC_SECONDARY }}>{parse(info?.title ?? '')}</DialogTitle>
+        <DialogTitle className='quill-content' sx={{ m: 0, p: 2, color: isRepsol ? '#ff6200' : env.NEXT_PUBLIC_SECONDARY }}>{parse(info?.title ?? '')}</DialogTitle>
         <IconButton
           onClick={handleClose}
           sx={{
@@ -77,7 +80,7 @@ const ViewItemModal = ({ page: item, languageId, isHackia }: { page: props; lang
               <Image src={item.image || '/assets/images/cms_file.png'} width={500} height={500} alt="Descripción de la imagen" className="mx-auto my-auto" />
             </Grid>
             <Grid item xs={6}>
-              <Typography>{parse(info?.body ?? '')}</Typography>
+              <Typography className='quill-content'>{parse(info?.body ?? '')}</Typography>
             </Grid>
           </Grid>
         </DialogContent>
