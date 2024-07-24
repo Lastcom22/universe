@@ -67,7 +67,7 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
 
 
   return (
-    <div>
+    <div className='hover:shadow-2xl'>
       <Link href={page.attachments[0]?.path ?? ''} target="_blank">
         <Card className="my-8 h-80 rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-2xl">
           <CardActionArea className="h-full">

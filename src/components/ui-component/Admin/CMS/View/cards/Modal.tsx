@@ -46,7 +46,7 @@ const ViewItemModal = ({ page: item, languageId, isRepsol }: { page: props; lang
 
   const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
   return (
-    <div>
+    <div className='hover:shadow-2xl'>
       <Card className="my-8 h-80">
         <CardActionArea onClick={handleClickOpen}>
           <div className="flex items-center justify-center">

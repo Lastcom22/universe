@@ -30,7 +30,7 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: Props; langua
   const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
 
   return (
-    <div>
+    <div className='hover:shadow-2xl'>
       <Link href={`/${slug}/${item.id}`} target={item.openNewPage ? '_blank' : '_parent'}>
         <Card className="my-8 h-80">
           <CardActionArea className="bg-white">

@@ -27,7 +27,7 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
   const cleanText = replaceHtmlEntities(stripHtml(info?.body ?? ''));
 
   return (
-    <div>
+    <div className='hover:shadow-2xl'>
       <Link href={info?.url ?? ''} target={item.openNewPage ? "_blank" : '_parent'}>
         <Card className="my-8 h-80 hover:bg-white">
           <CardActionArea>

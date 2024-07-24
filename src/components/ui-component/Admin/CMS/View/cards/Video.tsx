@@ -47,7 +47,7 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
   };
 
   return (
-    <div>
+    <div className='hover:shadow-2xl'>
       <Card className="my-8 h-80">
         <CardActionArea>
           <div className="flex h-full items-center justify-center">
