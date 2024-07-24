@@ -534,6 +534,7 @@
       "filter_status": "Filtrar por estado",
       "description": "Explorar iddeas",
       "openMap": "Ver mapa de iddeas",
+      "Search": "Buscar Iddeas",
       "closeMap": "Cerrar Mapa de iddeas",
       "filters": {
         "bags": "Sacos",

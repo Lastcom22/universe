@@ -9,9 +9,10 @@ import type { Language, PagesCollectionItems, PageCollectionItemAttachment, Page
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faLink } from '@fortawesome/free-solid-svg-icons';
-import parse from 'html-react-parser';
 import Link from 'next/link';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
+import { replaceHtmlEntities } from '@/utils/replaceHtmlEntities';
+import { stripHtml } from '@/pages/admin/ideas';
 
 type props = PagesCollectionItems & {
   translations: (PageItemToTranslation & { lang: Language })[];
@@ -22,8 +23,11 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
 
   const info = item.translations.find((x) => x.langId === languageId) ?? item.translations[0];
 
+  const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
+  const cleanText = replaceHtmlEntities(stripHtml(info?.body ?? ''));
+
   return (
-    <div>
+    <div className='hover:shadow-2xl'>
       <Link href={info?.url ?? ''} target={item.openNewPage ? "_blank" : '_parent'}>
         <Card className="my-8 h-80 hover:bg-white">
           <CardActionArea>
@@ -34,9 +38,9 @@ const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: str
               <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green error" className="object-cover hover:bg-white w-full h-40" />
               <CardContent className="z-10 hover:bg-white max-h-fit">
                 <Typography gutterBottom variant="h6" component="div" className='hover:bg-white line-clamp-1 overflow-hidden quill-content'>
-                  {parse(info?.title ?? '')}
+                  {cleanTitle}
                 </Typography>
-                <HTMLEllipsis unsafeHTML={info?.body ?? ''} maxLine={5} ellipsis="..." basedOn="letters" className=" text-sm" />
+                <HTMLEllipsis unsafeHTML={cleanText ?? ''} maxLine={5} ellipsis="..." basedOn="letters" className="line-clamp-4 overflow-hidden text-gray-500 text-sm leading-5 quill-content" />
               </CardContent>
             </div>
           </CardActionArea>

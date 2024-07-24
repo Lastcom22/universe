@@ -796,6 +796,7 @@
       "filter_status": "Filter by status",
       "description": "Explore contributions",
       "openMap": "View Contribution Map",
+      "Search": "Search Contribution",
       "closeMap": "Close Contribution Map",
       "filters": {
         "bags": "Bags",
