@@ -167,7 +167,7 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
               className="my-0 h-10 p-3"
               containerClassName="my-0 flex-1"
               type="search"
-              placeholder="Search Idea"
+              placeholder={t('Search')}
               defaultValue={urlSearch}
               id="search-idea-input"
               onChange={handleSearch}

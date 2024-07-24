@@ -155,8 +155,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
   const cmsMenuItems = await prisma.cmsMenuItem.findMany({
-    where:{
-     active: true
+    where: {
+      active: true
+    },
+    orderBy: {
+      position: 'asc'
     },
     include: {
       translations: {

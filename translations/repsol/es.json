@@ -534,6 +534,7 @@
       "filter_status": "Filtrar por estado",
       "description": "Explorar aportaciones",
       "openMap": "Ver mapa de aportaciones",
+      "Search": "Buscar aportaciones",
       "closeMap": "Cerrar Mapa de aportaciones",
       "filters": {
         "bags": "Sacos",

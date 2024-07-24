@@ -796,6 +796,7 @@
     "filter_status": "Filter by status",
     "description": "Explore ideas",
     "openMap": "View Idea Map",
+    "Search": "Search Ideas",
     "closeMap": "Close Idea Map",
     "filters": {
       "bags": "Bags",
