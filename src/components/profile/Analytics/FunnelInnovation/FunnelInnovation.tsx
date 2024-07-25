@@ -72,7 +72,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
         <div className="mt-6">
           <div className="mb-16 flex justify-center">
-            <ArrowWithText backgroundColor="#777777" text={`${EnteredToImplantedAverage} ${t('ArrowWithText1')}`} />
+            <ArrowWithText backgroundColor="#777777" text={`${Math.round(EnteredToImplantedAverage)} ${t('ArrowWithText1')}`} />
           </div>
         </div>
 
@@ -85,7 +85,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
         <div className="mt-6">
           <div className="mb-16 flex justify-center">
-            <ArrowWithText backgroundColor="#777777" text={`${RefinedToImplantedAverage} ${t('ArrowWithText1')}`} />
+            <ArrowWithText backgroundColor="#777777" text={`${Math.round(RefinedToImplantedAverage)} ${t('ArrowWithText1')}`} />
           </div>
         </div>
 
@@ -127,7 +127,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
                   <h5>
-                    {EnteredToImplantedAverage} {t('day')}
+                    {Math.round(EnteredToImplantedAverage)} {t('day')}
                   </h5>
                 </div>
               </Tooltip>
@@ -148,7 +148,7 @@ const FunnelInnovation = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                 <div className="text-gray-400 ">
                   <ArrowCircleDownRoundedIcon />
                   <h5>
-                    {RefinedToImplantedAverage} {t('day')}
+                    {Math.round(RefinedToImplantedAverage)} {t('day')}
                   </h5>
                 </div>
               </Tooltip>
