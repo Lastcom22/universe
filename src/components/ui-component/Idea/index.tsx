@@ -102,7 +102,6 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
   //config
   const configTranslations = settings?.features_activation.google_translations === 'true';
   const ALLOW_AUTOVOTES = settings?.votes.allow_autovotes === 'true';
-  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   useMemo(() => {
     if (configTranslations) {
@@ -286,7 +285,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
                     onlyOnceClick={false}
-                    classActive={`${voted ? `hover:cursor-no-drop ${isRepsol ? 'text-gray-900' : ''}` : ''} ${
+                    classActive={`${voted ? `hover:cursor-no-drop text-white` : ''} ${
                       !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
                     }`}
                     icon={faThumbsUp as IconProp}
@@ -414,7 +413,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
                     onlyOnceClick={false}
-                    classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark ${isRepsol ? 'text-gray-900' : 'text-white'}` : ''} ${
+                    classActive={`${voted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''} ${
                       !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
                     }`}
                     icon={faThumbsUp as IconProp}
