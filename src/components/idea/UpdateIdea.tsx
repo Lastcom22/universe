@@ -40,6 +40,7 @@ import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 import ButtonMui from '@mui/material/Button';
+import { stripHtml } from '@/pages/admin/ideas';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -307,7 +308,7 @@ const UpdateIdea = ({
           type,
           id: idea.id,
           categoryId: categoryId ?? '',
-          title,
+          title: stripHtml(title),
           description,
           languageId: idea.languageId ?? '',
           tags: autoCompleteValueTag,
