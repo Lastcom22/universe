@@ -8,6 +8,8 @@ import { es } from 'date-fns/locale';
 
 export function FormatRelativeDate(dateString: string, en: boolean) {
 
+  console.log(dateString)
+
   const inputDate = new Date(dateString);
 
   const resultado = formatDistanceToNow(inputDate, { addSuffix: true, locale: en ? undefined : es });

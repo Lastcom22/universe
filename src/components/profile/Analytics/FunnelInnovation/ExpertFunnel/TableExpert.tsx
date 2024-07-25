@@ -45,6 +45,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     apiRef,
     initialState: {}
   });
+
   const name = t('tabName');
   const Area = t('tabArea');
   const ideas = t('tabIdeas');
@@ -135,8 +136,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
       width: 160,
       valueGetter(params: GridValueGetterParams<UserExper>) {
         const ideaLogs = params.row.ideaLogs.length > 0 ? params.row.ideaLogs[0]?.date : '';
-        console.log(params.row);
-        const formatDate = FormatRelativeDate((ideaLogs as unknown as string) ?? '', langUser[1] === 'EN');
+        const formatDate = ideaLogs ? FormatRelativeDate((ideaLogs as unknown as string) ?? '', langUser[1] === 'EN') : null;
         return formatDate;
       }
     }
