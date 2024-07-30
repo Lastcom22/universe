@@ -16,6 +16,7 @@ import { ExtraFieldType, type IdeaType } from '@prisma/client';
 import ExtraFieldDisplay from '../../ExtraFieldDisplay';
 import { env } from '@/env.mjs';
 import InputTypeIdea from '../../InputTypeIdea/TypeIdea';
+import ExtraFieldUpdateRepsol from '@/components/idea/ExtraFieldsUpdateRepsol';
 
 interface ExtraFields {
   ideaExtraFieldId: string;
@@ -38,11 +39,14 @@ const GeneralTab = ({
   const { data: ideaExtraFields } = api.ideaExtraField.getAll.useQuery();
   const { data: valuesExtraFromIdeas } = api.valueExtraField.getFromIdea.useQuery({ ideaId: idea.id });
   const { data: tagData, isLoading: tagLoading } = api.tag.getAll.useQuery();
-  const { data: categoryData, isLoading: isLoadingCategories } = api.category.getAll.useQuery({idContest: idea.ideaToContest?.[0]?.contestId, idRoom: idea.roomId ?? undefined});
+  const { data: categoryData, isLoading: isLoadingCategories } = api.category.getAll.useQuery({
+    idContest: idea.ideaToContest?.[0]?.contestId,
+    idRoom: idea.roomId ?? undefined
+  });
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
   const update = api.ideas.update.useMutation();
 
-  //settings 
+  //settings
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const [toAddTags, setToAddTags] = useState<string[]>([]);
@@ -61,15 +65,16 @@ const GeneralTab = ({
   const [extraField, setExtraField] = useState<ExtraFields[]>([]);
 
   const categories: SelectInput[] =
-    categoryData?.filter((cat) => {
-      if (idea.ideaToContest && idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
-        return !cat.contestExclusive && !cat.roomExclusive;
-      }
-      return true;
-    })
-    .reduce((acc, item) => {
-      return [...acc, { value: item.id, text: item.name }];
-    }, [] as SelectInput[]) ?? [];
+    categoryData
+      ?.filter((cat) => {
+        if (idea.ideaToContest && idea.ideaToContest.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
+          return !cat.contestExclusive && !cat.roomExclusive;
+        }
+        return true;
+      })
+      .reduce((acc, item) => {
+        return [...acc, { value: item.id, text: item.name }];
+      }, [] as SelectInput[]) ?? [];
 
   const addTag = useCallback((val: string | string[]) => {
     const newTags = !Array.isArray(val) ? [val] : val;
@@ -156,7 +161,7 @@ const GeneralTab = ({
     <div>
       <h2>{t('modify')}</h2>
       <div className="flex max-sm:flex-col">
-        <div className="sm:w-1/2 sm:pr-4 w-full">
+        <div className="w-full sm:w-1/2 sm:pr-4">
           {!isLoadingCategories && (
             <div>
               <SelectWithTitle
@@ -174,7 +179,7 @@ const GeneralTab = ({
             </div>
           )}
         </div>
-        <div className="sm:w-1/2 sm:pl-4 w-full">
+        <div className="w-full sm:w-1/2 sm:pl-4">
           {!isLoadingLifeCycle && (
             <>
               <SelectWithTitle
@@ -194,7 +199,7 @@ const GeneralTab = ({
         </div>
       </div>
       <div className="mb-3 flex max-sm:flex-col">
-        <div className="mt-5 sm:w-1/2 sm:pr-4 w-full">
+        <div className="mt-5 w-full sm:w-1/2 sm:pr-4">
           <Typography variant="subtitle1">{t('general_module.comment')}</Typography>
           <TextareaAutosize
             placeholder={t('general_module.placeholderComment')}
@@ -206,7 +211,7 @@ const GeneralTab = ({
             {t('general_module.descriptionComment')}
           </Typography>
         </div>
-        <div className="sm:w-1/2 sm:pl-4 w-full">
+        <div className="w-full sm:w-1/2 sm:pl-4">
           <AutocompleteWithTitleFreesolo
             title={t('general_module.tags')}
             required={false}
@@ -226,7 +231,7 @@ const GeneralTab = ({
 
       <div className="item-center flex justify-center max-sm:flex-col">
         {!tagLoading && (
-          <div className="sm:mt-2.5 sm:w-1/2 w-full">
+          <div className="w-full sm:mt-2.5 sm:w-1/2">
             <SelectWithTitle
               containerClassName="mb-0 "
               id="select-tag"
@@ -240,7 +245,7 @@ const GeneralTab = ({
             </Typography>
           </div>
         )}
-        <div className="sm:ml-8 sm:w-1/2 w-full max-sm:my-3">
+        <div className="w-full max-sm:my-3 sm:ml-8 sm:w-1/2">
           <Typography variant="subtitle1">{t('general_module.titleROI')}</Typography>
           <TextField error={errorCurrent} value={ROI} onChange={handleROIChange} fullWidth label="ROI" id="fullWidth" className="text-xs" />
           <Typography variant="caption" display="block" className="mt-2 text-xs" gutterBottom>
@@ -249,44 +254,54 @@ const GeneralTab = ({
         </div>
       </div>
 
-      <div>{isRepsol && <InputTypeIdea traslations='AdminExpertArea.type' setType={setType} value={type} />}</div>
+      <div>{isRepsol && <InputTypeIdea traslations="AdminExpertArea.type" setType={setType} value={type} />}</div>
 
       <div className="my-4 w-full">
         <div className="mb-2 border-b">
-          {ideaExtraFields?.map((extra) => {
-            return (
-              <ExtraFieldDisplay
-                options={extra.options ?? ''}
-                id={extra.id}
-                descripcion={extra.description}
-                key={`extraField-${extra.id}`}
-                type={extra.type}
-                title={extra.title}
-                require={extra.required}
-                onChange={(val) =>
-                  setExtraField(
-                    (prev) =>
-                      [
-                        ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
-                        {
-                          ideaExtraFieldId: extra.id,
-                          id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
-                          ideaId: idea.id,
-                          value: val as string,
-                          type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
-                        }
-                      ] as ExtraFields[]
-                  )
-                }
-                placeholder={extra.placeholder ?? ''}
-                value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
-              />
-            );
-          })}
+          {isRepsol ? (
+            <ExtraFieldUpdateRepsol
+              extraField={extraField}
+              ideaExtraFields={ideaExtraFields}
+              setExtraField={setExtraField}
+              type={type}
+              idea={idea}
+            />
+          ) : (
+            ideaExtraFields?.map((extra) => {
+              return (
+                <ExtraFieldDisplay
+                  options={extra.options ?? ''}
+                  id={extra.id}
+                  descripcion={extra.description}
+                  key={`extraField-${extra.id}`}
+                  type={extra.type}
+                  title={extra.title}
+                  require={extra.required}
+                  onChange={(val) =>
+                    setExtraField(
+                      (prev) =>
+                        [
+                          ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                          {
+                            ideaExtraFieldId: extra.id,
+                            id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
+                            ideaId: idea.id,
+                            value: val as string,
+                            type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
+                          }
+                        ] as ExtraFields[]
+                    )
+                  }
+                  placeholder={extra.placeholder ?? ''}
+                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+                />
+              );
+            })
+          )}
         </div>
       </div>
-      <div className='flex justify-end my-5 mt-8'>
-      <Button disabled={loading} label={t('save')} onClick={doSave}/>
+      <div className="my-5 mt-8 flex justify-end">
+        <Button disabled={loading} label={t('save')} onClick={doSave} />
       </div>
       {loading && (
         <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">

@@ -103,7 +103,7 @@ export const revisionRouter = createTRPCRouter({
     .input(z.array(z.object({
       formId: z.string(),
       type: z.string(),
-      commentId: z.string(),
+      commentId: z.string().optional(),
       ideaId: z.string(),
       userId: z.string(),
       expertFieldId: z.string()

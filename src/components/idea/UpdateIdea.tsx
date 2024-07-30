@@ -41,8 +41,9 @@ import { env } from '@/env.mjs';
 import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 import ButtonMui from '@mui/material/Button';
 import { stripHtml } from '@/pages/admin/ideas';
+import ExtraFieldUpdateRepsol from './ExtraFieldsUpdateRepsol';
 
-interface ExtraFields {
+export interface ExtraFields {
   ideaExtraFieldId: string;
   value: string;
   type: ExtraFieldType;
@@ -88,6 +89,8 @@ const UpdateIdea = ({
   const router = useRouter();
   const { data } = useSession();
   const user = data?.user;
+
+  const room = idea.Room ?? undefined;
 
   const contributionId = fromContribution ? (router.query.id as string) : undefined;
   const [filtersUser, setFiltersUser] = useState<FilterType>({});
@@ -149,7 +152,16 @@ const UpdateIdea = ({
     categoryData
       ?.filter((cat) => {
         if (idea.ideaToContest!.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
+          if (isRepsol) {
+            const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
+            return !cat.contestExclusive && !cat.roomExclusive && cat.name.endsWith(typeSuffix);
+          }
           return !cat.contestExclusive && !cat.roomExclusive;
+        }
+
+        if (isRepsol) {
+          const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
+          return cat.name.endsWith(typeSuffix);
         }
         return true;
       })
@@ -228,7 +240,7 @@ const UpdateIdea = ({
       return;
     }
     let hasEmptyRequiredField = false;
-    if (ideaExtraFields && extraField) {
+    if (ideaExtraFields && extraField && !room?.withoutExtrafields) {
       ideaExtraFields.forEach((extra) => {
         if (extra.required) {
           const requiredExtraField = extraField.find((value) => value.ideaExtraFieldId === extra.id);
@@ -484,7 +496,14 @@ const UpdateIdea = ({
                 images={uploadedImages}
                 removeImgCallback={removeImgCallback}
               />
-              <div>{isRepsol && <InputTypeIdea traslations="UpdateIdea.type" setType={setType} value={type} />}</div>
+              <div>
+                {isRepsol && (
+                  <>
+                    <InputTypeIdea traslations="UpdateIdea.type" setType={setType} value={type} />
+                    <ExtraFieldUpdateRepsol extraField={extraField} ideaExtraFields={ideaExtraFields} setExtraField={setExtraField} type={type} idea={idea} />
+                  </>
+                )}
+              </div>
               <InputCategory
                 categories={categories}
                 update
@@ -548,39 +567,40 @@ const UpdateIdea = ({
                   </TableContainer>
                 </div>
               )}
-
-              <div className="mb-2 border-b">
-                {ideaExtraFields?.map((extra) => {
-                  return (
-                    <ExtraFieldDisplay
-                      options={extra.options ?? ''}
-                      id={extra.id}
-                      descripcion={extra.description}
-                      key={`extraField-${extra.id}`}
-                      type={extra.type}
-                      title={extra.title}
-                      require={extra.required}
-                      onChange={(val) =>
-                        setExtraField(
-                          (prev) =>
-                            [
-                              ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
-                              {
-                                ideaExtraFieldId: extra.id,
-                                id: idea.valueExtraField?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
-                                ideaId: idea.id,
-                                value: val as string,
-                                type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
-                              }
-                            ] as ExtraFields[]
-                        )
-                      }
-                      placeholder={extra.placeholder ?? ''}
-                      value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
-                    />
-                  );
-                })}
-              </div>
+              {(!room || (room && !room.withoutExtrafields)) && !isRepsol && (
+                <div className="mb-2 border-b">
+                  {ideaExtraFields?.map((extra) => {
+                    return (
+                      <ExtraFieldDisplay
+                        options={extra.options ?? ''}
+                        id={extra.id}
+                        descripcion={extra.description}
+                        key={`extraField-${extra.id}`}
+                        type={extra.type}
+                        title={extra.title}
+                        require={extra.required}
+                        onChange={(val) =>
+                          setExtraField(
+                            (prev) =>
+                              [
+                                ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                                {
+                                  ideaExtraFieldId: extra.id,
+                                  id: idea.valueExtraField?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
+                                  ideaId: idea.id,
+                                  value: val as string,
+                                  type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
+                                }
+                              ] as ExtraFields[]
+                          )
+                        }
+                        placeholder={extra.placeholder ?? ''}
+                        value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+                      />
+                    );
+                  })}
+                </div>
+              )}
               {!isUc3m && (
                 <div className="mb-2 border-b">
                   <AutocompleteWithTitle

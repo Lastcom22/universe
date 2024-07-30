@@ -72,15 +72,15 @@ const TechTab = ({
         }
 
         setSaving(true);
-        const commentObject = await commentCreate.mutateAsync({
+        const commentObject = comment ? await commentCreate.mutateAsync({
           body: comment,
           ideaId: idea.id,
           isContribution: false,
           type: 'REVISION',
           userId: session.user.id
-        });
+        }) : null;
 
-        await doAddRevision(commentObject!.id);
+        await doAddRevision(commentObject?.id);
       } catch (error) {
         console.error(error);
         toggleToast(t('comment_error'), 'error');
@@ -92,7 +92,7 @@ const TechTab = ({
     }
   };
 
-  const doAddRevision = async (idComment: string) => {
+  const doAddRevision = async (idComment?: string | null) => {
     try {
       if (!session?.user || !form) {
         return;
@@ -103,7 +103,7 @@ const TechTab = ({
             userId: session.user.id,
             type: form.type,
             ideaId: idea.id,
-            commentId: idComment,
+            commentId: idComment ?? undefined,
             formId: form.id,
             expertFieldId: techOptions[opt]!
           };

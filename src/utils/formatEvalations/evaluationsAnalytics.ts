@@ -28,12 +28,12 @@ export const FormatEvaluationsTech = (idea: FullIdea | ideaQualityOfIdeas) => {
         viability: (ExpertAnswer & {
           expertField: FullField;
           user: User;
-          comment: Comment;
+          comment?: Comment | null;
         })[];
         tech: (ExpertAnswer & {
           expertField: FullField;
           user: User;
-          comment: Comment;
+          comment?: Comment | null;
         })[];
       };
     }

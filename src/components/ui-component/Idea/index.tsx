@@ -22,7 +22,8 @@ import type {
   UserDetails,
   Cities,
   Bag,
-  Tags
+  Tags,
+  Room
 } from '@prisma/client';
 import HTMLEllipsis from 'react-lines-ellipsis/lib/html';
 import Image from 'next/image';
@@ -57,6 +58,7 @@ export type IdeaView = Idea & {
   attachments?: AttachmentIdea[];
   status?: LifeCycle;
   bag?: Bag | null;
+  Room?: Room | null;
   comments?: Comment[];
   AbuseReport?: (AbuseReport & { Complaints: Complaints[] })[];
   tags?: IdeaTag[];

@@ -34,8 +34,9 @@ import { env } from '@/env.mjs';
 import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 import Loader from '../ui-component/Loader';
 import { stripHtml } from '@/pages/admin/ideas';
+import ExtraFieldRepsol from './ExtraFieldsCreateRepsol';
 
-interface ExtraFieldsCreate {
+export interface ExtraFieldsCreate {
   ideaExtraFieldId: string;
   value: string;
   type: ExtraFieldType;
@@ -134,7 +135,15 @@ const CreateIdea = ({
       categoryData
         ?.filter((cat) => {
           if (contestId === undefined && roomId === undefined) {
+            if (isRepsol) {
+              const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
+              return !cat.contestExclusive && !cat.roomExclusive && cat.name.endsWith(typeSuffix);
+            }
             return !cat.contestExclusive && !cat.roomExclusive;
+          }
+          if (isRepsol) {
+            const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
+            return cat.name.endsWith(typeSuffix);
           }
           return true;
         })
@@ -142,7 +151,7 @@ const CreateIdea = ({
           return [...acc, { value: item.id, text: item.name }];
         }, [] as SelectInput[]) ?? []
     );
-  }, [categoryData, contestId, roomId]);
+  }, [categoryData, contestId, roomId, type, isRepsol]);
 
   const optionsTags = useMemo(() => {
     return tagData?.map((option) => option.name) ?? [];
@@ -263,7 +272,7 @@ const CreateIdea = ({
     }
 
     if (withImageSuccess && withAttachmentSuccess) {
-      setOpenFlash(false)
+      setOpenFlash(false);
       createIdeaMutation.reset();
       await createIdeaMutation
         .mutateAsync({
@@ -341,9 +350,9 @@ const CreateIdea = ({
           <div className="mx-auto flex flex-col items-center">
             {contestInfo && (
               <div className="mb-5 w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
-                <p className='text-sm text-gray-700 decoration-inherit'>
+                <p className="text-sm text-gray-700 decoration-inherit">
                   <b>{t('nameContest')}: </b>
-                  {contestInfo.find((c)=> c.languageId === languageId)?.title ?? contestInfo[0]?.title ?? ''}
+                  {contestInfo.find((c) => c.languageId === languageId)?.title ?? contestInfo[0]?.title ?? ''}
                 </p>
               </div>
             )}
@@ -360,8 +369,17 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-              <div>{isRepsol && <InputTypeIdea traslations="CreateIdea.type" setType={setType} value={type} />}</div>
+              <div>
+                {isRepsol && (
+                  <>
+                    <InputTypeIdea traslations="CreateIdea.type" setType={setType} value={type} />
+                    <ExtraFieldRepsol extraField={extraField} ideaExtraFields={ideaExtraFields} setExtraField={setExtraField} type={type} />
+                  </>
+                )}
+              </div>
+
               <InputCategory categories={categories} setCategory={setCategory} select={!readioButtons} />
+
               <AutocompleteWithTitleFreesolo
                 title={t('tags.title')}
                 required={false}
@@ -389,7 +407,7 @@ const CreateIdea = ({
                   accept: FILETYPES_DOC
                 }}
               />
-              {(!room || (room && !room.withoutExtrafields)) && (
+              {(!room || (room && !room.withoutExtrafields)) && !isRepsol && (
                 <div className="mb-2 border-b">
                   {ideaExtraFields?.map((extra) => (
                     <ExtraFieldDisplay

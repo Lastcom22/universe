@@ -77,15 +77,15 @@ const CommentHistoric = ({
         </>
       )}
       <List>
-        {idea?.lifeCycleHistoric && idea?.lifeCycleHistoric?.length > 0 && (
-          <Typography variant="h6">{t('commentHistoric.commentsExpert')}</Typography>
-        )}
         {idea?.lifeCycleHistoric?.map((comment, index) => {
           if (!comment.comment) {
             return null;
           }
           return (
-            <ListItem key={index}>
+            <>
+             <Typography variant="h6">{t('commentHistoric.commentsExpert')}</Typography>
+           
+             <ListItem key={index}>
               <ListItemAvatar>
                 <Avatar alt={comment.user.name ?? ''} src={comment.user.image ?? ''} />
               </ListItemAvatar>
@@ -104,6 +104,9 @@ const CommentHistoric = ({
                 }
               />
             </ListItem>
+           
+            </>
+            
           );
         })}
       </List>

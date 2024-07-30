@@ -82,7 +82,7 @@ type ideaExpertArea = Idea & {
   revisions: (ExpertAnswer & {
     expertField: FullField;
     user: User;
-    comment: Comment;
+    comment?: Comment | null;
   })[];
 };
 

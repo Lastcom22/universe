@@ -326,6 +326,7 @@ export const commentRouter = createTRPCRouter({
                 ideaExtraField: true
                }
             },
+            Room: true,
             createdBy: true,
             attachments: true,
             status: true,
@@ -341,6 +342,8 @@ export const commentRouter = createTRPCRouter({
     if (isUc3m) {
       result.user.name = null;
       result.user.email = null;
+      result.idea.createdBy.name === null;
+      result.idea.createdBy.email === null;
       result.idea.authors.forEach((au) => {
         au.name = null;
         au.email = null;
@@ -348,6 +351,12 @@ export const commentRouter = createTRPCRouter({
     }
 
     result.user = nullifyPassword(result.user);
+
+    result.idea.createdBy = nullifyPassword(result.idea.createdBy);
+    result.idea.authors.forEach((author) => {
+      nullifyPassword(author);
+    });
+
 
     return result;
   }),
