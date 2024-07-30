@@ -40,7 +40,7 @@ const useAverageIdeaRevisions = () => {
             questions: FormQuestion;
           };
           user: User;
-          comment: Comment;
+          comment?: Comment | null;
         })[];
       }
     );

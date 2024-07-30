@@ -1301,8 +1301,8 @@ model ExpertAnswer {
   type   ExpertFormType 
   formId String
 
-  commentId    String
-  comment      Comment   @relation(fields: [commentId], references: [id])
+  commentId    String?
+  comment      Comment?   @relation(fields: [commentId], references: [id])
 
   createdAt DateTime @default(now())
 

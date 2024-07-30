@@ -73,12 +73,12 @@ const useExportIdeasInExpertArea = (pageSize: number, utils: utilsPropsExelIdeas
           viability: (ExpertAnswer & {
             expertField: FullField;
             user: User;
-            comment: Comment;
+            comment?: Comment | null;
           })[];
           tech: (ExpertAnswer & {
             expertField: FullField;
             user: User;
-            comment: Comment;
+            comment?: Comment | null;
           })[];
         };
       }

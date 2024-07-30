@@ -18,7 +18,7 @@ export type ideaQualityOfIdeas = Idea & {
   revisions: (ExpertAnswer & {
     expertField: FullField;
     user: User;
-    comment: Comment;
+    comment?: Comment | null;
   })[];
 };
 

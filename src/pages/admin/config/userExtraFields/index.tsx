@@ -24,7 +24,11 @@ export default Page;
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
-  const userExtraFields = await prisma.userExtraField.findMany({})
+  const userExtraFields = await prisma.userExtraField.findMany({
+    orderBy: {
+      position: 'asc'
+    }
+  })
 
   if(!userExtraFields) {
     return {

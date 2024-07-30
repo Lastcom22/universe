@@ -17,6 +17,7 @@ import TitleRequired from '../TitleRequired';
 import SimpleTextInput from '../SimpleTextInput';
 
 interface Props {
+  onAddExtraField?: (fieldId: string) => void;
   type: ExtraFieldType;
   id: string;
   title: string;
@@ -28,9 +29,23 @@ interface Props {
   descripcion: string;
 }
 
-const ExtraFieldDisplay = ({ type, id, descripcion, title, require, onChange, placeholder, value, options }: Props) => {
+const ExtraFieldDisplay = ({ type, onAddExtraField, id, descripcion, title, require, onChange, placeholder, value, options }: Props) => {
+ 
+  const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = event.target.value;
+    onChange(newValue);
+
+    if (newValue && onAddExtraField) {
+      onAddExtraField(id);
+    }
+  };
+ 
   if (type === ExtraFieldType.CHECK) {
-    return <CheckboxField required={require} title={title} onChange={onChange} options={options} value={value} />;
+    return (
+      <div className="my-7">
+        <CheckboxField required={require} title={title} onChange={onChange} options={options} value={value} />
+      </div>
+    );
   }
   if (type === ExtraFieldType.STRING || type === ExtraFieldType.NUMBER) {
     return (
@@ -66,14 +81,16 @@ const ExtraFieldDisplay = ({ type, id, descripcion, title, require, onChange, pl
   }
   if (type === ExtraFieldType.RADIO) {
     return (
-      <FormControl required={require} component="fieldset">
-        <FormLabel component="legend">{title}</FormLabel>
-        <RadioGroup row aria-label={title} name={`extra-field-${id}`} value={value} onChange={(event) => onChange(event.target.value)}>
-          {options?.split(',').map((option, index) => (
-            <FormControlLabel key={index} value={option.trim()} control={<Radio />} label={option.trim()} />
-          ))}
-        </RadioGroup>
-      </FormControl>
+      <div className="my-7">
+        <FormControl required={require} component="fieldset">
+          <FormLabel component="legend">{title}</FormLabel>
+          <RadioGroup row aria-label={title} name={`extra-field-${id}`} value={value} onChange={handleRadioChange}>
+            {options?.split(',').map((option, index) => (
+              <FormControlLabel key={index} value={option.trim()} control={<Radio />} label={option.trim()} />
+            ))}
+          </RadioGroup>
+        </FormControl>
+      </div>
     );
   }
   if (type === ExtraFieldType.DATE || type === ExtraFieldType.TIME) {
@@ -92,17 +109,17 @@ const ExtraFieldDisplay = ({ type, id, descripcion, title, require, onChange, pl
   if (type === ExtraFieldType.LONGTEXT) {
     return (
       <SimpleTextInput
-      title={title}
-      required={require}
-      theme="snow"
-      textValue={value}
-      changeText={(val: string) => {
-        onChange(val)
-      }}
-      id={`create-idea-description`}
-      placeholder={placeholder}
-      subtitle={descripcion ?? ''}
-    />
+        title={title}
+        required={require}
+        theme="snow"
+        textValue={value}
+        changeText={(val: string) => {
+          onChange(val);
+        }}
+        id={`create-idea-description`}
+        placeholder={placeholder}
+        subtitle={descripcion ?? ''}
+      />
     );
   } else {
     return null;

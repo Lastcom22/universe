@@ -36,6 +36,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       bag: true,
       category: true,
       status: true,
+      Room: true,
       comments: true,
       tags: true,
       attachments: true,
