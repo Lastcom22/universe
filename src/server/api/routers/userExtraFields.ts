@@ -34,19 +34,19 @@ export const userExtraFieldRouter = createTRPCRouter({
         required: z.boolean(),
         hide: z.boolean(),
         type: z.enum([
-            ExtraFieldType.AUTOCOMPLETE,
-            ExtraFieldType.BOOLEAN,
-            ExtraFieldType.LONGTEXT,
-            ExtraFieldType.DATE,
-            ExtraFieldType.NUMBER,
-            ExtraFieldType.NUMBER,
-            ExtraFieldType.STRING,
-            ExtraFieldType.TIME,
-            ExtraFieldType.HIDDEN,
-            ExtraFieldType.LONGTEXT,
-            ExtraFieldType.DATE,
-            ExtraFieldType.RADIO,
-            ExtraFieldType.CHECK
+          ExtraFieldType.AUTOCOMPLETE,
+          ExtraFieldType.BOOLEAN,
+          ExtraFieldType.LONGTEXT,
+          ExtraFieldType.DATE,
+          ExtraFieldType.NUMBER,
+          ExtraFieldType.NUMBER,
+          ExtraFieldType.STRING,
+          ExtraFieldType.TIME,
+          ExtraFieldType.HIDDEN,
+          ExtraFieldType.LONGTEXT,
+          ExtraFieldType.DATE,
+          ExtraFieldType.RADIO,
+          ExtraFieldType.CHECK
         ])
       })
     )

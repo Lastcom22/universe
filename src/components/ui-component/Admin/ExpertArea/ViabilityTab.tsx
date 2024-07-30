@@ -58,7 +58,7 @@ const ViabilityTab = ({
       setViabilityOptions(newOpts);
 
       const revision = idea.revisions.find((c) => c.userId === session.user.id && c.formId === form.id);
-      const commentBody = revision?.comment.body ?? '';
+      const commentBody = revision?.comment?.body ?? '';
       setComment(commentBody);
     }
   }, []);
@@ -71,15 +71,15 @@ const ViabilityTab = ({
           return;
         }
         setSaving(true);
-        const commentObject = await commentCreate.mutateAsync({
+        const commentObject = comment ? await commentCreate.mutateAsync({
           body: comment,
           ideaId: idea.id,
           isContribution: false,
           type: 'REVISION',
           userId: session.user.id
-        });
+        }) : undefined;
 
-        await doAddRevision(commentObject!.id);
+        await doAddRevision(commentObject?.id);
       } catch (error) {
         console.error(error);
         toggleToast(t('comment_error'), 'error');
@@ -91,7 +91,7 @@ const ViabilityTab = ({
     }
   };
 
-  const doAddRevision = async (idComment: string) => {
+  const doAddRevision = async (idComment?: string | null) => {
     try {
       if (!session?.user || !form) {
         return;
@@ -103,7 +103,7 @@ const ViabilityTab = ({
           type: form.type,
           ideaId: idea.id,
           formId: form.id,
-          commentId: idComment,
+          commentId: idComment ?? undefined,
           expertFieldId: viabilityOptions[opt]!
         }))
       );
