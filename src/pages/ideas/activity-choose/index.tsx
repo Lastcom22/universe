@@ -33,7 +33,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     return {
       redirect: {
         permanent: false,
-        destination: '/404'
+        destination: '/login'
       }
     };
 

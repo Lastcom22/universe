@@ -77,6 +77,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             room: {
               access: 'DIRECT'
             }
+          },
+          {
+            roomId: null
           }
         ]
     };
@@ -108,7 +111,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             contestRoomId: contest.roomId ?? null,
             contestId: contestId ?? '',
             contestInfo: contest.contestInfo,
-            userId: userSession?.user.id,
+            userId: userSession?.user.id ?? null,
             setting
           }
         };
@@ -127,7 +130,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       contestId: '',
-      userId: userSession?.user.id,
+      userId: userSession?.user.id ?? null,
       setting
     }
   };
