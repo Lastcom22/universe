@@ -62,7 +62,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const userSession = await getServerAuthSession(context);
 
 
-  if ((client === 'universe_uc3m' || client === 'universe_hackia' ) && !skip_sso && !userSession) {
+  if ((client === 'universe_uc3m' || client === 'universe_hackia' || client === 'universe_repsol' ) && !skip_sso && !userSession) {
     return {
       redirect: {
         permanent: false,

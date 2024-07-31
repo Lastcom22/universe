@@ -4,6 +4,7 @@ export type EdgeConfig = {
     subTitle: string; // tutulo del cliente
     description: string; // descri
     url: string; // url de la app
+    image: string; //imagen de la metadata
     power_by: string; // true o false
     footer_account_link: string; //link
     footer_capterra: string; // true o false
