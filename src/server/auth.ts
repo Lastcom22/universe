@@ -23,6 +23,7 @@ import { createUserUc3mWithSSO, type samlUser } from '@/utils/userSAML/uc3m/crea
 import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
 import { createUserHackiaWithSSO, type samlUserHackia } from '@/utils/userSAML/hackia/createUserHackia';
 import { createUserSantaLuciaWithSSO, type SAMLAttributesSantalucia } from '@/utils/userSAML/santalucia/createUserSantalucia';
+import { createUserRepsolWithSSO, type samlUserRepsol } from '@/utils/userSAML/repsol/createUserRepsol';
 
 /**
  *
@@ -89,7 +90,7 @@ export const authOptions: NextAuthOptions = {
         });
       }
 
-      if (userInDB && !userInDB?.confirmed && account?.provider === "google") {
+      if (userInDB && !userInDB?.confirmed && account?.provider === 'google') {
         await prisma.user.update({
           where: { id: userInDB.id },
           data: {
@@ -166,6 +167,9 @@ export const authOptions: NextAuthOptions = {
               break;
             case 'universe_santalucia':
               userFound = await createUserSantaLuciaWithSSO(user as SAMLAttributesSantalucia);
+              break;
+            case 'universe_repsol':
+              userFound = await createUserRepsolWithSSO(user as samlUserRepsol);
               break;
             default:
               console.error('Cliente no reconocido');
