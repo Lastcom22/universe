@@ -14,24 +14,10 @@ const ExtraFieldUpdateRepsol = ({ idea, ideaExtraFields, setExtraField, extraFie
   useEffect(() => {
     const initialFilter = (type === 'IMPROVABLE' || type === 'POSITIVE') 
       ? ideaExtraFields?.filter((e) => extraFieldTypeExperience.includes(e.id)) 
-      : ideaExtraFields?.filter((e) => extraFieldTypeIdea.includes(e.id));
+      : ideaExtraFields?.filter((e) => (extraFieldTypeIdea.includes(e.id) || idea.valueExtraField?.find((item) => item.ideaExtraFieldId === e.id)?.value));
     setExtraFileFilter(initialFilter ?? []);
   }, [type, ideaExtraFields]);
 
-  const handleAddExtraField = (fieldId: string) => {
-    if (ideaExtraFields && fieldId) {
-      const newField = ideaExtraFields.find((x) => x.identification === fieldId);
-      const findInState = extraFileFilter.find((x)=> x.id === newField?.id);
-
-      if (newField && !findInState) {
-        setExtraFileFilter((prevFields) => {
-            const updatedFields = [...prevFields, newField];
-            updatedFields.sort((a, b) => a.position - b.position);
-            return updatedFields;
-          });
-      }
-    }
-  };
 
   return (
     <div className="mb-2 border-b">
@@ -44,7 +30,6 @@ const ExtraFieldUpdateRepsol = ({ idea, ideaExtraFields, setExtraField, extraFie
          type={extra.type}
          title={extra.title}
          require={extra.required}
-         onAddExtraField={handleAddExtraField}
          onChange={(val) =>
            setExtraField(
              (prev) =>

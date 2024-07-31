@@ -138,7 +138,7 @@ const CommentHistoric = ({
           ))}
       </List>
       <List>
-        {idea?.comments && idea?.comments?.length > 0 && <Typography variant="h6">{t('commentsEvaluation')}</Typography>}
+        {idea?.comments && idea?.comments?.length > 0 && <Typography variant="h6">{t('commentHistoric.commentsEvaluation')}</Typography>}
         {idea?.comments
           ?.filter((re) => re.type === 'REVISION' && re.body)
           .map((comment, index) => (
