@@ -30,10 +30,14 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
     <>
       <Head>
         <title>{title}</title>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
         <meta property="og:title" content={'demos'} />
         <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
         <meta property="og:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:url" content={'https://universe-demos.vercel.app'} />
         <meta name="twitter:card" content={'summary_large_image'} />
         <meta name="twitter:title" content={'demos'} />

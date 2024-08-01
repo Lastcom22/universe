@@ -16,6 +16,8 @@ const CmsLayout = ({ children, settings, namePage }: { children: ReactNode; sett
     <>
       <Head>
         <title>{title}</title>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
         <meta property="og:title" content={'demos'} />
         <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />

@@ -6,6 +6,55 @@ import { LAYOUT } from '@/constants';
 import { get } from '@vercel/edge-config';
 import {type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
+import { type Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'This page has a title 🤔',
+  description: 'Page description',
+  openGraph: {
+    title: 'This page has a title 🤔',
+    description: 'Page description',
+    images: [
+      {
+        url: 'https://universe-demos.vercel.app/assets/images/logo.png',
+        width: 1200,
+        height: 630,
+      },
+    ],
+    url: 'https://universe-demos.vercel.app',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'This page has a title 🤔',
+    description: 'Page description',
+    images: ['https://universe-demos.vercel.app/assets/images/logo.png'],
+  },
+};
+
+export function generateMetadata(): Metadata {
+  return {
+    title: 'Next.js',
+    description: 'Page description',
+  openGraph: {
+    title: 'This page has a title 🤔',
+    description: 'Page description',
+    images: [
+      {
+        url: 'https://universe-demos.vercel.app/assets/images/logo.png',
+        width: 1200,
+        height: 630,
+      },
+    ],
+    url: 'https://universe-demos.vercel.app',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'This page has a title 🤔',
+    description: 'Page description',
+    images: ['https://universe-demos.vercel.app/assets/images/logo.png'],
+  },
+  }
+}
 
 const Home = () => {
   return <></>;
