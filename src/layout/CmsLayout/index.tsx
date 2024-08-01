@@ -8,23 +8,23 @@ import { AdminTitle } from '@/utils/title';
 
 const CmsLayout = ({ children, settings, namePage }: { children: ReactNode; settings: EdgeConfig; namePage?: string }) => {
   const title = AdminTitle(settings, namePage);
-  const subTitle = settings.home.subTitle;
-  const description = settings.home.description;
-  const url = settings.home.url ?? '';
+  // const subTitle = settings.home.subTitle;
+  // const description = settings.home.description;
+  // const url = settings.home.url ?? '';
 
   return (
     <>
       <Head>
         <title>{title}</title>
-        <meta name="description" content={description} />
-        <meta property="og:title" content={subTitle} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={env.NEXT_PUBLIC_LOGO_HEADER} />
-        <meta property="og:url" content={url} />
+        <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta property="og:title" content={'demos'} />
+        <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta property="og:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
+        <meta property="og:url" content={'https://universe-demos.vercel.app'} />
         <meta name="twitter:card" content={'summary_large_image'} />
-        <meta name="twitter:title" content={subTitle} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={env.NEXT_PUBLIC_LOGO_HEADER} />
+        <meta name="twitter:title" content={'demos'} />
+        <meta name="twitter:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta name="twitter:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
         <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
       </Head>
       <div className="m-auto w-full bg-[#ededed]">

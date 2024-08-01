@@ -9,6 +9,15 @@ const AnalyticsLayout = ({ children }: { children: ReactNode }) => {
     <>
       <Head>
         <title>Analytics</title>
+        <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta property="og:title" content={'demos'} />
+        <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta property="og:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
+        <meta property="og:url" content={'https://universe-demos.vercel.app'} />
+        <meta name="twitter:card" content={'summary_large_image'} />
+        <meta name="twitter:title" content={'demos'} />
+        <meta name="twitter:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta name="twitter:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
         <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
       </Head>
       <div className="m-auto w-full">

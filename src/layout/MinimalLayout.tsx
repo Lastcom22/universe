@@ -21,22 +21,22 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
   const emptyHeader = settings.login.authenticate_with_clean_layout === 'true';
   const title = PlatformTitle(settings);
 
-  const subTitle = settings.home.subTitle;
-  const description = settings.home.description;
-  const url = settings.home.url ?? '';
-  const image = settings.home.image ?? '';
+  //const subTitle = settings.home.subTitle;
+  //const description = settings.home.description;
+  //const url = settings.home.url ?? '';
+  //const image = settings.home.image ?? '';
 
   return (
     <>
-    <meta name="description" content={description} />
-        <meta property="og:title" content={subTitle} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={image} />
-        <meta property="og:url" content={url} />
+        <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta property="og:title" content={'demos'} />
+        <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta property="og:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
+        <meta property="og:url" content={'https://universe-demos.vercel.app'} />
         <meta name="twitter:card" content={'summary_large_image'} />
-        <meta name="twitter:title" content={subTitle} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={image} />
+        <meta name="twitter:title" content={'demos'} />
+        <meta name="twitter:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
+        <meta name="twitter:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
         <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
       <Head>
         <title>{title}</title>
