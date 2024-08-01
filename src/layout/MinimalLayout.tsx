@@ -2,10 +2,9 @@ import { type FC, type ReactNode } from 'react';
 import { AppBar, Toolbar } from '@mui/material';
 import Footer from '@/components/ui-component/Footer';
 import Header from '@/layout/Header';
-import Head from 'next/head';
 import { env } from '@/env.mjs';
 import {type EdgeConfig } from '@/types/edge_config';
-import { PlatformTitle } from '@/utils/title';
+//import { PlatformTitle } from '@/utils/title';
 interface Props {
   children: ReactNode;
   unauthorized?: boolean;
@@ -19,7 +18,7 @@ const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
 
 const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
   const emptyHeader = settings.login.authenticate_with_clean_layout === 'true';
-  const title = PlatformTitle(settings);
+  //const title = PlatformTitle(settings);
 
   //const subTitle = settings.home.subTitle;
   //const description = settings.home.description;
@@ -28,23 +27,6 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
 
   return (
     <>
-      <Head>
-        <title>{title}</title>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
-        <meta property="og:title" content={'demos'} />
-        <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
-        <meta property="og:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:url" content={'https://universe-demos.vercel.app'} />
-        <meta name="twitter:card" content={'summary_large_image'} />
-        <meta name="twitter:title" content={'demos'} />
-        <meta name="twitter:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
-        <meta name="twitter:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
-        <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
-      </Head>
       <AppBar
         enableColorOnDark
         position="fixed"

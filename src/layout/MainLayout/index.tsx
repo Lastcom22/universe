@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import Header from '@/layout/Header';
 import { AppBar, Toolbar } from '@mui/material';
-import Head from 'next/head';
 import { lazy, Suspense, type ReactNode, useEffect, useState } from 'react';
 import Loader from '@/components/ui-component/Loader';
 import pageMenu from '@/menu-items/idea-menu';
@@ -17,7 +16,6 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import React from 'react';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
-import { PlatformTitle } from '@/utils/title';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
@@ -105,28 +103,12 @@ const MainLayout = ({
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
   const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
 
-  const title = PlatformTitle(settings);
   //const subTitle = settings.home.subTitle;
   // const description = settings.home.description;
   // const url = settings.home.url ?? '';
 
   return (
     <>
-      <Head>
-        <title>{title}</title>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
-        <meta property="og:title" content={'demos'} />
-        <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
-        <meta property="og:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
-        <meta property="og:url" content={'https://universe-demos.vercel.app'} />
-        <meta name="twitter:card" content={'summary_large_image'} />
-        <meta name="twitter:title" content={'demos'} />
-        <meta name="twitter:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
-        <meta name="twitter:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
-        <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
-      </Head>
       <div className="m-auto w-full bg-body py-5" style={{ position: 'relative', zIndex: 1 }}>
         <AppBar
           enableColorOnDark
