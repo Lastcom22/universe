@@ -1,0 +1,40 @@
+{
+    "clients": {
+      "universe_demos": {
+        "title": "Demos",
+        "description": "Demos de ideas4all - v2 -2024",
+        "image": "https://universe-demos.vercel.app/assets/images/logo.png",
+        "url": "https://universe-demos.vercel.app"
+      },
+      "universe_hotusa": {
+        "title": "Hotel Tester Ideas",
+        "description": "Comunidad de Innovación",
+        "image": "https://www.hoteltesterideas.com/assets/images/Universe_Hotusa/header-logo-hotusa.png",
+        "url": "https://www.hoteltesterideas.com/"
+      },
+      "universe_hackia": {
+        "title": "Hackia",
+        "description": "Comunidad de transformación",
+        "image": "https://universe-hackia.vercel.app/assets/images/Universe_Hackia/logo-header.png",
+        "url": "https://hackia.repsol.com/"
+      },
+      "universe_repsol": {
+        "title": "Energía Cliente",
+        "description": "Comunidad de transformación",
+        "image": "https://universe-repsol.vercel.app/assets/images/Universe_Repsol/logo-header.png",
+        "url": "https://energiacliente.repsol.com/"
+      },
+      "universe_sgs": {
+        "title": "Thinkers",
+        "description": "Comunidad de Innovación",
+        "image": "https://sgs.ideas4all.com/assets/images/Universe_sgs/logo-header.png",
+        "url": "https://sgs.ideas4all.com"
+      },
+      "universe_santalucia": {
+        "title": "túiddeas",
+        "description": "Comunidad de Innovación",
+        "image": "https://universe-santalucia.vercel.app/assets/images/Universe_SantaLucia/Logo-header-santalucia.png",
+        "url": "https://www.tuiddeas.es/"
+      }
+    }
+  }
