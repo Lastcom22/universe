@@ -28,6 +28,8 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
 
   return (
     <>
+      <Head>
+        <title>{title}</title>
         <meta name="description" content={'Esta es una app para hacer pruevas de ideas4All'} />
         <meta property="og:title" content={'demos'} />
         <meta property="og:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
@@ -38,9 +40,6 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
         <meta name="twitter:description" content={'Esta es una app para hacer pruevas de ideas4All'} />
         <meta name="twitter:image" content={'https://universe-demos.vercel.app/assets/images/logo.png'} />
         <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
-      <Head>
-        <title>{title}</title>
-        
       </Head>
       <AppBar
         enableColorOnDark
