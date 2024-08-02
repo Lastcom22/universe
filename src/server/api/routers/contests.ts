@@ -236,6 +236,11 @@ export const contestRouter = createTRPCRouter({
         contestInfo: true,
         ideas: {
           take: 10,
+          orderBy: {
+            idea: {
+              createdAt: 'desc'
+            }
+          },
           where: {
             idea: {
               active: true,
