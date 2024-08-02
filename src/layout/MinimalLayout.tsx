@@ -21,26 +21,10 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
   const emptyHeader = settings.login.authenticate_with_clean_layout === 'true';
   const title = PlatformTitle(settings);
 
-  const subTitle = settings.home.subTitle;
-  const description = settings.home.description;
-  const url = settings.home.url ?? '';
-  const image = settings.home.image ?? '';
-
   return (
     <>
-    <meta name="description" content={description} />
-        <meta property="og:title" content={subTitle} />
-        <meta property="og:description" content={description} />
-        <meta property="og:image" content={image} />
-        <meta property="og:url" content={url} />
-        <meta name="twitter:card" content={'summary_large_image'} />
-        <meta name="twitter:title" content={subTitle} />
-        <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={image} />
-        <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
       <Head>
         <title>{title}</title>
-        
       </Head>
       <AppBar
         enableColorOnDark

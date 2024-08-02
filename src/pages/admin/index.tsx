@@ -165,7 +165,7 @@ const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: I
 export default Admin;
 
 Admin.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='admin' variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>{page}</Layout>;
+  return <Layout variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>{page}</Layout>;
 };
 
 Admin.messages = ['Admin', ...Layout.messages];

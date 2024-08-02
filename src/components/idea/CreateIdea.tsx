@@ -286,7 +286,7 @@ const CreateIdea = ({
           tags: autoCompleteValueTag,
           authors: autoCompleteValueAuthor.map((x) => x.id),
           image: imageUrl,
-          roomId: roomId ?? contestRoomId,
+          roomId: roomId ?? contestRoomId ?? undefined,
           attachments: processedFiles,
           listExtraFields: extraField.map((field) => {
             return {
