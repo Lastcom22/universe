@@ -13,6 +13,7 @@ import { getLogger } from '@/utils/logging/logUtils';
 import MuiLicense from '@/contexts/MUILicense';
 import Loader from '@/components/ui-component/Loader';
 import { Analytics } from '@vercel/analytics/react';
+import MetaTags from '@/components/head/HeadMetadata';
 
 const openSans = Open_Sans({ subsets: ['latin'] });
 
@@ -44,6 +45,7 @@ function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } 
         <ErrorBoundary>
           <div className={openSans.className}>
             <Suspense fallback={<Loader/>}>
+            <MetaTags />
             <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
             </Suspense>
           </div>
