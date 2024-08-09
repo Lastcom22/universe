@@ -115,7 +115,6 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
     });
   };
 
-  console.log(room);
 
   return (
     <>

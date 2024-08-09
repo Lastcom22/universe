@@ -214,8 +214,6 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
   };
   const ITEM_HEIGHT = 48;
 
-  console.log(languageInputs);
-
   return (
     <>
       <ModalConfirmationDelete

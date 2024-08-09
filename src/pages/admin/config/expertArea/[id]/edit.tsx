@@ -25,7 +25,7 @@ export const getPercentage = (weight: number, total: number, totalElems: number)
     return `${weight}/${total}`;
   }
 
-  return `${(weight / total) * 100}%`;
+  return `${((weight / total) * 100).toFixed(0)}%`;
 };
 
 const Question = ({ question, total, elems, id }: { question: FullQuestion; total: number; elems: number; id: string }) => {
