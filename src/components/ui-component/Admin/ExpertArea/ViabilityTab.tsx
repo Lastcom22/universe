@@ -61,7 +61,7 @@ const ViabilityTab = ({
       const commentBody = revision?.comment?.body ?? '';
       setComment(commentBody);
     }
-  }, []);
+  }, [form]);
 
   const CreateComment = async () => {
     if (Object.values(viabilityOptions).every((value) => value !== null)) {

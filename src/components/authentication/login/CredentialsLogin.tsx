@@ -103,7 +103,6 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
 
   const newMessageMigrations = isHotusa && errors === 'notmatchPassword';
 
-  console.log({ newMessageMigrations, isHotusa, errors });
 
   return (
     <>
