@@ -23,8 +23,8 @@ export const calculateAverage = (
     const weightedScore = (item.expertField.weight / 100) * questionWeightPercentage;
     return acc + weightedScore;
   }, 0);
-
-  return Math.round(totalEvaluation / totalUsers);
+  
+  return Math.round(totalEvaluation);
  };
 
 const useAverageIdeaRevisions = () => {

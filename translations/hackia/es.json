@@ -132,7 +132,7 @@
         "category": "Área Compañías",
         "status": "Estados",
         "comments": "Comentarios",
-        "expertArea": "Area de embajadores",
+        "expertArea": "Área de embajadores",
         "paginas": "Páginas",
         "cms":"CMS",
         "menu": "Menu",
@@ -149,7 +149,7 @@
         "requestAccess":"Solicitudes de acceso",
         "settings": "Ajustes",
         "notifications": "Notificaciones",
-        "areaAdmin": "Area de administración"
+        "areaAdmin": "Área de administración"
       }
     },
     "Footer": {
