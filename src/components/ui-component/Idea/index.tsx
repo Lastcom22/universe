@@ -86,11 +86,12 @@ export interface IdeaProps {
   winner?: boolean;
   fullWidth?: boolean;
   settings?: EdgeConfig;
+  featured?: boolean;
 }
 
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
-const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }: IdeaProps & WithNotificationProps) => {
+const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifications }: IdeaProps & WithNotificationProps) => {
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComponent');
   const [possibleTranslation, setPossibleTranslation] = useState(false);
@@ -309,7 +310,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
             <div
               style={{ background: !winner ? colorCard : '' }}
               className={`${
-                winner ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
+                (winner || featured) ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
               } rounded-t  text-white`}
             >
               {winner && (
@@ -317,6 +318,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                   <FontAwesomeIcon icon={faTrophy as IconProp} className="pl-2" />
                 </div>
               )}
+              {featured && <div className='flex items-center'><FontAwesomeIcon icon={faStar as IconProp} className="pl-2" size="lg" /></div>}
               <IdeaStatisticsBar idea={idea} size="xs" />
             </div>
             <div>
@@ -404,6 +406,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, sendNotifications }:
                     avatarSize="w-8 h-8 pt-1"
                     statusSize="h-2 w-2"
                     size="xs"
+                    isCard={true}
                   />
                 )}
               </div>

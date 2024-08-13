@@ -3,6 +3,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
 import { createTRPCRouter, protectedProcedure, publicProcedure } from '@/server/api/trpc';
+import { isAuthorizedForCms } from '@/utils/permissions/cms';
 import { CmsMenuItemType } from '@prisma/client';
 import { z } from 'zod';
 
@@ -49,6 +50,7 @@ export const cmsMenuItemRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
+      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
       return ctx.prisma.cmsMenuItem.create({
         data: {
           title: input.title,
@@ -90,6 +92,7 @@ export const cmsMenuItemRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
+      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
       return ctx.prisma.$transaction([
         ctx.prisma.cmsMenuItem.update({
           where: { id: input.id },
@@ -135,6 +138,7 @@ export const cmsMenuItemRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
+      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
       return ctx.prisma.cmsFooterMenuItem.create({
         data: {
           ...(input.hasOwnProperty('position') ? { position: input.position } : {}),
@@ -164,6 +168,7 @@ export const cmsMenuItemRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
+      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
       return ctx.prisma.$transaction([
         ctx.prisma.cmsFooterMenuItem.update({
           where: { id: input.id },
@@ -191,9 +196,11 @@ export const cmsMenuItemRouter = createTRPCRouter({
       ]);
     }),
   delete: protectedProcedure.input(z.string()).mutation(({ ctx, input }) => {
+    if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
     return ctx.prisma.cmsMenuItem.update({ data: { active: false }, where: { id: input } });
   }),
   deleteFooter: protectedProcedure.input(z.string()).mutation(({ ctx, input }) => {
+    if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
     return ctx.prisma.cmsFooterMenuItem.update({ where: { id: input }, data: { active: false } });
   }),
   getFooter: publicProcedure.query(({ ctx }) => {

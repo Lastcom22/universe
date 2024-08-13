@@ -1210,7 +1210,7 @@ export const ideasRouter = createTRPCRouter({
             OR: [{ bagId: null }, { bag: { ideavisible: true } }]
           },
           { active: true, state: 'PUBLISHED' },
-          { status: { name: { in: ['implanted', 'implantado', 'implantato'] } } },
+          { status: { name: { in: ['implanted', 'implantado', 'implantato', 'Implantada'], mode:'insensitive' } } },
           {
             roomId: null
           },

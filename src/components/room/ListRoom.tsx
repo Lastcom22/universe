@@ -15,6 +15,8 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import ChipFilter from '../ui-component/ChipFilter';
 import CircularButton from '../ui-component/ButtonCircle/CircularButtonBig';
 import { type EdgeConfig } from '@/types/edge_config';
+import { pickColorBasedOnBackground } from '@/utils/color';
+import { env } from '@/env.mjs';
 
 const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeConfig} & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
@@ -56,7 +58,7 @@ const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeC
 
   return (
     <>
-      <div className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${cmsDisabled ? '-mt-10': 'sm:mt-14 sm:bg-neutral-200 max-sm:mt-[-43px]'} sm:fixed`}>
+      <div className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${cmsDisabled ? '-mt-10': 'sm:mt-14 sm:bg-neutral-200 max-sm:mt-[-43px]'} sm:fixed`}  style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}>
         <div className="w-10/12 p-2">
           <div className={`mx-auto flex w-64 ${cmsDisabled ? '': 'border-t border-white pt-3'} text-center text-sm`}>
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
