@@ -14,9 +14,10 @@ interface Props {
   statusSize?: string;
   image?: string;
   width?: boolean;
+  isCard?: boolean;
 }
 
-const IdeaLifeCycle = ({ currentCycle, image, detailView, size, avatarSize, width }: Props) => {
+const IdeaLifeCycle = ({ currentCycle, image, detailView, size, isCard, avatarSize, width }: Props) => {
   
   const { data: groupCycles, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
  
@@ -31,7 +32,7 @@ const IdeaLifeCycle = ({ currentCycle, image, detailView, size, avatarSize, widt
       </div>
 
       <div className={`${width ? 'w-3/4' : 'w-full'} flex flex-col`}>
-        <p className="m-1 text-left text-xs">{currentCycle}</p>
+        <p className={`m-1 text-left text-xs ${isCard ? 'line-clamp-1' : ''}`}>{currentCycle}</p>
         <div className="flex flex-row flex-wrap items-center ">
           {groupCycles
             .filter((s) => s.order !== groupCycles.length - 1)

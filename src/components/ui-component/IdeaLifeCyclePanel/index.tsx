@@ -11,7 +11,7 @@ const IdeaLifeCyclePanel = ({ idea }: { idea: IdeaView }) => {
 
 	return <div className="rounded border shadow-md bg-white max-sm:flex sm:flex-wrap flex-col">
 		<p className='p-2'>{t("created-at-title")}</p>
-		<div className='w-3/5'>
+		<div className='w-4/5'>
 			<IdeaLifeCycle currentCycle={idea.status?.name ?? ''} image={idea.status?.image ?? ''} statusSize='h-3 w-3' detailView size='lg' />
 		</div>
 		<div className="text-xs bg-gray-100 p-4 text-primaryDark">

@@ -75,7 +75,7 @@ const PresentContestComponent = ({
   );
 
   return (
-    <div className="relative rounded border hover:shadow-md">
+    <div className="relative rounded border hover:shadow-md bg-white">
       <Link href={`/contests/${contest?.id ?? ''}/view`}>
         <div className={oneColumn ? 'mb-24 grid grid-cols-2 max-sm:grid-cols-1 ' : 'mb-14 grid grid-cols-1'}>
           <div className="relative h-auto max-h-52 overflow-hidden">

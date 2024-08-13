@@ -19,6 +19,7 @@ type LoginProps = {
 
 const LoginComponent = lazy(() => import('@/components/authentication/login'));
 const LoginRtve = lazy(() => import('@/components/authentication/login/loginRtve'));
+const LoginBpd = lazy(() => import('@/components/authentication/login/loginBpd'));
 const LoginSantalucia = lazy(() => import('@/components/authentication/login/loginSantalucia'));
 const LoginDoleo = lazy(() => import('@/components/authentication/login/loginDeoleo'));
 const LoginUC3M = lazy(() => import('@/components/authentication/login/loginUC3M'));
@@ -29,6 +30,10 @@ const Login = ({ providers, setting, tokenHash, skip_sso }: LoginProps) => {
   if (client === 'universe-rtve' && !skip_sso) {
     return <LoginRtve token={tokenHash} />;
   }
+  if (client === 'universe_bpd' && !skip_sso) {
+    return <LoginBpd token={tokenHash} />;
+  }
+
   switch (client) {
     case 'universe_santalucia': {
       return <LoginSantalucia settings={setting.login} providers={providers} />;

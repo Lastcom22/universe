@@ -24,6 +24,8 @@ import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
 import { createUserHackiaWithSSO, type samlUserHackia } from '@/utils/userSAML/hackia/createUserHackia';
 import { createUserSantaLuciaWithSSO, type SAMLAttributesSantalucia } from '@/utils/userSAML/santalucia/createUserSantalucia';
 import { createUserRepsolWithSSO, type samlUserRepsol } from '@/utils/userSAML/repsol/createUserRepsol';
+import { decodeToken, formatPayload, verifyToken } from '@/utils/decode_hash_bpd/verifyToken_hmac';
+import { sessionUserBpd } from '@/utils/loginWithToken/userTokenBpd';
 
 /**
  *
@@ -137,6 +139,32 @@ export const authOptions: NextAuthOptions = {
           throw new Error(error.message);
         }
       }
+    }),
+    CredentialsProvider({
+      id: 'tokenBpd',
+      name: 'tokenBpd',
+      credentials: {
+        token: { label: 'token', type: 'text' },
+      },
+      authorize: async (credentials) => {
+        try {
+          if (!credentials?.token) throw new Error('No token provided');
+    
+          const { payload, signature } = decodeToken(credentials.token);
+          if (!verifyToken({payload, signature}, env.HMAC_KEY_BPD ?? '')) {
+            throw new Error('Invalid token');
+          }
+          const formattedUser = formatPayload(payload);
+          const { user } = await sessionUserBpd(formattedUser);
+          if (!user) {
+            throw new Error('User not found');
+          }
+          return user;
+        } catch (error: any) {
+          console.error('Authorization error:', error.message);
+          throw new Error(`Authorization failed: ${error.message as string ?? ''}`);
+        }
+      },
     }),
     CredentialsProvider({
       id: 'saml',

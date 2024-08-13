@@ -18,6 +18,8 @@ import Loader from '../Loader';
 import Advice from '../Advice';
 import { type EdgeConfig } from '@/types/edge_config';
 import type { Category, Contest, ContestToLanguage, IdeaToContest, Room, RoomToLanguage } from '@prisma/client';
+import { pickColorBasedOnBackground } from '@/utils/color';
+import { env } from '@/env.mjs';
 
 export type ContestPropsCard = Contest & {
   contestInfo: ContestToLanguage[];
@@ -92,6 +94,7 @@ function SearchContest({
           className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${
             cmsDisabled ? '-mt-10' : 'max-sm:mt-[-43px] sm:mt-14 sm:bg-neutral-200'
           } sm:fixed `}
+          style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}
         >
           <div className="w-10/12 p-2">
             <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
