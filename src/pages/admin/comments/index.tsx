@@ -77,7 +77,7 @@ const AdminComments = () => {
 
 
   const [paginationModel, setPaginationModel] = useState({
-    pageSize: 2,
+    pageSize: 20,
     page: 0
   });
 

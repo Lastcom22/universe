@@ -24,7 +24,7 @@ const FeaturedIdeas = ({ widget, setting }: { widget: WidgetType & { content: Fe
   if (!data) {
     return <></>;
   }
-  const [ideas, total] = data
+  const [ideas, total] = data;
 
 
   return (
@@ -32,7 +32,7 @@ const FeaturedIdeas = ({ widget, setting }: { widget: WidgetType & { content: Fe
       <h2 className="mb-5 border-b pb-5">{t('featured_ideas_header')}</h2>
       <div className={`${total === 1 ? 'grid w-full grid-cols-1 gap-x-4 gap-y-12': 'grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0' }`}>
         {ideas.map((idea) => {
-          return <IdeaComponent fullWidth={(total === 1 && !isMobile)} key={`idea-${idea.id}`} idea={idea} settings={setting}/>;
+          return <IdeaComponent featured fullWidth={(total === 1 && !isMobile)} key={`idea-${idea.id}`} idea={idea} settings={setting}/>;
         })}
       </div>
     </div>

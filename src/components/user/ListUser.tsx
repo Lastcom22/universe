@@ -16,6 +16,8 @@ import { type EdgeConfig } from '@/types/edge_config';
 import SearchUsers from '../ui-component/UserSearcher/SearchUsers';
 import type { Idea, User } from '@prisma/client';
 import Advice from '../ui-component/Advice';
+import { pickColorBasedOnBackground } from '@/utils/color';
+import { env } from '@/env.mjs';
 
 interface UserOrderByWithRelationInput {
   createdAt?: 'asc' | 'desc' | undefined;
@@ -234,8 +236,7 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
   return (
     <>
       <div
-        className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top sm:fixed ${cmsDisabled ? '-mt-10' : 'max-sm:-mt-10 sm:mt-14 sm:bg-neutral-200'}`}
-      >
+        className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top sm:fixed ${cmsDisabled ? '-mt-10' : 'max-sm:-mt-10 sm:mt-14 sm:bg-neutral-200'}`} style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}>
         <div className="w-10/12 p-2">
           <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
