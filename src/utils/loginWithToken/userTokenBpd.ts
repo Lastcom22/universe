@@ -8,7 +8,7 @@ type UserBpd = {
 };
 
 export async function sessionUserBpd(user: UserBpd) {
-  if (!user.email || !user.sapId || !user.firstName || !user.lastName) {
+  if (!user.email || !user.firstName || !user.lastName) {
     throw new Error('Incomplete user data');
   }
 
@@ -34,6 +34,7 @@ export async function sessionUserBpd(user: UserBpd) {
           create: {
             firstName: user.firstName,
             firstLastName: user.lastName,
+            cityId: '203'
           },
         },
       },

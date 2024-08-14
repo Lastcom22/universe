@@ -27,6 +27,7 @@ type ChildComponentProps = {
   settings: EdgeConfig;
   contentFilter: contentFilter;
   contestFilter?: string;
+  statusIdFiler?: string;
   setFilter: (newFilters: IdeaWhereInput) => void;
 };
 
@@ -34,7 +35,7 @@ type FilterState = {
   [languageName: string]: string[];
 };
 
-function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: ChildComponentProps) {
+function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, contestFilter }: ChildComponentProps) {
   const t = useTranslations('Ideas');
 
   const { categorys, contest, language, location, tags, tagsIdea, bags, lifeCycle } = contentFilter;
@@ -183,7 +184,10 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
     if (contestFilter) {
       handleFilterClick(contestFilter, 'contest');
     }
-  }, [contestFilter]);
+    if (statusIdFiler) {
+      handleFilterClick(statusIdFiler, 'status');
+    }
+  }, [contestFilter, statusIdFiler]);
 
   //138 55
 
@@ -240,14 +244,12 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
                 {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
               </div>
             )}
-            {
-              bags && bags.length > 0 && (
-                <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenBag(!openBag)}>
+            {bags && bags.length > 0 && (
+              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenBag(!openBag)}>
                 {t('filters.bags')}
                 {openBag ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
               </div>
-              )
-            }
+            )}
             {showFilterOthers && (
               <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
                 {t('filters.others')}
@@ -303,7 +305,13 @@ function FilterComponent({ setFilter, contentFilter, settings, contestFilter }: 
           </Collapse>
           <Collapse in={openStatus} timeout="auto" className="bg-neutral-200">
             {session && (
-              <FilterStatus lifeCycles={lifeCycle} seeMore={seeMore} setSeeMore={setSeeMore} handleFilterClick={handleFilterClick} activeFilters={activeFilters} />
+              <FilterStatus
+                lifeCycles={lifeCycle}
+                seeMore={seeMore}
+                setSeeMore={setSeeMore}
+                handleFilterClick={handleFilterClick}
+                activeFilters={activeFilters}
+              />
             )}
           </Collapse>
           <Collapse in={openLocation} timeout="auto" className="bg-neutral-200">

@@ -243,6 +243,12 @@ export const ideasRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
+
+      //settings
+      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+      const require_login = settings?.login.require_login === 'true';
+      if(!ctx?.session.user && require_login) throw new Error('unauthorized');
+
       const userData = ctx.session?.user?.id
         ? await ctx.prisma.user.findFirst({
             where: {
@@ -288,8 +294,8 @@ export const ideasRouter = createTRPCRouter({
                     {
                       OR: [
                         { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-                        ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
-                        ...(ctx.session
+                        ...(ctx.session.user ? [{ authors: { some: { id: userData?.id } } }] : []),
+                        ...(ctx.session.user
                           ? [
                               {
                                 ideaToContest: {
@@ -301,7 +307,7 @@ export const ideasRouter = createTRPCRouter({
                       ]
                     },
                     {
-                      OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                      OR: [{ status: { hideIdeas: false } }, ...(ctx.session.user ? [{ authors: { some: { id: userData?.id } } }] : [])]
                     }
                   ]
                 : [])
@@ -375,8 +381,8 @@ export const ideasRouter = createTRPCRouter({
                     {
                       OR: [
                         { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-                        ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
-                        ...(ctx.session
+                        ...(ctx.session.user ? [{ authors: { some: { id: userData?.id } } }] : []),
+                        ...(ctx.session.user
                           ? [
                               {
                                 ideaToContest: {
@@ -388,7 +394,7 @@ export const ideasRouter = createTRPCRouter({
                       ]
                     },
                     {
-                      OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                      OR: [{ status: { hideIdeas: false } }, ...(ctx.session.user ? [{ authors: { some: { id: userData?.id } } }] : [])]
                     }
                   ]
                 : [])
@@ -1203,7 +1209,7 @@ export const ideasRouter = createTRPCRouter({
 
     const results = await ctx.prisma.idea.findMany({
       orderBy: { createdAt: 'desc' },
-      take: 8,
+      take: 4,
       where: {
         AND: [
           {
@@ -1219,7 +1225,7 @@ export const ideasRouter = createTRPCRouter({
                 {
                   OR: [
                     { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-                    ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : []),
+                    ...(ctx.session.user ? [{ authors: { some: { id: userData?.id } } }] : []),
                     {
                       ideaToContest: {
                         some: { contestId: { in: userData?.contests.map((contest) => contest.id) } }
@@ -1228,7 +1234,7 @@ export const ideasRouter = createTRPCRouter({
                   ]
                 },
                 {
-                  OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: userData?.id } } }] : [])]
+                  OR: [{ status: { hideIdeas: false } }, ...(ctx.session.user ? [{ authors: { some: { id: userData?.id } } }] : [])]
                 }
               ]
             : [])
@@ -1621,6 +1627,9 @@ export const ideasRouter = createTRPCRouter({
     if (!input.id) return null;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+    const require_login = settings?.login.require_login === 'true';
+    if(!ctx?.session.user && require_login) throw new Error('unauthorized'); 
 
     const awaitResult = await ctx.prisma.idea.findUniqueOrThrow({
       where: {
