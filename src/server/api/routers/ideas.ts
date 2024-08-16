@@ -1194,6 +1194,10 @@ export const ideasRouter = createTRPCRouter({
     }),
 
   getIdeasImplanted: protectedOrPublicProcedure.query(async ({ ctx }) => {
+     //settings
+     const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+     const require_login = settings?.login.require_login === 'true';
+     if(!ctx?.session.user && require_login) throw new Error('unauthorized');
     const userData = ctx.session?.user?.id
       ? await ctx.prisma.user.findFirst({
           where: {

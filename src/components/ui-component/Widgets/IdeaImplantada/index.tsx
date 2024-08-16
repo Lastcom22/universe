@@ -35,7 +35,7 @@ const IdeaImplantadaWidget = ({ settings }: { settings: EdgeConfig }) => {
           </div>
         ))}
       </div>
-      {ideas && ideas.length > 1 && (
+      {ideas && ideas.length > 4 && (
         <div className="my-3 flex justify-end">
           <Link href={`/ideas?statusid=${ideas[0]?.statusId ?? ''}`}>
           <Button iconRight={faArrowRight as IconProp} classButton="justify-end" label={t('seeIdeas')} />

@@ -615,6 +615,10 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
+        //settings
+     const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+     const registration_not_allowed = settings?.login.require_register === 'false';
+     if(registration_not_allowed) throw new Error('unauthorized');
       // Check if a user email already exists
       const { extraFields } = input;
       const existingUser = await ctx.prisma.user.findUnique({
