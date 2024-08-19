@@ -6,6 +6,8 @@ import createNotification from '@/utils/notifications/createNotifications';
 import { isFuture } from 'date-fns';
 import { env } from '@/env.mjs';
 import { nullifyPassword } from '@/utils/excludePassword';
+import { get } from '@vercel/edge-config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const zDatesFilter = {
   startDate: z
@@ -57,6 +59,12 @@ export const contestRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
+
+      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+      const require_login = settings?.login.require_login === 'true';
+      if(!ctx?.session.user && require_login) throw new Error('unauthorized'); 
+
       const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
       const userMe = ctx.session?.user?.id
         ? await ctx.prisma.user.findFirst({
@@ -137,6 +145,13 @@ export const contestRouter = createTRPCRouter({
     }),
   get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
+    const userId = ctx.session?.user?.id ?? '';
+
+    const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+    const require_login = settings?.login.require_login === 'true';
+    if(!ctx?.session.user && require_login) throw new Error('unauthorized');
+
     const winningIdeas = await ctx.prisma.idea.findMany({
       where: {
         ideaToContest: {
@@ -150,7 +165,7 @@ export const contestRouter = createTRPCRouter({
           {
             OR: [
               { status: { hideIdeas: false } },
-              ...(ctx.session.user ? [{ authors: { some: { id: ctx.session?.user?.id } } }] : []) // Condición para el autor
+              ...(userId ? [{ authors: { some: { id: userId } } }] : [])
             ]
           },
           {
@@ -163,8 +178,8 @@ export const contestRouter = createTRPCRouter({
               },
               {
                 OR: [
-                  { ideaToContest: { some: { contest: { users: { some: { id: ctx.session?.user?.id } } } } } },
-                  { authors: { some: { id: ctx.session?.user?.id } } }
+                  { ideaToContest: { some: { contest: { users: { some: { id: userId ?? '' } } } } } },
+                  ...(userId ? [{ authors: { some: { id: userId } } }] : [])
                 ]
               }
             ]
@@ -253,7 +268,7 @@ export const contestRouter = createTRPCRouter({
               {
                 OR: [
                   { idea: { status: { hideIdeas: false } } },
-                  ...(ctx.session.user ? [{ idea: { authors: { some: { id: ctx.session?.user?.id } } } }] : []) // Condición para el autor
+                  ...(userId ? [{ idea: { authors: { some: { id: userId } } } }] : []) // Condición para el autor
                 ]
               },
               {
@@ -267,8 +282,8 @@ export const contestRouter = createTRPCRouter({
                   {
                     idea: {
                       OR: [
-                        { ideaToContest: { some: { contest: { users: { some: { id: ctx.session?.user?.id } } } } } },
-                        { authors: { some: { id: ctx.session?.user?.id } } }
+                        { ideaToContest: { some: { contest: { users: { some: { id: userId } } } } } },
+                        ...(userId ? [{ authors: { some: { id: userId } } }] : [])
                       ]
                     }
                   }
@@ -346,7 +361,7 @@ export const contestRouter = createTRPCRouter({
       }
     });
 
-    if (!ctx.session) {
+    if (!ctx.session.user) {
       if (dataContest.privateIdeation) {
         return {
           ...dataContest,

@@ -133,6 +133,7 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
   }, [filters, filterChangeCallback]);
 
   const contestsIdFilter = router.query.contestid as string | undefined;
+  const statusIdFiler = router.query.statusid as string | undefined;
 
   return (
     <>
@@ -141,6 +142,7 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
           <FilterComponent
             contentFilter={contentFilter}
             filter={appliedFilters}
+            statusIdFiler={statusIdFiler}
             contestFilter={contestsIdFilter}
             setFilter={handleFilterChange}
             settings={settings}

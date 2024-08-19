@@ -50,7 +50,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const userSession = await getServerAuthSession(context);
   const userId = userSession?.user.id ?? '3233333131212';
 
+  //settings
   const multilanguage = setting?.features_activation.multilanguage === 'true';
+  const require_login = setting?.login.require_login === 'true';
 
   const language = multilanguage
     ? await prisma.language.findMany({
@@ -173,6 +175,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const lifeCycle = userId ? await prisma.lifeCycle.findMany({where: {active: true}, orderBy: {order: 'asc'}}) : null;
 
+
+  if(!userSession?.user && require_login) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/login'
+      }
+    }
+  }
   return {
     props: {
       messages,

@@ -150,12 +150,12 @@ export const roomRouter = createTRPCRouter({
             OR: [{ bagId: null }, { bag: { ideavisible: true } }]
           },
           {
-            OR: [{ status: { hideIdeas: false } }, ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
+            OR: [{ status: { hideIdeas: false } }, ...(ctx.session.user ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])]
           },
           {
             OR: [
               { ideaToContest: { every: { contest: { privateIdeation: false } } } },
-              ...(ctx.session ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])
+              ...(ctx.session.user ? [{ authors: { some: { id: ctx.session?.user.id } } }] : [])
             ]
           }
         );

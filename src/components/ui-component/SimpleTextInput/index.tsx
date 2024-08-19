@@ -1,13 +1,31 @@
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable react/display-name */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import 'react-quill/dist/quill.snow.css';
 import 'react-quill/dist/quill.bubble.css';
 import 'quill-mention/dist/quill.mention.css';
 import styles from './SimpleTextInput.module.css';
 import dynamic from 'next/dynamic';
+import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import { env } from '@/env.mjs';
+import { type MutableRefObject, useMemo, useRef, useState } from 'react';
+import type ReactQuill from 'react-quill';
+import { type ReactQuillProps } from 'react-quill';
+import { CircularProgress } from '@mui/material';
 
-const ReactQuillDynamic = dynamic(() => import('react-quill'), { ssr: false });
+
+const QuillNoSSRWrapper = dynamic(
+  async () => {
+    const { default: RQ } = await import('react-quill');
+
+    return ({ forwardRef, ...props }: ReactQuillProps & { forwardRef: MutableRefObject<any> }) => (
+      <RQ ref={forwardRef} {...props} />
+    );
+  },
+  { ssr: false }
+);
+
 
 function emptyAction() {
   return;
@@ -19,7 +37,6 @@ type ToolbarOption =
 | { [key: string]: any };
 
 type ToolbarOptions = Array<Array<ToolbarOption>>;
-type ModuleOptions = Record<string, Array<Array<string | { [key: string]: any }>>>;
 
 type Props = {
   changeText?: (text: string) => void;
@@ -39,6 +56,7 @@ type Props = {
 
 const SimpleTextInput = ({
   changeText,
+  uploadFn,
   placeholder,
   theme,
   removeHeight,
@@ -51,9 +69,57 @@ const SimpleTextInput = ({
   required,
   id,
   subtitle
-}: Props) => {
+}: Props & WithUploadFileProps) => {
 
+  const [loading, setLoading] = useState(false);
 
+  const quillRef = useRef<ReactQuill | null>(null);
+
+  const quillImageCallback = () => {
+    const input = document.createElement('input');
+    input.setAttribute('type', 'file');
+    input.setAttribute('accept', 'image/*');
+    input.click();
+  
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      
+      if (!file) return;
+
+      setLoading(true);
+  
+      try {
+        const [uploadedUrl] = await uploadFn([file], handleUploadError);
+        if (!uploadedUrl) {
+          console.error('Error: No se pudo obtener la URL de la imagen subida.');
+          setLoading(false);
+          return;
+        }
+  
+        insertImageInEditor(uploadedUrl);
+      } catch (error) {
+        console.error('Error al subir la imagen:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+  };
+  
+  const handleUploadError = (error: any) => {
+    console.error('Error al subir la imagen:', error);
+  };
+  
+  const insertImageInEditor = (imageUrl: string) => {
+    const quillObj = quillRef?.current?.getEditor();
+    const range = quillObj?.getSelection();
+  
+    if (quillObj && range) {
+      quillObj.insertEmbed(range.index, 'image', imageUrl);
+    } else {
+      console.error('Error: No se pudo obtener la instancia del editor o la selección.');
+    }
+  };
+  
   const toolbarOptions: ToolbarOptions = [
     ['bold', 'italic', 'underline', 'strike'],
     ['blockquote', 'code-block'],
@@ -68,16 +134,28 @@ const SimpleTextInput = ({
     ['clean']
   ];
 
-  const modules: ModuleOptions = {
-    toolbar: toolbarOptions
-  };
+  const modules = useMemo(() => ({
+    toolbar: {
+      container: toolbarOptions,
+      handlers: {
+        image: quillImageCallback
+      }
+    }
+  }), []);
 
   return (
-    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+    <div className={`relative my-5 w-full ${containerClassName ?? ''}`}>
+    {loading && (
+      <div className="absolute inset-0 bg-white bg-opacity-75 flex flex-col items-center justify-center z-10">
+        <CircularProgress />
+      </div>
+    )}
+    <div className={loading ? 'cursor-wait' : ''}>
       <TitleRequired id={id} title={title} required={required} />
-      <ReactQuillDynamic
+      <QuillNoSSRWrapper
+        forwardRef={quillRef}
         modules={modules}
-        className={`${!removeHeight ? styles.quill ?? '': ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}
+        className={`${!removeHeight ? styles.quill ?? '' : ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}
         theme={theme ?? 'snow'}
         placeholder={placeholder}
         defaultValue={textValue}
@@ -88,7 +166,8 @@ const SimpleTextInput = ({
       />
       <p className="text-right label-text-xs">{subtitle}</p>
     </div>
+  </div>
   );
 };
 
-export default SimpleTextInput;
+export default withUploadFile(SimpleTextInput);

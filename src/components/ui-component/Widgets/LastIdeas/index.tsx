@@ -4,13 +4,13 @@ import { api } from '@/utils/api';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Button from '../../Button';
-import { useRouter } from 'next/router';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
+import Link from 'next/link';
 
 const LastIdeas = ({ settings }: { settings: EdgeConfig; widget: { type: string; content: unknown } }) => {
   const t = useTranslations('Home');
-  const router = useRouter();
+
   const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
   const { data } = api.ideas.getAll.useQuery({
     take: 4,
@@ -22,14 +22,17 @@ const LastIdeas = ({ settings }: { settings: EdgeConfig; widget: { type: string;
   if (!data) {
     return <></>;
   }
-  const handelClick = () => {
-    void router.push(`/ideas/`);
-  };
+
   return (
-    <div className="max-w-6xl mx-auto">
+    <div className="mx-auto max-w-6xl">
       {isHackia ? (
         <div className="mb-9 mt-3 border-b pb-5 max-sm:p-3 ">
-          <h2 style={{fontFamily: 'unset', fontStyle: 'inherit', letterSpacing: '0.01em'}} className='flex justify-center content-center text-3xl text-[#ff6809]'>{t('last_ideas_header')}</h2>
+          <h2
+            style={{ fontFamily: 'unset', fontStyle: 'inherit', letterSpacing: '0.01em' }}
+            className="flex content-center justify-center text-3xl text-[#ff6809]"
+          >
+            {t('last_ideas_header')}
+          </h2>
         </div>
       ) : (
         <h2 className="mb-9 mt-3 border-b pb-5 max-sm:p-3">{t('last_ideas_header')}</h2>
@@ -41,7 +44,9 @@ const LastIdeas = ({ settings }: { settings: EdgeConfig; widget: { type: string;
       </div>
       {data && (
         <div className="my-3 flex justify-end">
-          <Button iconRight={faArrowRight as IconProp} classButton="justify-end" label={t('seeIdeas')} onClick={handelClick} />{' '}
+          <Link href="/ideas">
+            <Button iconRight={faArrowRight as IconProp} classButton="justify-end" label={t('seeIdeas')} />
+          </Link>
         </div>
       )}
     </div>
