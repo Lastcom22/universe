@@ -1,4 +1,7 @@
+import { env } from '@/env.mjs';
 import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin, publicProcedure } from '@/server/api/trpc';
+import { type EdgeConfig } from '@/types/edge_config';
+import { get } from '@vercel/edge-config';
 import { z } from 'zod';
 
 export const citiesRouter = createTRPCRouter({
@@ -20,7 +23,12 @@ export const citiesRouter = createTRPCRouter({
     });
   }),
 
-  getCityById: publicProcedure.input(z.string()).query(({ ctx, input }) => {
+  getCityById: publicProcedure.input(z.string()).query(async({ ctx, input }) => {
+    const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+    const showLocation = settings.listings.show_locations === 'true';
+    if(!showLocation) throw new Error('unauthorized');
+    
     return ctx.prisma.cities.findFirst({
       where: {
         userDetails: {

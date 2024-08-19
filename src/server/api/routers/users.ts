@@ -426,6 +426,12 @@ export const usersRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
+
+      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+
+      const require_login = settings?.login.require_login === 'true';
+      if(!ctx?.session.user && require_login) throw new Error('unauthorized');
+
       const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const results = await ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
@@ -609,6 +615,10 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
+        //settings
+     const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+     const registration_not_allowed = settings?.login.require_register === 'false';
+     if(registration_not_allowed) throw new Error('unauthorized');
       // Check if a user email already exists
       const { extraFields } = input;
       const existingUser = await ctx.prisma.user.findUnique({

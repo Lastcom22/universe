@@ -2,9 +2,6 @@ export type EdgeConfig = {
   home: {
     title: string; // titulo de la plataforma
     subTitle: string; // tutulo del cliente
-    description: string; // descri
-    url: string; // url de la app
-    image: string; //imagen de la metadata
     power_by: string; // true o false
     footer_account_link: string; //link
     footer_capterra: string; // true o false
@@ -13,6 +10,7 @@ export type EdgeConfig = {
     type: 'username' | 'email';
     sign_in_message: string;
     portal_public_access: string; // true o false
+    require_login: string, // true o false
     password_validation_char: string; //%$#=
     session_cookies_expires: string; //8000
     authenticate_with_clean_layout: string; // true o false

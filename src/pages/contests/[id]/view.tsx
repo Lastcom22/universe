@@ -24,7 +24,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const userSession = await getServerAuthSession(context);
 
   const idContest = context.query.id as string;
@@ -63,6 +63,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       redirect: {
         permanent: false,
         destination: '/404'
+      }
+    };
+  }
+
+  //settings
+  const require_login = setting?.login.require_login === 'true';
+  if (!userSession?.user && require_login) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/login'
       }
     };
   }

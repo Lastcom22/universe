@@ -145,9 +145,9 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                     OR: [
                       { ideaA: { ideaToContest: { every: { contest: { privateIdeation: false } } } } },
                       { ideaB: { ideaToContest: { every: { contest: { privateIdeation: false } } } } },
-                      ...(ctx.session ? [{ ideaA: { authors: { some: { id: userData?.id } } } }] : []),
-                      ...(ctx.session ? [{ ideaB: { authors: { some: { id: userData?.id } } } }] : []),
-                      ...(ctx.session
+                      ...(ctx.session.user ? [{ ideaA: { authors: { some: { id: userData?.id } } } }] : []),
+                      ...(ctx.session.user ? [{ ideaB: { authors: { some: { id: userData?.id } } } }] : []),
+                      ...(ctx.session.user
                         ? [
                             {
                               ideaA: {
@@ -171,8 +171,8 @@ export const SimilarityRelationshipRouter = createTRPCRouter({
                     OR: [
                       { ideaA: { status: { hideIdeas: false } } },
                       { ideaB: { status: { hideIdeas: false } } },
-                      ...(ctx.session ? [{ ideaA: { authors: { some: { id: userData?.id } } } }] : []),
-                      ...(ctx.session ? [{ ideaB: { authors: { some: { id: userData?.id } } } }] : [])
+                      ...(ctx.session.user ? [{ ideaA: { authors: { some: { id: userData?.id } } } }] : []),
+                      ...(ctx.session.user ? [{ ideaB: { authors: { some: { id: userData?.id } } } }] : [])
                     ]
                   }
                 ]
