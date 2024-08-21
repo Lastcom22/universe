@@ -194,7 +194,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
                   <div className="justify-items-end px-2 py-2 text-white" style={{ background: colorCard }}>
                     <div className="flex justify-between">
                       <FontAwesomeIcon icon={faStar as IconProp} className="pl-2" size="lg" />
-                      <IdeaStatisticsBar idea={idea} size="xs" />
+                      <IdeaStatisticsBar color={isIdeaWinner ? idea.tag?.color ?? '#000000' : colorCard} idea={idea} size="xs" />
                     </div>
                   </div>
                 </div>
@@ -319,7 +319,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
                 </div>
               )}
               {featured && <div className='flex items-center'><FontAwesomeIcon icon={faStar as IconProp} className="pl-2" size="lg" /></div>}
-              <IdeaStatisticsBar idea={idea} size="xs" />
+              <IdeaStatisticsBar color={isIdeaWinner ? idea.tag?.color ?? '#000000' : colorCard} idea={idea} size="xs" />
             </div>
             <div>
               <Image

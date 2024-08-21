@@ -30,7 +30,8 @@ const config = {
       "ideas4all-hotusa.s3.eu-west-1.amazonaws.com",
       "ideas4all-santalucia.s3.eu-west-1.amazonaws.com",
       "ideas4all-repsol.s3.eu-west-1.amazonaws.com",
-      "ideas4all-bpd.s3.eu-west-1.amazonaws.com"
+      "ideas4all-bpd.s3.eu-west-1.amazonaws.com",
+      "ideas4all-clusterenvase.s3.eu-west-1.amazonaws.com"
     ],
     minimumCacheTTL: 1500000
   }

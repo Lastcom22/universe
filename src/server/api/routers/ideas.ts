@@ -1899,7 +1899,12 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { categoryId, contestId, roomId, listExtraFields, languageId, tags, authors, ...data } = input;
-
+      
+      //settings
+      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+      const allow_ideas_only_inside_concurso = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
+      if(!contestId && allow_ideas_only_inside_concurso) throw new Error('unauthorized');
+     
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0

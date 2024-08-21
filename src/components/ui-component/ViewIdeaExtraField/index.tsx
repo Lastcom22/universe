@@ -20,17 +20,16 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
               key={extraFieldV.id}
               className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-3 ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''}`}
             >
-              <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
-              <span>: {DateTimeFormat(new Date(extraFieldV.value), langUser[1])}</span>
+              {extraFieldV?.ideaExtraField?.title && <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}: </span>}
+              <span>{DateTimeFormat(new Date(extraFieldV.value), langUser[1])}</span>
             </div>
           ) : extraFieldV?.ideaExtraField?.type === 'CHECK' ? (
             <div
               key={extraFieldV.id}
               className={`${extraFieldV?.ideaExtraField?.class ?? ''}  ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''}  mb-5`}
             >
-              <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
+             {extraFieldV?.ideaExtraField?.title && <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}: </span>}
               <span>
-                :
                 {extraFieldV && extraFieldV.value && (
                   <>
                     {Object.entries(JSON.parse(extraFieldV.value))
@@ -47,16 +46,16 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
               key={extraFieldV.id}
               className={`${extraFieldV?.ideaExtraField?.class ?? ''}  ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''} mb-5`}
             >
-              <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
-              <span className='quill-content'>: {parse(extraFieldV.value)}</span>
+             {extraFieldV?.ideaExtraField?.title && <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}: </span>}
+             {parse(extraFieldV.value) && <span className='quill-content'>{parse(extraFieldV.value)}</span>} 
             </div>
           ) : (
             <div
               key={extraFieldV.id}
               className={`${extraFieldV?.ideaExtraField?.class ?? ''}  ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''} mb-5`}
             >
-              <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}</span>
-              <span>: {extraFieldV.value}</span>
+              {extraFieldV?.ideaExtraField?.title && <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}: </span>}
+              {extraFieldV.value && <span>{extraFieldV.value}</span> }
             </div>
           ))
       )}

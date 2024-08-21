@@ -6,6 +6,7 @@ interface ClientData {
   title: string;
   description: string;
   image: string;
+  site_name: string;
   url: string;
 }
 
@@ -17,7 +18,9 @@ const MetaTags = () => {
     <Head>
       <meta name="description" content={clientData.description} />
       <meta property="og:title" content={clientData.title} />
+      <meta property="og:site_name" content={clientData.site_name} />
       <meta property="og:description" content={clientData.description} />
+      <meta property="og:text" content={clientData.description} />
       <meta property="og:image" content={clientData.image} />
       <meta property="og:url" content={clientData.url} />
       <meta name="twitter:card" content="summary_large_image" />
