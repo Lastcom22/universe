@@ -41,11 +41,11 @@ const ChooseRoomContest = ({
         </div>
       )}
 
-      {((!only_contest && rooms && rooms.length !== 1) || (contests && contests.length !== 1)) && (
+      {((rooms && rooms.length !== 1) || (contests && contests.length !== 1)) && (
         <div className="mb-10">
           {rooms.length !== 0 && <h2 className="mb-3">{t('room')}</h2>}
           <div className="grid grid-cols-2 flex-wrap gap-x-4 gap-y-12 max-sm:grid-cols-1">
-            {rooms.map((room) => (
+            {!only_contest && rooms.map((room) => (
               <RoomCardChoose cardChoose={false} key={`room-${room.id}`} room={room as RoomProps} getLanguageId={getLanguageId} />
             ))}
           </div>
