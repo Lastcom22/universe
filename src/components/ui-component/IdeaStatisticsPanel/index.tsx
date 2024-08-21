@@ -5,7 +5,7 @@ const IdeaStatisticsPanel = ({idea} : { idea: IdeaView}) => {
 
 	return <>
 		<div className="rounded border shadow-md bg-white mb-5 py-3">
-			<IdeaStatisticsBar idea={idea} size="lg" textBlack detailView/>
+			<IdeaStatisticsBar idea={idea} size="lg" color='#ffffff' detailView/>
 		</div>
 	</>
 };

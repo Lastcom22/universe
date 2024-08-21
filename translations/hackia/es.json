@@ -749,6 +749,7 @@
       "voted": "Idea votada",
       "allowedAUTOVOTES": "No están permitidos los auto votos.",
       "bagVote": "No puedes votar, ya que pertenece a un saco que no permite votos.",
+      "stateVote": "Esta idea no puede ser votada en este momento debido a su estado.",
       "errorvotedcontest": "No puedes votar, ya que actualmente el concurso no está en la etapa de votación."
     },
     "Analytics": {
