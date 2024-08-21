@@ -63,7 +63,7 @@ export const contestRouter = createTRPCRouter({
       const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
 
       const require_login = settings?.login.require_login === 'true';
-      if(!ctx?.session.user && require_login) throw new Error('unauthorized'); 
+      if(!ctx?.session.user && require_login && !input?.filters?.OR) throw new Error('unauthorized'); 
 
       const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
       const userMe = ctx.session?.user?.id

@@ -1,40 +1,60 @@
 {
-    "clients": {
-      "universe_demos": {
-        "title": "Demos",
-        "description": "Demos de ideas4all - v2 -2024",
-        "image": "https://universe-demos.vercel.app/assets/images/logo.png",
-        "url": "https://universe-demos.vercel.app"
-      },
-      "universe_hotusa": {
-        "title": "Hotel Tester Ideas",
-        "description": "Comunidad de Innovación",
-        "image": "https://www.hoteltesterideas.com/assets/images/Universe_Hotusa/header-logo-hotusa.png",
-        "url": "https://www.hoteltesterideas.com/"
-      },
-      "universe_hackia": {
-        "title": "Hackia",
-        "description": "Comunidad de transformación",
-        "image": "https://universe-hackia.vercel.app/assets/images/Universe_Hackia/logo-header.png",
-        "url": "https://hackia.repsol.com/"
-      },
-      "universe_repsol": {
-        "title": "Energía Cliente",
-        "description": "Comunidad de transformación",
-        "image": "https://universe-repsol.vercel.app/assets/images/Universe_Repsol/logo-header.png",
-        "url": "https://energiacliente.repsol.com/"
-      },
-      "universe_sgs": {
-        "title": "Thinkers",
-        "description": "Comunidad de Innovación",
-        "image": "https://sgs.ideas4all.com/assets/images/Universe_sgs/logo-header.png",
-        "url": "https://sgs.ideas4all.com"
-      },
-      "universe_santalucia": {
-        "title": "túiddeas",
-        "description": "Comunidad de Innovación",
-        "image": "https://universe-santalucia.vercel.app/assets/images/Universe_SantaLucia/Logo-header-santalucia.png",
-        "url": "https://www.tuiddeas.es/"
-      }
+  "clients": {
+    "universe_demos": {
+      "title": "Demos-Ideas4all",
+      "site_name": "Demos",
+      "description": "Demos de ideas4all - v2 -2024",
+      "image": "https://universe-demos.vercel.app/assets/images/logo.png",
+      "url": "https://universe-demos.vercel.app"
+    },
+    "universe_hotusa": {
+      "title": "Comunidad de Innovación",
+      "site_name": "Hotel Tester Ideas",
+      "description": "Comunidad de crowdsourcing de ideas que impulsa una cultura interna de innovación y escucha de nuevas ideas de negocio. | Comunidad de Innovación",
+      "image": "https://www.hoteltesterideas.com/assets/images/Universe_Hotusa/header-logo-hotusa.png",
+      "url": "https://www.hoteltesterideas.com/"
+    },
+    "universe_hackia": {
+      "title": "Comunidad de transformación",
+      "site_name": "Hackia",
+      "description": "Hackia",
+      "image": "https://universe-hackia.vercel.app/assets/images/Universe_Hackia/logo-header.png",
+      "url": "https://hackia.repsol.com/"
+    },
+    "universe_repsol": {
+      "title": "Comunidad de transformación",
+      "site_name": "Energía Cliente",
+      "description": "Energía Cliente",
+      "image": "https://universe-repsol.vercel.app/assets/images/Universe_Repsol/logo-header.png",
+      "url": "https://energiacliente.repsol.com/"
+    },
+    "universe_sgs": {
+      "title": "Comunidad de Innovación",
+      "site_name": "Thinkers",
+      "description": "Comunidad de crowdsourcing de ideas que impulsa una cultura interna de innovación y escucha de nuevas ideas de negocio. | Comunidad de Innovación",
+      "image": "https://sgs.ideas4all.com/assets/images/Universe_sgs/logo-header.png",
+      "url": "https://sgs.ideas4all.com"
+    },
+    "universe_santalucia": {
+      "title": "Comunidad de Innovación",
+      "site_name": "túiddeas",
+      "description": "Comunidad de crowdsourcing de iddeas que impulsa una cultura interna de innovación y escucha de nuevas iddeas de negocio. | Comunidad de Innovación",
+      "image": "https://universe-santalucia.vercel.app/assets/images/Universe_SantaLucia/Logo-header-santalucia.png",
+      "url": "https://www.tuiddeas.es/"
+    },
+    "universe_bpd": {
+      "title": "Comunidad de Innovación",
+      "site_name": "Innova",
+      "description": "Comunidad de crowdsourcing de ideas que impulsa una cultura interna de innovación y escucha de nuevas ideas de negocio. | Comunidad de Innovación",
+      "image": "https://universe-bpd.vercel.app/assets/images/Universe_bpd/logo-header.png",
+      "url": "https://innova.bpd.com.do/"
+    },
+    "universe_PackagingInnovationHub": {
+      "title": "Comunidad de Innovación",
+      "site_name": "Packaging Innovation Hub",
+      "description": "Comunidad de crowdsourcing de ideas que impulsa una cultura interna de innovación y escucha de nuevas ideas de negocio. | Comunidad de Innovación",
+      "image": "https://universe-packaginginnovationhub.vercel.app/assets/images/Universe_PackagingInnovationHub/logo-header.png",
+      "url": "https://packaginginnovationhub.com"
     }
   }
+}

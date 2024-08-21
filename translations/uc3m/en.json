@@ -264,7 +264,8 @@
       "voted": "Voted idea",
       "allowedAUTOVOTES": "Auto votes are not allowed.",
       "bagVote": "You cannot vote, as it belongs to a bag that does not allow votes.",
-      "errorvotedcontest": "You cannot vote, as the challenge is not currently in the voting stage."
+      "errorvotedcontest": "You cannot vote, as the challenge is not currently in the voting stage.",
+      "stateVote": "This idea cannot be vote on at this time due to its status."
     },
     "Analytics": {
       "Header": {

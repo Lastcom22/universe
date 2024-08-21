@@ -48,7 +48,7 @@ const ViewFileItem = ({
     });
   }, [repositoryItem]);
 
-  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000', '#fff');
+  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000000', '#ffffff');
 
 
   return (
