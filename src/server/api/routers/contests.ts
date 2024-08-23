@@ -37,6 +37,29 @@ export const contestRouter = createTRPCRouter({
       }
     });
   }),
+  checkActiveContests: protectedOrPublicProcedure.query(async ({ ctx }) => {
+    const today = new Date();
+    const userId = ctx.session?.user?.id;
+
+    const roomCondition = userId ? { OR: [{ room: { is: null } }, { room: { users: { some: { id: userId } } } }] } : { room: { is: null } };
+
+    const activeContest = await ctx.prisma.contest.findFirst({
+      where: {
+        startDate: {
+          lte: today
+        },
+        OR: [{ endDate: { gte: today } }, { voteDate: { gte: today } }, { deliberationDate: { gte: today } }],
+        active: true,
+        visibility: 'PUBLIC',
+        AND: [{ ...roomCondition }]
+      },
+      select: {
+        id: true
+      }
+    });
+
+    return activeContest !== null;
+  }),
   getAll: protectedOrPublicProcedure
     .input(
       z
@@ -59,11 +82,10 @@ export const contestRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-
-      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+      const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
       const require_login = settings?.login.require_login === 'true';
-      if(!ctx?.session.user && require_login && !input?.filters?.OR) throw new Error('unauthorized'); 
+      if (!ctx?.session.user && require_login && !input?.filters?.OR) throw new Error('unauthorized');
 
       const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
       const userMe = ctx.session?.user?.id
@@ -147,10 +169,10 @@ export const contestRouter = createTRPCRouter({
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const userId = ctx.session?.user?.id ?? '';
 
-    const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+    const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
     const require_login = settings?.login.require_login === 'true';
-    if(!ctx?.session.user && require_login) throw new Error('unauthorized');
+    if (!ctx?.session.user && require_login) throw new Error('unauthorized');
 
     const winningIdeas = await ctx.prisma.idea.findMany({
       where: {
@@ -163,10 +185,7 @@ export const contestRouter = createTRPCRouter({
         state: 'PUBLISHED',
         AND: [
           {
-            OR: [
-              { status: { hideIdeas: false } },
-              ...(userId ? [{ authors: { some: { id: userId } } }] : [])
-            ]
+            OR: [{ status: { hideIdeas: false } }, ...(userId ? [{ authors: { some: { id: userId } } }] : [])]
           },
           {
             OR: [{ bagId: null }, { bag: { ideavisible: true } }]
