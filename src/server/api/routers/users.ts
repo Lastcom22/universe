@@ -378,6 +378,12 @@ export const usersRouter = createTRPCRouter({
                         mode: z.literal('insensitive').optional()
                       })
                       .optional(),
+                      email: z
+                      .object({
+                        contains: z.string().optional(),
+                        mode: z.literal('insensitive').optional()
+                      })
+                      .optional(),
                     details: z
                       .object({
                         OR: z

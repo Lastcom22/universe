@@ -16,6 +16,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useRouter } from 'next/router';
 import { env } from '@/env.mjs';
+import Loader from '@/components/ui-component/Loader';
 
 const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   const t = useTranslations('Header');
@@ -29,6 +30,7 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
   const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_uc3m' | 'universe_hotusa';
   const expertArea = settings?.features_activation.expert_area_disabled === 'false';
+  const createIdeasOnlyContest = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso'; 
 
   const urlHelp = {
     universe_uc3m: '/como funciona',
@@ -40,6 +42,9 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   const helpUrl = urlHelp[clientName] || '/Help';
 
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
+  const { data: contestsActive, isLoading } = createIdeasOnlyContest
+  ? api.contest.checkActiveContests.useQuery()
+  : { data: true, isLoading: false };
 
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
@@ -67,9 +72,14 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
     prevOpen.current = open;
   }, [open]);
 
+  if (isLoading) {
+    return <Loader />;
+  }
+
+
   return (
     <>
-      {cmsDisabled && (
+      {(cmsDisabled && contestsActive) && (
         <Box sx={{ marginTop: '16px', display: { lg: 'flex', xs: 'none' } }}>
           <div className="mr-14">
             <Button

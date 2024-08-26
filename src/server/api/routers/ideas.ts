@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { IdeaState, IdeaType, RoleName } from '@prisma/client';
+import { IdeaState, IdeaType, type PrismaClient, type Role, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import CreateNotificationRepsol from '@/utils/notifications/createNotificationRepsol';
@@ -12,6 +12,57 @@ import { nullifyPassword } from '@/utils/excludePassword';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
+import { type ISODateString } from 'next-auth';
+
+type Context = {
+  session: {
+    user: {
+      id: string;
+      role: Role | null;
+      isBlocked: boolean;
+      confirmed: boolean;
+    } & {
+      name?: string | null;
+      email?: string | null;
+      image?: string | null;
+    };
+    expires: ISODateString;
+  };
+  prisma: PrismaClient;
+  clientPublic: boolean;
+};
+
+async function validateRoomAccess(ctx: Context, roomId: string): Promise<boolean> {
+  const accessRoom = await ctx.prisma.room.findUnique({
+    where: {
+      id: roomId
+    },
+    select: {
+      id: true,
+      users: {
+        select: {
+          id: true
+        }
+      },
+      access: true
+    }
+  });
+
+  if (!accessRoom) {
+    throw new Error('Room not found');
+  }
+
+  if (accessRoom.access === 'DIRECT') {
+    return true;
+  }
+
+  const userInRoom = accessRoom.users.find((x) => x.id === ctx.session.user.id);
+  if (!userInRoom) {
+    throw new Error('Access denied');
+  }
+
+  return true;
+}
 
 export const ideasRouter = createTRPCRouter({
   // getAllMap: publicProcedure.query(async ({ ctx }) => {
@@ -243,11 +294,10 @@ export const ideasRouter = createTRPCRouter({
         .optional()
     )
     .query(async ({ ctx, input }) => {
-
       //settings
-      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+      const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
       const require_login = settings?.login.require_login === 'true';
-      if(!ctx?.session.user && require_login) throw new Error('unauthorized');
+      if (!ctx?.session.user && require_login) throw new Error('unauthorized');
 
       const userData = ctx.session?.user?.id
         ? await ctx.prisma.user.findFirst({
@@ -1194,10 +1244,10 @@ export const ideasRouter = createTRPCRouter({
     }),
 
   getIdeasImplanted: protectedOrPublicProcedure.query(async ({ ctx }) => {
-     //settings
-     const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
-     const require_login = settings?.login.require_login === 'true';
-     if(!ctx?.session.user && require_login) throw new Error('unauthorized');
+    //settings
+    const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
+    const require_login = settings?.login.require_login === 'true';
+    if (!ctx?.session.user && require_login) throw new Error('unauthorized');
     const userData = ctx.session?.user?.id
       ? await ctx.prisma.user.findFirst({
           where: {
@@ -1220,7 +1270,7 @@ export const ideasRouter = createTRPCRouter({
             OR: [{ bagId: null }, { bag: { ideavisible: true } }]
           },
           { active: true, state: 'PUBLISHED' },
-          { status: { name: { in: ['implanted', 'implantado', 'implantato', 'Implantada'], mode:'insensitive' } } },
+          { status: { name: { in: ['implanted', 'implantado', 'implantato', 'Implantada'], mode: 'insensitive' } } },
           {
             roomId: null
           },
@@ -1630,10 +1680,10 @@ export const ideasRouter = createTRPCRouter({
   get: protectedOrPublicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-    const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+    const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
     const require_login = settings?.login.require_login === 'true';
-    if(!ctx?.session.user && require_login) throw new Error('unauthorized'); 
+    if (!ctx?.session.user && require_login) throw new Error('unauthorized');
 
     const awaitResult = await ctx.prisma.idea.findUniqueOrThrow({
       where: {
@@ -1758,27 +1808,29 @@ export const ideasRouter = createTRPCRouter({
       }
     });
 
-    const userMe = ctx.session.user ? await ctx.prisma.user.findUniqueOrThrow({
-      where: {
-        id: ctx.session.user.id
-      },
-      include: {
-        categories: {
-          select: {
-            id: true
+    const userMe = ctx.session.user
+      ? await ctx.prisma.user.findUniqueOrThrow({
+          where: {
+            id: ctx.session.user.id
+          },
+          include: {
+            categories: {
+              select: {
+                id: true
+              }
+            },
+            contests: {
+              select: {
+                id: true
+              }
+            }
           }
-        },
-        contests: {
-          select: {
-            id: true
-          }
-        }
-      }
-    }): undefined;
+        })
+      : undefined;
 
     const userAutors = awaitResult.authors.some((aut) => aut.id === userMe?.id);
 
-    const experCatgory = userMe ? userMe.categories.some((c)=> c.id === awaitResult.categoryId) : undefined;
+    const experCatgory = userMe ? userMe.categories.some((c) => c.id === awaitResult.categoryId) : undefined;
 
     const userExpert = userMe?.contests?.some((userContest) =>
       awaitResult.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)
@@ -1786,7 +1838,10 @@ export const ideasRouter = createTRPCRouter({
 
     const result = {
       ...awaitResult,
-      revisions: (userMe && ShowEvaluation(!!awaitResult.ideaToContest, userExpert, experCatgory, userAutors, settings.evaluation_idea)) ? awaitResult.revisions : []
+      revisions:
+        userMe && ShowEvaluation(!!awaitResult.ideaToContest, userExpert, experCatgory, userAutors, settings.evaluation_idea)
+          ? awaitResult.revisions
+          : []
     };
 
     if (isUc3m) {
@@ -1899,12 +1954,12 @@ export const ideasRouter = createTRPCRouter({
     )
     .mutation(async ({ ctx, input }) => {
       const { categoryId, contestId, roomId, listExtraFields, languageId, tags, authors, ...data } = input;
-      
+
       //settings
-      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+      const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
       const allow_ideas_only_inside_concurso = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
-      if(!contestId && allow_ideas_only_inside_concurso) throw new Error('unauthorized');
-     
+      if (!contestId && allow_ideas_only_inside_concurso) throw new Error('unauthorized');
+
       const initialStatus = await ctx.prisma.lifeCycle.findFirst({
         where: {
           order: 0
@@ -1926,10 +1981,19 @@ export const ideasRouter = createTRPCRouter({
         if (!(contest.startDate <= now && endDate >= now)) {
           throw new Error('error');
         }
+
+        if (contest.roomId) {
+          await validateRoomAccess(ctx, contest.roomId);
+        }
       }
 
       if (!initialStatus) {
         throw new Error('No initial status found');
+      }
+
+      // Validación de roomId
+      if (roomId) {
+        await validateRoomAccess(ctx, roomId);
       }
 
       const idea = {

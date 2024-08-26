@@ -18,6 +18,7 @@ import React from 'react';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
 import { PlatformTitle } from '@/utils/title';
+import { api } from '@/utils/api';
 
 const Widgets = lazy(() => import('@/components/widgets'));
 
@@ -40,6 +41,11 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
   const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
+  const createIdeasOnlyContest = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
+
+  const { data: contestsActive, isLoading } = createIdeasOnlyContest
+    ? api.contest.checkActiveContests.useQuery()
+    : { data: true, isLoading: false };
 
   if (cmsDisabled && !isMobile) return <></>;
 
@@ -48,6 +54,10 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
   const filteredLinks = pageMenu.children?.filter((link) => {
     return !(link.id === 'room' && roomDisabled);
   });
+
+  if (isLoading) {
+    return <Loader />;
+  }
 
   return (
     <>
@@ -66,17 +76,21 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
             );
           })}
         </div>
-        <div className="flex max-sm:w-full sm:justify-end">
-          <Button
-            className={`${isHackia ? 'bg-[#ff6200] hover:bg-[#E45801]' : 'bg-secondary hover:bg-secondaryDark'} p-2 text-xs capitalize text-white max-sm:w-full`}
-            onClick={() => {
-              router.push('/ideas/activity-choose').catch((err) => console.log(err));
-            }}
-          >
-            {t('share_idea')}
-            <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="ml-1" />
-          </Button>
-        </div>
+        {contestsActive && (
+          <div className="flex max-sm:w-full sm:justify-end">
+            <Button
+              className={`${
+                isHackia ? 'bg-[#ff6200] hover:bg-[#E45801]' : 'bg-secondary hover:bg-secondaryDark'
+              } p-2 text-xs capitalize text-white max-sm:w-full`}
+              onClick={() => {
+                router.push('/ideas/activity-choose').catch((err) => console.log(err));
+              }}
+            >
+              {t('share_idea')}
+              <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="ml-1" />
+            </Button>
+          </div>
+        )}
       </div>
     </>
   );
@@ -136,8 +150,12 @@ const MainLayout = ({
         )}
         {!widgets && (
           <main className="bg-background flex min-h-screen flex-col items-center">
-            <div className={`${fullWidth ? 'max-w-[100rem] ': 'container flex max-w-6xl'} flex-col items-center justify-center gap-12 py-16 sm:mt-20`}>
-              <div className={`mt-6 w-full ${fullWidth ? '': 'p-4'} `}>
+            <div
+              className={`${
+                fullWidth ? 'max-w-[100rem] ' : 'container flex max-w-6xl'
+              } flex-col items-center justify-center gap-12 py-16 sm:mt-20`}
+            >
+              <div className={`mt-6 w-full ${fullWidth ? '' : 'p-4'} `}>
                 <div>{children}</div>
               </div>
             </div>

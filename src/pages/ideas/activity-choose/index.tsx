@@ -25,11 +25,26 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const userSession = await getServerAuthSession(context);
   const userId = userSession?.user.id;
 
-  if (!userId)
+  const only_contest = setting.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
+
+  const userMe = await prisma.user.findFirst({
+    where: {
+      id: userId
+    },
+    include: {
+      rooms: {
+        select: {
+          id: true
+        }
+      }
+    }
+  });
+
+  if (!userMe)
     return {
       redirect: {
         permanent: false,
@@ -39,28 +54,31 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const today = new Date();
 
-  const rooms = await prisma.room.findMany({
-    where: {
-      active: true,
-      OR: [
-        {
-          users: {
-            some: {
-              id: userId
+  const rooms = !only_contest
+    ? await prisma.room.findMany({
+        where: {
+          active: true,
+          freeIdeation: true,
+          OR: [
+            {
+              users: {
+                some: {
+                  id: userId
+                }
+              }
+            },
+            {
+              access: 'DIRECT'
             }
-          }
+          ]
         },
-        {
-          access: 'DIRECT'
+        select: {
+          id: true,
+          image: true,
+          roomInfo: true
         }
-      ]
-    },
-    select: {
-      id: true,
-      image: true,
-      roomInfo: true
-    }
-  });
+      })
+    : [];
 
   const contests = await prisma.contest.findMany({
     where: {
@@ -71,7 +89,21 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         gte: today
       },
       active: true,
-      visibility: 'PUBLIC'
+      AND: [
+        { visibility: 'PUBLIC' as const },
+        {
+          OR: [
+            {
+              room: {
+                id: {
+                  in: userMe?.rooms.map((room) => room.id)
+                }
+              }
+            },
+            { room: { is: null } }
+          ]
+        }
+      ]
     },
     select: {
       id: true,
@@ -107,14 +139,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   return {
     props: {
       messages,
-      contests: filterContest.map((c)=> ({
+      contests: filterContest.map((c) => ({
         ...c,
         voteDate: c.voteDate?.getTime() ?? null,
         deliberationDate: c.deliberationDate?.getTime() ?? null,
         startDate: c.startDate.getTime(),
         endDate: c.endDate.getTime()
-      }
-      )),
+      })),
       rooms,
       setting
     }
