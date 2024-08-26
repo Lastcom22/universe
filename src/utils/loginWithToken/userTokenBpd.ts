@@ -12,7 +12,7 @@ export async function sessionUserBpd(user: UserBpd) {
     throw new Error('Incomplete user data');
   }
 
-  let userSession = await prisma.user.findFirst({
+  let userSession = await prisma.user.findUnique({
     where: { email: user.email },
     include: { role: true },
   });

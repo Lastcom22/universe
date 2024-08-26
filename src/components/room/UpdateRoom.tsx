@@ -51,8 +51,8 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
   const [image, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(room?.image ? [room.image] : [])]);
 
-  const [withoutExtrafields, setWithoutExtrafields] = useState(room?.withoutExtrafields);
-  const [freeIdeation, setFreeIdeation] = useState(room?.freeIdeation);
+  const [withoutExtrafields, setWithoutExtrafields] = useState(room?.withoutExtrafields ?? false);
+  const [freeIdeation, setFreeIdeation] = useState(room?.freeIdeation ?? false);
 
   const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
   const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
@@ -111,6 +111,8 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
     );
     setAccessType(room?.access ?? RoomAccess.DIRECT);
     setSecretRoom(room?.secret.toString() ?? 'false');
+    setFreeIdeation(room?.freeIdeation ?? false);
+    setWithoutExtrafields(room?.withoutExtrafields ?? false);
   }, [room]);
 
   const deleteCategory = useCallback((val: AutocompleteInput) => {

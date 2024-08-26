@@ -28,6 +28,7 @@ import ModalConfirmationDelete from '../ModalConfirmationDelete';
 type FilterType = {
   OR?: Array<{
     name?: { contains: string; mode: 'insensitive' };
+    email?: { contains: string; mode: 'insensitive' };
     details?: {
       OR?: Array<{ firstName?: { contains: string; mode: 'insensitive' } } | { firstLastName?: { contains: string; mode: 'insensitive' } }>;
     };
@@ -88,9 +89,7 @@ const RoomSideBar = ({
 
   const optionsParticipants = useMemo(() => {
     return (
-      usersData?.[0]
-        .filter((user) => userId && user.id !== userId)
-        .map((option) => {
+      usersData?.[0].map((option) => {
           return { id: option.id, label: option.email ?? '' };
         }) ?? []
     );
@@ -101,6 +100,9 @@ const RoomSideBar = ({
       OR: [
         {
           name: { contains: value, mode: 'insensitive' }
+        },
+        {
+          email: { contains: value, mode: 'insensitive' }
         },
         {
           details: {

@@ -11,10 +11,10 @@ export const decodeToken = (token: string) => {
   return { payload, signature };
 };
 
-export const verifyToken = (data: { payload: string, signature: string }, secret: string): boolean => {
+export const verifyTokenHmac = (data: { payload: string, signature: string }, secret: string): boolean => {
   const { payload, signature } = data;
 
-  const { expiration } = formatPayload(payload);
+  const { expiration } = formatPayloadBpd(payload);
 
   const currentTimestamp = Math.floor(Date.now() / 1000);
   const expirationTimestamp = Math.floor(expiration.getTime() / 1000);
@@ -30,7 +30,7 @@ export const verifyToken = (data: { payload: string, signature: string }, secret
   return signature === expectedSignature;
 };
 
-export const formatPayload = (payload: string) => {
+export const formatPayloadBpd = (payload: string) => {
   const [email, sapId, firstName, lastName, expiration] = payload.split('|');
 
   return {
