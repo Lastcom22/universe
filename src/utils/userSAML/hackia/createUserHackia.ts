@@ -1,6 +1,7 @@
 import { type dataCity } from '@/components/authentication/register';
 import { prisma } from '@/server/db';
 import { fetchNewCityData } from '@/utils/geocode/apiService';
+import type { Role, User } from '@prisma/client';
 
 export type samlUserHackia = {
   attributes: {
@@ -15,85 +16,114 @@ export type samlUserHackia = {
 
 export async function createUserHackiaWithSSO(samlUser: samlUserHackia) {
   try {
-    if (!samlUser.attributes.email[0]) return null;
+    const email = samlUser.attributes.email?.[0];
+    if (!email) return null;
 
-    let userFound = await prisma.user.findUnique({
-      where: {
-        email: samlUser.attributes.email[0]
-      },
-      include: {
-        role: true
-      }
-    });
+    const user = await findOrCreateUser(email, samlUser);
 
-    if (!userFound) {
-        const newData = samlUser.attributes.city && samlUser.attributes.city[0] ? (await fetchNewCityData(samlUser.attributes.city[0],'', true, true)) as dataCity : {formattedAddress: 'madrid', latitude: 0, longitude: 0, country: 'Spain'};
-        
-        let cities = await prisma.cities.findFirst({
-          where: {
-            name: {
-              contains: newData.formattedAddress,
-              mode: 'insensitive'
-            }
-          }
-        });
-
-        if (!cities) {
-            cities = await prisma.cities.create({
-              data: {
-                latitude: newData.latitude.toString(),
-                longitude: newData.longitude.toString(),
-                name: newData.formattedAddress,
-                Countries: {
-                  connect: {
-                    name: newData.country
-                  }
-                }
-              }
-            });
-          }
-
-
-      userFound = await prisma.user.create({
-        data: {
-          email: samlUser.attributes.email[0],
-          name: samlUser.attributes.sapid?.[0],
-          confirmed: true,
-          emailVerified: new Date(),
-          role: {
-            connect: {
-              name: 'USER'
-            }
-          },
-          details: {
-            create: {
-              firstName: samlUser.attributes.name?.[0],
-              firstLastName: samlUser.attributes.lastname?.[0],
-              cityId: cities.id
-            }
-          },
-          valueExtraFields: {
-            create: [
-              {
-                value: samlUser.attributes.department?.[0] ?? 'error',
-                userExtraFieldId: 'clxticba50000jy09xtms56y0'
-              },
-              {
-                value: samlUser.attributes.sapid?.[0] ?? 'error',
-                userExtraFieldId: 'clxtivziy0000jk09ccbjo78z'
-              }
-            ]
-          }
-        },
-        include: {
-          role: true
-        }
-      });
-    }
-
-    return userFound;
+    return formatUserResponse(user);
   } catch (error) {
     console.error('Error in createUserWithSSO:', error);
     throw error;
   }
+}
+
+// Función auxiliar para buscar o crear el usuario
+async function findOrCreateUser(email: string, samlUser: samlUserHackia) {
+  let user = await prisma.user.findUnique({
+    where: { email },
+    include: { role: true }
+  });
+
+  if (!user) {
+    const cityData = await getCityData(samlUser.attributes.city?.[0]);
+    const city = await findOrCreateCity(cityData);
+
+    user = await prisma.user.create({
+      data: {
+        email,
+        name: samlUser.attributes.sapid?.[0],
+        confirmed: true,
+        emailVerified: new Date(),
+        role: { connect: { name: 'USER' } },
+        details: {
+          create: {
+            firstName: samlUser.attributes.name?.[0],
+            firstLastName: samlUser.attributes.lastname?.[0],
+            cityId: city.id
+          }
+        },
+        valueExtraFields: {
+          create: createExtraFields(samlUser)
+        }
+      },
+      include: { role: true }
+    });
+  }
+
+  return user;
+}
+
+// Función para obtener los datos de la ciudad
+async function getCityData(cityName?: string) {
+  if (cityName) {
+    return (await fetchNewCityData(cityName, '', true, true)) as dataCity;
+  } else {
+    return { formattedAddress: 'Madrid', latitude: 0, longitude: 0, country: 'Spain' };
+  }
+}
+
+// Función para buscar o crear una ciudad en la base de datos
+async function findOrCreateCity(cityData: dataCity) {
+  let city = await prisma.cities.findFirst({
+    where: {
+      name: {
+        contains: cityData.formattedAddress,
+        mode: 'insensitive'
+      }
+    }
+  });
+
+  if (!city) {
+    city = await prisma.cities.create({
+      data: {
+        latitude: cityData.latitude.toString(),
+        longitude: cityData.longitude.toString(),
+        name: cityData.formattedAddress,
+        Countries: {
+          connect: {
+            name: cityData.country
+          }
+        }
+      }
+    });
+  }
+
+  return city;
+}
+
+// Función para crear campos extra de usuario
+function createExtraFields(samlUser: samlUserHackia) {
+  return [
+    {
+      value: samlUser.attributes.department?.[0] ?? 'error',
+      userExtraFieldId: 'clxticba50000jy09xtms56y0'
+    },
+    {
+      value: samlUser.attributes.sapid?.[0] ?? 'error',
+      userExtraFieldId: 'clxtivziy0000jk09ccbjo78z'
+    }
+  ];
+}
+
+// Función para formatear la respuesta del usuario
+function formatUserResponse(user: User & { role: Role | null }) {
+  return {
+    ...user,
+    role: user?.role ?? null,
+    createdAt: user?.createdAt?.getTime(),
+    updatedAt: user?.updatedAt?.getTime(),
+    emailVerified: user?.emailVerified?.getTime() ?? null,
+    passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null
+  };
 }

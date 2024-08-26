@@ -20,12 +20,14 @@ import { identityProvider } from '@/utils/identityProvider';
 import { serviceProvider } from '@/utils/serviceProvider';
 import { type IdentityProvider } from 'saml2-js';
 import { createUserUc3mWithSSO, type samlUser } from '@/utils/userSAML/uc3m/createUserSSO';
-import { getTokenProps } from '@/utils/loginWithToken/userWithToken';
 import { createUserHackiaWithSSO, type samlUserHackia } from '@/utils/userSAML/hackia/createUserHackia';
 import { createUserSantaLuciaWithSSO, type SAMLAttributesSantalucia } from '@/utils/userSAML/santalucia/createUserSantalucia';
 import { createUserRepsolWithSSO, type samlUserRepsol } from '@/utils/userSAML/repsol/createUserRepsol';
-import { decodeToken, formatPayload, verifyToken } from '@/utils/decode_hash_bpd/verifyToken_hmac';
+import { decodeToken } from '@/utils/decode_hash/verifyToken_hmac_bpd';
 import { sessionUserBpd } from '@/utils/loginWithToken/userTokenBpd';
+import { formatPayloadBpd, verifyTokenHmac } from '@/utils/decode_hash/verifyToken_hmac_bpd';
+import { decodeTokenWithCerts, formatPayloadRtve, verifyTokenRtve } from '@/utils/decode_hash/decodeTokenWithCert_rtve';
+import { sessionUserRtve } from '@/utils/loginWithToken/userWithTokenRtve';
 
 /**
  *
@@ -125,15 +127,22 @@ export const authOptions: NextAuthOptions = {
         token: { label: 'token', type: 'text' }
       },
       authorize: async (credentials) => {
-        if (!credentials?.token) throw new Error('No token provided');
         try {
-          const { user, error } = await getTokenProps(credentials.token);
+          if (!credentials?.token) throw new Error('No token provided');
+          const { data, error } = decodeTokenWithCerts(credentials.token);
 
-          if (user) {
-            return user;
-          } else {
+          if (error) {
             throw new Error(error);
           }
+          if (!verifyTokenRtve(data)) {
+            throw new Error('Invalid token');
+          }
+          const formattedUser = formatPayloadRtve(data);
+          const { user } = await sessionUserRtve(formattedUser);
+          if (!user) {
+            throw new Error('User not found');
+          }
+          return user;
         } catch (error: any) {
           console.error('Authorization error:', error.message);
           throw new Error(error.message);
@@ -144,17 +153,17 @@ export const authOptions: NextAuthOptions = {
       id: 'tokenBpd',
       name: 'tokenBpd',
       credentials: {
-        token: { label: 'token', type: 'text' },
+        token: { label: 'token', type: 'text' }
       },
       authorize: async (credentials) => {
         try {
           if (!credentials?.token) throw new Error('No token provided');
-    
+
           const { payload, signature } = decodeToken(credentials.token);
-          if (!verifyToken({payload, signature}, env.HMAC_KEY_BPD ?? '')) {
+          if (!verifyTokenHmac({ payload, signature }, env.HMAC_KEY_BPD ?? '')) {
             throw new Error('Invalid token');
           }
-          const formattedUser = formatPayload(payload);
+          const formattedUser = formatPayloadBpd(payload);
           const { user } = await sessionUserBpd(formattedUser);
           if (!user) {
             throw new Error('User not found');
@@ -162,9 +171,9 @@ export const authOptions: NextAuthOptions = {
           return user;
         } catch (error: any) {
           console.error('Authorization error:', error.message);
-          throw new Error(`Authorization failed: ${error.message as string ?? ''}`);
+          throw new Error(`Authorization failed: ${(error.message as string) ?? ''}`);
         }
-      },
+      }
     }),
     CredentialsProvider({
       id: 'saml',
@@ -183,7 +192,7 @@ export const authOptions: NextAuthOptions = {
           });
 
         try {
-          const { user } = (await postAssert(identityProvider, samlBody)) as { user: samlUser | SAMLAttributesSantalucia | samlUserHackia };
+          const { user } = (await postAssert(identityProvider, samlBody)) as { user: samlUser | SAMLAttributesSantalucia | samlUserHackia | samlUserRepsol };
 
           let userFound;
           switch (env.NEXT_PUBLIC_CONFIG_CLIENT) {

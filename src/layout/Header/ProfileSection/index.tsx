@@ -76,7 +76,6 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
     return <Loader />;
   }
 
-  console.log(contestsActive)
 
   return (
     <>
