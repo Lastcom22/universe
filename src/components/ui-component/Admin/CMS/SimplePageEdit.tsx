@@ -29,8 +29,8 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   const deleteWidget = api.pages.deleteWidGet.useMutation();
   const updateWidget = api.pages.updateWidget.useMutation();
   const localeText = LangDataGrid();
-  
-  const notEdit = ['Contadores', 'lastIdeas', 'ideaimplantada', 'approvedIdeas']
+
+  const notEdit = ['Contadores', 'lastIdeas', 'ideaimplantada', 'approvedIdeas'];
 
   const [tab, setTab] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -38,17 +38,19 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   const [widgetId, setWidgetId] = useState<string>('-1');
 
   const removeWidget = (PageToWidgetId: string) => () => {
-    if (PageToWidgetId !== '-1') {
-      deleteWidget
-        .mutateAsync({
-          id: PageToWidgetId
-        })
-        .then(() => {
-          router.reload();
-        })
-        .catch((err) => {
-          console.error(err);
-        });
+    if (window.confirm(t('confirmDeleteItems'))) {
+      if (PageToWidgetId !== '-1') {
+        deleteWidget
+          .mutateAsync({
+            id: PageToWidgetId
+          })
+          .then(() => {
+            router.reload();
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
     }
   };
 
@@ -59,7 +61,7 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
           id,
           widgets: {
             id: widgetId,
-            PageToWidgetId: page.widgets.find((w)=> w.widgetId === widgetId)?.id ?? '',
+            PageToWidgetId: page.widgets.find((w) => w.widgetId === widgetId)?.id ?? ''
           },
           action: 'ADD'
         })
@@ -74,11 +76,9 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
   };
 
   const redirect = (url: string) => () => {
-
     router.push(url).catch((err) => {
       console.error(err);
     });
-
   };
 
   const columns: GridColDef<WidgetType>[] = [
@@ -108,30 +108,34 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
       type: 'actions',
       headerName: 'Actions',
       getActions: (params) => {
-        if(!notEdit.includes((params.row as { widget: Widget }).widget.label ?? '')){
+        if (!notEdit.includes((params.row as { widget: Widget }).widget.label ?? '')) {
           return [
             <GridActionsCellItem showInMenu key={'edit'} label="Edit" onClick={redirect(`${id}/${params.row.id}`)} />,
             <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
-          ]
-        }else {
-          return [
-            <GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />
-          ]
+          ];
+        } else {
+          return [<GridActionsCellItem showInMenu key={'remove'} label="Remove" onClick={removeWidget(params.id as string)} />];
         }
-      } 
+      }
     }
   ];
-  
+
   const handleClose = () => {
     setWidgetId('-1');
     setOpen(false);
   };
 
-
   return (
     <>
       <div>
-        <Button onClick={() => { setOpen(true); }} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
+        <Button
+          onClick={() => {
+            setOpen(true);
+          }}
+          className="mb-5 border border-solid border-blue-500 bg-white"
+        >
+          {t('add_widget_btn')}{' '}
+        </Button>
       </div>
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
         <Tab label={t('content')} />
@@ -148,21 +152,18 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
               if (isNaN(castedRow.position)) {
                 return castedRow;
               }
-              return (
-                updateWidget
+              return updateWidget
                 .mutateAsync({
                   id: castedRow.id,
                   position: castedRow.position
                 })
                 .then((data) => {
-                  return data
+                  return data;
                 })
                 .catch((err) => {
                   console.error(err);
-                  return castedRow
-                })
-              )
-              
+                  return castedRow;
+                });
             }}
             onProcessRowUpdateError={(err) => {
               console.log(err);
@@ -186,8 +187,12 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_cancel')} </Button>
-          <Button onClick={addWidget} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
+          <Button onClick={handleClose} className="mb-5 border border-solid border-blue-500 bg-white">
+            {t('add_widget_cancel')}{' '}
+          </Button>
+          <Button onClick={addWidget} className="mb-5 border border-solid border-blue-500 bg-white">
+            {t('add_widget_btn')}{' '}
+          </Button>
         </DialogActions>
       </Dialog>
     </>

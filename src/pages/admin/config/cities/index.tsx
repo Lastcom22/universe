@@ -58,8 +58,9 @@ const ConfigCities = () => {
             label={t('delete')}
             onClick={() => {
               const row = params.row as GridRowParams<Cities>
+              if (window.confirm(t('delete'))) {
               deleteFn.mutateAsync((row.id as string))
-                .then(() => router.reload()).catch(err => console.log(err))
+                .then(() => router.reload()).catch(err => console.log(err))}
             }} />
         ]
       },

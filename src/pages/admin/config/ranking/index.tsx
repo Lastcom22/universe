@@ -18,7 +18,7 @@ import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 
 const ConfigRanking = () => {
-  const t = useTranslations('AdminConfig.rankin');
+  const t = useTranslations('AdminConfig.ranking');
   const ranking = api.ranking.getAll.useQuery();
   const apiRef = useGridApiRef();
   const initialState = useKeepGroupedColumnsHidden({

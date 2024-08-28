@@ -112,11 +112,13 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
             key={'delete'}
             label={t('delete')}
             onClick={() => {
+              if (window.confirm(t('delete'))) {
               const row = params.row.id;
               deleteFn
                 .mutateAsync(row)
                 .then(() => router.reload())
                 .catch((err) => console.log(err));
+              }
             }}
           />
         ];

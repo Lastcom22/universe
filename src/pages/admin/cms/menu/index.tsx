@@ -55,6 +55,7 @@ const AdminCmsMenu = ({
   };
 
   const doDelete = (id: string) => {
+    if (window.confirm(t('confirmDeleteItems'))) {
     setLoading(true)
     deleteFn.mutateAsync(id).then(() => {
       router.reload()
@@ -64,6 +65,7 @@ const AdminCmsMenu = ({
       setLoading(false)
     })
   }
+}
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, pinnable: true },
