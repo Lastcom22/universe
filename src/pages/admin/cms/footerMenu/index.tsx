@@ -51,6 +51,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
     });
   };
   const doDelete = (id: string) => {
+    if (window.confirm(t('confirmDeleteItems'))) {
     setLoading(true);
     deleteFn
       .mutateAsync(id)
@@ -63,6 +64,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
       .finally(() => {
         setLoading(false);
       });
+    }
   };
 
   const columns: GridColDef<MenuItem>[] = [

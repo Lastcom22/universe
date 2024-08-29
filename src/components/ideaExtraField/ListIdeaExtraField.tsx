@@ -27,11 +27,13 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
     const langUser = useUserLanguage();
 
     const removeExtraField = (id: string) => {
+        if (window.confirm(t('delete'))) {
         removeExtra.mutateAsync({
             id: id
         })
             .then(() => router.reload())
             .catch((err) => console.log(err))
+    }
     }
 
     const redirect = (url: string) => () => {

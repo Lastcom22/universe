@@ -64,9 +64,11 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
   };
 
   const deleteSatus = (id: string) => {
-    DeleteStatus.mutateAsync(id)
-      .then(() => router.reload())
-      .catch((err) => console.log(err));
+    if (window.confirm(t('modalDelete.textButton'))) {
+      DeleteStatus.mutateAsync(id)
+        .then(() => router.reload())
+        .catch((err) => console.log(err));
+    }
   };
 
   const columns: GridColDef<statusWithCount>[] = [

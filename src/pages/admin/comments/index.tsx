@@ -108,6 +108,7 @@ const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
   });
 
   const doDelete = (commentId: string, ideaId: string) => {
+    if (window.confirm(t('Delete'))) {
     setLoading(true);
     deleteFn
       .mutateAsync({ commentId, ideaId })
@@ -120,6 +121,7 @@ const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
       .finally(() => {
         setLoading(false);
       });
+    }
   };
 
   const columns: GridColDef<FullComment>[] = [

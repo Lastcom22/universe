@@ -61,7 +61,7 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
 
   return (
     <>
-      <div className="flex w-full justify-center gap-4 bg-neutral-200 p-3 text-sm ">
+      <div className={`flex w-full justify-center gap-4 bg-neutral-200 p-3 text-sm ${!contestsActive ? 'h-16' : ''}`}>
         <div className="flex gap-4 text-sm sm:w-2/3 sm:items-center sm:justify-center">
           {filteredLinks?.map((item) => {
             const isActive = router.pathname === item.url;

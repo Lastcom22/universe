@@ -103,6 +103,8 @@ const AdminIdeas = ({
   const localeText = LangDataGrid();
   const pathname = usePathname();
   const router = useRouter();
+  const t = useTranslations('AdminExpertArea');
+
   const { state } = router.query as { state?: string };
 
   const [paginationModel, setPaginationModel] = useState({
@@ -184,10 +186,12 @@ const AdminIdeas = ({
   });
 
   const doDelete = (id: string) => {
+    if (window.confirm(t('confirm'))) {
     deleteMutation
       .mutateAsync({ id: id })
       .then(() => router.reload())
       .catch((err) => console.log(err));
+    }
   };
 
   const redirect = (url: string) => () => {
@@ -196,7 +200,6 @@ const AdminIdeas = ({
     });
   };
 
-  const t = useTranslations('AdminExpertArea');
   const ttitle = t('grid.title');
   const tstatus = t('grid.status');
 

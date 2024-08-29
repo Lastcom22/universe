@@ -17,7 +17,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
     return <Layout namePage='settings' variant={LAYOUT.cms}>{page}</Layout>;
 };
 
-Page.messages = ['CreateEditExtraFields', ...Layout.messages];
+Page.messages = ['CreateEditExtraFields', 'Unauthorized', ...Layout.messages];
 
 export default Page;
 
