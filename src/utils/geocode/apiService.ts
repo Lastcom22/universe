@@ -19,7 +19,7 @@ export const fetchNewCityData = async (
 ): Promise<LocationData> => {
   if (geoname) {
     try {
-      const apiUrl = `${inServer ? env.NEXTAUTH_URL : ''}/api/fetchNewCityData?newCity=${encodeURIComponent(
+      const apiUrl = `${inServer ? env.HOSTNAME_URL : ''}/api/fetchNewCityData?newCity=${encodeURIComponent(
         newCity
       )}&NameCountry=${encodeURIComponent(NameCountry)}`;
       const response = await fetch(apiUrl);

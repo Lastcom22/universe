@@ -169,7 +169,7 @@ export const sendNotificationsMonth = async ({
       communitySummary: communitySummary,
       ideaToUser: user.ideas?.length ?? 0,
       karmaToUser: user.karmaHistoric?.reduce((acc, elem) => acc + elem.karma.value, 0) ?? 0,
-      nameServer: process.env.NEXTAUTH_URL ?? '',
+      nameServer: process.env.HOSTNAME_URL ?? '',
       votedToUser: user.HistoricVoted?.length ?? 0,
       votesReceived: user.ideas?.reduce((acc, elem) => acc + elem.HistoricVoted.length, 0) ?? 0,
       commentsReceived: user.ideas?.reduce((acc, elem) => acc + elem.comments.length, 0) ?? 0,
