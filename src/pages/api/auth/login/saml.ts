@@ -9,7 +9,7 @@ import { env } from "@/env.mjs";
 export default async (req: NextApiRequest, res: NextApiResponse) => {
     if (req.method === "POST") {
         try {
-            const response = await fetch(`${env.NEXTAUTH_URL}/api/auth/csrf`);
+            const response = await fetch(`${env.HOSTNAME_URL}/api/auth/csrf`);
             if (!response.ok) {
                 throw new Error('Respuesta de red no fue ok.');
             }
