@@ -25,7 +25,7 @@ const LoginBpd = ({ token }: { token?: string }) => {
     }
   };
 
-  if (token && !error) {
+  if (token && !error && false) {
     handleSignIn();
   }
 
@@ -33,7 +33,7 @@ const LoginBpd = ({ token }: { token?: string }) => {
     <>
       <div className="w-4/6 bg-white p-12 text-center">
         <h3 className=" text-lg text-secondaryDark">Para poder ingresar a Innova, tienes que iniciar sesión</h3>
-        <Link href={'http://co02intranet/Ideas4all'}>
+        <Link href={'/api/auth/login/saml'}>
           <Button label="Iniciar sesión" classButton="mt-8" />
         </Link>
       </div>

@@ -4,6 +4,8 @@ import { type NextApiRequest, type NextApiResponse } from 'next';
 import { prisma } from '@/server/db';
 import { encaseAsync, match } from '@/utils/functional';
 import { sendMails } from '@/utils/mailing';
+import { getFontFaceStyle } from '@/utils/fontsNotifications/fontsByClients';
+import { env } from '@/env.mjs';
 
 async function sendAllNotifications() {
   const now = new Date();
@@ -14,7 +16,9 @@ async function sendAllNotifications() {
       take: 50
     });
 
-    const htmlBody = (text: string) => `<!DOCTYPE html><html><head></head><body><div>${text}</div></body></html>`;
+    const fontFaceStyle = getFontFaceStyle(env.NEXT_PUBLIC_CONFIG_CLIENT);
+
+    const htmlBody = (text: string) => `<!DOCTYPE html><html><head><style>${fontFaceStyle}</style></head><body><div>${text}</div></body></html>`;
 
     const emails = notifications.map((noty) => {
       if (!noty.user) {
@@ -43,6 +47,12 @@ async function sendAllNotifications() {
   });
 }
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  const notificationsDisabled = env.NOTIFICATIONS_DISABLED === 'true';
+
+  if (notificationsDisabled) {
+    return res.status(200).send('Notifications are disabled.');
+  }
+
   const notifications = await encaseAsync(sendAllNotifications)();
 
   match<number, Error, void, void>({
