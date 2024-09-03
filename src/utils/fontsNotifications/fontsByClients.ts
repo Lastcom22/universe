@@ -14,8 +14,8 @@ type FontFamilies = {
 const fontFamilies: FontFamilies = {
   universe_bpd: {
     fontName: 'NeoSansStd',
-    fontUrlWoff2: `${env.NEXTAUTH_URL}/assets/fonts/universe_bpd/NeoSansStd-Regular.woff2`,
-    fontUrlWoff: `${env.NEXTAUTH_URL}/assets/fonts/universe_bpd/NeoSansStd-Regular.woff`,
+    fontUrlWoff2: `${env.HOSTNAME_URL}/assets/fonts/universe_bpd/NeoSansStd-Regular.woff2`,
+    fontUrlWoff: `${env.HOSTNAME_URL}/assets/fonts/universe_bpd/NeoSansStd-Regular.woff`,
   },
   default: {
     fontName: 'sans-serif',

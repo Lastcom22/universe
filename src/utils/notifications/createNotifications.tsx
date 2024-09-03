@@ -136,7 +136,7 @@ const createNotificationSending = async ({
       const languageId = languagesMap.get(languageAbbr);
       const contestInfo = contest?.contestInfo.find((c) => c.languageId === languageId) ?? contest?.contestInfo[0];
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];
-      const hostname = process.env.NEXTAUTH_URL;
+      const hostname = process.env.HOSTNAME_URL;
       if (!objectTypeToLanguage) {
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
@@ -232,7 +232,7 @@ const createNotificationSending = async ({
 
       if (!secondObjectTypeToLanguage) {
         const result = await DataByLanguage(objectId, objectTypeToLanguage);
-        const hostname = process.env.NEXTAUTH_URL;
+        const hostname = process.env.HOSTNAME_URL;
         const [text, textEmail, subject, link] = replaceNotificationInfo({
           objectId,
           userName: `<b>${NameUser(ofUser, settings, true) ?? ''}</b>`,
