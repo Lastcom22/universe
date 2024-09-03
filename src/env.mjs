@@ -43,6 +43,8 @@ const server = z.object({
   POSTMARK_API_KEY: z.string().optional(),
   USE_SMTP: z.string().optional(),
 
+  NOTIFICATIONS_DISABLED: z.string().optional(),
+
   SSO_IDP_KEY: z.string().optional(),
   SSO_SP_KEY: z.string().optional(),
   SSO_SP_CERT: z.string().optional(),
@@ -140,6 +142,7 @@ const processEnv = {
   SMTP_SECURE: process.env.SMTP_SECURE,
   SMTP_USER: process.env.SMTP_USER,
   SMTP_PASSWORD: process.env.SMTP_PASSWORD,
+  NOTIFICATIONS_DISABLED: process.env.NOTIFICATIONS_DISABLED,
   POSTMARK_API_KEY: process.env.POSTMARK_API_KEY,
   USE_SMTP: process.env.USE_SMTP,
   // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,

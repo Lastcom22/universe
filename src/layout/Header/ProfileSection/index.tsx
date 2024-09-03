@@ -35,11 +35,12 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   const urlHelp = {
     universe_uc3m: '/como funciona',
     universe_sgs: '/ayuda',
-    universe_hotusa: '/us'
+    universe_hotusa: '/us',
+    universe_bpd: '/us'
 
   };
 
-  const helpUrl = urlHelp[clientName] || '/Help';
+  const helpUrl = urlHelp[clientName] || '/help';
 
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
   const { data: contestsActive, isLoading } = createIdeasOnlyContest
