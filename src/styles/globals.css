@@ -10,6 +10,14 @@
 
 }
 
+@font-face {
+	font-family: 'NeoSansStd';
+	src: url('/assets/fonts/universe_bpd/NeoSansStd-Regular.woff2') format('woff2'),
+		 url('/assets/fonts/universe_bpd/NeoSansStd-Regular.woff') format('woff');
+	font-weight: normal;
+	font-style: normal;
+  }
+
 .hidden-content {
 	max-height: 0;
 	overflow: hidden;

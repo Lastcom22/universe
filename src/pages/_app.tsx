@@ -4,7 +4,6 @@ import { type ReactElement, type ReactNode, Suspense } from 'react';
 import { type NextWebVitalsMetric, type AppProps } from 'next/app';
 import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
-import { Open_Sans } from 'next/font/google';
 import { type AbstractIntlMessages, NextIntlProvider } from 'next-intl';
 import { api } from '@/utils/api';
 import '@/styles/globals.css';
@@ -14,8 +13,8 @@ import MuiLicense from '@/contexts/MUILicense';
 import Loader from '@/components/ui-component/Loader';
 import { Analytics } from '@vercel/analytics/react';
 import MetaTags from '@/components/head/HeadMetadata';
-
-const openSans = Open_Sans({ subsets: ['latin'] });
+import { env } from '@/env.mjs';
+import { createTheme, CssBaseline, ThemeProvider } from '@mui/material';
 
 export type LayoutProps = NextPage & {
   getLayout?: (page: ReactElement) => ReactNode;
@@ -38,18 +37,34 @@ export function reportWebVitals(metric: NextWebVitalsMetric) {
 
 function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } }: NewAppProps) {
   const getLayout = Component.getLayout ?? ((page: ReactElement) => page);
-  
+
+  const fontFamilies = {
+    universe_bpd: 'NeoSansStd, sans-serif',
+    default: 'sans-serif, sans-serif'
+  };
+
+  const clientFontFamily = fontFamilies[env.NEXT_PUBLIC_CONFIG_CLIENT as 'default'] || fontFamilies.default;
+
+  const theme = createTheme({
+    typography: {
+      fontFamily: clientFontFamily
+    }
+  });
+
   return (
     <NextIntlProvider messages={messages} now={new Date(now)}>
       <MuiLicense>
         <ErrorBoundary>
-          <div className={openSans.className}>
-            <Suspense fallback={<Loader/>}>
-            <MetaTags />
-            <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
-            </Suspense>
-          </div>
-          <Analytics />
+          <ThemeProvider theme={theme}>
+            <CssBaseline />
+            <div style={{ fontFamily: clientFontFamily }}>
+              <Suspense fallback={<Loader />}>
+                <MetaTags />
+                <SessionProvider session={session as Session}>{getLayout(<Component {...pageProps} />)}</SessionProvider>
+              </Suspense>
+            </div>
+            <Analytics />
+          </ThemeProvider>
         </ErrorBoundary>
       </MuiLicense>
     </NextIntlProvider>

@@ -28,6 +28,7 @@ import { sessionUserBpd } from '@/utils/loginWithToken/userTokenBpd';
 import { formatPayloadBpd, verifyTokenHmac } from '@/utils/decode_hash/verifyToken_hmac_bpd';
 import { decodeTokenWithCerts, formatPayloadRtve, verifyTokenRtve } from '@/utils/decode_hash/decodeTokenWithCert_rtve';
 import { sessionUserRtve } from '@/utils/loginWithToken/userWithTokenRtve';
+import { createUserBpdWithSSO, type samlUserBpd } from '@/utils/userSAML/bpd/createUserBpd';
 
 /**
  *
@@ -192,7 +193,9 @@ export const authOptions: NextAuthOptions = {
           });
 
         try {
-          const { user } = (await postAssert(identityProvider, samlBody)) as { user: samlUser | SAMLAttributesSantalucia | samlUserHackia | samlUserRepsol };
+          const { user } = (await postAssert(identityProvider, samlBody)) as {
+            user: samlUser | SAMLAttributesSantalucia | samlUserHackia | samlUserRepsol;
+          };
 
           let userFound;
           switch (env.NEXT_PUBLIC_CONFIG_CLIENT) {
@@ -207,6 +210,9 @@ export const authOptions: NextAuthOptions = {
               break;
             case 'universe_repsol':
               userFound = await createUserRepsolWithSSO(user as samlUserRepsol);
+              break;
+            case 'universe_bpd':
+              userFound = await createUserBpdWithSSO(user as samlUserBpd);
               break;
             default:
               console.error('Cliente no reconocido');

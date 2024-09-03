@@ -1122,7 +1122,7 @@
   },
   "Home": {
     "contestActive": "Concurso Activo",
-    "IdeaImplantada": "Idea Implantada",
+    "IdeaImplantada": "Ideas implantadas",
     "seeIdeas": "Ver Ideas",
     "ranking": {
       "SeccionRanking": "Ranking de innovadores",
@@ -1133,7 +1133,7 @@
       "contests": "Concursos lanzados",
       "innovators": "Innovadores"
     },
-    "last_ideas_header": "Última Ideas",
+    "last_ideas_header": "Últimas ideas",
     "featured_ideas_header": "Ideas Destacadas",
     "title": "Universe",
     "description": "<p>Solo el minimo de mensajes de <code>{locale}</code> son cargados para mostrar esta página.</p><p>Estos namespaces están disponibles:</p>",
