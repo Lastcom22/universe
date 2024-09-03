@@ -25,11 +25,13 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFie
     const removeExtra = api.userExtraField.delete.useMutation()
 
     const removeExtraField = (id: string) => {
+        if (window.confirm(t('delete'))) {
         removeExtra.mutateAsync({
             id: id
         })
             .then(() => router.push('/admin/config/userExtraFields/'))
             .catch((err) => console.log(err))
+    }
     }
 
     const redirect = (url: string) => () => {

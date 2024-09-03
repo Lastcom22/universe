@@ -65,7 +65,7 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
   });
 
   const doDelete = (id: string) => {
-    if (window.confirm(t('confrimDelete'))) {
+    if (window.confirm(t('confirmDelete'))) {
       deleteMutation
         .mutateAsync({ id: id })
         .then(() => router.reload())

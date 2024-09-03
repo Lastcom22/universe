@@ -51,7 +51,7 @@ const ConfigTags = () => {
       field: 'actions', headerName: tactions, type: 'actions', getActions(params: GridRowParams<Tags>) {
         return [
           <GridActionsCellItem showInMenu key={"delete"} label={t('edit')} onClick={() => { router.push(`/admin/config/tags/${params.row.id}/update`)}} />,
-          <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => { deleteFn.mutateAsync(params.row.id).then(() => router.reload()).catch(err => console.log(err)) }} />
+          <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => {   if (window.confirm(t('delete'))) { deleteFn.mutateAsync(params.row.id).then(() => router.reload()).catch(err => console.log(err)) }}} />
         ]
       }
     }

@@ -31,7 +31,7 @@ import { convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 export type roomFull = Room & {
   roomInfo: (RoomToLanguage & {
@@ -42,7 +42,7 @@ export type roomFull = Room & {
     users: number;
   };
   contest: Contest[];
-}
+};
 
 const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: number }) => {
   const deleteMutation = api.room.delete.useMutation();
@@ -52,7 +52,6 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
   const localeText = LangDataGrid();
 
   const [idRows, setIdRows] = useState<string[]>([]);
-
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -64,7 +63,12 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
   });
 
   const doDelete = (id: string) => {
-    deleteMutation.mutateAsync({ id: id }).then(() => router.reload()).catch((err) => console.log(err));
+    if (window.confirm('¿Estás seguro?')) {
+      deleteMutation
+        .mutateAsync({ id: id })
+        .then(() => router.reload())
+        .catch((err) => console.log(err));
+    }
   };
 
   const redirect = (url: string) => () => {
@@ -82,7 +86,6 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
   const tssecret = t('secret');
   const tsactions = t('actions');
 
-
   const columns: GridColDef<roomFull>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, pinnable: true },
     {
@@ -92,7 +95,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       width: 300,
       pinnable: true,
       valueGetter(params) {
-        const translated = translate<RoomToLanguage & { language: Language; }>(params.row);
+        const translated = translate<RoomToLanguage & { language: Language }>(params.row);
         return translated.name;
       }
     },
@@ -110,7 +113,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       },
       headerClassName: 'text-blue-500',
       renderCell(params) {
-        return <Chip label={t(`${params.value}`)} color={params.value !== 'INVITATION' ? 'primary' : 'default'} />
+        return <Chip label={t(`${params.value}`)} color={params.value !== 'INVITATION' ? 'primary' : 'default'} />;
       },
       valueGetter: (params) => params.row.access
     },
@@ -148,7 +151,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       headerClassName: 'text-blue-500',
       type: 'boolean',
       renderCell(params) {
-        return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />
+        return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />;
       },
       valueGetter: (params) => params.row.secret
     },
@@ -179,7 +182,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
       <GridToolbarContainer>
         <GridToolbar />
         <div>
-          <FormDialogDelete idsSelect={idRows} type='ROOM' />
+          <FormDialogDelete idsSelect={idRows} type="ROOM" />
         </div>
       </GridToolbarContainer>
     );
@@ -196,7 +199,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
           <Button className="border border-solid border-blue-500 sm:mx-5">{t('createRoom')}</Button>
         </Link>
       </div>
-      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
+      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
@@ -208,7 +211,7 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
           rowCount={totalRooms}
           onRowSelectionModelChange={handleGetSelectedIds}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: CustomToolbar }}
         />
@@ -221,7 +224,7 @@ export default AdminRooms;
 AdminRooms.messages = ['AdminExpertArea', 'modalDeleteMass', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 AdminRooms.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='rooms' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="rooms" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -230,18 +233,18 @@ AdminRooms.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminRooms.messages);
 
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const disabledRoom = setting.rooms.disabled === 'true';
 
-  if(disabledRoom) {
+  if (disabledRoom) {
     return {
-        redirect: {
-          permanent: false,
-          destination: '/404'
-        }
-      };
-}
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   const rooms = await prisma.room.findMany({
     where: {

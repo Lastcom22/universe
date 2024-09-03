@@ -161,10 +161,12 @@ const ConfigSacks = () => {
             label={t('delete')}
             onClick={() => {
               const row = params.row;
+              if (window.confirm(t('delete'))) {
               deleteFn
                 .mutateAsync(row.id)
                 .then(() => router.reload())
                 .catch((err) => console.log(err));
+              }
             }}
           />
         ];

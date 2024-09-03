@@ -1,5 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { Button, Chip, Dialog, DialogActions, DialogContent, DialogTitle, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import {
+  Button,
+  Chip,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow
+} from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
 import type { Language, Page, PageToWidget, Widget, pageToLanguage } from '@prisma/client';
@@ -21,12 +35,16 @@ import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
 export type FullRepositoryCategory = PageRepositoryCategory & { translations: TranslatedCategory[] };
 
-
 export type WidgetType = PageToWidget & { widget: Widget };
 type PageType = Page &
   Repository & { categories: FullRepositoryCategory[]; pageInfo: (pageToLanguage & { language: Language })[] } & { widgets: WidgetType[] };
 
-const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, page: PageType, widgets: Widget[]; } & WithLanguageProps) => {
+const SimpleHtmlPageEdit = ({
+  id,
+  page,
+  widgets,
+  getLanguageId
+}: { id: string; page: PageType; widgets: Widget[] } & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
   const langUser = useUserLanguage();
@@ -41,17 +59,19 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
   const [widgetId, setWidgetId] = useState<string>('-1');
 
   const removeWidget = (widgetToPageId: string) => () => {
-    if (widgetToPageId !== '-1') {
-      deleteWidget
-        .mutateAsync({
-          id: widgetToPageId
-        })
-        .then(() => {
-          router.reload();
-        })
-        .catch((err) => {
-          console.error(err);
-        });
+    if (window.confirm(t('confirmDeleteItems'))) {
+      if (widgetToPageId !== '-1') {
+        deleteWidget
+          .mutateAsync({
+            id: widgetToPageId
+          })
+          .then(() => {
+            router.reload();
+          })
+          .catch((err) => {
+            console.error(err);
+          });
+      }
     }
   };
 
@@ -63,7 +83,7 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
           type: 'SIMPLE',
           widgets: {
             id: widgetId,
-            PageToWidgetId: page.widgets.find((w)=> w.widgetId)?.id ?? ''
+            PageToWidgetId: page.widgets.find((w) => w.widgetId)?.id ?? ''
           },
           action: 'ADD'
         })
@@ -125,7 +145,14 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
   return (
     <>
       <div>
-        <Button onClick={() => { setOpen(true); }} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
+        <Button
+          onClick={() => {
+            setOpen(true);
+          }}
+          className="mb-5 border border-solid border-blue-500 bg-white"
+        >
+          {t('add_widget_btn')}{' '}
+        </Button>
       </div>
       <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
         <Tab label={t('details')} />
@@ -139,31 +166,28 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
               localeText={localeText}
               rows={page.widgets ?? []}
               processRowUpdate={(newRow) => {
-                const castedRow = newRow ;
+                const castedRow = newRow;
                 if (isNaN(castedRow.position)) {
                   return castedRow;
                 }
-                return (
-                  updateWidget
+                return updateWidget
                   .mutateAsync({
                     id: castedRow.id,
                     position: castedRow.position
                   })
                   .then((data) => {
-                    return data
+                    return data;
                   })
                   .catch((err) => {
                     console.error(err);
                     return castedRow;
-                  })
-                );
+                  });
               }}
               onProcessRowUpdateError={(err) => {
                 console.log(err);
               }}
             />
           </div>
-
         </TableContainer>
       </TabPanel>
       <TabPanel value={tab} index={1} className="h-full">
@@ -189,11 +213,15 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('title')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(info?.name ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(info?.name ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('body')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(info?.description ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(info?.description ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('menuSelect')}</TableCell>
@@ -240,8 +268,12 @@ const SimpleHtmlPageEdit = ({ id, page, widgets, getLanguageId }: { id: string, 
           />
         </DialogContent>
         <DialogActions>
-          <Button onClick={handleClose} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_cancel')} </Button>
-          <Button onClick={addWidget} className="mb-5 border border-solid border-blue-500 bg-white">{t('add_widget_btn')} </Button>
+          <Button onClick={handleClose} className="mb-5 border border-solid border-blue-500 bg-white">
+            {t('add_widget_cancel')}{' '}
+          </Button>
+          <Button onClick={addWidget} className="mb-5 border border-solid border-blue-500 bg-white">
+            {t('add_widget_btn')}{' '}
+          </Button>
         </DialogActions>
       </Dialog>
     </>
