@@ -197,6 +197,8 @@ export const authOptions: NextAuthOptions = {
             user: samlUser | SAMLAttributesSantalucia | samlUserHackia | samlUserRepsol;
           };
 
+          console.log(user);
+
           let userFound;
           switch (env.NEXT_PUBLIC_CONFIG_CLIENT) {
             case 'universe_hackia':
@@ -218,6 +220,8 @@ export const authOptions: NextAuthOptions = {
               console.error('Cliente no reconocido');
               return null;
           }
+
+          console.log(userFound);
 
           return userFound;
         } catch (error) {

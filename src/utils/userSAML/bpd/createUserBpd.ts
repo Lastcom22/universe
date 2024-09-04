@@ -36,6 +36,8 @@ async function findOrCreateUser(email: string, samlUser: samlUserBpd) {
     include: { role: true }
   });
 
+  console.log(email)
+
   if (!user) {
     user = await prisma.user.create({
       data: {
