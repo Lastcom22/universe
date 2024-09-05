@@ -23,15 +23,26 @@ const NavGroup = ({ item, level }: NavGroupProps) => {
     );
   });
 
+  const isBpd = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
+  const defaultColor = env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF';
+  const backgroundColor = pickColorBasedOnBackground(defaultColor);
+  const isNotCms = item.id !== 'cms';
+  const colorForBpd = isBpd ? '#e8e6df' : backgroundColor;
+  const finalColor = isNotCms ? colorForBpd : 'white';
+
+  const colorHover = isNotCms && isBpd ? '#FFFFFF' : undefined;
+
   return (
     <>
       <List
         sx={{
           display: 'flex',
           alignItems: 'center',
-          color: item.id !== 'cms' ? pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') : 'white'
+          color: finalColor,
+          '&:hover': {
+            color: colorHover || finalColor,
+          }
         }}
-        
       >
         {items}
       </List>
