@@ -17,6 +17,8 @@ export interface UserCardProps {
 
 const RankingWidget = ({ widget, settings }: { widget: { type: string; content: Prisma.JsonValue }; settings: EdgeConfig }) => {
   const locale = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
+  const IsBpd = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
+  
   const langUser = useUserLanguage();
   const widgetContent = widget.content as { [key: string]: { title: string; desc: string } };
   const content = widgetContent.hasOwnProperty(langUser[1] ?? locale) ? widgetContent[langUser[1] ?? locale]! : { title: '', desc: '' };
@@ -25,7 +27,7 @@ const RankingWidget = ({ widget, settings }: { widget: { type: string; content: 
 
   return (
     <div className='max-w-6xl mx-auto'>
-      <h3 className="mt-6 max-sm:mx-5">{t('SeccionRanking')}</h3>
+      <h3 className={`mt-6 max-sm:mx-5 ${IsBpd ? 'text-[#00558c]' : ''}`}>{t('SeccionRanking')}</h3>
       <Divider />
       <div className="my-10">{content.desc === 'manual' ? <CardManual settings={settings} /> : <CardForPoints settings={settings} />}</div>
     </div>
