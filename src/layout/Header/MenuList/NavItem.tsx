@@ -6,6 +6,12 @@ import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
 import ArrowOutwardIcon from '@mui/icons-material/ArrowOutward';
+import { env } from '@/env.mjs';
+
+function esCuid(id?: string) {
+  const cuidRegex = /^[a-z0-9]{25}$/i;
+  return cuidRegex.test(id ?? '');
+}
 
 interface NavItemProps {
   item: NavItemType;
@@ -15,11 +21,11 @@ interface NavItemProps {
 const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
 
-  const cuidRegex = /^[a-z0-9]{25}$/i;
+  const istoUpperCase = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
 
-  function esCuid(id?: string) {
-    return cuidRegex.test(id ?? '');
-  }
+  const isCmsOrMenuWithValidId = parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id));
+  const translatedText = istoUpperCase && parentId !== 'cms' ? t(item.id).toUpperCase() : t(item.id);
+  const displayText = isCmsOrMenuWithValidId ? translatedText : item.title;
 
   const isSelected = false;
   let itemTarget: LinkTarget = '_self';
@@ -38,16 +44,18 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
 
   return (
     <>
-      <ListItemButton {...listItemProps} disabled={item.disabled} className="py-1 px-2">
+      <ListItemButton {...listItemProps} disabled={item.disabled} className="px-2 py-1">
         <ListItemText
           primary={
             <Typography
               noWrap
               style={{ textTransform: 'none' }}
-              className={`${item.title === 'LIVE' ? 'font-bold text-secondary' : ''} text-sm ${parentId === 'cms' ? 'font-bold flex hover:text-orange-400' : 'px-2'}`}
+              className={`${item.title === 'LIVE' ? 'font-bold text-secondary' : ''} text-sm ${
+                parentId === 'cms' ? 'flex font-bold hover:text-orange-400' : 'px-2'
+              }`}
               variant={isSelected ? 'h5' : 'body1'}
             >
-              {parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id)) ? t(item.id) : item.title}
+              {displayText}
               {item.title === 'portal' && <ArrowOutwardIcon fontSize={'inherit'} />}
             </Typography>
           }

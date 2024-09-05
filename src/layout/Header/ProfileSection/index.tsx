@@ -30,22 +30,21 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
   const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_uc3m' | 'universe_hotusa';
   const expertArea = settings?.features_activation.expert_area_disabled === 'false';
-  const createIdeasOnlyContest = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso'; 
+  const createIdeasOnlyContest = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
 
   const urlHelp = {
     universe_uc3m: '/como funciona',
     universe_sgs: '/ayuda',
     universe_hotusa: '/us',
     universe_bpd: '/us'
-
   };
 
   const helpUrl = urlHelp[clientName] || '/help';
 
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
   const { data: contestsActive, isLoading } = createIdeasOnlyContest
-  ? api.contest.checkActiveContests.useQuery()
-  : { data: true, isLoading: false };
+    ? api.contest.checkActiveContests.useQuery()
+    : { data: true, isLoading: false };
 
   /**
    * anchorRef is used on different components and specifying one type leads to other components throwing an error
@@ -76,11 +75,12 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
   if (isLoading) {
     return <Loader />;
   }
+  const istoUpperCase = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
 
-
+  const textBtnShare_idea = istoUpperCase ? t('menu.share_idea').toUpperCase() : t('menu.share_idea');
   return (
     <>
-      {(cmsDisabled && contestsActive) && (
+      {cmsDisabled && contestsActive && (
         <Box sx={{ marginTop: '16px', display: { lg: 'flex', xs: 'none' } }}>
           <div className="mr-14">
             <Button
@@ -89,7 +89,7 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                 router.push('/ideas/activity-choose').catch((err) => console.log(err));
               }}
             >
-              {t('menu.share_idea')}
+              {textBtnShare_idea}
               <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="ml-1" />
             </Button>
           </div>
@@ -161,7 +161,7 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                         </>
                       )}
 
-                      {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0 && expertArea) && (
+                      {((userData?.categories.length ?? 0) > 0 || ((userData?.contests.length ?? 0) > 0 && expertArea)) && (
                         <ListItemButton>
                           <Link href={`/expert-area`}>
                             <ListItemText primary={<Typography variant="body2">{t('ProfileSection.expert-area')}</Typography>} />
