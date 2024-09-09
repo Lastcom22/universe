@@ -27,7 +27,7 @@ async function sendAllNotifications() {
       if (noty.user.anonymous || noty.user.isBlocked || (!noty.user.confirmed && noty.notification.code !== 'RegistrationConfirmation')) {
         return null;
       }
-      return { subject: noty.emailSubject, htmlBody: htmlBody(noty.emailText), bcc: noty.user.email ?? '' };
+      return { subject: noty.emailSubject, htmlBody: htmlBody(noty.emailText), bcc: noty.user.email ?? '', to: noty.user.email ?? '' };
     });
     const emailsFiltered = emails.filter((x) => x !== null).map((x) => x!); // !u_u
 

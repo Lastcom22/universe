@@ -58,7 +58,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
             </p>
           </div>
           {isHovered && (
-            <div className="absolute left-0 right-0 top-0 z-10 h-5 bg-secondary pl-3 transition-opacity">
+            <div className="absolute left-0 right-0 top-0 z-0 h-5 bg-secondary pl-3 transition-opacity">
               <div className="flex justify-between">
                 <p className="text-white">
                   {user.totalKarma ?? '0'} {t('karma')}

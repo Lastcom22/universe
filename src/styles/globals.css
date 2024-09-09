@@ -3,29 +3,36 @@
 @tailwind utilities;
 
 @layer base {
-	:root {
-		--color-primary: '#1CAFB5';
-		--color-secondary: '#ce3e13';
-	}
-
+  :root {
+    --color-primary: '#1CAFB5';
+    --color-secondary: '#ce3e13';
+  }
 }
 
 @font-face {
-	font-family: 'NeoSansStd';
-	src: url('/assets/fonts/universe_bpd/NeoSansStd-Regular.woff2') format('woff2'),
-		 url('/assets/fonts/universe_bpd/NeoSansStd-Regular.woff') format('woff');
-	font-weight: normal;
-	font-style: normal;
-  }
+  font-family: 'NeoSansStd';
+  src: url('/assets/fonts/universe_bpd/NeoSansStd-Regular.woff2') format('woff2'),
+    url('/assets/fonts/universe_bpd/NeoSansStd-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Repsol';
+  src: url('/assets/fonts/universe_repsol/repsol-regular.woff2') format('woff2'),
+    url('/assets/fonts/universe_repsol/repsol-regular.woff') format('woff');
+  font-weight: 300;
+  font-style: normal;
+}
 
 .hidden-content {
-	max-height: 0;
-	overflow: hidden;
-	transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
-	opacity: 0;
-  }
-  
-  .visible-content {
-	transition: max-height 0.3s ease-in, opacity 0.3s ease-in;
-	opacity: 1;
-  }
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+  opacity: 0;
+}
+
+.visible-content {
+  transition: max-height 0.3s ease-in, opacity 0.3s ease-in;
+  opacity: 1;
+}
