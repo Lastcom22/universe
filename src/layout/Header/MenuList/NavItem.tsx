@@ -21,11 +21,7 @@ interface NavItemProps {
 const NavItem = ({ item, parentId }: NavItemProps) => {
   const t = useTranslations(`Header.${parentId}`);
 
-  const istoUpperCase = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
-
-  const isCmsOrMenuWithValidId = parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id));
-  const translatedText = istoUpperCase && parentId !== 'cms' ? t(item.id).toUpperCase() : t(item.id);
-  const displayText = isCmsOrMenuWithValidId ? translatedText : item.title;
+  const displayText = getDisplayText(item, parentId, t);
 
   const isSelected = false;
   let itemTarget: LinkTarget = '_self';
@@ -73,3 +69,19 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
 };
 
 export default NavItem;
+
+const getDisplayText = (item: NavItemType, parentId: string, t: (id: string) => string) => {
+  const istoUpperCase = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
+
+  if (!item.id) return '';
+
+  // Verifica si es CMS o Menu con un ID válido
+  const isCmsOrMenuWithValidId = parentId === 'cms' || (parentId === 'menu' && !esCuid(item.id));
+
+  // Si el id no es CUID, lo traduce y lo convierte en mayúsculas si es necesario
+  const translatedText =
+    istoUpperCase && parentId !== 'cms' && !esCuid(item.id) ? t(item.id).toUpperCase() : !esCuid(item.id) ? t(item.id) : item.id;
+
+  // Retorna el texto final a mostrar
+  return isCmsOrMenuWithValidId ? translatedText : item.title;
+};

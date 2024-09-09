@@ -4,6 +4,7 @@ type FontFamily = {
   fontName: string;
   fontUrlWoff2?: string;
   fontUrlWoff?: string;
+  fontWeight?: number
 };
 
 
@@ -16,6 +17,13 @@ const fontFamilies: FontFamilies = {
     fontName: 'NeoSansStd',
     fontUrlWoff2: `${env.HOSTNAME_URL}/assets/fonts/universe_bpd/NeoSansStd-Regular.woff2`,
     fontUrlWoff: `${env.HOSTNAME_URL}/assets/fonts/universe_bpd/NeoSansStd-Regular.woff`,
+    fontWeight: 300
+  },
+  universe_repsol: {
+    fontName: 'Repsol',
+    fontUrlWoff2: `${env.HOSTNAME_URL}/assets/fonts/universe_repsol/repsol-regular.woff2`,
+    fontUrlWoff: `${env.HOSTNAME_URL}/assets/fonts/universe_repsol/repsol-regular.woff`,
+    fontWeight: 300
   },
   default: {
     fontName: 'sans-serif',
@@ -42,7 +50,7 @@ export const getFontFaceStyle = (client: keyof FontFamilies): string => {
       font-family: '${font.fontName}';
       src: url('${font.fontUrlWoff2 ?? ''}') format('woff2'),
            url('${font.fontUrlWoff ?? ''}') format('woff');
-      font-weight: normal;
+      font-weight: ${font.fontWeight ?? 'normal'};
       font-style: normal;
     }
     body {

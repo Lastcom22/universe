@@ -76,6 +76,7 @@ async function sendMailsSMTP(emails: { to?: string, from?: string, bcc?: string,
     return transporter.sendMail({
       from: em.from ?? env.EMAIL_FROM,
       bcc: em.bcc,
+      to: em.to,
       subject: decodeHTMLEntities(em.subject),
       html: em.htmlBody
     })
