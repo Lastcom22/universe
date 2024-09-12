@@ -8,10 +8,11 @@ import 'swiper/css/pagination';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { api } from '@/utils/api';
-import Loader from '@/components/ui-component/Loader';
 import { type Prisma } from '@prisma/client';
 import { type contentCarrousel } from '../../Admin/CMS/Carrousel/View';
 import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
+import Image from 'next/image';
+import { Skeleton } from '@mui/material';
 
 const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content: Prisma.JsonValue } } & WithLanguageProps) => {
   const widgetContent = widget.content as { ids: contentCarrousel[] };
@@ -34,13 +35,16 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
   const { data, isLoading } = api.carrousel.getAll.useQuery({ id: allIds ?? [] });
 
   const languageId = getLanguageId();
-
   if (isLoading) {
-    return <Loader />;
+    return (
+      <div className="mx-auto mb-12 w-full max-w-6xl">
+        <Skeleton variant="rectangular" width="100%" height={400} />
+      </div>
+    );
   }
 
   return (
-    <div className="max-w-6xl mx-auto mb-12 w-full">
+    <div className="mx-auto mb-12 w-full max-w-6xl">
       <Swiper
         pagination={{
           type: 'bullets',
@@ -55,11 +59,13 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
         navigation={true}
         className="mySwiper"
         modules={[Pagination, Navigation, A11y, Autoplay]}
-        style={{
-          height: '400px',
-          '--swiper-navigation-color': '#f2f1f1',
-          '--swiper-pagination-color': '#f2f1f1'
-        } as React.CSSProperties}
+        style={
+          {
+            height: '400px',
+            '--swiper-navigation-color': '#f2f1f1',
+            '--swiper-pagination-color': '#f2f1f1'
+          } as React.CSSProperties
+        }
       >
         {data?.map((carr) => {
           const info = carr.translations.find((x) => x.langId === languageId) ?? carr.translations[0];
@@ -67,20 +73,22 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
           return (
             <SwiperSlide key={carr.id}>
               <div
-                className={`flex h-96 w-full active:cursor-grab items-center justify-${
+                style={{
+                  background: env.NEXT_PUBLIC_TERTIARY
+                }}
+                className={`relative flex h-96 w-full items-center active:cursor-grab justify-${
                   carr.textAlign === 'TEXT_LEFT' ? 'start' : carr.textAlign === 'TEXT_RIGHT' ? 'end' : 'center'
                 }`}
-                style={{
-                  background: carr.image ? `url(${carr.image}) no-repeat` : env.NEXT_PUBLIC_TERTIARY,
-                  backgroundSize: '100% 95%'
-                }}
               >
-                <div>
+                {carr.image && (
+                  <Image src={carr.image} alt="Carousel Image" layout="fill" objectFit="cover" priority={true} className="z-0" />
+                )}
+                <div className="z-10">
                   {carr.type === 'SLIDE' ? (
-                    <div className='quill-content'>{ParceHtmlDOMPurify(info?.body ?? '')}</div>
+                    <div className="quill-content">{ParceHtmlDOMPurify(info?.body ?? '')}</div>
                   ) : (
                     <div>
-                      <Player url={info?.url ?? ''} width={playerWidth} height={350} controls={true} loop={true} light={true}></Player>
+                      <Player url={info?.url ?? ''} width={playerWidth} height={350} controls={true} loop={true} light={true} />
                     </div>
                   )}
                 </div>

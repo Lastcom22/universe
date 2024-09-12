@@ -1,12 +1,12 @@
 import UserCard from '@/components/ui-component/UserCard';
 import { type EdgeConfig } from '@/types/edge_config';
 import { api } from '@/utils/api';
-import Loader from '@/components/ui-component/Loader';
 import { useRouter } from 'next/router';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
 import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import Button from '@/components/ui-component/Button';
 import { useTranslations } from 'next-intl';
+import { Skeleton } from '@mui/material';
 
 const CardManual = ({ settings }: {settings: EdgeConfig }) => {
   const router = useRouter();
@@ -14,7 +14,15 @@ const CardManual = ({ settings }: {settings: EdgeConfig }) => {
   const { data: ranking, isLoading: loadingranking } = api.ranking.getAllInView.useQuery();
 
   if (loadingranking) {
-    return <Loader />;
+    return (
+      <div className="grid gap-x-4 gap-y-5 p-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+        {Array.from(new Array(4)).map((_, index) => (
+          <div key={index}>
+            <Skeleton variant="rectangular" width="100%" height={100} />
+          </div>
+        ))}
+      </div>
+    );
   }
 
   const handelClick = () => {
