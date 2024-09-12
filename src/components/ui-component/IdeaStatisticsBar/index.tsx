@@ -16,7 +16,7 @@ interface Props {
 const IdeaStatisticsBar = ({ idea, color, detailView, size }: Props) => {
 
 	//settings
-	const alwaysBlank = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
+	const alwaysBlank = (env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd' && !detailView);
 
 	return <>
 		<div style={{color: alwaysBlank ? '#ffffff' : pickColorBasedOnBackground(color)}} className={`
