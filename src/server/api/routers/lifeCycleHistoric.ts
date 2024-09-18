@@ -2,7 +2,6 @@ import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@
 
 export const lifeCycleHistoricRouter = createTRPCRouter({
   getAll: protectedProcedureAdmin.query(({ ctx }) => {
-    // Cargar solo los campos necesarios de `idea` y `status`
     return ctx.prisma.lifeCycleHistoric.findMany({
       select: {
         idea: true,
