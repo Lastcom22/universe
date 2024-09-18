@@ -8,13 +8,20 @@ export const historicVotedRouters = createTRPCRouter({
       where: {
         id: userIdSession
       },
-      include: {
-        categories: true,
-        contests: true
+      select: {
+        categories: {
+          select: { id: true }
+        },
+        contests: {
+          select: { id: true }
+        }
       }
     });
 
     if (!userSession) return;
+
+    const categoryIds = userSession.categories.map(category => category.id);
+    const contestIds = userSession.contests.map(contest => contest.id);
 
     return ctx.prisma.historicVoted.findMany({
       where: {
@@ -29,7 +36,7 @@ export const historicVotedRouters = createTRPCRouter({
                     none: {}
                   },
                   categoryId: {
-                    in: userSession.categories.map((category) => category.id)
+                    in: categoryIds
                   }
                 }
               ]
@@ -37,11 +44,7 @@ export const historicVotedRouters = createTRPCRouter({
             {
               ideaToContest: {
                 some: {
-                  contest: {
-                    id: {
-                      in: userSession.contests.map((contest) => contest.id)
-                    }
-                  }
+                  contestId: { in: contestIds }
                 }
               }
             }
@@ -49,7 +52,12 @@ export const historicVotedRouters = createTRPCRouter({
         }
       },
       include: {
-        idea: true
+        idea: {
+          select: {
+            id: true,
+            createdAt: true
+          }
+        }
       }
     });
   })

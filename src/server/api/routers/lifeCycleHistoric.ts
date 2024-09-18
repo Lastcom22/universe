@@ -3,7 +3,7 @@ import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@
 export const lifeCycleHistoricRouter = createTRPCRouter({
   getAll: protectedProcedureAdmin.query(({ ctx }) => {
     return ctx.prisma.lifeCycleHistoric.findMany({
-      include: {
+      select: {
         idea: true,
         status: true
       }
@@ -17,13 +17,20 @@ export const lifeCycleHistoricRouter = createTRPCRouter({
       where: {
         id: userIdSession
       },
-      include: {
-        categories: true,
-        contests: true
+      select: {
+        categories: {
+          select: { id: true }
+        },
+        contests: {
+          select: { id: true }
+        }
       }
     });
 
     if (!userSession) return;
+
+    const categoryIds = userSession.categories.map((category) => category.id);
+    const contestIds = userSession.contests.map((contest) => contest.id);
 
     return ctx.prisma.lifeCycleHistoric.findMany({
       where: {
@@ -32,34 +39,25 @@ export const lifeCycleHistoricRouter = createTRPCRouter({
           state: 'PUBLISHED',
           OR: [
             {
-              AND: [
-                {
-                  ideaToContest: {
-                    none: {}
-                  },
-                  categoryId: {
-                    in: userSession.categories.map((category) => category.id)
-                  }
-                }
-              ]
+              categoryId: { in: categoryIds },
+              ideaToContest: {
+                none: {}
+              }
             },
             {
               ideaToContest: {
                 some: {
-                  contest: {
-                    id: {
-                      in: userSession.contests.map((contest) => contest.id)
-                    }
-                  }
+                  contestId: { in: contestIds }
                 }
               }
             }
           ]
         }
       },
-      include: {
+      select: {
         idea: true,
-        status: true
+        status: true,
+        createdAt: true
       }
     });
   })
