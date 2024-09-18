@@ -149,61 +149,59 @@ export const commentRouter = createTRPCRouter({
       };
     }),
 
-  getAllCommentsExpert: protectedProcedure.query(async ({ ctx }) => {
-    const userIdSession = ctx.session.user.id;
+    getAllCommentsExpert: protectedProcedure.query(async ({ ctx }) => {
+      const userIdSession = ctx.session.user.id;
 
-    const userSession = await ctx.prisma.user.findUnique({
-      where: {
-        id: userIdSession
-      },
-      include: {
-        categories: true,
-        contests: true
-      }
-    });
+      const userSession = await ctx.prisma.user.findUnique({
+        where: {
+          id: userIdSession
+        },
+        select: {
+          categories: {
+            select: { id: true }
+          },
+          contests: {
+            select: { id: true }
+          }
+        }
+      });
+    
+      if (!userSession) return;
 
-    if (!userSession) return;
-
-    const result = await ctx.prisma.comment.findMany({
-      where: {
-        active: true,
-        isContribution: false,
-        idea: {
+      const categoryIds = userSession.categories.map((category) => category.id);
+      const contestIds = userSession.contests.map((contest) => contest.id);
+      
+      return ctx.prisma.comment.findMany({
+        where: {
           active: true,
-          state: 'PUBLISHED',
-          OR: [
-            {
-              AND: [
-                {
-                  ideaToContest: {
-                    none: {}
-                  },
-                  categoryId: {
-                    in: userSession.categories.map((category) => category.id)
-                  }
+          isContribution: false,
+          idea: {
+            active: true,
+            state: 'PUBLISHED',
+            OR: [
+              {
+                categoryId: { in: categoryIds },
+                ideaToContest: {
+                  none: {}
                 }
-              ]
-            },
-            {
-              ideaToContest: {
-                some: {
-                  contest: {
-                    id: {
-                      in: userSession.contests.map((contest) => contest.id)
-                    }
+              },
+              {
+                ideaToContest: {
+                  some: {
+                    contestId: { in: contestIds }
                   }
                 }
               }
-            }
-          ]
+            ]
+          }
+        },
+        select: {
+          id: true,
+          createdAt: true,
+          ideaId: true
         }
-      },
-      include: {
-        idea: true
-      }
-    });
-    return result;
-  }),
+      });
+    }),
 
   getContributions: protectedProcedure.input(z.object({ ideaId: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
