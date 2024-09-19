@@ -1,4 +1,5 @@
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import { subDays } from 'date-fns';
 
 export const historicVotedRouters = createTRPCRouter({
   getAllFromExpert: protectedProcedure.query(async ({ ctx }) => {
@@ -22,9 +23,14 @@ export const historicVotedRouters = createTRPCRouter({
 
     const categoryIds = userSession.categories.map(category => category.id);
     const contestIds = userSession.contests.map(contest => contest.id);
+    const sevenDaysAgo = subDays(new Date(), 7);
 
+    // Registros de los últimos 7 días
     return ctx.prisma.historicVoted.findMany({
       where: {
+        createdAt: {
+          gte: sevenDaysAgo
+        },
         idea: {
           active: true,
           state: 'PUBLISHED',
@@ -58,7 +64,12 @@ export const historicVotedRouters = createTRPCRouter({
             createdAt: true
           }
         }
-      }
+      },
+      orderBy: {
+        idea: {
+          createdAt: 'desc'
+        }
+      },
     });
   })
 });
