@@ -13,6 +13,7 @@ import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
 import { type ISODateString } from 'next-auth';
+import { subDays } from 'date-fns';
 
 type Context = {
   session: {
@@ -113,10 +114,14 @@ export const ideasRouter = createTRPCRouter({
 
     if (!userSession) return;
 
+    const sevenDaysAgo = subDays(new Date(), 7);
     const getAllIdeas = await ctx.prisma.idea.findMany({
       where: {
         active: true,
         state: 'PUBLISHED',
+        createdAt: {
+          gte: sevenDaysAgo
+        },
         OR: [
           {
             AND: [
