@@ -1,4 +1,5 @@
 import { prisma } from '@/server/db';
+import { getUsernameFromEmail, isValidEmail } from '@/utils/emailUtils';
 import type { Role, User } from '@prisma/client';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -14,7 +15,7 @@ export type samlUserBpd = {
 export async function createUserBpdWithSSO(samlUser: samlUserBpd) {
   try {
     const email = getAttributeValue(samlUser.attributes.email);
-    if (!email) return null;
+    if (!email || !isValidEmail(email)) return null;
 
     const user = await findOrCreateUser(email, samlUser);
     return formatUserResponse(user);
@@ -36,13 +37,12 @@ async function findOrCreateUser(email: string, samlUser: samlUserBpd) {
     include: { role: true }
   });
 
-  console.log(email)
 
   if (!user) {
     user = await prisma.user.create({
       data: {
         email,
-        name: getAttributeValue(samlUser.attributes.sapId),
+        name: getUsernameFromEmail(email),
         confirmed: true,
         emailVerified: new Date(),
         password: uuidv4(),
