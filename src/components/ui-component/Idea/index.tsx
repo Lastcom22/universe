@@ -341,7 +341,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
               />
               <HTMLEllipsis
                 unsafeHTML={descTranslations}
-                maxLine={5}
+                maxLine={isIdeaWinner ? 2 : 5}
                 ellipsis="..."
                 basedOn="letters"
                 className={`${isTranslations ? 'font-thin italic' : ''} quill-content text-sm`}

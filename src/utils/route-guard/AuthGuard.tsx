@@ -36,16 +36,15 @@ const AuthGuard = ({ children, requiredUser }: GuardProps) => {
   }
 
   if (status === 'unauthenticated' && !publicAccessValue) {
-    // Usuario no autenticado, redirigir al login
     router.push('/login').catch((err) => {
       console.error(err);
     });
     return null;
   } else if (session && (session.user.isBlocked || !session.user.confirmed)) {
-    // Usuario autenticado pero bloqueado o no confirmado
+   
     signOut({ callbackUrl: '/login' }).catch((err) => {
       console.error(err);
-    }); // Cierra la sesión y redirige al login
+    });
     return null;
   }
 
