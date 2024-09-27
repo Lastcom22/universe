@@ -1,6 +1,8 @@
 import { prisma } from '@/server/db';
 import { fetchNewCityData } from '../geocode/apiService';
 import { type dataCity } from '@/components/authentication/register';
+import { v4 as uuidv4 } from 'uuid';
+import { getUsernameFromEmail } from '../emailUtils';
 
 type UserRtve = {
   email?: string;
@@ -57,18 +59,24 @@ export async function sessionUserRtve(user: UserRtve) {
           email: user.email,
           isSSO: true,
           confirmed: true,
-          name: user.sap_id,
+          name: getUsernameFromEmail(user.email),
+          password: uuidv4(),
+          salt: uuidv4(),
           emailVerified: dateNow,
           role: {
             connect: { name: 'USER' }
           },
           details: {
             create: {
+              language: 'ES',
               firstName: user.first_name,
               firstLastName: user.last_name,
               cityId: city.id
             }
-          }
+          },
+          valueExtraFields: {
+            create: createExtraFields(user),
+          },
         },
         include: { role: true }
       });
@@ -88,4 +96,13 @@ export async function sessionUserRtve(user: UserRtve) {
     console.error('Error handling user session:', error);
     throw new Error('Failed to handle user session');
   }
+}
+
+function createExtraFields(user: UserRtve) {
+  return [
+    {
+      value: user.sap_id ?? '',
+      userExtraFieldId: 'cm0biy8zv0000l60czeckouby',
+    }
+  ];
 }
