@@ -99,9 +99,9 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
     setPasswordError('');
   };
 
-  const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
+  const clientWithMessage = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_PackagingInnovationHub';
 
-  const newMessageMigrations = isHotusa && errors === 'notmatchPassword';
+  const newMessageMigrations = clientWithMessage && errors === 'notmatchPassword';
 
 
   return (
