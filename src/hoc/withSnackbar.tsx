@@ -15,7 +15,7 @@ const withSnackbar = <P extends object>(WrappedComponent: React.ComponentType<P>
 
     const toggleToast = useCallback(
       () => (msg: string, sev?: AlertColor) => {
-        console.log("seteando state")
+        console.log('seteando state');
         setState({ open: true, message: msg, severity: sev ?? 'error' });
       },
       []

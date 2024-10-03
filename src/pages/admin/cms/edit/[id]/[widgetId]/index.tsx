@@ -29,7 +29,6 @@ import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
 
-
 const EditPage = ({
   setting,
   pageToWidget,
@@ -102,7 +101,7 @@ export default EditPage;
 EditPage.messages = ['AdminCms', 'AdminConfig', 'IdeaComponent', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='widgets' variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage="widgets" variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -140,7 +139,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       active: true
     }
   });
-  
+
   return {
     props: {
       messages,

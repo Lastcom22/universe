@@ -18,7 +18,7 @@ interface AutocompleteWithTitleFreesoloProps {
   required?: boolean;
   advice?: JSX.Element;
   onDelete?: (value: string) => void;
-  isOptionEqualToValue?: (props: string, value: string) => boolean
+  isOptionEqualToValue?: (props: string, value: string) => boolean;
 }
 
 const AutocompleteWithTitleFreesolo = React.forwardRef(
@@ -51,24 +51,30 @@ const AutocompleteWithTitleFreesolo = React.forwardRef(
           options={options}
           renderInput={renderInput}
           aria-required={required}
-
           renderTags={(values) =>
             values.map((value) => {
-              return <Chip
-                key={value}
-                label={value}
-                color={'secondary'}
-                onDelete={() => { onDelete?.(value); }}
-              />
-            }
-            )}
+              return (
+                <Chip
+                  key={value}
+                  label={value}
+                  color={'secondary'}
+                  onDelete={() => {
+                    onDelete?.(value);
+                  }}
+                />
+              );
+            })
+          }
         />
-        <p className="text-right label-text-xs text-primary ">{subtitle}</p>
+        <p className="label-text-xs text-right text-primary ">{subtitle}</p>
 
-        {advice && value.length > 0 && <Advice
-          parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
-          className="flex flex-1"
-          advice={advice} />}
+        {advice && value.length > 0 && (
+          <Advice
+            parentClassName="w-full py-10 mb-10 bg-[#fcf8e3] rounded-md text-[#8a6d3b] text-justify px-4 flex flex-row justify-start border-[#faebcc] border"
+            className="flex flex-1"
+            advice={advice}
+          />
+        )}
       </div>
     );
   }

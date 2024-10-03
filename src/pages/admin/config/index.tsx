@@ -8,7 +8,6 @@ import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 
 const AdminConfig = () => {
-
   return (
     <>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
@@ -21,7 +20,11 @@ const AdminConfig = () => {
 export default AdminConfig;
 AdminConfig.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 AdminConfig.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

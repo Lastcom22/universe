@@ -4,7 +4,7 @@ import type { User, UserDetails } from '@prisma/client';
 import Link from 'next/link';
 
 interface Props {
-  authors?: (User & {details?: UserDetails | null})[];
+  authors?: (User & { details?: UserDetails | null })[];
 }
 
 const NameWithInitialAuthors = ({ authors }: Props) => {
@@ -29,21 +29,22 @@ const NameWithInitialAuthors = ({ authors }: Props) => {
               marginLeft: index > 0 ? '-0.7rem' : 0,
               position: 'relative'
             }}
-            className={`text-center align-middle ${!author.image ? 'bg-primary' : ''} h-8 w-8 hover:h-10 hover:w-10 rounded-full text-lg  text-white`}
+            className={`text-center align-middle ${
+              !author.image ? 'bg-primary' : ''
+            } h-8 w-8 rounded-full text-lg text-white hover:h-10  hover:w-10`}
           >
             <Link href={`/users/${author.id}/view`}>
-            {imageAuthor ? (
-              <img
-                src={imageAuthor}
-                alt={author.name ?? 'image autor'}
-                className="h-full w-full rounded-full object-cover"
-                style={{ borderRadius: '50%' }}
-              />
-            ) : (
-              author.name?.charAt(0)
-            )}
+              {imageAuthor ? (
+                <img
+                  src={imageAuthor}
+                  alt={author.name ?? 'image autor'}
+                  className="h-full w-full rounded-full object-cover"
+                  style={{ borderRadius: '50%' }}
+                />
+              ) : (
+                author.name?.charAt(0)
+              )}
             </Link>
-           
           </div>
         );
       })}

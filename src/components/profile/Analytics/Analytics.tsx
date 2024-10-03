@@ -170,7 +170,7 @@ const Analytics = ({ setting }: { setting: EdgeConfig } & WithPermissionProps) =
             <FunnelInnovation dateStart={startDateProps} dateEnd={endDateProps} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
           </TabPanel>
           <TabPanel value="5">
-            <QualityOfIdeas rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} release_date={release_date}/>
+            <QualityOfIdeas rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} release_date={release_date} />
           </TabPanel>
         </TabContext>
       </Box>

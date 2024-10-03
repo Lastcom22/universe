@@ -11,15 +11,7 @@ import { prisma } from '@/server/db';
 import Admin from '..';
 import { GridActionsCellItem, GridToolbar, GridToolbarContainer, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef } from '@mui/x-data-grid-premium';
-import {
-  type AbuseReport,
-  type User,
-  type Comment,
-  type Idea,
-  TypeItemReport,
-  StatusItemReport,
-  type Complaints
-} from '@prisma/client';
+import { type AbuseReport, type User, type Comment, type Idea, TypeItemReport, StatusItemReport, type Complaints } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
@@ -256,12 +248,16 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
       <GridToolbarContainer className="flex items-center justify-between">
         <GridToolbar />
         <div className="flex items-start">
-          <Button variant="text" className={` ${!activeButton ? 'bg-blue-400 text-white hover:bg-blue-800' : 'hover:bg-blue-800 hover:text-white'}`} onClick={() => filterReports(false)}>{`${t(
-            'Pending'
-          )}(${abuseReport.filter((report) => !report.Managed).length})`}</Button>
-          <Button variant="text" className={activeButton ? 'bg-blue-400 text-white hover:bg-blue-800' : 'hover:bg-blue-800 hover:text-white'} onClick={() => filterReports(true)}>{`${t(
-            'Reviewed'
-          )}(${abuseReport.filter((report) => report.Managed).length})`}</Button>
+          <Button
+            variant="text"
+            className={` ${!activeButton ? 'bg-blue-400 text-white hover:bg-blue-800' : 'hover:bg-blue-800 hover:text-white'}`}
+            onClick={() => filterReports(false)}
+          >{`${t('Pending')}(${abuseReport.filter((report) => !report.Managed).length})`}</Button>
+          <Button
+            variant="text"
+            className={activeButton ? 'bg-blue-400 text-white hover:bg-blue-800' : 'hover:bg-blue-800 hover:text-white'}
+            onClick={() => filterReports(true)}
+          >{`${t('Reviewed')}(${abuseReport.filter((report) => report.Managed).length})`}</Button>
         </div>
       </GridToolbarContainer>
     );
@@ -288,7 +284,7 @@ export default ConfigAbuseReport;
 ConfigAbuseReport.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigAbuseReport.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

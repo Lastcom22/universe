@@ -55,12 +55,12 @@ async function findOrCreateUser(email: string, samlUser: samlUserRepsol) {
             firstName: getAttributeValue(samlUser.attributes.name),
             firstLastName: getAttributeValue(samlUser.attributes.lastname),
             cityId: city.id,
-            language: 'ES',
-          },
+            language: 'ES'
+          }
         },
         valueExtraFields: {
-          create: createExtraFields(samlUser),
-        },
+          create: createExtraFields(samlUser)
+        }
       },
       include: { role: true }
     });
@@ -72,7 +72,7 @@ async function findOrCreateUser(email: string, samlUser: samlUserRepsol) {
 // Función para obtener los datos de la ciudad
 async function getCityData(cityName?: string) {
   if (cityName) {
-    return await fetchNewCityData(cityName, '', true, true) as dataCity;
+    return (await fetchNewCityData(cityName, '', true, true)) as dataCity;
   } else {
     return { formattedAddress: 'Madrid', latitude: 0, longitude: 0, country: 'Spain' };
   }
@@ -84,7 +84,7 @@ async function findOrCreateCity(cityData: dataCity) {
     where: {
       name: {
         contains: cityData.formattedAddress,
-        mode: 'insensitive',
+        mode: 'insensitive'
       }
     }
   });
@@ -112,11 +112,11 @@ function createExtraFields(samlUser: samlUserRepsol) {
   return [
     {
       value: getAttributeValue(samlUser.attributes.department) ?? 'error',
-      userExtraFieldId: 'clz7fki0l0000mb0ct0hqsv98',
+      userExtraFieldId: 'clz7fki0l0000mb0ct0hqsv98'
     },
     {
       value: getAttributeValue(samlUser.attributes.sapid) ?? 'error',
-      userExtraFieldId: 'clz7fljh20001jv0cw2cliudw',
+      userExtraFieldId: 'clz7fljh20001jv0cw2cliudw'
     }
   ];
 }
@@ -129,6 +129,6 @@ function formatUserResponse(user: User & { role: Role | null }) {
     createdAt: user?.createdAt?.getTime(),
     updatedAt: user?.updatedAt?.getTime(),
     emailVerified: user?.emailVerified?.getTime() ?? null,
-    passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null,
+    passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null
   };
 }

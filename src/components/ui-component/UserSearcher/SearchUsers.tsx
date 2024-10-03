@@ -20,15 +20,15 @@ const SearchUsers = ({ cmsDisabled, handleSearch, onSortChange, textSearchInputR
   const t = useTranslations('ListUser.SearchUsers');
 
   return (
-    <div className={`flex justify-between flex-col sm:flex-row ${cmsDisabled ? 'sm:-mt-14' : 'sm:mt-16'} mb-8`}>
-      <div className='mb-4 sm:mb-0'>
+    <div className={`flex flex-col justify-between sm:flex-row ${cmsDisabled ? 'sm:-mt-14' : 'sm:mt-16'} mb-8`}>
+      <div className="mb-4 sm:mb-0">
         <h1>{t('users')}</h1>
       </div>
-      <div className="flex flex-col sm:flex-row items-start sm:items-center">
-        <div className='flex items-center'>
+      <div className="flex flex-col items-start sm:flex-row sm:items-center">
+        <div className="flex items-center">
           <InputText
             ref={textSearchInputRef}
-            className="h-10 p-3 mb-4 sm:mb-0"
+            className="mb-4 h-10 p-3 sm:mb-0"
             containerClassName="flex-1"
             type="search"
             placeholder="Search User"
@@ -42,7 +42,7 @@ const SearchUsers = ({ cmsDisabled, handleSearch, onSortChange, textSearchInputR
         </div>
 
         <SelectWithTitle
-          className="h-10 mt-1.5 bg-white"
+          className="mt-1.5 h-10 bg-white"
           onChange={onSortChange}
           containerClassName="flex-1"
           id="sort-order-filter"
@@ -56,7 +56,6 @@ const SearchUsers = ({ cmsDisabled, handleSearch, onSortChange, textSearchInputR
         />
       </div>
     </div>
-
   );
 };
 

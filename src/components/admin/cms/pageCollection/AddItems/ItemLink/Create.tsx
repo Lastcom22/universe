@@ -7,7 +7,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
+import {
+  InputLabel,
+  Tab,
+  Tabs,
+  IconButton,
+  Menu,
+  MenuItem,
+  Button,
+  FormGroup,
+  FormControlLabel,
+  Checkbox,
+  CircularProgress
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -43,7 +55,7 @@ const AddItemLink = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & W
   const [loading, setLoading] = useState(false);
   const [openFlash, setOpenFlash] = useState(false);
 
-  const [newWindows, setNewWindows] = useState(false)
+  const [newWindows, setNewWindows] = useState(false);
 
   const languageId = getLanguageId();
 
@@ -71,8 +83,17 @@ const AddItemLink = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & W
     }
   }, [openFlash]);
 
-
-  function manageLanguageInputs({ langId, name, description, link }: { langId: string; name?: string; description?: string, link?: string }) {
+  function manageLanguageInputs({
+    langId,
+    name,
+    description,
+    link
+  }: {
+    langId: string;
+    name?: string;
+    description?: string;
+    link?: string;
+  }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
     if (langInputIndex === -1) {
@@ -116,22 +137,27 @@ const AddItemLink = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & W
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>'
+      )
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
-    
+
     if (img && img.length > 0) {
-        imageUrl =
-          (
-            await uploadFn(img, () => {
-              withImageSuccess = false;
-            })
-          )[0] ?? '';
-      }
+      imageUrl =
+        (
+          await uploadFn(img, () => {
+            withImageSuccess = false;
+          })
+        )[0] ?? '';
+    }
 
     if (withImageSuccess) {
       create
@@ -163,7 +189,7 @@ const AddItemLink = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & W
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('add_link')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -243,7 +269,7 @@ const AddItemLink = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & W
           subtitle={t('subtitleimagen')}
         />
 
-         <FormGroup>
+        <FormGroup>
           <FormControlLabel
             className="mt-4"
             control={<Checkbox />}
@@ -253,10 +279,7 @@ const AddItemLink = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & W
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
@@ -264,10 +287,10 @@ const AddItemLink = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & W
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

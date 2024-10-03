@@ -1,6 +1,6 @@
 type User = {
   id: string;
-}
+};
 
 const getUniqueUsers = (users: User[]): User[] => {
   const userIdSet = new Set<string>(); // Set para almacenar userIds únicos

@@ -11,7 +11,7 @@ const CardSummaryIdeas = ({
   textSecondaryLeft,
   hasInfoPercent,
   numPercent,
-  textPercent,
+  textPercent
 }: {
   icon: IconProp;
   numElements?: number;
@@ -23,13 +23,12 @@ const CardSummaryIdeas = ({
   numPercent?: number;
   textPercent?: string;
 }) => {
-
   return (
     <div className="m-1 flex w-full flex-row rounded border bg-white py-3 shadow-md">
       <div className="m-3">
         <p className="my-1">
           <b>
-            <FontAwesomeIcon icon={icon} size="sm" className='mr-1'/>
+            <FontAwesomeIcon icon={icon} size="sm" className="mr-1" />
             {numElements}
           </b>
           {textSecondaryLeft && <span className="text-primary"> {textSecondary} </span>}
@@ -38,7 +37,11 @@ const CardSummaryIdeas = ({
           {!textSecondaryLeft && <span className="text-primary"> {textSecondary} </span>}
         </p>
 
-        {hasInfoPercent && <p className="text-xs text-primary">{numPercent}% {textPercent}</p>}
+        {hasInfoPercent && (
+          <p className="text-xs text-primary">
+            {numPercent}% {textPercent}
+          </p>
+        )}
       </div>
     </div>
   );

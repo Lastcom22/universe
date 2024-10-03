@@ -12,10 +12,9 @@ const CookieConsentComponent = () => {
       buttonStyle={{ color: '#fff', background: '#2e71df', borderRadius: '5px' }}
       expires={150}
     >
-      <p className="text-black text-xs">{t('cookieText')}</p>
+      <p className="text-xs text-black">{t('cookieText')}</p>
     </CookieConsent>
   );
 };
-
 
 export default CookieConsentComponent;

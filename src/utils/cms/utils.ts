@@ -23,5 +23,8 @@ export const extractValueOrDefault = (
   if (!row || !row.translations[0]!.hasOwnProperty(field)) {
     return defaultVal;
   }
-  return row?.translations.reduce((acc, it) => ({ ...acc, [it.lang.abbreviation]: (it as unknown as {[key:string]: string})[field]! }), {} as { [key: string]: string | null });
+  return row?.translations.reduce(
+    (acc, it) => ({ ...acc, [it.lang.abbreviation]: (it as unknown as { [key: string]: string })[field]! }),
+    {} as { [key: string]: string | null }
+  );
 };

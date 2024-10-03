@@ -3,12 +3,11 @@ import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
 import { z } from 'zod';
 
 export const userDetailsRouter = createTRPCRouter({
-  get: protectedProcedure.input(z.object({ userId: z.string() })).query(async({ ctx, input }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m'; 
+  get: protectedProcedure.input(z.object({ userId: z.string() })).query(async ({ ctx, input }) => {
+    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.userDetails.findUnique({ where: { userId: input.userId } });
 
     if (result) {
-
       if (isUc3m) {
         result.firstName = null;
         result.firstLastName = null;
@@ -16,9 +15,7 @@ export const userDetailsRouter = createTRPCRouter({
       }
     }
 
-    return result
-
-    
+    return result;
   }),
   update: protectedProcedure
     .input(
@@ -26,12 +23,12 @@ export const userDetailsRouter = createTRPCRouter({
         id: z.string(),
         bio: z.string().optional(),
         web: z.string().optional(),
-        image: z.string().optional(),
+        image: z.string().optional()
       })
     )
     .mutation(({ ctx, input }) => {
       if (!input.bio && !input.web && !input.image) {
-        return
+        return;
       }
       if (input.id !== ctx.session.user.id && ctx.session.user.role?.name !== 'ADMIN') throw new Error('Error');
       return ctx.prisma.userDetails.update({

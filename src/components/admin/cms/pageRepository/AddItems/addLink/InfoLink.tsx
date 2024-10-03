@@ -16,16 +16,16 @@ export type IdeaLanguageInputInfo = {
 const AddItemLinkInfoRepository = ({
   language,
   languageInfo,
-  manageValues,
+  manageValues
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
-  manageValues: ({ langId, name, description, link }: { langId: string; name?: string; description?: string, link?: string }) => void;
+  manageValues: ({ langId, name, description, link }: { langId: string; name?: string; description?: string; link?: string }) => void;
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   return (
-    <div className='rounded-lg bg-slate-100 py-1 px-4'>
+    <div className="rounded-lg bg-slate-100 px-4 py-1">
       <InputText
         title={t('menu-item-title')}
         required={true}
@@ -34,7 +34,7 @@ const AddItemLinkInfoRepository = ({
           manageValues({ langId: language.id, name: val });
         }}
         value={languageInfo?.info.name}
-        className="rounded-lg bg-slate-100 py-1 px-3"
+        className="rounded-lg bg-slate-100 px-3 py-1"
         type="search"
       />
 
@@ -48,9 +48,9 @@ const AddItemLinkInfoRepository = ({
         required
         removeHeight
         textValue={languageInfo?.info.description}
-        placeholder='...'
+        placeholder="..."
         subtitle={t('charactersMax')}
-        id='pagecollection'
+        id="pagecollection"
       />
 
       <InputText
@@ -61,10 +61,12 @@ const AddItemLinkInfoRepository = ({
           manageValues({ langId: language.id, link: val });
         }}
         value={languageInfo?.info.link}
-        className="rounded-lg bg-slate-100 py-1 px-3"
+        className="rounded-lg bg-slate-100 px-3 py-1"
         type="search"
       />
-      <p className="text-right label-text-xs text-primary">{'La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ).'}</p>
+      <p className="label-text-xs text-right text-primary">
+        {'La URL puede ser una dirección absoluta ( https://example.com/to/path ) o relativa ( /to/path ).'}
+      </p>
     </div>
   );
 };

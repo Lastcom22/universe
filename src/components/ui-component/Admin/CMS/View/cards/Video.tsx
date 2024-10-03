@@ -8,7 +8,7 @@
 import Card from '@mui/material/Card';
 import { CardActionArea } from '@mui/material';
 import React, { useState } from 'react';
-import Player from "react-player";
+import Player from 'react-player';
 import CloseIcon from '@mui/icons-material/Close';
 import DialogActions from '@mui/material/DialogActions';
 import { styled } from '@mui/material/styles';
@@ -19,7 +19,6 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { faVideo } from '@fortawesome/free-solid-svg-icons';
 import parse from 'html-react-parser';
 import Link from 'next/link';
-
 
 type props = PagesCollectionItems & {
   translations: (PageItemToTranslation & { lang: Language })[];
@@ -37,7 +36,7 @@ const BootstrapDialog = styled(Dialog)(({ theme }) => ({
 
 const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; languageId: string; slug: string }) => {
   const info = item.translations.find((x) => x.langId === languageId) ?? item.translations[0];
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -47,7 +46,7 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
   };
 
   return (
-    <div className='hover:shadow-2xl'>
+    <div className="hover:shadow-2xl">
       <Card className="my-8 h-80">
         <CardActionArea>
           <div className="flex h-full items-center justify-center">
@@ -60,11 +59,11 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
           </div>
           <Link href={`/${slug}/${item.id}`} target={item.openNewPage ? '_blank' : '_parent'}>
             <CardContent className="z-10">
-              <Typography gutterBottom variant="h6" component="div" className='line-clamp-1 overflow-hidden quill-content'>
+              <Typography gutterBottom variant="h6" component="div" className="quill-content line-clamp-1 overflow-hidden">
                 {parse(info?.title ?? '')}
               </Typography>
               <div>
-                <Typography className="line-clamp-5 overflow-hidden text-2xl leading-4 quill-content">{parse(info?.body ?? '')}</Typography>
+                <Typography className="quill-content line-clamp-5 overflow-hidden text-2xl leading-4">{parse(info?.body ?? '')}</Typography>
               </div>
             </CardContent>
           </Link>

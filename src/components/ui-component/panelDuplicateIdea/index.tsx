@@ -3,7 +3,7 @@ import FileCopyIcon from '@mui/icons-material/FileCopy';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-const IdeaDuplicatePanel = ({ idea }: { idea: IdeaView } ) => {
+const IdeaDuplicatePanel = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
 
   return (
@@ -18,7 +18,7 @@ const IdeaDuplicatePanel = ({ idea }: { idea: IdeaView } ) => {
             return (
               <div key={duplicate.id} className="my-2">
                 <Link href={`../${duplicate.mainIdea.id}/view`} target="_blank">
-                  <p className="text-sm text-secondary">{ duplicate.mainIdea.title ?? ''}</p>
+                  <p className="text-sm text-secondary">{duplicate.mainIdea.title ?? ''}</p>
                 </Link>
               </div>
             );

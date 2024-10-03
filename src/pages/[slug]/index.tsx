@@ -34,7 +34,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import { IconButton } from '@mui/material';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import RepositoryView from '@/components/ui-component/Admin/CMS/View/PageRepository';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
 import { GUARDS, LAYOUT } from '@/constants';
 
@@ -79,9 +79,9 @@ const CmsPage = ({
   return (
     <div className="w-full" style={{ position: 'relative' }}>
       {isAllowed && (
-        <div className="fixed top-40 sm:right-32 z-30">
+        <div className="fixed top-40 z-30 sm:right-32">
           <IconButton
-            className="h-9 w-9 rounded-full text-secondary bg-white shadow-lg hover:bg-secondary hover:text-white"
+            className="h-9 w-9 rounded-full bg-white text-secondary shadow-lg hover:bg-secondary hover:text-white"
             aria-label="edit"
             size="small"
             onClick={handleOpenNewWindow}
@@ -91,11 +91,15 @@ const CmsPage = ({
         </div>
       )}
       <div className="pb-1">
-        {page.type === 'REPOSITORY' && <RepositoryView slug={slug} bucketName={bucketName} categories={page.categories} page={page} settings={setting} />}
-        {page.type === 'PAGE' && <Widgets slug={slug} settings={setting}/>}
-        {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} settings={setting}  />}
-        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName}  settings={setting}/>}
-        <div className={`${outBackground ? '' : 'bg-white'}`}>{page.type === 'SIMPLE' && <ViewPageSimple outBackground={outBackground} page={page} slug={slug} settings={setting} />}</div>
+        {page.type === 'REPOSITORY' && (
+          <RepositoryView slug={slug} bucketName={bucketName} categories={page.categories} page={page} settings={setting} />
+        )}
+        {page.type === 'PAGE' && <Widgets slug={slug} settings={setting} />}
+        {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} settings={setting} />}
+        {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName} settings={setting} />}
+        <div className={`${outBackground ? '' : 'bg-white'}`}>
+          {page.type === 'SIMPLE' && <ViewPageSimple outBackground={outBackground} page={page} slug={slug} settings={setting} />}
+        </div>
       </div>
     </div>
   );
@@ -111,7 +115,7 @@ export default appPage;
 
 appPage.messages = [...Layout.messages, 'Cms', 'Home', 'Contest', 'IdeaComponent', 'Pagination', 'ListUser'];
 appPage.getLayout = function getLayout(page: ReactElement) {
-   // Determine the layout variant based on the presence of a menu
+  // Determine the layout variant based on the presence of a menu
   const variant = page.props.page.menu === false ? LAYOUT.pages : LAYOUT.pageWithMenu;
   const pageType = page.props.page.type as PageTypes;
   const pageFullWidth = page.props.page.email as boolean;
@@ -127,14 +131,18 @@ appPage.getLayout = function getLayout(page: ReactElement) {
 
   const guard = guardMapping[pageType] || GUARDS.AUTH;
 
-  return <Layout variant={variant} fullWidth={pageFullWidth} guard={guard}>{page}</Layout>;
+  return (
+    <Layout variant={variant} fullWidth={pageFullWidth} guard={guard}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, appPage.messages);
   const { slug } = context.query;
 
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const page = await prisma.page.findFirst({
     where: {

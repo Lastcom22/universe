@@ -500,7 +500,13 @@ const UpdateIdea = ({
                 {isRepsol && (
                   <>
                     <InputTypeIdea traslations="UpdateIdea.type" setType={setType} value={type} />
-                    <ExtraFieldUpdateRepsol extraField={extraField} ideaExtraFields={ideaExtraFields} setExtraField={setExtraField} type={type} idea={idea} />
+                    <ExtraFieldUpdateRepsol
+                      extraField={extraField}
+                      ideaExtraFields={ideaExtraFields}
+                      setExtraField={setExtraField}
+                      type={type}
+                      idea={idea}
+                    />
                   </>
                 )}
               </div>

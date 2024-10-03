@@ -33,7 +33,7 @@ import SpeedDialIcon from '@mui/material/SpeedDialIcon';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
@@ -50,7 +50,7 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
   const deleteMutation = api.pages.deletePage.useMutation();
   const localeText = LangDataGrid();
 
-  //settings 
+  //settings
   const pageRepository = setting.cms.repositorios === 'true';
   const cmsDisabled = setting.cms.innovation_portal_level === 'false';
 
@@ -246,11 +246,11 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
       ? [{ icon: <PhotoAlbumIcon />, name: t('add_page_Repository'), onclickB: () => createPage('create/pageRepository') }]
       : [])
   ];
-  
+
   const action = cmsDisabled
-  ? actions.filter(action => action.name === t('add_page_simple') || action.name === t('add_page_Repository'))
-  : actions;
-  
+    ? actions.filter((action) => action.name === t('add_page_simple') || action.name === t('add_page_Repository'))
+    : actions;
+
   return (
     <>
       <div className="ml-7 w-full text-left">
@@ -270,7 +270,7 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
             state: false
           }}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: Toolbar }}
         />
@@ -305,7 +305,7 @@ export default AdminCms;
 AdminCms.messages = ['AdminCms', 'Breadcrumbs', ...Admin.messages, ...Layout.messages];
 AdminCms.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='paginas' variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage="paginas" variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -313,7 +313,7 @@ AdminCms.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminCms.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const cmsDisabled = setting.cms.innovation_portal_level === 'false';
 
@@ -346,8 +346,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const FiltersPages = cmsDisabled ? pages.filter((p) => p.type !== 'COLLECTION' && p.type !== 'DIRECTORY' ) : pages;
-
+  const FiltersPages = cmsDisabled ? pages.filter((p) => p.type !== 'COLLECTION' && p.type !== 'DIRECTORY') : pages;
 
   const formattedPages = FiltersPages.map((page) => ({
     ...page,

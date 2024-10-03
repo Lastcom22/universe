@@ -1,9 +1,5 @@
 import { env } from '@/env.mjs';
-import {
-  createTRPCRouter,
-  protectedOrPublicProcedure,
-  protectedProcedure
-} from '@/server/api/trpc';
+import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedure } from '@/server/api/trpc';
 import { nullifyPassword } from '@/utils/excludePassword';
 import createNotification from '@/utils/notifications/createNotifications';
 import { RoleName } from '@prisma/client';

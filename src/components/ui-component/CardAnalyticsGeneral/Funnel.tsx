@@ -47,7 +47,9 @@ const TrapezoidDiv = ({ children, height, width, colorCircule, day, number }: pr
         <Tooltip title={t('descArrowTime')} placement="top-end" arrow>
           <div className="hidden text-gray-400 md:block lg:mt-16 ">
             <ArrowCircleRightIcon />
-            <h5>{isNaN(day) ? 0 : day} {t('day')}</h5>
+            <h5>
+              {isNaN(day) ? 0 : day} {t('day')}
+            </h5>
           </div>
         </Tooltip>
       )}

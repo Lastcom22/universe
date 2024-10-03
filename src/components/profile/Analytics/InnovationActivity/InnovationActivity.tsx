@@ -61,33 +61,41 @@ const ActivityInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, getLa
   }
 
   const OptionsSelector: Option[] = [
-    ...(contestActive ? contestActive.map((item) => ({
-      category: t('contest'),
-      type: 'contest',
-      label: item.contestInfo.find((x) => x.languageId === LangId)?.title ?? item.contestInfo[0]?.title ?? '',
-      id: item.id
-    })) : []),
-    ...(RoomActive ? RoomActive.map((item) => ({
-      category: t('room'),
-      type: 'room',
-      label: item?.roomInfo?.find((x) => x.languageId === LangId)?.name ?? item.roomInfo[0]?.name ?? '',
-      id: item.id
-    })) : []),
-    ...(bags ? bags.map((item) => ({
-      category: t('bag'),
-      type: 'bag',
-      label: item?.bagInfo?.find((x) => x.languageId === LangId)?.name ?? item.bagInfo[0]?.name ?? '',
-      id: item.id
-    })) : []),
-    ...(categoryActive ? categoryActive.map((item) => ({
-      category: t('category'),
-      type: 'category',
-      label: item.name ?? '',
-      id: item.id
-    })) : []),
+    ...(contestActive
+      ? contestActive.map((item) => ({
+          category: t('contest'),
+          type: 'contest',
+          label: item.contestInfo.find((x) => x.languageId === LangId)?.title ?? item.contestInfo[0]?.title ?? '',
+          id: item.id
+        }))
+      : []),
+    ...(RoomActive
+      ? RoomActive.map((item) => ({
+          category: t('room'),
+          type: 'room',
+          label: item?.roomInfo?.find((x) => x.languageId === LangId)?.name ?? item.roomInfo[0]?.name ?? '',
+          id: item.id
+        }))
+      : []),
+    ...(bags
+      ? bags.map((item) => ({
+          category: t('bag'),
+          type: 'bag',
+          label: item?.bagInfo?.find((x) => x.languageId === LangId)?.name ?? item.bagInfo[0]?.name ?? '',
+          id: item.id
+        }))
+      : []),
+    ...(categoryActive
+      ? categoryActive.map((item) => ({
+          category: t('category'),
+          type: 'category',
+          label: item.name ?? '',
+          id: item.id
+        }))
+      : []),
     { category: t('others'), type: 'others', label: t('ideasOut'), id: '210' }
   ];
-  
+
   const handleAutocompleteChange = (event: any, newValue: Option | null) => {
     setSelectedOption(newValue);
   };

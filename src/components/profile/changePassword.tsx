@@ -10,10 +10,9 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import { type EdgeConfig } from '@/types/edge_config';
 
 const ChangePassword = ({ user, setting }: { user?: User & { details: UserDetails | null }; setting: EdgeConfig }) => {
- 
   //settings
-  const passwordValidationChars = setting?.login.password_validation_char || ''; 
- 
+  const passwordValidationChars = setting?.login.password_validation_char || '';
+
   const t = useTranslations('Edit');
   const [password, setPassword] = useState<string>('');
   const [passwordError, setPasswordError] = useState<string>('');
@@ -50,7 +49,7 @@ const ChangePassword = ({ user, setting }: { user?: User & { details: UserDetail
       setNewPasswordError(t('errors.password.invalid'));
       return;
     }
-    if (passwordValidationChars && !new RegExp(`[${passwordValidationChars}]`).test(password)){
+    if (passwordValidationChars && !new RegExp(`[${passwordValidationChars}]`).test(password)) {
       setNewPasswordError(t('errors.password.invalidChars', { chars: passwordValidationChars }));
       return;
     }

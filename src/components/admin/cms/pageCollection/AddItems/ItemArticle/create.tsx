@@ -22,7 +22,6 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AddItemArticleInfo from './infoArticle';
 import FlashMessage from '@/utils/flash-messages/messages';
 
-
 type LanguageInputInfo = {
   languageId: string;
   info: {
@@ -80,7 +79,7 @@ const AddItemArticle = ({ idPage, getLanguageId, uploadFn }: { idPage: string } 
         languageId: langId,
         info: {
           name: name !== undefined ? name : languageInputs[langInputIndex]?.info.name,
-          description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description,
+          description: description !== undefined ? description : languageInputs[langInputIndex]?.info.description
         }
       };
 
@@ -112,11 +111,14 @@ const AddItemArticle = ({ idPage, getLanguageId, uploadFn }: { idPage: string } 
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
 
@@ -158,7 +160,7 @@ const AddItemArticle = ({ idPage, getLanguageId, uploadFn }: { idPage: string } 
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('add_article')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -239,10 +241,7 @@ const AddItemArticle = ({ idPage, getLanguageId, uploadFn }: { idPage: string } 
         />
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>

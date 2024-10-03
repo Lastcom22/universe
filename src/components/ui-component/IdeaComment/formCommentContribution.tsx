@@ -56,7 +56,9 @@ const FormCommentContribution = React.forwardRef(
                 <CircularProgress size={15} />
               </span>
             )}
-            {(commentposibility || isContribution) && <Button classButton="text-white" disabled={isPosting} type="submit" label={textSend} />}
+            {(commentposibility || isContribution) && (
+              <Button classButton="text-white" disabled={isPosting} type="submit" label={textSend} />
+            )}
           </div>
         </form>
         {!commentposibility && !isContribution && (

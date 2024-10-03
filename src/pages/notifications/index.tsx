@@ -1,15 +1,13 @@
-import { getUserLocaleMessages } from "@/utils/messages";
-import { type GetServerSidePropsContext } from "next";
-import { type ReactElement } from "react";
-import AllNotifications from "../../components/notification/AllNofications";
-import Layout from "@/layout";
-import { env } from "@/env.mjs";
-import { get } from "@vercel/edge-config";
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import AllNotifications from '../../components/notification/AllNofications';
+import Layout from '@/layout';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page() {
-  return (
-    <AllNotifications />
-  );
+  return <AllNotifications />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

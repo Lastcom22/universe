@@ -10,7 +10,15 @@ import { get } from '@vercel/edge-config';
 import { getServerAuthSession } from '@/server/auth';
 export type NotificationToContest = NotificationUser & { notification: Notification };
 
-function Page({ contestId, contestName, uniqueNotifications }: { uniqueNotifications: NotificationToContest[]; contestId: string; contestName?: string  }) {
+function Page({
+  contestId,
+  contestName,
+  uniqueNotifications
+}: {
+  uniqueNotifications: NotificationToContest[];
+  contestId: string;
+  contestName?: string;
+}) {
   return <ViewNotificationsToContest uniqueNotifications={uniqueNotifications} contestName={contestName} contestId={contestId} />;
 }
 
@@ -18,7 +26,7 @@ Page.getLayout = function getLayout(page: ReactElement) {
   return <Layout>{page}</Layout>;
 };
 
-Page.messages = ['Contest', 'Breadcrumbs', 'Unauthorized', 'FormatRelativeDate',  ...Layout.messages];
+Page.messages = ['Contest', 'Breadcrumbs', 'Unauthorized', 'FormatRelativeDate', ...Layout.messages];
 
 export default Page;
 
@@ -37,7 +45,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       notification: true,
       Contest: {
         include: {
-            contestInfo: true
+          contestInfo: true
         }
       }
     },
@@ -66,7 +74,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
 
       return acc;
-    }, {} as Record<string, NotificationUser & { notification: Notification; Contest?: (Contest & {contestInfo: ContestToLanguage[]}) | null }>)
+    }, {} as Record<string, NotificationUser & { notification: Notification; Contest?: (Contest & { contestInfo: ContestToLanguage[] }) | null }>)
   );
 
   return {
@@ -82,11 +90,11 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         seenAt: noti.seenAt?.getTime() ?? null,
         sendingDate: noti.sendingDate?.getTime() ?? null,
         Contest: {
-            ...noti.Contest,
-            startDate: noti.Contest?.startDate.getTime(),
-            voteDate: noti.Contest?.voteDate?.getTime() ?? null,
-            deliberationDate: noti.Contest?.deliberationDate?.getTime() ?? null,
-            endDate: noti.Contest?.endDate.getTime()
+          ...noti.Contest,
+          startDate: noti.Contest?.startDate.getTime(),
+          voteDate: noti.Contest?.voteDate?.getTime() ?? null,
+          deliberationDate: noti.Contest?.deliberationDate?.getTime() ?? null,
+          endDate: noti.Contest?.endDate.getTime()
         }
       }))
     }

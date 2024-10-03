@@ -14,18 +14,18 @@ export const languageRouter = createTRPCRouter({
     return ctx.prisma.language.findMany({
       orderBy: [
         {
-          active: 'desc',
+          active: 'desc'
         },
         {
-          name: 'asc',
-        },
-      ],
+          name: 'asc'
+        }
+      ]
     });
   }),
   getId: publicProcedure.input(z.object({ abbreviation: z.string() })).query(({ ctx, input }) => {
     return ctx.prisma.language.findUniqueOrThrow({ where: { abbreviation: input.abbreviation.toUpperCase() } }).then((val) => val.id);
   }),
-  
+
   create: protectedProcedureAdmin
     .input(
       z.object({

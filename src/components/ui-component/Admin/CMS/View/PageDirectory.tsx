@@ -5,7 +5,12 @@ import { api } from '@/utils/api';
 import ViewPageCollection from './PageCollection';
 import { type EdgeConfig } from '@/types/edge_config';
 
-const ViewPageDirectory = ({ id, bucketName, settings, getLanguageId }: { id: string, bucketName: string; settings: EdgeConfig } & WithLanguageProps) => {
+const ViewPageDirectory = ({
+  id,
+  bucketName,
+  settings,
+  getLanguageId
+}: { id: string; bucketName: string; settings: EdgeConfig } & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const { data: PageData, isLoading } = api.pages.getById.useQuery({ id });
@@ -18,8 +23,8 @@ const ViewPageDirectory = ({ id, bucketName, settings, getLanguageId }: { id: st
   return (
     <div>
       <div className="bg-gray-200 p-4">
-        <h2 className="mb-2 text-2xl font-bold quill-content">{parse(info?.name ?? '')}</h2>
-        <div className="my-5 quill-content">{parse(info?.description ?? '')}</div>
+        <h2 className="quill-content mb-2 text-2xl font-bold">{parse(info?.name ?? '')}</h2>
+        <div className="quill-content my-5">{parse(info?.description ?? '')}</div>
       </div>
       <div>
         {PageData?.collectionPage

@@ -42,18 +42,17 @@ const ModalsMassActionsContest = ({ idsSelect, openContest, setOpenContest, open
     <Dialog disablePortal open={openContest} onClose={setOpenContest}>
       <DialogTitle>{t('dialogTitle')}</DialogTitle>
       <DialogContent>
-  
-          <div>
-            <SelectWithTitle
-              containerClassName="mb-0"
-              id="select-contest"
-              loading={isLoadingContest}
-              value={contestId}
-              options={contest?.map((t) => ({ text: t.contestInfo[0]?.title ?? '', value: t.id })) ?? []}
-              label={t('contest')}
-              onChange={(val) => setContestId(val)}
-            />
-          </div>
+        <div>
+          <SelectWithTitle
+            containerClassName="mb-0"
+            id="select-contest"
+            loading={isLoadingContest}
+            value={contestId}
+            options={contest?.map((t) => ({ text: t.contestInfo[0]?.title ?? '', value: t.id })) ?? []}
+            label={t('contest')}
+            onChange={(val) => setContestId(val)}
+          />
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={setOpenContest}>{t('cancel')}</Button>

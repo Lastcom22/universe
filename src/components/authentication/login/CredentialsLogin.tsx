@@ -99,10 +99,10 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
     setPasswordError('');
   };
 
-  const clientWithMessage = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_PackagingInnovationHub';
+  const clientWithMessage =
+    env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_PackagingInnovationHub';
 
   const newMessageMigrations = clientWithMessage && errors === 'notmatchPassword';
-
 
   return (
     <>

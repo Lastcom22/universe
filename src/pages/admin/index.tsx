@@ -13,7 +13,7 @@ import Link from 'next/link';
 import { prisma } from '@/server/db';
 import { IdeaState } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 
@@ -63,8 +63,18 @@ const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   );
 };
 
-const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo; reportAbuse: AbuseReport }) => {
-  const t = useTranslations("Admin")
+const AdminDashboard = ({
+  ideasInfo,
+  userInfo,
+  commentInfo,
+  reportAbuse
+}: {
+  ideasInfo: IdeasInfo;
+  userInfo: UserInfo;
+  commentInfo: CommentInfo;
+  reportAbuse: AbuseReport;
+}) => {
+  const t = useTranslations('Admin');
   const items = [
     {
       title: t('ideas.ideas'),
@@ -73,7 +83,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ide
       info: [
         { label: t('ideas.published'), value: ideasInfo.published, link: '/admin/ideas?state=published' },
         { label: t('ideas.draft'), value: ideasInfo.draft, link: '/admin/ideas?state=draft' },
-        { label: t('ideas.promising'), value: ideasInfo.promising, link: '/admin/ideas?state=promising'}
+        { label: t('ideas.promising'), value: ideasInfo.promising, link: '/admin/ideas?state=promising' }
       ]
     },
     {
@@ -84,7 +94,7 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ide
         { label: t('users.total'), value: userInfo?.total ?? 0, link: '/admin/users' },
         { label: t('users.confirmed'), value: userInfo?.confirmed ?? 0, link: '/admin/users?state=confirmed' },
         { label: t('users.no_confirmed'), value: userInfo?.noConfirmed ?? 0, link: '/admin/users?state=noConfirmed' },
-        { label: t('users.anonymous'), value: userInfo?.anonymous ?? 0, link: '/admin/users?state=anonymous'  },
+        { label: t('users.anonymous'), value: userInfo?.anonymous ?? 0, link: '/admin/users?state=anonymous' },
         { label: t('users.blocked'), value: userInfo?.blocked ?? 0, link: '/admin/users?state=blocked' },
         { label: t('users.special'), value: userInfo?.withSpecialRoles ?? 0, link: '/admin/users?state=withSpecialRoles' }
       ]
@@ -104,9 +114,9 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ide
       link: '/admin/config/reportedContent',
       icon: <FontAwesomeIcon icon={faExclamationTriangle as IconProp} />,
       info: [
-        { label: t('reported.pending'), link: "/admin/config/reportedContent", value: reportAbuse.pending ?? 0 },
-        { label: t('reported.reviewed'), link: "/admin/config/reportedContent?reviewed=true", value: reportAbuse.managed ?? 0 },
-        { label: t('reported.duplicated'), link: "/admin/expert-area?search=true", value: reportAbuse.duplicate ?? 0 }
+        { label: t('reported.pending'), link: '/admin/config/reportedContent', value: reportAbuse.pending ?? 0 },
+        { label: t('reported.reviewed'), link: '/admin/config/reportedContent?reviewed=true', value: reportAbuse.managed ?? 0 },
+        { label: t('reported.duplicated'), link: '/admin/expert-area?search=true', value: reportAbuse.duplicate ?? 0 }
       ]
     },
     {
@@ -114,14 +124,14 @@ const AdminDashboard = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ide
       link: '/admin/cms',
       icon: <FontAwesomeIcon icon={faExclamationTriangle as IconProp} />,
       info: [
-        { label: t('cms.pages'), link: "/admin/cms" },
-        { label: t('cms.menu_item'), link: "/admin/cms/menu" },
-        { label: t('cms.footer_item'), link: "/admin/cms/footerMenu" }
+        { label: t('cms.pages'), link: '/admin/cms' },
+        { label: t('cms.menu_item'), link: '/admin/cms/menu' },
+        { label: t('cms.footer_item'), link: '/admin/cms/footerMenu' }
       ]
     }
   ];
   return (
-    <div className="grid sm:grid-cols-4 gap-2">
+    <div className="grid gap-2 sm:grid-cols-4">
       {items.map((item) => {
         return <DashboardItem title={item.title} info={item.info} icon={item.icon} link={item.link} key={item.title} />;
       })}
@@ -135,9 +145,9 @@ interface IdeasInfo {
 }
 
 interface AbuseReport {
-  managed: number,
-  pending: number,
-  duplicate: number,
+  managed: number;
+  pending: number;
+  duplicate: number;
 }
 interface UserInfo {
   total: number;
@@ -154,7 +164,17 @@ interface CommentInfo {
   comentIdea: number;
 }
 
-const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: IdeasInfo; userInfo: UserInfo; commentInfo: CommentInfo; reportAbuse: AbuseReport }) => {
+const Admin = ({
+  ideasInfo,
+  userInfo,
+  commentInfo,
+  reportAbuse
+}: {
+  ideasInfo: IdeasInfo;
+  userInfo: UserInfo;
+  commentInfo: CommentInfo;
+  reportAbuse: AbuseReport;
+}) => {
   return (
     <>
       <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} reportAbuse={reportAbuse} />
@@ -165,7 +185,11 @@ const Admin = ({ ideasInfo, userInfo, commentInfo, reportAbuse }: { ideasInfo: I
 export default Admin;
 
 Admin.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.cms} guard={GUARDS.DASHBOARD}>
+      {page}
+    </Layout>
+  );
 };
 
 Admin.messages = ['Admin', ...Layout.messages];
@@ -173,50 +197,50 @@ Admin.messages = ['Admin', ...Layout.messages];
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59');
 
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const messages = await getUserLocaleMessages(context, Admin.messages);
 
-  const abuseReportManaged =  await prisma.abuseReport.count({
+  const abuseReportManaged = await prisma.abuseReport.count({
     where: {
       Managed: true
     }
-  })
+  });
 
-  const abuseReportPending =  await prisma.abuseReport.count({
+  const abuseReportPending = await prisma.abuseReport.count({
     where: {
       Managed: false
     }
-  })
+  });
 
   const ideasReportDuplicate = await prisma.idea.count({
     where: {
       active: true,
       reportDuplicate: true
     }
-  })
+  });
 
   const ideas = await prisma.idea.groupBy({
     by: ['state'],
     where: {
-     active: true
+      active: true
     },
     _count: {
       state: true
-    },
+    }
   });
   const ideasDRAFT = await prisma.idea.count({
     where: {
       state: 'DRAFT'
     }
-  })
+  });
 
   const confirmedUsersCount = await prisma.user.count({
     where: {
       confirmed: true
     }
   });
-  
+
   const unconfirmedUsersCount = await prisma.user.count({
     where: {
       confirmed: false
@@ -224,13 +248,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   });
 
   const allUsers = await prisma.user.count();
-  
+
   const anonymousUsersCount = await prisma.user.count({
     where: {
       anonymous: true
     }
   });
-  
+
   const blockedUsersCount = await prisma.user.count({
     where: {
       isBlocked: true
@@ -239,19 +263,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const withSpecialRoles = await prisma.user.count({
     where: {
-      NOT: [
-        { role: null }, 
-        { role: { name: 'USER' } }
-      ]
+      NOT: [{ role: null }, { role: { name: 'USER' } }]
     }
   });
 
   const totalComments = await prisma.comment.count({
     where: {
       active: true,
-      type: 'IDEA',
+      type: 'IDEA'
     }
-  })
+  });
 
   const contribution = await prisma.comment.count({
     where: {
@@ -259,7 +280,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       type: 'IDEA',
       isContribution: true
     }
-  })
+  });
 
   const comentIdea = await prisma.comment.count({
     where: {
@@ -267,20 +288,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       type: 'IDEA',
       isContribution: false
     }
-  })
+  });
 
   const commentInfo = {
     contribution: contribution,
     total: totalComments,
     comentIdea: comentIdea
-    
-  }
+  };
 
   const reportAbuse = {
     managed: abuseReportManaged,
     pending: abuseReportPending,
-    duplicate: ideasReportDuplicate,
-  }
+    duplicate: ideasReportDuplicate
+  };
 
   const userInfo = {
     confirmed: confirmedUsersCount,
@@ -288,9 +308,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     anonymous: anonymousUsersCount,
     blocked: blockedUsersCount,
     total: allUsers,
-    withSpecialRoles: withSpecialRoles 
+    withSpecialRoles: withSpecialRoles
   };
-  
+
   const ideasInfo: IdeasInfo = {
     published: ideas.find((idea) => idea.state === IdeaState.PUBLISHED)?._count.state ?? 0,
     draft: ideasDRAFT,

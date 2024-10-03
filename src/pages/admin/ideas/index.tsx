@@ -187,10 +187,10 @@ const AdminIdeas = ({
 
   const doDelete = (id: string) => {
     if (window.confirm(t('confirm'))) {
-    deleteMutation
-      .mutateAsync({ id: id })
-      .then(() => router.reload())
-      .catch((err) => console.log(err));
+      deleteMutation
+        .mutateAsync({ id: id })
+        .then(() => router.reload())
+        .catch((err) => console.log(err));
     }
   };
 

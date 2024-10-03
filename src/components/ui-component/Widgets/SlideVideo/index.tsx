@@ -37,14 +37,13 @@ const SlideVideo = ({ widget }: { widget: { type: string; content: Prisma.JsonVa
     };
   }, []);
 
-  
   const notIsRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT !== 'universe_repsol';
 
   const renderMultimediaContent = () => {
     if (content.type && content.type.includes('video')) {
       return movil ? <ImgSildeVideo url={imageResposive} /> : <Video url={content.url} />;
     } else if (content.type && content.type.includes('image')) {
-      return (movil && !notIsRepsol) ? <></> : <ImgSildeVideo url={content.url} />;
+      return movil && !notIsRepsol ? <></> : <ImgSildeVideo url={content.url} />;
     } else {
       return movil ? <ImgSildeVideo url={imageResposive} /> : <Video url={videoUrl} />;
     }

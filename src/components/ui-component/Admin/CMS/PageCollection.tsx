@@ -46,7 +46,6 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
   const router = useRouter();
   const localeText = LangDataGrid();
 
-
   const deleteMutation = api.pages.removeItemCollection.useMutation();
 
   const redirect = (url: string) => () => {
@@ -71,7 +70,6 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         });
     }
   };
-
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, filterable: false, pinnable: true },
@@ -143,7 +141,12 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
       headerName: 'Actions',
       getActions(params) {
         return [
-          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`../viewItemCollection/${params.id}/ArchiveView`)} />,
+          <GridActionsCellItem
+            showInMenu
+            key={'view'}
+            label={t('view')}
+            onClick={redirect(`../viewItemCollection/${params.id}/ArchiveView`)}
+          />,
           <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/UpdateItems`)} />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
@@ -216,11 +219,11 @@ const CollectionPageEdit = ({
   id: string;
   languages: Language[];
   page: Page &
-  ItemCollection & {
-    categories: FullRepositoryCategory[];
-    pageInfo: (pageToLanguage & { language: Language })[];
-    directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
-  };
+    ItemCollection & {
+      categories: FullRepositoryCategory[];
+      pageInfo: (pageToLanguage & { language: Language })[];
+      directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+    };
 } & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
@@ -265,7 +268,9 @@ const CollectionPageEdit = ({
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('title')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(info?.name ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(info?.name ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('linkedPage')}</TableCell>

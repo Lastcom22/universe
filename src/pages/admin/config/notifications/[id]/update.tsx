@@ -1,18 +1,22 @@
-import { getUserLocaleMessages } from "@/utils/messages";
-import { type GetServerSidePropsContext } from "next";
-import { type ReactElement } from "react";
-import Layout from "@/layout";
-import UpdateNotification from "@/components/notification/UpdateNotification";
-import { GUARDS, LAYOUT } from "@/constants";
-import { env } from "@/env.mjs";
-import { get } from "@vercel/edge-config";
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Layout from '@/layout';
+import UpdateNotification from '@/components/notification/UpdateNotification';
+import { GUARDS, LAYOUT } from '@/constants';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page() {
-  return <UpdateNotification/>
+  return <UpdateNotification />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='notifications' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="notifications" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 Page.messages = ['Notification', 'Unauthorized', ...Layout.messages];

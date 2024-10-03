@@ -30,7 +30,6 @@ interface Props {
 }
 
 const ExtraFieldDisplay = ({ type, onAddExtraField, id, descripcion, title, require, onChange, placeholder, value, options }: Props) => {
- 
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = event.target.value;
     onChange(newValue);
@@ -39,7 +38,7 @@ const ExtraFieldDisplay = ({ type, onAddExtraField, id, descripcion, title, requ
       onAddExtraField(id);
     }
   };
- 
+
   if (type === ExtraFieldType.CHECK) {
     return (
       <div className="my-7">

@@ -22,7 +22,7 @@ export type ideaQualityOfIdeas = Idea & {
   })[];
 };
 
-const QualityOfIdeas = ({ rawDateStar, rawDateEnd, release_date }: PropsAnalytic & {release_date: string}) => {
+const QualityOfIdeas = ({ rawDateStar, rawDateEnd, release_date }: PropsAnalytic & { release_date: string }) => {
   const t = useTranslations('Analytics.ViewQualityOfIdeas');
 
   const { data, isLoading: isLoadingIdeasAll } = api.analytics.getIdeasEvaluations.useQuery({
@@ -103,11 +103,10 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd, release_date }: PropsAnalytic
     );
   }
 
-
   return (
     <div>
       <div className="mt-9">
-        <SectionEvaluationViability groupedData={GroupedData} title={t('FeasibilityEvaluation')} /> 
+        <SectionEvaluationViability groupedData={GroupedData} title={t('FeasibilityEvaluation')} />
         <div className="my-9">
           <h3>{t('TechnicalEvaluation')}</h3>
           <h5>{t('infoTechnical')}</h5>
@@ -191,7 +190,7 @@ const QualityOfIdeas = ({ rawDateStar, rawDateEnd, release_date }: PropsAnalytic
       <TagsToIdea rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} />
 
       <Divider />
-      <ReturnOfInvestment release_date={release_date}/>
+      <ReturnOfInvestment release_date={release_date} />
     </div>
   );
 };

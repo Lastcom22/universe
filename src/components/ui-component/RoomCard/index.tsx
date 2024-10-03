@@ -19,17 +19,17 @@ import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 
 type User = {
   id: string;
-}
+};
 type Contest = {
-  id: string
-}
+  id: string;
+};
 
 export type RoomPropsCard = Room & {
   ideas?: {
     id: string;
   }[];
   _count?: {
-     ideas: number | null
+    ideas: number | null;
   };
   users: User[];
   contest: Contest[];
@@ -37,23 +37,21 @@ export type RoomPropsCard = Room & {
   roomInvitations?: RoomInvitation[];
 };
 
-
 const RoomCard = ({
   room,
   getLanguageId,
   checkPermission,
   sendNotifications
-}: { room: RoomPropsCard; } & WithSnackbarProps &
-  WithLanguageProps &
-  WithPermissionProps &
-  WithNotificationProps) => {
+}: { room: RoomPropsCard } & WithSnackbarProps & WithLanguageProps & WithPermissionProps & WithNotificationProps) => {
   const router = useRouter();
   const t = useTranslations('RoomList');
   const { data: userSession } = useSession();
 
   const roomPublicJoin = api.invitationRooms.roomPublicJoin.useMutation();
 
-  const [petitionButtton, setPetitionButton] = useState(room.roomInvitations?.find((inv) => inv.userId === userSession?.user.id) !== undefined);
+  const [petitionButtton, setPetitionButton] = useState(
+    room.roomInvitations?.find((inv) => inv.userId === userSession?.user.id) !== undefined
+  );
 
   const userInRoom = room.users.some((roomUs) => roomUs.id === userSession?.user.id);
   const roomPublic = room.access === RoomAccess.DIRECT;

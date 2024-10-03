@@ -32,7 +32,7 @@ const ModalsMassActionsBag = ({ idsSelect, openBag, setOpenBag, openDelBag }: pr
       .mutateAsync({
         idIdeas: idsSelect,
         idBag: bagId,
-        deleteBag : action
+        deleteBag: action
       })
       .then(() => router.reload())
       .catch((err) => console.log(err));

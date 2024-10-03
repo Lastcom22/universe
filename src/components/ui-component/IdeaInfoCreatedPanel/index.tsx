@@ -19,22 +19,28 @@ const IdeaInfoCreatedPanel = ({ idea, settings }: { idea: IdeaView; settings: Ed
           const imageUser = user.details?.image ?? user.image;
           return (
             <div key={user.id}>
-            <Link href={`../../users/${user.id}/view`}>
-            <div key={user.id} className="flex flex-row max-sm:flex-wrap hover:shadow-md">
-                <div className="m-1
-                rounded-full bg-primary text-center text-white ">
-                  <NameWithInitial onlyInitial={true} image={imageUser} name={NameUser(user, settings)} classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`} />
+              <Link href={`../../users/${user.id}/view`}>
+                <div key={user.id} className="flex flex-row hover:shadow-md max-sm:flex-wrap">
+                  <div
+                    className="m-1
+                rounded-full bg-primary text-center text-white "
+                  >
+                    <NameWithInitial
+                      onlyInitial={true}
+                      image={imageUser}
+                      name={NameUser(user, settings)}
+                      classSize={`${!imageUser ? 'px-3 py-2' : ''} h-10 w-10`}
+                    />
+                  </div>
+                  <div className="ml-2 flex items-center text-sm">{NameUser(user, settings)}</div>
                 </div>
-                <div className="ml-2 flex items-center text-sm">{NameUser(user, settings)}</div>
-              </div>
-            </Link>
-              
+              </Link>
             </div>
           );
         })}
       </div>
 
-      <div className="bg-gray-100 p-4 label-text-xs text-primaryDark">
+      <div className="label-text-xs bg-gray-100 p-4 text-primaryDark">
         <FontAwesomeIcon icon={faCalendar as IconProp} size="sm" /> {idea.createdAt.toLocaleDateString('es-ES')}
       </div>
     </div>

@@ -15,7 +15,7 @@ const AnalyticsLayout = ({ children }: { children: ReactNode }) => {
             <Header />
           </Toolbar>
         </AppBar>
-        <main className="flex min-h-screen flex-col items-center bg-background mt-10">
+        <main className="bg-background mt-10 flex min-h-screen flex-col items-center">
           <div className="container flex flex-col items-center justify-center gap-12 px-4 py-16 ">{children}</div>
         </main>
       </div>

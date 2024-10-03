@@ -60,7 +60,17 @@ export type FullUser = User & {
   valueExtraFields: (ValueExtraField & { userExtraField?: UserExtraField | null })[];
 };
 
-const ViewUser = ({ user, isLoading, setting, userInfo }: {userInfo: userInfoCounts; user: UserView & {_count: userCountRelations}; isLoading?: boolean; setting: EdgeConfig }) => {
+const ViewUser = ({
+  user,
+  isLoading,
+  setting,
+  userInfo
+}: {
+  userInfo: userInfoCounts;
+  user: UserView & { _count: userCountRelations };
+  isLoading?: boolean;
+  setting: EdgeConfig;
+}) => {
   const t = useTranslations('ViewUser');
   const { data: session } = useSession();
   const ComplaintsForUser = setting.features_activation.abuse_reports === 'true';
@@ -85,7 +95,7 @@ const ViewUser = ({ user, isLoading, setting, userInfo }: {userInfo: userInfoCou
           </div>
         )}
         {user.categories.length > 0 && <div className="mt-5">{user && <UserExpertInfo user={user} />}</div>}
-        <div className="mt-5">{user && <UserStats user={user} userInfo={userInfo}/>}</div>
+        <div className="mt-5">{user && <UserStats user={user} userInfo={userInfo} />}</div>
         {!user.AbuseReport.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) &&
           ComplaintsForUser && (
             <div className="mt-2 flex justify-end text-xs ">
@@ -98,9 +108,7 @@ const ViewUser = ({ user, isLoading, setting, userInfo }: {userInfo: userInfoCou
             </div>
           )}
 
-        <div className="mt-20 rounded-t">
-          {user && <UserTabs user={user} setting={setting} userInfo={userInfo}/>}
-        </div>
+        <div className="mt-20 rounded-t">{user && <UserTabs user={user} setting={setting} userInfo={userInfo} />}</div>
       </div>
     </>
   );

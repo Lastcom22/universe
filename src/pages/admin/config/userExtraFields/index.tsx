@@ -9,12 +9,16 @@ import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 
-function Page({userExtraFields}: {userExtraFields: UserExtraField[]}) {
+function Page({ userExtraFields }: { userExtraFields: UserExtraField[] }) {
   return <ListUserExtraField userExtraFields={userExtraFields} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms}>
+      {page}
+    </Layout>
+  );
 };
 
 Page.messages = ['Permissions', 'CreateEditExtraFields', 'Pagination', 'Unauthorized', ...Layout.messages];
@@ -28,15 +32,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     orderBy: {
       position: 'asc'
     }
-  })
+  });
 
-  if(!userExtraFields) {
+  if (!userExtraFields) {
     return {
       redirect: {
-          permanet: false,
-          destination: '/404'
+        permanet: false,
+        destination: '/404'
       }
-    }
+    };
   }
 
   return {

@@ -61,13 +61,11 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
 
   const info = page.translations.find((x) => x.langId === languageId) ?? page.translations[0];
 
-
   const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
   const cleanText = replaceHtmlEntities(stripHtml(info?.body ?? ''));
 
-
   return (
-    <div className='hover:shadow-2xl'>
+    <div className="hover:shadow-2xl">
       <Link href={page.attachments[0]?.path ?? ''} target="_blank">
         <Card className="my-8 h-80 rounded-lg shadow-lg transition-shadow duration-300 hover:shadow-2xl">
           <CardActionArea className="h-full">
@@ -78,13 +76,18 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
               {typeFile === 'application/pdf' ? (
                 <PdfViewer maxHeight={170} pdf={pdf ?? ''} />
               ) : (
-                <CardMedia component="img" image="/assets/images/cms_file.png" alt="green" className="w-full h-40 rounded-t-lg object-cover" />
+                <CardMedia
+                  component="img"
+                  image="/assets/images/cms_file.png"
+                  alt="green"
+                  className="h-40 w-full rounded-t-lg object-cover"
+                />
               )}
               <CardContent className="z-10 flex flex-grow flex-col justify-between hover:bg-white">
-                <Typography gutterBottom variant="h6" component="div" className="hover:bg-white line-clamp-1 overflow-hidden quill-content">
+                <Typography gutterBottom variant="h6" component="div" className="quill-content line-clamp-1 overflow-hidden hover:bg-white">
                   {cleanTitle}
                 </Typography>
-                <Typography className="line-clamp-4 overflow-hidden text-gray-500 text-sm leading-5 quill-content">{cleanText}</Typography>
+                <Typography className="quill-content line-clamp-4 overflow-hidden text-sm leading-5 text-gray-500">{cleanText}</Typography>
               </CardContent>
             </div>
           </CardActionArea>

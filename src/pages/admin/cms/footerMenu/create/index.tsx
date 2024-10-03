@@ -40,7 +40,9 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
       .mutateAsync({
         url,
         position,
-        translations: Object.keys(translations).filter((cl) => translations[cl]).map((tr) => ({ langId: tr, name: translations[tr], url }))
+        translations: Object.keys(translations)
+          .filter((cl) => translations[cl])
+          .map((tr) => ({ langId: tr, name: translations[tr], url }))
       })
       .then(() => {
         router.back();
@@ -55,9 +57,9 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
     <>
       {loading && <Loader />}
       <div className="flex h-full flex-col justify-start gap-6 rounded bg-white p-10">
-      {openFlash && (
-        <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
-      )}
+        {openFlash && (
+          <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
+        )}
         <div className="flex gap-2">
           <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
           <TextField
@@ -90,7 +92,11 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
 export default CreateMenuItem;
 CreateMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreateMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='footer' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="footer" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

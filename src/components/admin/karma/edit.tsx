@@ -4,28 +4,28 @@ import { useTranslations } from 'next-intl';
 import { Button, TextField } from '@mui/material';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
-import {type Karma } from '@prisma/client';
+import { type Karma } from '@prisma/client';
 
 const EditKarma = ({ KarmaPoints }: { KarmaPoints: Karma }) => {
-    const UpdateKarma = api.karma.update.useMutation();
-    const router = useRouter();
-    const t = useTranslations('AdminConfig.karma');
-    const [value, setValue] = useState(KarmaPoints.value);
-    const [name, setName] = useState(KarmaPoints.name);
+  const UpdateKarma = api.karma.update.useMutation();
+  const router = useRouter();
+  const t = useTranslations('AdminConfig.karma');
+  const [value, setValue] = useState(KarmaPoints.value);
+  const [name, setName] = useState(KarmaPoints.name);
 
-    const update = () => {
-        UpdateKarma.mutateAsync({
-            id: KarmaPoints.id,
-            name: name, 
-            value: Number(value),
-          })
-          .then(() => router.back())
-          .catch((err) => console.log(err))
-    }
-  
-    return (
-      <>
-        <div className="w-full sm:w-4/6 bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+  const update = () => {
+    UpdateKarma.mutateAsync({
+      id: KarmaPoints.id,
+      name: name,
+      value: Number(value)
+    })
+      .then(() => router.back())
+      .catch((err) => console.log(err));
+  };
+
+  return (
+    <>
+      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
         <ArticleWithTitle title={t('title')} />
         <TextField
           id="outlined-basic"
@@ -40,12 +40,16 @@ const EditKarma = ({ KarmaPoints }: { KarmaPoints: Karma }) => {
           value={value}
           label={t('value')}
           variant="outlined"
-          type='number'
+          type="number"
           className="my-4 w-full"
           onChange={(ev) => setValue(parseInt(ev.target.value))}
         />
-         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button disabled={!name } onClick={update} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-800">
+        <div className="flex w-full flex-row gap-2 pt-10">
+          <Button
+            disabled={!name}
+            onClick={update}
+            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-800"
+          >
             {t('update')}
           </Button>
 
@@ -53,9 +57,9 @@ const EditKarma = ({ KarmaPoints }: { KarmaPoints: Karma }) => {
             {t('cancel')}
           </Button>
         </div>
-        </div>
-      </>
-    );
-  };
-  
-  export default EditKarma;
+      </div>
+    </>
+  );
+};
+
+export default EditKarma;

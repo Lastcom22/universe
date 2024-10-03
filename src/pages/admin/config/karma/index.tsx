@@ -62,18 +62,15 @@ const ConfigKarma = () => {
       type: 'actions',
       width: 200,
       getActions(params) {
-        return [
-          <GridActionsCellItem showInMenu key={'view'} label={'edit'} onClick={redirect(`./karma/${params.id}/edit`)} />,
-        ];
+        return [<GridActionsCellItem showInMenu key={'view'} label={'edit'} onClick={redirect(`./karma/${params.id}/edit`)} />];
       }
-    },
-
+    }
   ];
   const rows = karma.data;
 
   return (
     <>
-      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[600px]" >
+      <div className="h-[600px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
@@ -81,14 +78,14 @@ const ConfigKarma = () => {
           loading={karma.isLoading}
           columns={columns}
           processRowUpdate={(newRow) => {
-            const nRow = newRow as Karma
+            const nRow = newRow as Karma;
             UpdateKarma.mutateAsync({
               id: nRow.id,
               name: nRow.name,
-              value: Number(nRow.value),
+              value: Number(nRow.value)
             })
               .then(() => router.reload())
-              .catch((err) => console.log(err))
+              .catch((err) => console.log(err));
           }}
           initialState={initialState}
           pagination
@@ -103,7 +100,11 @@ const ConfigKarma = () => {
 export default ConfigKarma;
 ConfigKarma.messages = ['ConfigKarma', ...Admin.messages, ...Layout.messages];
 ConfigKarma.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

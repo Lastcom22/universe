@@ -133,7 +133,15 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <div className="w-4/6 bg-white px-5 py-5 pb-10 shadow shadow-gray-400">
-          {isAllowedToView && <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToView(roleId)} />}
+          {isAllowedToView && (
+            <ButtonCircle
+              ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500"
+              active={false}
+              icon={faArrowLeft as IconProp}
+              onlyOnceClick={false}
+              onClick={() => goToView(roleId)}
+            />
+          )}
           <h1 className="my-10 text-blue-500">{dataRole?.name}</h1>
           <div className="mb-2 border-b">
             <AutocompleteWithTitle
@@ -173,7 +181,10 @@ const UpdateRole = ({ toggleToast, checkPermission }: WithSnackbarProps & WithPe
               className="btn-bo"
               onClick={() => {
                 updateRole().catch((err) => console.log(err));
-              }}>{t('save')}</Button>
+              }}
+            >
+              {t('save')}
+            </Button>
           </div>
           {loading && <LoadingCircle />}
         </div>

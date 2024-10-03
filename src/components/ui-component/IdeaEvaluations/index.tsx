@@ -68,7 +68,7 @@ const IdeaEvaluations = ({ idea, settings }: { idea: FullIdea; settings: EdgeCon
             {Object.keys(revisionsByUserAndForm).reduce((acc, user) => {
               const forms = revisionsByUserAndForm[user]!;
               const userInfo = forms.viability[0]?.user;
-              const commentViability = forms.viability[0]?.comment?.body ?? '' as string;
+              const commentViability = forms.viability[0]?.comment?.body ?? ('' as string);
 
               if (!userInfo) return [...acc];
               return [
@@ -107,7 +107,7 @@ const IdeaEvaluations = ({ idea, settings }: { idea: FullIdea; settings: EdgeCon
             {Object.keys(revisionsByUserAndForm).reduce((acc, user) => {
               const forms = revisionsByUserAndForm[user]!;
               const userInfo = forms.tech[0]?.user;
-              const commentTechy = forms.tech[0]?.comment?.body ?? '' as string;
+              const commentTechy = forms.tech[0]?.comment?.body ?? ('' as string);
 
               if (!userInfo) return [...acc];
               return [

@@ -29,7 +29,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const page = {
         title: input.title,
         path: input.path,
@@ -73,7 +73,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       return ctx.prisma.$transaction(async (tx) => {
         const oldPage = await tx.page.findUnique({ where: { id: input.id } });
         if (!oldPage) return;
@@ -115,7 +115,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const pageId = input.pageId;
 
       const updatedPage = {
@@ -209,7 +209,7 @@ export const pageRouter = createTRPCRouter({
     }),
 
   getAllDirectory: protectedProcedure.query(({ ctx }) => {
-    if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+    if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
     return ctx.prisma.page.findMany({
       where: {
         type: 'DIRECTORY'
@@ -288,7 +288,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const result = await ctx.prisma.pageToWidget.update({
         data: {
           ...(input.hasOwnProperty('content') ? { content: input.content } : {}),
@@ -305,7 +305,7 @@ export const pageRouter = createTRPCRouter({
       return result;
     }),
   deleteWidGet: protectedProcedure.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
-    if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+    if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
     return ctx.prisma.pageToWidget.delete({ where: { id: input.id } });
   }),
   update: protectedProcedure
@@ -326,7 +326,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const widgetAddDel = input.widgets
         ? input.action === 'ADD'
           ? {
@@ -369,7 +369,7 @@ export const pageRouter = createTRPCRouter({
       ]);
     }),
   getAllTags: protectedProcedure.query(({ ctx }) => {
-    if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+    if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
     return ctx.prisma.tagsItems.findMany();
   }),
 
@@ -620,7 +620,7 @@ export const pageRouter = createTRPCRouter({
     )
 
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const Item = {
         image: input.image,
         position: input.position,
@@ -713,7 +713,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .query(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       return ctx.prisma.pagesCollectionItems.findFirst({
         where: {
           OR: [{ id: input.id }]
@@ -742,7 +742,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .query(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       return ctx.prisma.pageRepositoryItem.findFirst({
         where: {
           OR: [{ id: input.id }]
@@ -799,7 +799,7 @@ export const pageRouter = createTRPCRouter({
     )
 
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const page = {
         image: input.image,
         position: input.position,
@@ -873,7 +873,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const updatedItem = {
         ...(input.deleteImage ? { image: null } : {}),
         ...(input.image ? { image: input.image } : {}),
@@ -970,7 +970,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const updatedItem = {
         ...(input.deleteImage ? { image: null } : {}),
         ...(input.image ? { image: input.image } : {}),
@@ -1068,7 +1068,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       return ctx.prisma.pagesCollectionItems.update({
         where: {
           id: input.id
@@ -1085,7 +1085,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       return ctx.prisma.pageRepositoryItem.update({
         where: {
           id: input.id
@@ -1102,7 +1102,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       return ctx.prisma.pageRepositoryCategory.update({
         where: {
           id: input.id
@@ -1128,7 +1128,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       return ctx.prisma.$transaction(async (tx) => {
         await tx.repositoryCategoryToTranslation.deleteMany({ where: { categoryId: input.CategoryId } });
 
@@ -1159,7 +1159,7 @@ export const pageRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      if(!isAuthorizedForCms({role: ctx.session.user.role?.name})) throw new Error('You are not authorized to use this');
+      if (!isAuthorizedForCms({ role: ctx.session.user.role?.name })) throw new Error('You are not authorized to use this');
       const category = await ctx.prisma.pageRepositoryCategory.create({
         data: {
           pageId: input.pageId

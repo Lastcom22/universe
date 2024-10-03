@@ -21,7 +21,7 @@ export interface Props {
   variant?: string;
   guard?: string;
   requiredUser?: boolean;
-  namePage?: string;  
+  namePage?: string;
   fullWidth?: boolean;
 }
 

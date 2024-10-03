@@ -47,19 +47,20 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
       ...pages,
       children: [
         ...(pages.children?.filter((link) => !((link.id === 'room' && roomDisabled) || link.id === 'how-it-works')) || []),
-        ...(cmsDisabled ? formatMenuItems(
-          menuList
-            ?.filter((p) => !p.parentId)
-            .map((m) => ({
-              ...m,
-              title: translate<FullMenuContent>(m).text,
-              children: m.children.map((ch) => ({
-                ...ch,
-                title: translate<FullMenuContent>(ch).text,
-              }))
-            })) ?? []
-        )?.flatMap(item => item.children || []) || []: [])
-
+        ...(cmsDisabled
+          ? formatMenuItems(
+              menuList
+                ?.filter((p) => !p.parentId)
+                .map((m) => ({
+                  ...m,
+                  title: translate<FullMenuContent>(m).text,
+                  children: m.children.map((ch) => ({
+                    ...ch,
+                    title: translate<FullMenuContent>(ch).text
+                  }))
+                })) ?? []
+            )?.flatMap((item) => item.children || []) || []
+          : [])
       ]
     }
   ];
@@ -140,7 +141,7 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
                           </Link>
                           {filteredLinks[0]?.children?.map((x) => (
                             <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
-                              <ListItem className='ml-4'>
+                              <ListItem className="ml-4">
                                 <ListItemText primary={t(x.id)} />
                               </ListItem>
                             </Link>

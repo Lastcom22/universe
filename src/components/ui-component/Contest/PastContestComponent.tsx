@@ -27,44 +27,51 @@ const PastContestComponent = ({ contest, getLanguageId }: { contest: ContestProp
       <div className="bg-white">
         <Link href={`/contests/${contest?.id ?? ''}/view`}>
           <div className="relative h-24 overflow-hidden">
-            <div className="absolute top-5 bottom-5 rounded">
-              <FontAwesomeIcon icon={faTrophy as IconProp} size="sm" className="ml-4 bg-white p-2 text-slate-500 max-sm:ml-1 -mt-3" />
+            <div className="absolute bottom-5 top-5 rounded">
+              <FontAwesomeIcon icon={faTrophy as IconProp} size="sm" className="-mt-3 ml-4 bg-white p-2 text-slate-500 max-sm:ml-1" />
             </div>
             {contest.visibility === ContestVisibility.PRIVATE && (
-              <div className="absolute top-2 right-4 flex flex-col mt-0.5">
-                <span className="label-text-xs bg-primary text-white p-1 rounded-sm z-10">
+              <div className="absolute right-4 top-2 mt-0.5 flex flex-col">
+                <span className="label-text-xs z-10 rounded-sm bg-primary p-1 text-white">
                   <FontAwesomeIcon icon={faLock as IconProp} /> {t('private')}
                 </span>
               </div>
             )}
             {contest.room && (
               <Link href={`/rooms/${contest.room.id}/view`}>
-              <div className="absolute right-20 top-2 rounded ">
-                <FontAwesomeIcon
-                  icon={faComment as IconProp}
-                  size="sm"
-                  className="hover:bg-primary-dark cursor-pointer rounded-full bg-primary p-2 text-white"
-                  title={roomInfo?.name}
-                />
-              </div>
-            </Link>
+                <div className="absolute right-20 top-2 rounded ">
+                  <FontAwesomeIcon
+                    icon={faComment as IconProp}
+                    size="sm"
+                    className="hover:bg-primary-dark cursor-pointer rounded-full bg-primary p-2 text-white"
+                    title={roomInfo?.name}
+                  />
+                </div>
+              </Link>
             )}
-            <div className='w-full'>
-              <Image alt={contestInfo?.title ?? ''} src={contest.image || '/assets/images/contest.png'} width={600} height={0} className="w-full bg-cover" />
-            </div>          </div>
-            <HTMLEllipsis
-              unsafeHTML={contestInfo?.title}
-              maxLine={1}
-              ellipsis="..."
-              basedOn="letters"
-              className="h-20 px-5 py-5 text-secondary"
-            />
+            <div className="w-full">
+              <Image
+                alt={contestInfo?.title ?? ''}
+                src={contest.image || '/assets/images/contest.png'}
+                width={600}
+                height={0}
+                className="w-full bg-cover"
+              />
+            </div>{' '}
+          </div>
+          <HTMLEllipsis
+            unsafeHTML={contestInfo?.title}
+            maxLine={1}
+            ellipsis="..."
+            basedOn="letters"
+            className="h-20 px-5 py-5 text-secondary"
+          />
         </Link>
-        <div className="pl-5 pb-5 text-xs text-primary">
+        <div className="pb-5 pl-5 text-xs text-primary">
           <FontAwesomeIcon icon={faCalendar as IconProp} size="sm" className="m-auto" />
           <span> {t('finished')}</span>
         </div>
-        <div className="border-t border-t-sky-500 bg-neutral-100 py-4 px-4 text-sm">
+        <div className="border-t border-t-sky-500 bg-neutral-100 px-4 py-4 text-sm">
           <FontAwesomeIcon icon={faLightbulb as IconProp} size="sm" className="m-auto" />
           <span className="pr-5 font-bold">
             {t('ideas')} {contest.ideas.length}

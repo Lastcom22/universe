@@ -11,7 +11,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
-import useUserLanguage from "@/hooks/useUserLanguage";
+import useUserLanguage from '@/hooks/useUserLanguage';
 
 const ViewRepots = ({ Complaints, getLanguageId }: { Complaints: complaintsFull[] } & WithLanguageProps) => {
   const langId = getLanguageId();

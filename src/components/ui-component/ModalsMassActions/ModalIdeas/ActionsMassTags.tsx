@@ -43,18 +43,17 @@ const ModalsMassActionsTags = ({ idsSelect, openTags, setOpenTags, openDelTags }
     <Dialog disablePortal open={openTags} onClose={setOpenTags}>
       <DialogTitle>{t('dialogTitle')}</DialogTitle>
       <DialogContent>
-       
-          <div>
-            <SelectWithTitle
-              containerClassName="mb-0"
-              id="select-category"
-              loading={tagLoading}
-              value={tag}
-              options={tagData?.map((t) => ({ text: t.name, value: t.id })) ?? []}
-              label={t('tags')}
-              onChange={(val) => setTag(val)}
-            />
-          </div>
+        <div>
+          <SelectWithTitle
+            containerClassName="mb-0"
+            id="select-category"
+            loading={tagLoading}
+            value={tag}
+            options={tagData?.map((t) => ({ text: t.name, value: t.id })) ?? []}
+            label={t('tags')}
+            onChange={(val) => setTag(val)}
+          />
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={setOpenTags}>{t('cancel')}</Button>

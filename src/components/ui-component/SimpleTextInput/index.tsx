@@ -14,27 +14,20 @@ import type ReactQuill from 'react-quill';
 import { type ReactQuillProps } from 'react-quill';
 import { CircularProgress } from '@mui/material';
 
-
 const QuillNoSSRWrapper = dynamic(
   async () => {
     const { default: RQ } = await import('react-quill');
 
-    return ({ forwardRef, ...props }: ReactQuillProps & { forwardRef: MutableRefObject<any> }) => (
-      <RQ ref={forwardRef} {...props} />
-    );
+    return ({ forwardRef, ...props }: ReactQuillProps & { forwardRef: MutableRefObject<any> }) => <RQ ref={forwardRef} {...props} />;
   },
   { ssr: false }
 );
-
 
 function emptyAction() {
   return;
 }
 
-
-type ToolbarOption =
-| string
-| { [key: string]: any };
+type ToolbarOption = string | { [key: string]: any };
 
 type ToolbarOptions = Array<Array<ToolbarOption>>;
 
@@ -70,7 +63,6 @@ const SimpleTextInput = ({
   id,
   subtitle
 }: Props & WithUploadFileProps) => {
-
   const [loading, setLoading] = useState(false);
 
   const quillRef = useRef<ReactQuill | null>(null);
@@ -80,14 +72,14 @@ const SimpleTextInput = ({
     input.setAttribute('type', 'file');
     input.setAttribute('accept', 'image/*');
     input.click();
-  
+
     input.onchange = async () => {
       const file = input.files?.[0];
-      
+
       if (!file) return;
 
       setLoading(true);
-  
+
       try {
         const [uploadedUrl] = await uploadFn([file], handleUploadError);
         if (!uploadedUrl) {
@@ -95,7 +87,7 @@ const SimpleTextInput = ({
           setLoading(false);
           return;
         }
-  
+
         insertImageInEditor(uploadedUrl);
       } catch (error) {
         console.error('Error al subir la imagen:', error);
@@ -104,69 +96,164 @@ const SimpleTextInput = ({
       }
     };
   };
-  
+
   const handleUploadError = (error: any) => {
     console.error('Error al subir la imagen:', error);
   };
-  
+
   const insertImageInEditor = (imageUrl: string) => {
     const quillObj = quillRef?.current?.getEditor();
     const range = quillObj?.getSelection();
-  
+
     if (quillObj && range) {
       quillObj.insertEmbed(range.index, 'image', imageUrl);
     } else {
       console.error('Error: No se pudo obtener la instancia del editor o la selección.');
     }
   };
-  
+
   const toolbarOptions: ToolbarOptions = [
     ['bold', 'italic', 'underline', 'strike'],
     ['blockquote', 'code-block'],
     ['link', 'image', 'video', 'formula'],
-    [{ 'header': 1 }, { 'header': 2 }],
-    [{ 'list': 'ordered' }, { 'list': 'bullet' }, { 'list': 'check' }],
-    [{ 'size': ['small', false, 'large', 'huge'] }],
-    [{ 'color': ['#000000', '#e60000', '#ff9900', '#ffff00', '#008a00', '#0066cc', '#9933ff', '#ffffff', '#facccc', '#ffebcc', '#ffffcc', '#cce8cc', '#cce0f5', '#ebd6ff', '#bbbbbb', '#f06666', '#ffc266', '#ffff66', '#66b966', '#66a3e0', '#c285ff', '#888888', '#a10000', '#b26b00', '#b2b200', '#006100', '#0047b2', '#6b24b2', '#444444', '#5c0000', '#663d00', '#666600', '#003700', '#002966', '#3d1466', env.NEXT_PUBLIC_PRIMARY, env.NEXT_PUBLIC_PRIMARY_DARK, env.NEXT_PUBLIC_SECONDARY, env.NEXT_PUBLIC_SECONDARY_DARK, env.NEXT_PUBLIC_TERTIARY, '#ff6200'] }],
-    [{ 'background': ['#000000', '#e60000', '#ff9900', '#ffff00', '#008a00', '#0066cc', '#9933ff', '#ffffff', '#facccc', '#ffebcc', '#ffffcc', '#cce8cc', '#cce0f5', '#ebd6ff', '#bbbbbb', '#f06666', '#ffc266', '#ffff66', '#66b966', '#66a3e0', '#c285ff', '#888888', '#a10000', '#b26b00', '#b2b200', '#006100', '#0047b2', '#6b24b2', '#444444', '#5c0000', '#663d00', '#666600', '#003700', '#002966', '#3d1466', env.NEXT_PUBLIC_PRIMARY, env.NEXT_PUBLIC_PRIMARY_DARK, env.NEXT_PUBLIC_SECONDARY, env.NEXT_PUBLIC_SECONDARY_DARK, env.NEXT_PUBLIC_TERTIARY, '#ff6200'] }],
-    [{ 'font': [] }],
-    [{ 'align': [] }],
+    [{ header: 1 }, { header: 2 }],
+    [{ list: 'ordered' }, { list: 'bullet' }, { list: 'check' }],
+    [{ size: ['small', false, 'large', 'huge'] }],
+    [
+      {
+        color: [
+          '#000000',
+          '#e60000',
+          '#ff9900',
+          '#ffff00',
+          '#008a00',
+          '#0066cc',
+          '#9933ff',
+          '#ffffff',
+          '#facccc',
+          '#ffebcc',
+          '#ffffcc',
+          '#cce8cc',
+          '#cce0f5',
+          '#ebd6ff',
+          '#bbbbbb',
+          '#f06666',
+          '#ffc266',
+          '#ffff66',
+          '#66b966',
+          '#66a3e0',
+          '#c285ff',
+          '#888888',
+          '#a10000',
+          '#b26b00',
+          '#b2b200',
+          '#006100',
+          '#0047b2',
+          '#6b24b2',
+          '#444444',
+          '#5c0000',
+          '#663d00',
+          '#666600',
+          '#003700',
+          '#002966',
+          '#3d1466',
+          env.NEXT_PUBLIC_PRIMARY,
+          env.NEXT_PUBLIC_PRIMARY_DARK,
+          env.NEXT_PUBLIC_SECONDARY,
+          env.NEXT_PUBLIC_SECONDARY_DARK,
+          env.NEXT_PUBLIC_TERTIARY,
+          '#ff6200'
+        ]
+      }
+    ],
+    [
+      {
+        background: [
+          '#000000',
+          '#e60000',
+          '#ff9900',
+          '#ffff00',
+          '#008a00',
+          '#0066cc',
+          '#9933ff',
+          '#ffffff',
+          '#facccc',
+          '#ffebcc',
+          '#ffffcc',
+          '#cce8cc',
+          '#cce0f5',
+          '#ebd6ff',
+          '#bbbbbb',
+          '#f06666',
+          '#ffc266',
+          '#ffff66',
+          '#66b966',
+          '#66a3e0',
+          '#c285ff',
+          '#888888',
+          '#a10000',
+          '#b26b00',
+          '#b2b200',
+          '#006100',
+          '#0047b2',
+          '#6b24b2',
+          '#444444',
+          '#5c0000',
+          '#663d00',
+          '#666600',
+          '#003700',
+          '#002966',
+          '#3d1466',
+          env.NEXT_PUBLIC_PRIMARY,
+          env.NEXT_PUBLIC_PRIMARY_DARK,
+          env.NEXT_PUBLIC_SECONDARY,
+          env.NEXT_PUBLIC_SECONDARY_DARK,
+          env.NEXT_PUBLIC_TERTIARY,
+          '#ff6200'
+        ]
+      }
+    ],
+    [{ font: [] }],
+    [{ align: [] }],
     ['clean']
   ];
 
-  const modules = useMemo(() => ({
-    toolbar: {
-      container: toolbarOptions,
-      handlers: {
-        image: quillImageCallback
+  const modules = useMemo(
+    () => ({
+      toolbar: {
+        container: toolbarOptions,
+        handlers: {
+          image: quillImageCallback
+        }
       }
-    }
-  }), []);
+    }),
+    []
+  );
 
   return (
     <div className={`relative my-5 w-full ${containerClassName ?? ''}`}>
-    {loading && (
-      <div className="absolute inset-0 bg-white bg-opacity-75 flex flex-col items-center justify-center z-10">
-        <CircularProgress />
+      {loading && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white bg-opacity-75">
+          <CircularProgress />
+        </div>
+      )}
+      <div className={loading ? 'cursor-wait' : ''}>
+        <TitleRequired id={id} title={title} required={required} />
+        <QuillNoSSRWrapper
+          forwardRef={quillRef}
+          modules={modules}
+          className={`${!removeHeight ? styles.quill ?? '' : ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}
+          theme={theme ?? 'snow'}
+          placeholder={placeholder}
+          defaultValue={textValue}
+          value={textValue}
+          onChange={changeText}
+          bounds={selectorContainer}
+          onBlur={onBlur ?? emptyAction}
+        />
+        <p className="label-text-xs text-right">{subtitle}</p>
       </div>
-    )}
-    <div className={loading ? 'cursor-wait' : ''}>
-      <TitleRequired id={id} title={title} required={required} />
-      <QuillNoSSRWrapper
-        forwardRef={quillRef}
-        modules={modules}
-        className={`${!removeHeight ? styles.quill ?? '' : ''} ${theme === 'bubble' ? styles.quillBubble ?? '' : ''} ${className ?? ''}`}
-        theme={theme ?? 'snow'}
-        placeholder={placeholder}
-        defaultValue={textValue}
-        value={textValue}
-        onChange={changeText}
-        bounds={selectorContainer}
-        onBlur={onBlur ?? emptyAction}
-      />
-      <p className="text-right label-text-xs">{subtitle}</p>
     </div>
-  </div>
   );
 };
 

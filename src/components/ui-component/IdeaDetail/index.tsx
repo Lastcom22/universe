@@ -110,7 +110,7 @@ const IdeaDetail = ({
             />
           </div>
           <div className="rounded-b p-10">
-            <div className="mb-5 quill-content">{parse(description ?? '')}</div>
+            <div className="quill-content mb-5">{parse(description ?? '')}</div>
           </div>
           {possibleTranslation &&
             (isTranslations ? (

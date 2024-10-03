@@ -29,14 +29,13 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
             <h1 className="mt-7 w-2/3">{t('notifications')}</h1>
           </div>
           <div className="h-full w-full rounded-xl bg-white p-10 drop-shadow-lg">
-
             <List className="w-full">
               {notifications?.map((not) => {
                 return (
                   <ListItem
                     key={not.id}
                     secondaryAction={
-                      <div className='max-sm:-mr-7'>
+                      <div className="max-sm:-mr-7">
                         {isAllowedToUpdate && (
                           <FontAwesomeIcon
                             icon={faPencil as IconProp}
@@ -55,7 +54,10 @@ const ListNotification = ({ checkPermission }: WithPermissionProps) => {
                     }
                   >
                     <ListItemText>
-                    <div style={{ wordBreak: 'break-all' }} className={`${!not.active ? 'text-red-500' : ''}`}> {not.name} ({not.code})</div>
+                      <div style={{ wordBreak: 'break-all' }} className={`${!not.active ? 'text-red-500' : ''}`}>
+                        {' '}
+                        {not.name} ({not.code})
+                      </div>
                     </ListItemText>
                   </ListItem>
                 );

@@ -1,4 +1,3 @@
-
 import { api } from '@/utils/api';
 import { Button } from '@mui/material';
 import { useRouter } from 'next/router';
@@ -19,13 +18,15 @@ const ListRole = ({ checkPermission }: WithPermissionProps) => {
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
-        <div className="sm:w-4/6 w-full bg-white px-5 py-10 shadow">
-          <div className="flex justify-center gap-4 flex-col sm:flex-row">
+        <div className="w-full bg-white px-5 py-10 shadow sm:w-4/6">
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
             {data?.map((role) => (
-              <Button key={role.name} className="border border-solid border-blue-500" onClick={() => goToView(role.id)}>{role.name}</Button>
+              <Button key={role.name} className="border border-solid border-blue-500" onClick={() => goToView(role.id)}>
+                {role.name}
+              </Button>
             ))}
-          </div >
-        </div >
+          </div>
+        </div>
       )}
     </>
   );

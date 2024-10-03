@@ -6,7 +6,7 @@ import Layout from '@/layout';
 import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 const locale = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
@@ -15,14 +15,18 @@ const NotFoundPage = () => {
 
   return (
     <div>
-      <h2 className='text-3xl text-primary font-semibold'>{t('title')}</h2>
-      <h3 className='text-xl font-bold mb-12'>{t('message')}</h3>
-      <p className='font-bold mb-2'>Error code: 404</p>
+      <h2 className="text-3xl font-semibold text-primary">{t('title')}</h2>
+      <h3 className="mb-12 text-xl font-bold">{t('message')}</h3>
+      <p className="mb-2 font-bold">Error code: 404</p>
       <p>Puedes visitar los siguientes links:</p>
       <ul>
-		<li className='text-secondary'><Link href={"/"}>Home</Link></li>
-		<li className='text-secondary'><Link href={"/help"}>Ayuda</Link></li>
-	  </ul>
+        <li className="text-secondary">
+          <Link href={'/'}>Home</Link>
+        </li>
+        <li className="text-secondary">
+          <Link href={'/help'}>Ayuda</Link>
+        </li>
+      </ul>
     </div>
   );
 };
@@ -37,7 +41,7 @@ NotFoundPage.messages = ['NotFoundPage', 'Header', ...Layout.messages];
 
 export async function getStaticProps() {
   const messages = await getLocaleMessages(locale, NotFoundPage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   return {
     props: {
       messages,
@@ -45,5 +49,3 @@ export async function getStaticProps() {
     }
   };
 }
-
-

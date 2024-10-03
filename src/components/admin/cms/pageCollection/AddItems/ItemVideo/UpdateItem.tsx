@@ -42,11 +42,10 @@ const UpdateItemVideo = ({
   const router = useRouter();
   const [position, setPosition] = useState(item.position);
   const [openFlash, setOpenFlash] = useState(false);
-  
+
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const openMenu = Boolean(anchorEl);
-
 
   const [loading, setLoading] = useState(false);
 
@@ -63,7 +62,7 @@ const UpdateItemVideo = ({
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x) => x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -82,7 +81,6 @@ const UpdateItemVideo = ({
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [openFlash]);
-
 
   function manageLanguageInputs({
     langId,
@@ -137,7 +135,12 @@ const UpdateItemVideo = ({
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>'
+      )
+    ) {
       setOpenFlash(true);
       return;
     }
@@ -159,7 +162,7 @@ const UpdateItemVideo = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('update_video')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -228,10 +231,7 @@ const UpdateItemVideo = ({
           onChange={(ev) => setPosition(parseInt(ev.target.value))}
         />
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>

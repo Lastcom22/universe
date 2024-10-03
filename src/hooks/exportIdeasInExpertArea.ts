@@ -7,7 +7,23 @@ import { api } from '@/utils/api';
 import useAverageIdeaRevisions from './useAverageIdeaRevisions';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { stripHtml } from '@/pages/admin/ideas';
-import type { Category, Comment, Contest, ContestToLanguage, ExpertAnswer, Idea, IdeaToContest, Language, LifeCycle, Room, RoomToLanguage, Tags, User, UserExtraField, ValueExtraField } from '@prisma/client';
+import type {
+  Category,
+  Comment,
+  Contest,
+  ContestToLanguage,
+  ExpertAnswer,
+  Idea,
+  IdeaToContest,
+  Language,
+  LifeCycle,
+  Room,
+  RoomToLanguage,
+  Tags,
+  User,
+  UserExtraField,
+  ValueExtraField
+} from '@prisma/client';
 import type { Formats, TranslationValues } from 'next-intl';
 import type { FullField } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import NameUser from '@/utils/formatUserName/nameFormat';
@@ -21,7 +37,7 @@ type IdeaExpertArea = Idea & {
     valueExtraFields?: ValueExtraField[];
   };
   tag: Tags | null;
-  Room?: Room & { roomInfo: (RoomToLanguage & { language: Language })[] } | null;
+  Room?: (Room & { roomInfo: (RoomToLanguage & { language: Language })[] }) | null;
   status: LifeCycle;
   ideaToContest?: (IdeaToContest & { contest: Contest & { contestInfo: (ContestToLanguage & { language: Language })[] } })[];
   category: Category;
@@ -64,8 +80,8 @@ const useExportIdeasInExpertArea = (pageSize: number, utils: utilsPropsExelIdeas
           ...acc,
           [user]: {
             viability: revisions[user]!.filter((answer) => answer.type === 'VIABILITY'),
-            tech: revisions[user]!.filter((answer) => answer.type === 'TECH'),
-          },
+            tech: revisions[user]!.filter((answer) => answer.type === 'TECH')
+          }
         };
       },
       {} as {
@@ -90,21 +106,38 @@ const useExportIdeasInExpertArea = (pageSize: number, utils: utilsPropsExelIdeas
       const userInfo = forms.tech[0]?.user || forms.viability[0]?.user;
       const createdAt = forms.tech[0]?.createdAt || forms.viability[0]?.createdAt;
 
-      const techEvaluations = forms.tech.map((answer) => ({
-        [`Pregunta ${answer.expertField.questions.name}`]: answer.expertField.name,
-      })).reduce((acc, cur) => ({ ...acc, ...cur }), {});
+      const techEvaluations = forms.tech
+        .map((answer) => ({
+          [`Pregunta ${answer.expertField.questions.name}`]: answer.expertField.name
+        }))
+        .reduce((acc, cur) => ({ ...acc, ...cur }), {});
 
-      const viabilityEvaluations = forms.viability.map((answer) => ({
-        [`Pregunta ${answer.expertField.questions.name}`]: answer.expertField.name,
-      })).reduce((acc, cur) => ({ ...acc, ...cur }), {});
+      const viabilityEvaluations = forms.viability
+        .map((answer) => ({
+          [`Pregunta ${answer.expertField.questions.name}`]: answer.expertField.name
+        }))
+        .reduce((acc, cur) => ({ ...acc, ...cur }), {});
 
-
-      const formattedViability = Object.entries(viabilityEvaluations).length ? `[Usuario: ${NameUser(userInfo)}, Fecha: ${DateTimeFormat(new Date(createdAt as unknown as number), langUser[1])}, ${Object.entries(viabilityEvaluations).map(([key, value]) => `${key}: ${value}`).join(', ')}]`: '';
-      const formattedTechnical = Object.entries(techEvaluations).length ? `[Usuario: ${NameUser(userInfo)}, Fecha: ${DateTimeFormat(new Date(createdAt as unknown as number), langUser[1])}, ${Object.entries(techEvaluations).map(([key, value]) => `${key}: ${value}`).join(', ')}]`: '';
+      const formattedViability = Object.entries(viabilityEvaluations).length
+        ? `[Usuario: ${NameUser(userInfo)}, Fecha: ${DateTimeFormat(
+            new Date(createdAt as unknown as number),
+            langUser[1]
+          )}, ${Object.entries(viabilityEvaluations)
+            .map(([key, value]) => `${key}: ${value}`)
+            .join(', ')}]`
+        : '';
+      const formattedTechnical = Object.entries(techEvaluations).length
+        ? `[Usuario: ${NameUser(userInfo)}, Fecha: ${DateTimeFormat(
+            new Date(createdAt as unknown as number),
+            langUser[1]
+          )}, ${Object.entries(techEvaluations)
+            .map(([key, value]) => `${key}: ${value}`)
+            .join(', ')}]`
+        : '';
 
       return {
         Viability: formattedViability,
-        Technical: formattedTechnical,
+        Technical: formattedTechnical
       };
     });
 
@@ -159,10 +192,14 @@ const useExportIdeasInExpertArea = (pageSize: number, utils: utilsPropsExelIdeas
         [t('grid.evaluated')]: item.revisions.length > 0 ? true : false,
         [t('grid.updatedAt')]: DateTimeFormat(new Date(item.updatedAt as unknown as number), langUser[1]),
         [t('grid.createdAt')]: DateTimeFormat(new Date(item.createdAt as unknown as number), langUser[1]),
-       
-        Viability: transformDataForExport(item).map(data => data.Viability).join(' | '),
-        Technical: transformDataForExport(item).map(data => data.Technical).join(' | '),
-        ...extraFieldsData,
+
+        Viability: transformDataForExport(item)
+          .map((data) => data.Viability)
+          .join(' | '),
+        Technical: transformDataForExport(item)
+          .map((data) => data.Technical)
+          .join(' | '),
+        ...extraFieldsData
       };
     });
   };

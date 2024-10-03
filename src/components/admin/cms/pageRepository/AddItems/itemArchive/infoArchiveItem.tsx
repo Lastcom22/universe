@@ -15,7 +15,7 @@ export type IdeaLanguageInputInfo = {
 const AddItemArchiveRepoitoryInfo = ({
   language,
   languageInfo,
-  manageValues,
+  manageValues
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
@@ -24,7 +24,7 @@ const AddItemArchiveRepoitoryInfo = ({
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   return (
-    <div className='rounded-lg bg-slate-100 py-1 px-4'>
+    <div className="rounded-lg bg-slate-100 px-4 py-1">
       <InputText
         title={t('menu-item-title')}
         required={true}
@@ -33,7 +33,7 @@ const AddItemArchiveRepoitoryInfo = ({
           manageValues({ langId: language.id, name: val });
         }}
         value={languageInfo?.info.name}
-        className="rounded-lg bg-slate-100 py-1 px-3"
+        className="rounded-lg bg-slate-100 px-3 py-1"
         type="search"
       />
       <SimpleTextInput
@@ -46,9 +46,9 @@ const AddItemArchiveRepoitoryInfo = ({
         required
         removeHeight
         textValue={languageInfo?.info.description}
-        placeholder='...'
+        placeholder="..."
         subtitle={t('charactersMax')}
-        id='pagecollection'
+        id="pagecollection"
       />
     </div>
   );

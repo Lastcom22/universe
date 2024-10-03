@@ -3,7 +3,7 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-const IdeaMainPanel = ({ idea }: { idea: IdeaView } ) => {
+const IdeaMainPanel = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
 
   return (

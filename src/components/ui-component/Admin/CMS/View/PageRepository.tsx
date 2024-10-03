@@ -201,7 +201,7 @@ const RepositoryView = ({
   return (
     <>
       <div className="p-4">
-        <h2 className="mb-4 text-2xl quill-content"> {parse(info?.name ?? '')}</h2>
+        <h2 className="quill-content mb-4 text-2xl"> {parse(info?.name ?? '')}</h2>
         <Divider className="my-6" />
         {page.image && (
           <Image
@@ -212,10 +212,10 @@ const RepositoryView = ({
             className="mx-auto my-auto h-96 object-contain"
           />
         )}
-        <div className="my-5 text-center quill-content">{parse(info?.description ?? '')}</div>
+        <div className="quill-content my-5 text-center">{parse(info?.description ?? '')}</div>
       </div>
       <div className="flex flex-col lg:flex-row">
-        {(isLoading || loadingTags) ? (
+        {isLoading || loadingTags ? (
           <div className="w-full">
             <Box sx={{ display: 'flex', justifyContent: 'center', justifyItems: 'center' }}>
               <CircularProgress />

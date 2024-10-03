@@ -50,14 +50,13 @@ const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalyt
 
   if (isLoading || !data) {
     return (
-      <div className='flex justify-center'>
+      <div className="flex justify-center">
         <CircularProgress />
       </div>
     );
   }
 
-  const { dataValues, interval, labels, userToKarma: usersData} = data;
-
+  const { dataValues, interval, labels, userToKarma: usersData } = data;
 
   ChartJS.register(...registerables);
 
@@ -92,7 +91,7 @@ const ViewOthers = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnalyt
     ]
   };
 
-  const sortedUserToKarma = [...usersData ?? []].sort((a, b) => {
+  const sortedUserToKarma = [...(usersData ?? [])].sort((a, b) => {
     const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     return totalKarmasB - totalKarmasA;

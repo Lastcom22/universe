@@ -232,7 +232,7 @@ const AdminViewUser = ({
           {t('anonymize')}
         </Button>
         {!user.confirmed && (
-          <Link href={activationLink} target='_blank'>
+          <Link href={activationLink} target="_blank">
             <Button className="border border-solid border-blue-500">{t('confirm')}</Button>
           </Link>
         )}

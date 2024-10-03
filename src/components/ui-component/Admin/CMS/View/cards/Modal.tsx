@@ -46,24 +46,31 @@ const ViewItemModal = ({ page: item, languageId, isRepsol }: { page: props; lang
 
   const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
   return (
-    <div className='hover:shadow-2xl'>
+    <div className="hover:shadow-2xl">
       <Card className="my-8 h-80">
         <CardActionArea onClick={handleClickOpen}>
           <div className="flex items-center justify-center">
             <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105">
               <FontAwesomeIcon icon={faNewspaper as IconProp} size="sm" />
             </div>
-            <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green error" className="object-cover w-full h-40" />
+            <CardMedia
+              component="img"
+              image={item.image || '/assets/images/cms_file.png'}
+              alt="green error"
+              className="h-40 w-full object-cover"
+            />
           </div>
           <CardContent className="z-10">
-            <Typography gutterBottom variant="h6" component="div" className={`line-clamp-3 overflow-hidden quill-content`}>
+            <Typography gutterBottom variant="h6" component="div" className={`quill-content line-clamp-3 overflow-hidden`}>
               {cleanTitle}
             </Typography>
           </CardContent>
         </CardActionArea>
       </Card>
-      <BootstrapDialog onClose={handleClose} open={open} >
-        <DialogTitle className='quill-content' sx={{ m: 0, p: 2, color: isRepsol ? '#ff6200' : env.NEXT_PUBLIC_SECONDARY }}>{parse(info?.title ?? '')}</DialogTitle>
+      <BootstrapDialog onClose={handleClose} open={open}>
+        <DialogTitle className="quill-content" sx={{ m: 0, p: 2, color: isRepsol ? '#ff6200' : env.NEXT_PUBLIC_SECONDARY }}>
+          {parse(info?.title ?? '')}
+        </DialogTitle>
         <IconButton
           onClick={handleClose}
           sx={{
@@ -77,16 +84,22 @@ const ViewItemModal = ({ page: item, languageId, isRepsol }: { page: props; lang
         <DialogContent dividers>
           <Grid container spacing={2}>
             <Grid item xs={6}>
-              <Image src={item.image || '/assets/images/cms_file.png'} width={500} height={500} alt="Descripción de la imagen" className="mx-auto my-auto" />
+              <Image
+                src={item.image || '/assets/images/cms_file.png'}
+                width={500}
+                height={500}
+                alt="Descripción de la imagen"
+                className="mx-auto my-auto"
+              />
             </Grid>
             <Grid item xs={6}>
-              <Typography className='quill-content'>{parse(info?.body ?? '')}</Typography>
+              <Typography className="quill-content">{parse(info?.body ?? '')}</Typography>
             </Grid>
           </Grid>
         </DialogContent>
 
         <DialogActions>
-          <Button sx={{color: env.NEXT_PUBLIC_SECONDARY}} autoFocus onClick={handleClose}>
+          <Button sx={{ color: env.NEXT_PUBLIC_SECONDARY }} autoFocus onClick={handleClose}>
             Cerrar
           </Button>
         </DialogActions>

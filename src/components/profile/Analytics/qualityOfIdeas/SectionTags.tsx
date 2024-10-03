@@ -26,20 +26,20 @@ const SectionTags: React.FC<SectionTagsProps> = ({ title, chipData, descNull, To
         </Tooltip>
       </div>
       <div className="border-1 flex flex-wrap space-x-2 space-y-2 border border-solid p-4">
-        {chipData.length > 0 ? chipData.map((chip, index) => (
-          <Tooltip  key={index} title={`${chip.count|| 0} ${type}`} placement="top-end" arrow>
-          <Chip
-            size='small'
-            label={`${chip.label} (${chip.count || 0})`}
-            icon={<LocalOfferIcon color="inherit" />}
-            sx={{ color: 'white' }}
-            className="bg-primary"
-          />
-          </Tooltip>
-        )): (
-          <div className='p-4 bg-blue-200 text-sm mx-auto'>
-            {descNull}
-          </div>
+        {chipData.length > 0 ? (
+          chipData.map((chip, index) => (
+            <Tooltip key={index} title={`${chip.count || 0} ${type}`} placement="top-end" arrow>
+              <Chip
+                size="small"
+                label={`${chip.label} (${chip.count || 0})`}
+                icon={<LocalOfferIcon color="inherit" />}
+                sx={{ color: 'white' }}
+                className="bg-primary"
+              />
+            </Tooltip>
+          ))
+        ) : (
+          <div className="mx-auto bg-blue-200 p-4 text-sm">{descNull}</div>
         )}
       </div>
     </div>

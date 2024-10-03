@@ -84,7 +84,18 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
     setSelectedRow(row);
   };
 
-  const {dataRoomChart, dataValues, interval, labelsCategory, labels, contestInroom, userInRoom, roomInfo, totalIdeas, totalUsuariosActive} = data;
+  const {
+    dataRoomChart,
+    dataValues,
+    interval,
+    labelsCategory,
+    labels,
+    contestInroom,
+    userInRoom,
+    roomInfo,
+    totalIdeas,
+    totalUsuariosActive
+  } = data;
 
   //ideas chartjs
 
@@ -123,7 +134,7 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
     ]
   };
 
-  const sortedUserToKarma = [...usersData ?? []].sort((a, b) => {
+  const sortedUserToKarma = [...(usersData ?? [])].sort((a, b) => {
     const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     return totalKarmasB - totalKarmasA;
@@ -143,11 +154,7 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
           <CardGeneral counter={contestInroom ?? 0} title={t('ContestAll')} />
           <CardGeneral
             counter={totalUsuariosActive}
-            info={
-              totalUsuariosActive > 0
-                ? `${(totalUsuariosActive / userInRoom) * 100}${t('totalUserAndActive')}`
-                : undefined
-            }
+            info={totalUsuariosActive > 0 ? `${(totalUsuariosActive / userInRoom) * 100}${t('totalUserAndActive')}` : undefined}
             title={t('userActive')}
           />
         </div>

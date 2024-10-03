@@ -20,10 +20,13 @@ import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
 
-type props = RoomInvitation & { room: roomFull; user: User }
+type props = RoomInvitation & { room: roomFull; user: User };
 
-
-const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }: { roomInvitation: props[]; totalRoomsInvitation: number } & WithNotificationProps) => {
+const AdminRooms = ({
+  roomInvitation,
+  totalRoomsInvitation,
+  sendNotifications
+}: { roomInvitation: props[]; totalRoomsInvitation: number } & WithNotificationProps) => {
   const updateRoom = api.room.addUserToRoom.useMutation();
   const manageInvitation = api.invitationRooms.manage.useMutation();
   const langUser = useUserLanguage();
@@ -41,26 +44,29 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
   const localeText = LangDataGrid();
 
   const deleteInvitation = (invitation: string, MangeDelete?: boolean) => {
-    manageInvitation.mutateAsync({
-      invitationId: invitation,
-      MangeDelete: MangeDelete
-    })
-      .then(() => {
-        sendNotifications()
-        router.reload()
-      }).catch((err) => console.log(err))
-  }
-  const acceptInvitation = (idIRoom: string, useId: string, idInvitation: string) => {
-    updateRoom.mutateAsync({
-      id: idIRoom,
-      user: useId
-    })
-      .then(() => {
-        deleteInvitation(idInvitation)
-        sendNotifications()
+    manageInvitation
+      .mutateAsync({
+        invitationId: invitation,
+        MangeDelete: MangeDelete
       })
-      .catch((err) => console.log(err))
-  }
+      .then(() => {
+        sendNotifications();
+        router.reload();
+      })
+      .catch((err) => console.log(err));
+  };
+  const acceptInvitation = (idIRoom: string, useId: string, idInvitation: string) => {
+    updateRoom
+      .mutateAsync({
+        id: idIRoom,
+        user: useId
+      })
+      .then(() => {
+        deleteInvitation(idInvitation);
+        sendNotifications();
+      })
+      .catch((err) => console.log(err));
+  };
 
   const t = useTranslations('AdminExpertArea.grid.room');
   const ttitle = t('room');
@@ -68,7 +74,6 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
   const tsmanaged = t('managed');
   const tscreatedAt = t('createdAt');
   const tsactions = t('actions');
-
 
   const columns: GridColDef<props>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, pinnable: true },
@@ -79,7 +84,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
       width: 200,
       pinnable: true,
       valueGetter(params) {
-        const translated = translate<RoomToLanguage & { language: Language; }>(params.row.room);
+        const translated = translate<RoomToLanguage & { language: Language }>(params.row.room);
         return translated.name;
       }
     },
@@ -95,13 +100,13 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
     {
       field: 'managed',
       headerName: tsmanaged,
-      type:'boolean',
+      type: 'boolean',
       width: 200,
       headerClassName: 'text-blue-500',
       renderCell(params) {
-        return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />
+        return <Chip label={params.value ? t('yes') : t('not')} color={params.value ? 'primary' : 'default'} />;
       },
-      valueGetter: (params) => params.row.managed,
+      valueGetter: (params) => params.row.managed
     },
 
     {
@@ -141,7 +146,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
 
   return (
     <>
-      <div className="min-h-fit w-full bg-white sm:h-[500px] h-[700px]">
+      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={roomInvitation}
@@ -155,7 +160,7 @@ const AdminRooms = ({ roomInvitation, totalRoomsInvitation, sendNotifications }:
             state: false
           }}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: Toolbar }}
         />

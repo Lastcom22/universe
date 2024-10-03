@@ -236,7 +236,11 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
   return (
     <>
       <div
-        className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top sm:fixed ${cmsDisabled ? '-mt-10' : 'max-sm:-mt-10 sm:mt-14 sm:bg-neutral-200'}`} style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}>
+        className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top sm:fixed ${
+          cmsDisabled ? '-mt-10' : 'max-sm:-mt-10 sm:mt-14 sm:bg-neutral-200'
+        }`}
+        style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}
+      >
         <div className="w-10/12 p-2">
           <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
@@ -280,13 +284,13 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
           urlOrder={urlOrder}
           urlSearch={urlSearch}
         />
-         {isLoading && <>Cargando...</>}
+        {isLoading && <>Cargando...</>}
         {!isLoading && users && users.length > 0 ? (
-         <div className="grid lg:grid-cols-4 gap-x-4 gap-y-12 sm:grid-cols-1 md:grid-cols-2">
-         {users?.map((user) => {
-           return <UserCard key={`user-${user.id}`} user={user} setting={settings} />;
-         })}
-       </div>
+          <div className="grid gap-x-4 gap-y-12 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-4">
+            {users?.map((user) => {
+              return <UserCard key={`user-${user.id}`} user={user} setting={settings} />;
+            })}
+          </div>
         ) : (
           !isLoading && (
             <Advice

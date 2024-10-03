@@ -35,9 +35,9 @@ const AdminCmsMenu = ({
   const router = useRouter();
   const apiRef = useGridApiRef();
   const localeText = LangDataGrid();
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
-  const deleteFn = api.cmsMenuItem.delete.useMutation()
+  const deleteFn = api.cmsMenuItem.delete.useMutation();
 
   const initialState = useKeepGroupedColumnsHidden({
     apiRef,
@@ -56,16 +56,20 @@ const AdminCmsMenu = ({
 
   const doDelete = (id: string) => {
     if (window.confirm(t('confirmDeleteItems'))) {
-    setLoading(true)
-    deleteFn.mutateAsync(id).then(() => {
-      router.reload()
-    }).catch((err) => {
-      console.log(err)
-    }).finally(() => {
-      setLoading(false)
-    })
-  }
-}
+      setLoading(true);
+      deleteFn
+        .mutateAsync(id)
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    }
+  };
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 200, pinnable: true },
@@ -92,7 +96,7 @@ const AdminCmsMenu = ({
         );
       },
       valueGetter(params) {
-        return params.value
+        return params.value;
       }
     },
     {
@@ -105,8 +109,15 @@ const AdminCmsMenu = ({
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label={t("edit")} onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
-        <GridActionsCellItem showInMenu key={'delete'} label={t("delete")} onClick={() => { doDelete(params.id as string) }} />
+        <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/menu/edit/${params.id}`)} />,
+        <GridActionsCellItem
+          showInMenu
+          key={'delete'}
+          label={t('delete')}
+          onClick={() => {
+            doDelete(params.id as string);
+          }}
+        />
       ]
     }
   ];
@@ -119,8 +130,10 @@ const AdminCmsMenu = ({
 
   return (
     <>
-      <div className='w-full text-right p-2'>
-        <Button onClick={createPage} className='border border-solid border-blue-500'>{t('add_menu_item_btn')}</Button>
+      <div className="w-full p-2 text-right">
+        <Button onClick={createPage} className="border border-solid border-blue-500">
+          {t('add_menu_item_btn')}
+        </Button>
       </div>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
         <DataGridPremium
@@ -137,7 +150,7 @@ const AdminCmsMenu = ({
             state: false
           }}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: Toolbar }}
         />
@@ -149,7 +162,11 @@ const AdminCmsMenu = ({
 export default AdminCmsMenu;
 AdminCmsMenu.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCmsMenu.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='menu' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="menu" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

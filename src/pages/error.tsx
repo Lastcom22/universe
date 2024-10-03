@@ -11,8 +11,6 @@ const ErrorPage = () => {
   return <>Error</>;
 };
 
-
-
 ErrorPage.getLayout = function getLayout(page: ReactElement) {
   return <Layout variant={LAYOUT.minimal}>{page}</Layout>;
 };
@@ -23,7 +21,7 @@ export default ErrorPage;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ErrorPage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   return {
     props: {

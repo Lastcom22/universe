@@ -29,7 +29,7 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
 
   const defaultTranslations = languages.reduce((acc, lan) => {
     return { ...acc, [lan.id]: menuItem.translations.find((l) => l.langId === lan.id)?.name ?? '' };
-  }, {} as {[key: string]: string});
+  }, {} as { [key: string]: string });
 
   const [url, setUrl] = useState<string | undefined>(translation?.url ?? undefined);
   const [position, setPosition] = useState<number>(menuItem.position);
@@ -45,7 +45,9 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
       .mutateAsync({
         id,
         position,
-        translations: Object.keys(translations).filter((cl) => translations[cl]).map((tr) => ({ langId: tr, name: translations[tr], url, itemId: id }))
+        translations: Object.keys(translations)
+          .filter((cl) => translations[cl])
+          .map((tr) => ({ langId: tr, name: translations[tr], url, itemId: id }))
       })
       .then(() => {
         router.back();
@@ -83,7 +85,9 @@ const EditMenuItem = ({ id, menuItem, languages }: { id: string; menuItem: MenuI
           );
         })}
       </div>
-      <Button className="border border-solid border-blue-500" onClick={handleClick}>{t('update_btn')}</Button>
+      <Button className="border border-solid border-blue-500" onClick={handleClick}>
+        {t('update_btn')}
+      </Button>
     </div>
   );
 };
@@ -92,7 +96,11 @@ export default EditMenuItem;
 
 EditMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='footer' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="footer" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

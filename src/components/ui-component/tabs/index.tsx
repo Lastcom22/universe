@@ -11,39 +11,33 @@ interface StyledTabsProps {
 }
 
 export const StyledTabs = styled((props: StyledTabsProps) => (
-  <Tabs
-    {...props}
-    TabIndicatorProps={{ children: <span className="MuiTabs-indicatorSpan" /> }}
-  />
+  <Tabs {...props} TabIndicatorProps={{ children: <span className="MuiTabs-indicatorSpan" /> }} />
 ))({
   '& .MuiTabs-indicator': {
     display: 'flex',
     justifyContent: 'center',
-    backgroundColor: 'transparent',
+    backgroundColor: 'transparent'
   },
   '& .MuiTabs-indicatorSpan': {
     maxWidth: 100,
     width: '100%',
-    backgroundColor: env.NEXT_PUBLIC_SECONDARY,
-  },
+    backgroundColor: env.NEXT_PUBLIC_SECONDARY
+  }
 });
 
 interface StyledTabProps {
   label: React.ReactNode;
 }
 
-export const StyledTab = styled((props: StyledTabProps) => (
-  <Tab disableRipple {...props} />
-))(({ theme }) => ({
+export const StyledTab = styled((props: StyledTabProps) => <Tab disableRipple {...props} />)(({ theme }) => ({
   textTransform: 'none',
   fontWeight: theme.typography.fontWeightRegular,
   fontSize: theme.typography.pxToRem(15),
   marginRight: theme.spacing(1),
   '&.Mui-selected': {
-    color: env.NEXT_PUBLIC_SECONDARY,
+    color: env.NEXT_PUBLIC_SECONDARY
   },
   '&.Mui-focusVisible': {
-    backgroundColor: 'rgba(100, 95, 228, 0.32)',
-  },
+    backgroundColor: 'rgba(100, 95, 228, 0.32)'
+  }
 }));
-

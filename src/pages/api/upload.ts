@@ -4,18 +4,17 @@ import { env } from '@/env.mjs';
 import { v4 as uuidv4 } from 'uuid';
 
 const generateUniqueFilename = (originalFilename: string | undefined) => {
-    if (!originalFilename) {
-      return uuidv4();
-    }
-    
-    const nameParts = originalFilename.split('.');
-    const extension = nameParts.pop(); 
-    const baseName = nameParts.join('.'); 
-    
-    const uniqueName = `${baseName}-${uuidv4()}`;
-    return extension ? `uploads/${uniqueName}.${extension}` : uniqueName;
-  };
+  if (!originalFilename) {
+    return uuidv4();
+  }
 
+  const nameParts = originalFilename.split('.');
+  const extension = nameParts.pop();
+  const baseName = nameParts.join('.');
+
+  const uniqueName = `${baseName}-${uuidv4()}`;
+  return extension ? `uploads/${uniqueName}.${extension}` : uniqueName;
+};
 
 const initBucket = () => {
   let alreadyInit = false;
@@ -58,7 +57,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (!bucket) {
     throw new Error('No bucket configured');
   }
-  
+
   const uniqueFilename = generateUniqueFilename(req.query.fileName as string);
 
   const options = {
@@ -80,7 +79,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     });
 
     res.status(200).json({ url, readUrl, filename: uniqueFilename });
-    
   } catch (error) {
     const customError = error as { message: string };
     res.status(500).json({ error: customError.message });

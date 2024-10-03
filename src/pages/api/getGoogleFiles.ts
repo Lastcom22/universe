@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getBucketFiles } from '@/utils/google-cloud-storage/gcs';
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-	const files =  await getBucketFiles();
-	res.status(200).send(files)
+  const files = await getBucketFiles();
+  res.status(200).send(files);
 }

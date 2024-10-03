@@ -1,5 +1,5 @@
 export interface WithNotificationProps {
-  sendNotifications: () => void
+  sendNotifications: () => void;
 }
 
 /**
@@ -18,7 +18,6 @@ export interface WithNotificationProps {
 
 const withNotification = <P extends object>(WrappedComponent: React.ComponentType<P>): React.FC<Omit<P, 'sendNotifications'>> => {
   const Component = ({ ...props }: Omit<P, 'sendNotifications'>) => {
-    
     const sendNotifications = () => {
       fetch('/api/notificationCron', {
         method: 'POST',

@@ -9,11 +9,15 @@ import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 
 function Page() {
-  return <CreateRanking />
+  return <CreateRanking />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export default Page;

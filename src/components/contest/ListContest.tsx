@@ -68,50 +68,50 @@ const ListContest = ({ getLanguageId, settings }: { settings: EdgeConfig } & Wit
         status={status}
         getLanguageId={getLanguageId}
       />
-       <div className="my-10">
-          <Pagination
-            viewing={viewing > countContest ? countContest : viewing}
-            total={countContest}
-            elementsPerPage={elementsPerPage}
-            currentPage={currentPage}
-            isFirst={currentPage === 0}
-            isLast={(currentPage + 1) * elementsPerPage >= countContest}
-            goToPage={(pageNum: number) => () => {
-              router.query.page = pageNum.toString();
-              void router.push(router);
-              setCurrentPage(pageNum);
-            }}
-            prevPage={() =>
-              setCurrentPage((prev) => {
-                const tmp = prev - 1;
-                const page = tmp < 0 ? 0 : tmp;
-                router.query.page = page.toString();
-                void router.push(router);
-                return page;
-              })
-            }
-            nextPage={() =>
-              setCurrentPage((prev) => {
-                const tmp = prev + 1;
-                const page = tmp * elementsPerPage > countContest ? countContest / elementsPerPage - 1 : tmp;
-                router.query.page = page.toString();
-                void router.push(router);
-                return page;
-              })
-            }
-            firstPage={() => {
-              router.query.page = '0';
-              void router.push(router);
-              setCurrentPage(0);
-            }}
-            lastPage={() => {
-              const page = Math.ceil(countContest / elementsPerPage) - 1;
+      <div className="my-10">
+        <Pagination
+          viewing={viewing > countContest ? countContest : viewing}
+          total={countContest}
+          elementsPerPage={elementsPerPage}
+          currentPage={currentPage}
+          isFirst={currentPage === 0}
+          isLast={(currentPage + 1) * elementsPerPage >= countContest}
+          goToPage={(pageNum: number) => () => {
+            router.query.page = pageNum.toString();
+            void router.push(router);
+            setCurrentPage(pageNum);
+          }}
+          prevPage={() =>
+            setCurrentPage((prev) => {
+              const tmp = prev - 1;
+              const page = tmp < 0 ? 0 : tmp;
               router.query.page = page.toString();
               void router.push(router);
-              setCurrentPage(page);
-            }}
-          />
-        </div>
+              return page;
+            })
+          }
+          nextPage={() =>
+            setCurrentPage((prev) => {
+              const tmp = prev + 1;
+              const page = tmp * elementsPerPage > countContest ? countContest / elementsPerPage - 1 : tmp;
+              router.query.page = page.toString();
+              void router.push(router);
+              return page;
+            })
+          }
+          firstPage={() => {
+            router.query.page = '0';
+            void router.push(router);
+            setCurrentPage(0);
+          }}
+          lastPage={() => {
+            const page = Math.ceil(countContest / elementsPerPage) - 1;
+            router.query.page = page.toString();
+            void router.push(router);
+            setCurrentPage(page);
+          }}
+        />
+      </div>
     </div>
   );
 };

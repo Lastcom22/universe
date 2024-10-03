@@ -42,7 +42,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       bagInfo: {
         include: {
-            language: true
+          language: true
         }
       }
     }

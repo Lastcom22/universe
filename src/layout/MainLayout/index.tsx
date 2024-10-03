@@ -126,7 +126,7 @@ const MainLayout = ({
       <Head>
         <title>{title}</title>
       </Head>
-      <div className="min-h-screen m-auto w-full bg-body py-5" style={{ position: 'relative', zIndex: 1 }}>
+      <div className="m-auto min-h-screen w-full bg-body py-5" style={{ position: 'relative', zIndex: 1 }}>
         <AppBar
           enableColorOnDark
           position="fixed"

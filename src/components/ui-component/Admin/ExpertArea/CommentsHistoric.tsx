@@ -83,30 +83,28 @@ const CommentHistoric = ({
           }
           return (
             <>
-             <Typography variant="h6">{t('commentHistoric.commentsExpert')}</Typography>
-           
-             <ListItem key={index}>
-              <ListItemAvatar>
-                <Avatar alt={comment.user.name ?? ''} src={comment.user.image ?? ''} />
-              </ListItemAvatar>
-              <ListItemText
-                primary={comment.user.name ?? ''}
-                secondary={
-                  <span className="my-2">
-                    <React.Fragment>
-                      <Typography variant="body2" color="text.secondary">
-                        {new Date(comment.createdAt ?? '').toLocaleString()}
-                      </Typography>
-                      {comment.comment ?? ''}
-                    </React.Fragment>
-                    <Divider className="mt-4" />
-                  </span>
-                }
-              />
-            </ListItem>
-           
+              <Typography variant="h6">{t('commentHistoric.commentsExpert')}</Typography>
+
+              <ListItem key={index}>
+                <ListItemAvatar>
+                  <Avatar alt={comment.user.name ?? ''} src={comment.user.image ?? ''} />
+                </ListItemAvatar>
+                <ListItemText
+                  primary={comment.user.name ?? ''}
+                  secondary={
+                    <span className="my-2">
+                      <React.Fragment>
+                        <Typography variant="body2" color="text.secondary">
+                          {new Date(comment.createdAt ?? '').toLocaleString()}
+                        </Typography>
+                        {comment.comment ?? ''}
+                      </React.Fragment>
+                      <Divider className="mt-4" />
+                    </span>
+                  }
+                />
+              </ListItem>
             </>
-            
           );
         })}
       </List>

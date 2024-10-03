@@ -149,16 +149,14 @@ export const sendNotificationsMonth = async ({
 
     if (!notification) continue;
 
-
-    const ExpertUser = isExpert ? ExpertUsers?.find((d)=> d.userId === user.id): undefined;
+    const ExpertUser = isExpert ? ExpertUsers?.find((d) => d.userId === user.id) : undefined;
 
     if (ExpertUser && isExpert) {
       const { userId, ...numericValues } = ExpertUser;
-      const isAllZero = Object.values(numericValues).every(value => value === 0);
-      console.log(userId)
-      if (isAllZero) continue; 
+      const isAllZero = Object.values(numericValues).every((value) => value === 0);
+      console.log(userId);
+      if (isAllZero) continue;
     }
-
 
     const languageAbbr = user.details?.language.toUpperCase() ?? langDefault;
     const languageId = languagesMap.get(languageAbbr);

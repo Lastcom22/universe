@@ -58,10 +58,10 @@ const Mapa = ({ ideas }: { ideas: ideaMap[] }) => {
   const markers: Marker[] = ideas?.reduce((acc: Marker[], marker, index) => {
     const latitude = parseFloat(marker.createdBy.details?.cities?.latitude ?? '0');
     const longitude = parseFloat(marker.createdBy.details?.cities?.longitude ?? '0');
-  
+
     if (!isNaN(latitude) && !isNaN(longitude) && latitude !== 0 && longitude !== 0) {
       const offset = index * 0.0001;
-  
+
       acc.push({
         key: marker.id,
         position: {
@@ -72,7 +72,7 @@ const Mapa = ({ ideas }: { ideas: ideaMap[] }) => {
         id: marker.id
       });
     }
-  
+
     return acc;
   }, []);
 

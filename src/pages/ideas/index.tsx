@@ -173,16 +173,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const lifeCycle = userId ? await prisma.lifeCycle.findMany({where: {active: true}, orderBy: {order: 'asc'}}) : null;
+  const lifeCycle = userId ? await prisma.lifeCycle.findMany({ where: { active: true }, orderBy: { order: 'asc' } }) : null;
 
-
-  if(!userSession?.user && require_login) {
+  if (!userSession?.user && require_login) {
     return {
       redirect: {
         permanent: false,
         destination: '/login'
       }
-    }
+    };
   }
   return {
     props: {

@@ -226,13 +226,7 @@ const CreateStatus = ({
           {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
           <h2 className="my-3">{t('createStatus')}</h2>
           <TitleRequired id={'name'} title={t('name')} required noneMargin />
-          <TextField
-            id="outlined-basic"
-            value={title}
-            variant="outlined"
-            className="w-full"
-            onChange={(ev) => setTitle(ev.target.value)}
-          />
+          <TextField id="outlined-basic" value={title} variant="outlined" className="w-full" onChange={(ev) => setTitle(ev.target.value)} />
           <TitleRequired id={'order'} title={t('order')} required noneMargin />
           <TextField
             id="outlined-basic"

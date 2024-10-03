@@ -40,7 +40,7 @@ const NavGroup = ({ item, level }: NavGroupProps) => {
           alignItems: 'center',
           color: finalColor,
           '&:hover': {
-            color: colorHover || finalColor,
+            color: colorHover || finalColor
           }
         }}
       >
