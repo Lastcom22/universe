@@ -30,7 +30,7 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: Props; langua
   const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
 
   return (
-    <div className='hover:shadow-2xl'>
+    <div className="hover:shadow-2xl">
       <Link href={`/${slug}/${item.id}`} target={item.openNewPage ? '_blank' : '_parent'}>
         <Card className="my-8 h-80">
           <CardActionArea className="bg-white">
@@ -43,18 +43,16 @@ const ViewItemArticle = ({ page: item, languageId, slug }: { page: Props; langua
                   component="img"
                   image={item.image || '/assets/images/cms_file.png'}
                   alt="green Article"
-                  className="object-cover w-full h-40"
+                  className="h-40 w-full object-cover"
                 />
               </div>
             </div>
             <CardContent className="z-10 hover:bg-white">
-              <Typography gutterBottom variant="h6" component="div" className="line-clamp-1 overflow-hidden quill-content">
+              <Typography gutterBottom variant="h6" component="div" className="quill-content line-clamp-1 overflow-hidden">
                 {cleanTitle}
               </Typography>
               <div>
-                <Typography className="line-clamp-4 overflow-hidden text-gray-500 text-sm leading-5 quill-content">
-                  {cleanText}
-                </Typography>
+                <Typography className="quill-content line-clamp-4 overflow-hidden text-sm leading-5 text-gray-500">{cleanText}</Typography>
               </div>
             </CardContent>
           </CardActionArea>

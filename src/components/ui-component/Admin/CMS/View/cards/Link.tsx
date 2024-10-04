@@ -20,27 +20,37 @@ type props = PagesCollectionItems & {
 };
 
 const ViewItemLink = ({ page: item, languageId }: { page: props; languageId: string }) => {
-
   const info = item.translations.find((x) => x.langId === languageId) ?? item.translations[0];
 
   const cleanTitle = replaceHtmlEntities(stripHtml(info?.title ?? ''));
   const cleanText = replaceHtmlEntities(stripHtml(info?.body ?? ''));
 
   return (
-    <div className='hover:shadow-2xl'>
-      <Link href={info?.url ?? ''} target={item.openNewPage ? "_blank" : '_parent'}>
+    <div className="hover:shadow-2xl">
+      <Link href={info?.url ?? ''} target={item.openNewPage ? '_blank' : '_parent'}>
         <Card className="my-8 h-80 hover:bg-white">
           <CardActionArea>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <div className="border-solid-1 absolute left-2 top-2 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-zinc-50 hover:scale-105">
                 <FontAwesomeIcon icon={faLink as IconProp} size="sm" />
               </div>
-              <CardMedia component="img" image={item.image || '/assets/images/cms_file.png'} alt="green error" className="object-cover hover:bg-white w-full h-40" />
-              <CardContent className="z-10 hover:bg-white max-h-fit">
-                <Typography gutterBottom variant="h6" component="div" className='hover:bg-white line-clamp-1 overflow-hidden quill-content'>
+              <CardMedia
+                component="img"
+                image={item.image || '/assets/images/cms_file.png'}
+                alt="green error"
+                className="h-40 w-full object-cover hover:bg-white"
+              />
+              <CardContent className="z-10 max-h-fit hover:bg-white">
+                <Typography gutterBottom variant="h6" component="div" className="quill-content line-clamp-1 overflow-hidden hover:bg-white">
                   {cleanTitle}
                 </Typography>
-                <HTMLEllipsis unsafeHTML={cleanText ?? ''} maxLine={5} ellipsis="..." basedOn="letters" className="line-clamp-4 overflow-hidden text-gray-500 text-sm leading-5 quill-content" />
+                <HTMLEllipsis
+                  unsafeHTML={cleanText ?? ''}
+                  maxLine={5}
+                  ellipsis="..."
+                  basedOn="letters"
+                  className="quill-content line-clamp-4 overflow-hidden text-sm leading-5 text-gray-500"
+                />
               </CardContent>
             </div>
           </CardActionArea>

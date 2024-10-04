@@ -59,7 +59,11 @@ const App = ({ validateToken, setting }: { validateToken?: passwordResetTokenWit
   return (
     <div className="mt-9 flex items-center justify-center sm:w-1/3">
       <div className="w-full rounded-lg bg-white p-8 shadow-md">
-        {message ? <p className="text-red-500">{message}</p> : <>{newPassword && <NewPassword tokenValidate={validateToken!} setting={setting} />}</>}
+        {message ? (
+          <p className="text-red-500">{message}</p>
+        ) : (
+          <>{newPassword && <NewPassword tokenValidate={validateToken!} setting={setting} />}</>
+        )}
       </div>
     </div>
   );
@@ -80,15 +84,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const [token, id] = params as string[];
 
-  const validateToken = token && id ? await prisma.passwordResetToken.findFirst({
-    where: {
-      token: token ?? '',
-      userId: id ?? ''
-    },
-    include: {
-      user: true
-    }
-  }): undefined;
+  const validateToken =
+    token && id
+      ? await prisma.passwordResetToken.findFirst({
+          where: {
+            token: token ?? '',
+            userId: id ?? ''
+          },
+          include: {
+            user: true
+          }
+        })
+      : undefined;
 
   if (validateToken) {
     return {

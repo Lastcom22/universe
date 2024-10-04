@@ -63,7 +63,7 @@ const SelectMultipleWithTitle = React.forwardRef(
             })}
           </Select>
         </FormControl>
-        {subtitle && <p className="text-right label-text-xs text-primary ">{subtitle}</p>}
+        {subtitle && <p className="label-text-xs text-right text-primary ">{subtitle}</p>}
       </div>
     );
   }

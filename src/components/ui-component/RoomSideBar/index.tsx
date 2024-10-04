@@ -24,7 +24,6 @@ import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
 import ModalConfirmationDelete from '../ModalConfirmationDelete';
 
-
 type FilterType = {
   OR?: Array<{
     name?: { contains: string; mode: 'insensitive' };
@@ -53,7 +52,7 @@ const RoomSideBar = ({
 
   const [filtersUser, setFiltersUser] = useState<FilterType>({});
 
-  //settings 
+  //settings
 
   const { data: usersData } = api.users.getAll.useQuery({ where: filtersUser, take: 4 });
   const addParticipantsToRoom = api.room.addParticipants.useMutation();
@@ -66,7 +65,6 @@ const RoomSideBar = ({
 
   const language = getLanguageId();
   const [open, setOpen] = useState(false);
-
 
   const isAllowed = checkPermission('create_room');
 
@@ -90,8 +88,8 @@ const RoomSideBar = ({
   const optionsParticipants = useMemo(() => {
     return (
       usersData?.[0].map((option) => {
-          return { id: option.id, label: option.email ?? '' };
-        }) ?? []
+        return { id: option.id, label: option.email ?? '' };
+      }) ?? []
     );
   }, [userId, usersData]);
 
@@ -113,7 +111,6 @@ const RoomSideBar = ({
     };
     setFiltersUser(newFilters);
   };
-
 
   const updateRoom = () => {
     addParticipantsToRoom.reset();
@@ -177,14 +174,14 @@ const RoomSideBar = ({
   return (
     <>
       <div className="flex w-1/4 flex-col rounded pb-8 pt-5 max-sm:w-full">
-      <ModalConfirmationDelete
-            ref={dialogRef}
-            open={open}
-            closeModal={handleClose}
-            onConfirm={doDelete}
-            messageDialog={t('modalDelete.messageDialog')}
-            textButton={t('modalDelete.textButton')}
-          />
+        <ModalConfirmationDelete
+          ref={dialogRef}
+          open={open}
+          closeModal={handleClose}
+          onConfirm={doDelete}
+          messageDialog={t('modalDelete.messageDialog')}
+          textButton={t('modalDelete.textButton')}
+        />
         <div className={`mb-7 flex justify-end  ${!isAllowed ? 'mt-6 pt-4' : ''}`}>
           {isAllowed && (
             <>

@@ -52,18 +52,18 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
   };
   const doDelete = (id: string) => {
     if (window.confirm(t('confirmDeleteItems'))) {
-    setLoading(true);
-    deleteFn
-      .mutateAsync(id)
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      setLoading(true);
+      deleteFn
+        .mutateAsync(id)
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
     }
   };
 
@@ -81,11 +81,15 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
       field: 'url',
       headerName: t('url'),
       renderCell(params) {
-        return (<Link className="text-blue-600" href={params.value}>{params.value}</Link>);
+        return (
+          <Link className="text-blue-600" href={params.value}>
+            {params.value}
+          </Link>
+        );
       },
       valueGetter(params) {
         const translated = translate<CmsFooterMenuItemTranslations & { lang: Language }>(params.row);
-      return translated.url
+        return translated.url;
       }
     },
     {
@@ -98,11 +102,11 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
       field: 'actions',
       type: 'actions',
       getActions: (params) => [
-        <GridActionsCellItem showInMenu key={'edit'} label={t("edit")} onClick={redirect(`/admin/cms/footerMenu/edit/${params.id}`)} />,
+        <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/cms/footerMenu/edit/${params.id}`)} />,
         <GridActionsCellItem
           showInMenu
           key={'delete'}
-          label={t("delete")}
+          label={t('delete')}
           onClick={() => {
             doDelete(params.id as string);
           }}
@@ -119,8 +123,10 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
 
   return (
     <>
-      <div className="w-full text-right p-2">
-        <Button onClick={createPage} className="border border-solid border-blue-500">{t('add_menu_item_btn')}</Button>
+      <div className="w-full p-2 text-right">
+        <Button onClick={createPage} className="border border-solid border-blue-500">
+          {t('add_menu_item_btn')}
+        </Button>
       </div>
       <div className="h-full min-h-fit w-full bg-white" style={{ height: 600 }}>
         <DataGridPremium
@@ -137,7 +143,7 @@ const AdminCmsFooterMenu = ({ cmsMenuItems }: { cmsMenuItems: MenuItem[] }) => {
             state: false
           }}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: Toolbar }}
         />
@@ -150,7 +156,7 @@ export default AdminCmsFooterMenu;
 AdminCmsFooterMenu.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 AdminCmsFooterMenu.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='footer' variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage="footer" variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );

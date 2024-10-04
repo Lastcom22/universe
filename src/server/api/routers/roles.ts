@@ -15,7 +15,7 @@ export const roleRouter = createTRPCRouter({
         name: z.enum([RoleName.ADMIN, RoleName.USER, RoleName.EXPERT, RoleName.BACKOFFICE, RoleName.CMS]).optional()
       })
     )
-    .query(async({ ctx, input }) => {
+    .query(async ({ ctx, input }) => {
       const result = await ctx.prisma.role.findFirst({
         where: {
           OR: [{ id: input.id }, { name: input.name }]
@@ -26,11 +26,11 @@ export const roleRouter = createTRPCRouter({
         }
       });
 
-      result?.users.forEach((u)=> {
+      result?.users.forEach((u) => {
         nullifyPassword(u);
-      })
+      });
 
-      return result
+      return result;
     }),
 
   update: protectedProcedureAdmin

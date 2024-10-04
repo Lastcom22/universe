@@ -14,44 +14,38 @@ import { Divider } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
-
 interface Props {
-  list: { title: string, link: string, fields?: string, linkFields?: string }[]
-
+  list: { title: string; link: string; fields?: string; linkFields?: string }[];
 }
 
 export default function SubMenuMobile({ list }: Props) {
   const [open, setOpen] = useState(false);
-  const t = useTranslations("Header")
+  const t = useTranslations('Header');
   return (
-
-    <Box className={"w-full flex-1 -mx-4 -mt-16 "}>
+    <Box className={'-mx-4 -mt-16 w-full flex-1 '}>
       <AppBar position="static" color="transparent" elevation={3}>
-        <Toolbar className='justify-center'>
-          <IconButton size="large" edge="start" color="default" aria-label="menu" onClick={() => setOpen(!open)} >
+        <Toolbar className="justify-center">
+          <IconButton size="large" edge="start" color="default" aria-label="menu" onClick={() => setOpen(!open)}>
             <FontAwesomeIcon icon={faBars as IconProp} />
           </IconButton>
         </Toolbar>
       </AppBar>
       {open && (
-        <Box className={'h-screen bg-gray-100 z-10 '} >
-          <List className='w-full'>
-            {list.map(listItem => {
+        <Box className={'z-10 h-screen bg-gray-100 '}>
+          <List className="w-full">
+            {list.map((listItem) => {
               return (
-
                 <Link key={'href'} href={listItem.link}>
                   <ListItem key={listItem.title}>
-                    <ListItemText className='text-center' primary={t(listItem.title)} />
+                    <ListItemText className="text-center" primary={t(listItem.title)} />
                   </ListItem>
                 </Link>
-              )
+              );
             })}
             <Divider />
-
           </List>
         </Box>
       )}
     </Box>
   );
 }
-

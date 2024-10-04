@@ -128,12 +128,7 @@ const RepositoryContents = ({ id, page, setLoading }: { id: string; page: Reposi
       headerName: 'Actions',
       getActions(params) {
         return [
-          <GridActionsCellItem
-            showInMenu
-            key={'view'}
-            label={t('view')}
-            onClick={redirect(`../viewItemRepository/${params.id}`)}
-          />,
+          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`../viewItemRepository/${params.id}`)} />,
           <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`../update/${params.id}/itemsRepository`)} />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
@@ -245,8 +240,17 @@ const RepositoryCategories = ({
       type: 'actions',
       headerName: 'Actions',
       getActions(params) {
-        const info = params.row.translations.find((x: { langId: string; }) => x.langId === LanguageId)?.title ?? params.row.translations[0]?.title;
-        return [<GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />, <GridActionsCellItem showInMenu key={'Update'} label="Edit" onClick={() => router.push(`${id}/categories/${params.id}/update`).catch((err) => console.log(err))} />];
+        const info =
+          params.row.translations.find((x: { langId: string }) => x.langId === LanguageId)?.title ?? params.row.translations[0]?.title;
+        return [
+          <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => deleteRow(params.id as string, info as string)} />,
+          <GridActionsCellItem
+            showInMenu
+            key={'Update'}
+            label="Edit"
+            onClick={() => router.push(`${id}/categories/${params.id}/update`).catch((err) => console.log(err))}
+          />
+        ];
       }
     }
   ];
@@ -261,8 +265,12 @@ const RepositoryCategories = ({
           <DialogTitle>{t('remove_repository_item_title')}</DialogTitle>
           <DialogContent>{t('remove_repository_item', { name: selected.name })}</DialogContent>
           <DialogActions>
-            <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={doRemove}>{t('remove_repository_item_remove')}</Button>
-            <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={() => setOpen(false)}>{t('remove_repository_item_cancel')}</Button>
+            <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={doRemove}>
+              {t('remove_repository_item_remove')}
+            </Button>
+            <Button className="mb-5 mr-2 border border-solid border-blue-500 bg-white" onClick={() => setOpen(false)}>
+              {t('remove_repository_item_cancel')}
+            </Button>
           </DialogActions>
         </Dialog>
       )}
@@ -278,9 +286,9 @@ const RepositoryPageEdit = ({
   id: string;
   languages: Language[];
   page: Page &
-  Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] } & {
-    pageInfo: (pageToLanguage & { language: Language })[];
-  };
+    Repository & { categories: FullRepositoryCategory[] } & { widgets: WidgetType[] } & {
+      pageInfo: (pageToLanguage & { language: Language })[];
+    };
 } & WithLanguageProps) => {
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
@@ -325,11 +333,15 @@ const RepositoryPageEdit = ({
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('title')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(info?.name ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(info?.name ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('body')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(info?.description ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(info?.description ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('menuSelect')}</TableCell>

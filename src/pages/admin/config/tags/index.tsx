@@ -17,7 +17,6 @@ import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 
-
 const ConfigTags = () => {
   const router = useRouter();
   const t = useTranslations('AdminConfig');
@@ -29,9 +28,8 @@ const ConfigTags = () => {
     apiRef,
     initialState: {}
   });
-  const tname = t('name')
-  const tactions = t('actions')
-
+  const tname = t('name');
+  const tactions = t('actions');
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
@@ -40,19 +38,37 @@ const ConfigTags = () => {
       headerName: tname,
       width: 300,
       renderCell(params: GridRenderCellParams<Tags>) {
-        return (
-          <Chip
-            label={params.value as string}
-            style={{ backgroundColor: params.row.color }} />
-        );
+        return <Chip label={params.value as string} style={{ backgroundColor: params.row.color }} />;
       }
     },
     {
-      field: 'actions', headerName: tactions, type: 'actions', getActions(params: GridRowParams<Tags>) {
+      field: 'actions',
+      headerName: tactions,
+      type: 'actions',
+      getActions(params: GridRowParams<Tags>) {
         return [
-          <GridActionsCellItem showInMenu key={"delete"} label={t('edit')} onClick={() => { router.push(`/admin/config/tags/${params.row.id}/update`)}} />,
-          <GridActionsCellItem showInMenu key={"delete"} label={t('delete')} onClick={() => {   if (window.confirm(t('delete'))) { deleteFn.mutateAsync(params.row.id).then(() => router.reload()).catch(err => console.log(err)) }}} />
-        ]
+          <GridActionsCellItem
+            showInMenu
+            key={'delete'}
+            label={t('edit')}
+            onClick={() => {
+              router.push(`/admin/config/tags/${params.row.id}/update`);
+            }}
+          />,
+          <GridActionsCellItem
+            showInMenu
+            key={'delete'}
+            label={t('delete')}
+            onClick={() => {
+              if (window.confirm(t('delete'))) {
+                deleteFn
+                  .mutateAsync(params.row.id)
+                  .then(() => router.reload())
+                  .catch((err) => console.log(err));
+              }
+            }}
+          />
+        ];
       }
     }
   ];
@@ -85,7 +101,11 @@ const ConfigTags = () => {
 export default ConfigTags;
 ConfigTags.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigTags.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

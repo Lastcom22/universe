@@ -29,7 +29,17 @@ import { StyledTab, StyledTabs } from '../ui-component/tabs';
 import FlashMessage from '@/utils/flash-messages/messages';
 import { type EdgeConfig } from '@/types/edge_config';
 
-const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermission, getLanguageId }: {settings: EdgeConfig; languageData: Language[]} & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+const UpdateRoom = ({
+  toggleToast,
+  settings,
+  languageData,
+  uploadFn,
+  checkPermission,
+  getLanguageId
+}: { settings: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithLanguageProps) => {
   const t = useTranslations('Room');
   const router = useRouter();
   const language = getLanguageId();
@@ -163,10 +173,7 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
       languageInputs.some((input) => {
         const isDescriptionInvalid = descriptionRoom && (!input?.info.description || input?.info.description === '<p><br></p>');
         return (
-          !input?.info.name ||
-          isDescriptionInvalid ||
-          !input?.info.publicDescription ||
-          input?.info.publicDescription === '<p><br></p>'
+          !input?.info.name || isDescriptionInvalid || !input?.info.publicDescription || input?.info.publicDescription === '<p><br></p>'
         );
       })
     ) {
@@ -295,9 +302,8 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
     setAnchorEl(event.currentTarget);
   };
 
-
   const removeLanguage = (id: string) => {
-    setValue(value - 1)
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
@@ -313,8 +319,8 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
-        <ModalConfirmationDelete
+          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+          <ModalConfirmationDelete
             ref={dialogRef}
             open={open}
             closeModal={handleClose}
@@ -322,7 +328,7 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
             messageDialog={t('modalDelete.messageDialog')}
             textButton={t('modalDelete.textButton')}
           />
-         <div className="flex justify-center">
+          <div className="flex justify-center">
             <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
               <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
                 {languageData
@@ -345,12 +351,12 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
                       />
                     );
                   })}
-               {languageOptions.length > 0 && (
+                {languageOptions.length > 0 && (
                   <IconButton onClick={handleClick}>
                     <AddIcon />
                   </IconButton>
                 )}
-                
+
                 <Menu
                   anchorEl={anchorEl}
                   open={openMenu}
@@ -369,14 +375,19 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
                   ))}
                 </Menu>
               </StyledTabs>
-              
+
               {languageData
                 ?.filter((x) => languageIds.includes(x.id))
                 .map((lang, i) => {
                   return (
                     <TabPanel value={value} index={i} key={lang.abbreviation} className="mb-5">
                       <div key={`${lang.id}`}>
-                        <RoomInfo settings={settings} language={lang} manageValues={manageLanguageInputs}  info={languageInputs.find((x) => x.languageId === lang.id)}/>
+                        <RoomInfo
+                          settings={settings}
+                          language={lang}
+                          manageValues={manageLanguageInputs}
+                          info={languageInputs.find((x) => x.languageId === lang.id)}
+                        />
                       </div>
                     </TabPanel>
                   );
@@ -424,12 +435,12 @@ const UpdateRoom = ({ toggleToast, settings, languageData, uploadFn, checkPermis
                 value={secretRoom}
                 onChange={(ev, val) => setSecretRoom(val)}
               />
-              <div className='mt-4'>
+              <div className="mt-4">
                 <Divider />
-              <FormControlLabel
-                control={<Checkbox checked={freeIdeation} onChange={(_, checked) => setFreeIdeation(checked)} />}
-                label={t('freeIdeation.title')}
-              />
+                <FormControlLabel
+                  control={<Checkbox checked={freeIdeation} onChange={(_, checked) => setFreeIdeation(checked)} />}
+                  label={t('freeIdeation.title')}
+                />
               </div>
               <FormControlLabel
                 control={<Checkbox checked={withoutExtrafields} onChange={(_, checked) => setWithoutExtrafields(checked)} />}

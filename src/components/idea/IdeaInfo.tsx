@@ -3,18 +3,13 @@ import InputText from '../ui-component/InputText';
 import SimpleTextInput from '../ui-component/SimpleTextInput';
 import { useTranslations } from 'next-intl';
 export type IdeaInputInfo = {
-  title: string
+  title: string;
   description: string;
   setTitle: (val: string) => void;
   setDescription: (val: string) => void;
 };
 
-const IdeaInfo = ({
-  title,
-  description,
-  setTitle,
-  setDescription
-}: IdeaInputInfo) => {
+const IdeaInfo = ({ title, description, setTitle, setDescription }: IdeaInputInfo) => {
   const t = useTranslations('IdeaInfo');
 
   return (

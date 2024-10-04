@@ -37,7 +37,6 @@ async function findOrCreateUser(email: string, samlUser: samlUserBpd) {
     include: { role: true }
   });
 
-
   if (!user) {
     user = await prisma.user.create({
       data: {
@@ -54,12 +53,12 @@ async function findOrCreateUser(email: string, samlUser: samlUserBpd) {
             firstName: getAttributeValue(samlUser.attributes.firstName),
             firstLastName: getAttributeValue(samlUser.attributes.lastName),
             cityId: '203',
-            language: 'ES',
-          },
+            language: 'ES'
+          }
         },
         valueExtraFields: {
-          create: createExtraFields(samlUser),
-        },
+          create: createExtraFields(samlUser)
+        }
       },
       include: { role: true }
     });
@@ -68,13 +67,12 @@ async function findOrCreateUser(email: string, samlUser: samlUserBpd) {
   return user;
 }
 
-
 // Función para crear campos extra de usuario
 function createExtraFields(samlUser: samlUserBpd) {
   return [
     {
       value: getAttributeValue(samlUser.attributes.sapId) ?? '',
-      userExtraFieldId: 'clztxq7qy0000l30cfbuud6al',
+      userExtraFieldId: 'clztxq7qy0000l30cfbuud6al'
     }
   ];
 }
@@ -87,6 +85,6 @@ function formatUserResponse(user: User & { role: Role | null }) {
     createdAt: user?.createdAt?.getTime(),
     updatedAt: user?.updatedAt?.getTime(),
     emailVerified: user?.emailVerified?.getTime() ?? null,
-    passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null,
+    passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null
   };
 }

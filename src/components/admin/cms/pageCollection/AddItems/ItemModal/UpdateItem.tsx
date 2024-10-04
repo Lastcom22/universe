@@ -17,7 +17,7 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
 import React, { useState, useEffect, useMemo, type BaseSyntheticEvent, useRef } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-import type{ Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
+import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import AddItemModalInfo from './infoModal';
@@ -31,14 +31,24 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollectionItems & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment} } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItemModal = ({
+  item,
+  getLanguageId,
+  uploadFn
+}: {
+  item: PagesCollectionItems & {
+    translations: (PageItemToTranslation & { language: Language })[];
+    attachments: PageCollectionItemAttachment;
+  };
+} & WithLanguageProps &
+  WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const dialogRef = useRef();
   const router = useRouter();
   const [imagePath, setImagePath] = useState<string>('');
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  
+
   const [position, setPosition] = useState(item.position);
 
   const [value, setValue] = useState(0);
@@ -61,7 +71,7 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x) => x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -80,7 +90,6 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [openFlash]);
-
 
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
@@ -124,11 +133,14 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -199,21 +211,20 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
       .catch((err) => console.log(err));
   };
 
-
   const ITEM_HEIGHT = 48;
 
   return (
     <>
-    <ModalConfirmationDelete
-            ref={dialogRef}
-            open={open}
-            closeModal={handleClose}
-            onConfirm={deleteImage}
-            messageDialog={t('modalDelete.messageDialog')}
-            textButton={t('modalDelete.textButton')}
-          />
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={deleteImage}
+        messageDialog={t('modalDelete.messageDialog')}
+        textButton={t('modalDelete.textButton')}
+      />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('update_Modal')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -296,10 +307,7 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
         />
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
@@ -307,10 +315,10 @@ const UpdateItemModal = ({ item, getLanguageId, uploadFn }: { item: PagesCollect
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

@@ -71,13 +71,15 @@ const ViabilityTab = ({
           return;
         }
         setSaving(true);
-        const commentObject = comment ? await commentCreate.mutateAsync({
-          body: comment,
-          ideaId: idea.id,
-          isContribution: false,
-          type: 'REVISION',
-          userId: session.user.id
-        }) : undefined;
+        const commentObject = comment
+          ? await commentCreate.mutateAsync({
+              body: comment,
+              ideaId: idea.id,
+              isContribution: false,
+              type: 'REVISION',
+              userId: session.user.id
+            })
+          : undefined;
 
         await doAddRevision(commentObject?.id);
       } catch (error) {

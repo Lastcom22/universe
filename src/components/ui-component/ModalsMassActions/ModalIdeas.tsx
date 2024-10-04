@@ -145,12 +145,7 @@ function FormDialog({ idsSelect, sendNotifications }: { idsSelect: string[] } & 
       )}
 
       {(openBag || openDelBag) && (
-        <ModalsMassActionsBag
-          idsSelect={idsSelect}
-          openBag={openBag}
-          openDelBag={openDelBag}
-          setOpenBag={() => setOpenBag(false)}
-        />
+        <ModalsMassActionsBag idsSelect={idsSelect} openBag={openBag} openDelBag={openDelBag} setOpenBag={() => setOpenBag(false)} />
       )}
 
       <Dialog disablePortal open={openDeleteIdea} onClose={() => setOpenDeleteIdeas(false)}>

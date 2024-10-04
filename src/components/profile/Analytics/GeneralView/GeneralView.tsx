@@ -61,7 +61,19 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
 
   //ideas and userActive
 
-  const {dataValues, ideasIncontest, interval, labels, totalIdeas, IdeasEvolved, IdeasFinalOrOutputStage, IdeasStageFinal, userActive, withIdeas, columnsCSV} = dataAnalytics;
+  const {
+    dataValues,
+    ideasIncontest,
+    interval,
+    labels,
+    totalIdeas,
+    IdeasEvolved,
+    IdeasFinalOrOutputStage,
+    IdeasStageFinal,
+    userActive,
+    withIdeas,
+    columnsCSV
+  } = dataAnalytics;
 
   //user
   const { dataValuesUser, labelUser, userCount } = users;
@@ -103,17 +115,9 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
     }
   };
 
-
-
- 
-
   return (
     <div>
-     <GeneralViewCSV
-        startDate={new Date(rawDateStar!)}
-        endDate={new Date(rawDateEnd!)}
-        columnsCSV={columnsCSV}
-      />
+      <GeneralViewCSV startDate={new Date(rawDateStar!)} endDate={new Date(rawDateEnd!)} columnsCSV={columnsCSV} />
       <div className="mt-9 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
         <CardGeneral
           counter={totalIdeas}
@@ -152,11 +156,7 @@ const GeneralView = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAnaly
           textLink={IdeasStageFinal === 0 ? t('textLink') : undefined}
           tooltip={t('tooltip')}
           icon={true}
-          info={
-            IdeasStageFinal === 0
-              ? t('infoIdeaEvo')
-              : `${((IdeasStageFinal / totalIdeas) * 100).toFixed(0)}${t('FinalStage')}`
-          }
+          info={IdeasStageFinal === 0 ? t('infoIdeaEvo') : `${((IdeasStageFinal / totalIdeas) * 100).toFixed(0)}${t('FinalStage')}`}
           title={t('title4')}
         />
       </div>

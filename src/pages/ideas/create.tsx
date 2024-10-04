@@ -22,7 +22,15 @@ function Page({
   contestInfo?: ContestToLanguage[] | undefined;
   userId: string | undefined;
 }) {
-  return <CreateIdea contestInfo={contestInfo} contestRoomId={contestRoomId} contestId={contestId?.length ? contestId : undefined} setting={setting} userId={userId} />;
+  return (
+    <CreateIdea
+      contestInfo={contestInfo}
+      contestRoomId={contestRoomId}
+      contestId={contestId?.length ? contestId : undefined}
+      setting={setting}
+      userId={userId}
+    />
+  );
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -63,25 +71,25 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   } else {
     whereCondition = {
       id: contestId,
-        OR: [
-          {
-            room: {
-              users: {
-                some: {
-                  id: userMe
-                }
+      OR: [
+        {
+          room: {
+            users: {
+              some: {
+                id: userMe
               }
             }
-          },
-          {
-            room: {
-              access: 'DIRECT'
-            }
-          },
-          {
-            roomId: null
           }
-        ]
+        },
+        {
+          room: {
+            access: 'DIRECT'
+          }
+        },
+        {
+          roomId: null
+        }
+      ]
     };
   }
 

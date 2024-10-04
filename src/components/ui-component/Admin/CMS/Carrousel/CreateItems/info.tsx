@@ -35,9 +35,8 @@ const AddItemInfo = ({
     setViewing(newViewing);
   };
 
-
   return (
-    <div className="cursor-pointer rounded-lg bg-slate-100 py-1 px-3">
+    <div className="cursor-pointer rounded-lg bg-slate-100 px-3 py-1">
       <InputText
         title={t('title')}
         required={true}
@@ -54,22 +53,22 @@ const AddItemInfo = ({
         <>
           <TitleRequired required title={t('body')} />
           <div>
-              <ToggleButtonGroup value={viewing} exclusive onChange={handleViewing} aria-label="text alignment">
-                <ToggleButton value="code" aria-label="view code" className={`${viewing === 'code' ? 'bg-slate-500' : ''}`}>
-                  <CodeIcon />
-                </ToggleButton>
-              </ToggleButtonGroup>
-              {viewing === 'code' && (
-                <TextareaAutosize
+            <ToggleButtonGroup value={viewing} exclusive onChange={handleViewing} aria-label="text alignment">
+              <ToggleButton value="code" aria-label="view code" className={`${viewing === 'code' ? 'bg-slate-500' : ''}`}>
+                <CodeIcon />
+              </ToggleButton>
+            </ToggleButtonGroup>
+            {viewing === 'code' && (
+              <TextareaAutosize
                 value={languageInfo?.info.description}
                 className={`my-2 block w-full rounded-md border border-[#ccc] bg-inherit p-1 px-4 py-6 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee]`}
-                  onChange={(ev) => {
-                    manageValues({ langId: language.id, description: ev.target.value });
-                  }}
-                />
-              )}
-              {viewing !== 'code' && <div className='quill-content'>{ParceHtmlDOMPurify(languageInfo?.info.description ?? '')}</div> }
-            </div>
+                onChange={(ev) => {
+                  manageValues({ langId: language.id, description: ev.target.value });
+                }}
+              />
+            )}
+            {viewing !== 'code' && <div className="quill-content">{ParceHtmlDOMPurify(languageInfo?.info.description ?? '')}</div>}
+          </div>
         </>
       ) : (
         <>
@@ -84,11 +83,7 @@ const AddItemInfo = ({
             className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
             type="search"
           />
-          <p className="label-text-xs text-right text-primary">
-            {
-              t('desVideo')
-            }
-          </p>
+          <p className="label-text-xs text-right text-primary">{t('desVideo')}</p>
         </>
       )}
     </div>

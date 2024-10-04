@@ -1,11 +1,11 @@
-import { api } from "@/utils/api";
-import { useRouter } from "next/router";
-import { Button } from "@mui/material";
-import { useTranslations } from "next-intl";
-import type { IdeaExtraField } from "@prisma/client";
+import { api } from '@/utils/api';
+import { useRouter } from 'next/router';
+import { Button } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import type { IdeaExtraField } from '@prisma/client';
 import { TextField } from '@mui/material';
-import useUserLanguage from "@/hooks/useUserLanguage";
-import DateTimeFormat from "@/utils/dates/DateTimeFormat";
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const TextEntry = ({
   label,
@@ -35,31 +35,36 @@ const TextEntry = ({
 };
 
 const DetailIdeaExtraField = ({ ideaExtrafield }: { ideaExtrafield: IdeaExtraField }) => {
-  const t = useTranslations("CreateEditExtraFields");
+  const t = useTranslations('CreateEditExtraFields');
   const router = useRouter();
   const langUser = useUserLanguage();
 
   const editIdeaExtraField = (id: string) => {
-    router.push(`/admin/config/ideaExtraFields/${id}/edit`).catch((err) => console.log(err))
-  }
+    router.push(`/admin/config/ideaExtraFields/${id}/edit`).catch((err) => console.log(err));
+  };
 
-  const removeExtra = api.ideaExtraField.delete.useMutation()
+  const removeExtra = api.ideaExtraField.delete.useMutation();
 
   const removeExtraField = (id: string) => {
-    removeExtra.mutateAsync({
-      id: id
-    })
+    removeExtra
+      .mutateAsync({
+        id: id
+      })
       .then(() => router.push('/config/ideaExtraFields'))
-      .catch((err) => console.log(err))
-  }
+      .catch((err) => console.log(err));
+  };
 
   return (
     <>
       <div className="flex w-full justify-between gap-2">
         <h2>{ideaExtrafield.title}</h2>
         <div className="flex justify-between gap-2">
-          <Button className="btn-bo" onClick={() => editIdeaExtraField(ideaExtrafield.id)}>{t("edit")}</Button>
-          <Button className="btn-bo" onClick={() => removeExtraField(ideaExtrafield.id)}>{t("delete")}</Button>
+          <Button className="btn-bo" onClick={() => editIdeaExtraField(ideaExtrafield.id)}>
+            {t('edit')}
+          </Button>
+          <Button className="btn-bo" onClick={() => removeExtraField(ideaExtrafield.id)}>
+            {t('delete')}
+          </Button>
         </div>
       </div>
       <div className="w-full rounded bg-white p-5 text-gray-600">
@@ -78,7 +83,7 @@ const DetailIdeaExtraField = ({ ideaExtrafield }: { ideaExtrafield: IdeaExtraFie
         <TextEntry label={'options'} value={ideaExtrafield.options} />
       </div>
     </>
-  )
-}
+  );
+};
 
 export default DetailIdeaExtraField;

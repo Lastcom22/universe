@@ -267,18 +267,16 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
-
-
-    //settings require_login
-    const require_login = setting?.login.require_login === 'true';
-    if (!userSession?.user && require_login) {
-      return {
-        redirect: {
-          permanent: false,
-          destination: '/login'
-        }
-      };
-    }
+  //settings require_login
+  const require_login = setting?.login.require_login === 'true';
+  if (!userSession?.user && require_login) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/login'
+      }
+    };
+  }
 
   return {
     props: {

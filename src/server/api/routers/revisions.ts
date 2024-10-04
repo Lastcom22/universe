@@ -20,7 +20,7 @@ export const revisionRouter = createTRPCRouter({
     });
   }),
   getTechForm: protectedProcedure.query(({ ctx }) => {
-    return ctx.prisma.expertForm.findFirst({      
+    return ctx.prisma.expertForm.findFirst({
       where: {
         type: ExpertFormType.TECH,
         active: true
@@ -51,7 +51,7 @@ export const revisionRouter = createTRPCRouter({
         }
       });
     }),
-    updateQuestion: protectedProcedureAdmin
+  updateQuestion: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),
@@ -62,7 +62,7 @@ export const revisionRouter = createTRPCRouter({
     .mutation(({ ctx, input }) => {
       return ctx.prisma.expertFormQuestion.update({
         where: {
-           id: input.id
+          id: input.id
         },
         data: {
           name: input.name,
@@ -87,38 +87,40 @@ export const revisionRouter = createTRPCRouter({
         }
       });
     }),
-  activateForm: protectedProcedureAdmin
-    .input(z.object({id:z.string(), active: z.boolean().optional()}))
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.expertForm.update({
-        data: {
-          active: input.active ?? true
-        },
-        where: {
-          id: input.id
-        }
-      })
-    }),
-    submitReview: protectedProcedure
-    .input(z.array(z.object({
-      formId: z.string(),
-      type: z.string(),
-      commentId: z.string().optional(),
-      ideaId: z.string(),
-      userId: z.string(),
-      expertFieldId: z.string()
-    })))
+  activateForm: protectedProcedureAdmin.input(z.object({ id: z.string(), active: z.boolean().optional() })).mutation(({ ctx, input }) => {
+    return ctx.prisma.expertForm.update({
+      data: {
+        active: input.active ?? true
+      },
+      where: {
+        id: input.id
+      }
+    });
+  }),
+  submitReview: protectedProcedure
+    .input(
+      z.array(
+        z.object({
+          formId: z.string(),
+          type: z.string(),
+          commentId: z.string().optional(),
+          ideaId: z.string(),
+          userId: z.string(),
+          expertFieldId: z.string()
+        })
+      )
+    )
     .mutation(async ({ ctx, input }) => {
       if (input.length < 1) return;
-  
+
       const formId = input[0]?.formId;
       const ideaId = input[0]?.ideaId;
       const userIds = input.reduce((acc, inpt) => ({ ...acc, [inpt.userId]: inpt.userId }), {} as { [key: string]: string });
-  
+
       // Primera transacción para eliminar los datos existentes
       await ctx.prisma.$transaction(async (tx) => {
         const deletionQueries = Object.keys(userIds).map((uid) =>
-        tx.expertAnswer.deleteMany({
+          tx.expertAnswer.deleteMany({
             where: {
               userId: uid,
               formId: formId,
@@ -126,10 +128,10 @@ export const revisionRouter = createTRPCRouter({
             }
           })
         );
-  
+
         await Promise.all(deletionQueries);
       });
-  
+
       // Segunda transacción para crear los nuevos datos después de eliminar los existentes
       await ctx.prisma.$transaction(async (tx) => {
         const creationQueries = input.map((review) =>
@@ -144,9 +146,9 @@ export const revisionRouter = createTRPCRouter({
             }
           })
         );
-  
+
         await Promise.all(creationQueries);
-  
+
         // Crear idea log después de las operaciones
         await createIdeaLog({
           tx: tx,
@@ -156,23 +158,19 @@ export const revisionRouter = createTRPCRouter({
           userId: ctx.session.user.id
         });
       });
-    }),  
-    deleteField: protectedProcedureAdmin
-    .input(z.string())
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.expertFormField.delete({
-        where: {
-          id: input
-        }
-      })
     }),
-    deleteQuestion: protectedProcedureAdmin
-    .input(z.string())
-    .mutation(({ ctx, input }) => {
-      return ctx.prisma.expertFormQuestion.delete({
-        where: {
-          id: input
-        }
-      })
-    }),
+  deleteField: protectedProcedureAdmin.input(z.string()).mutation(({ ctx, input }) => {
+    return ctx.prisma.expertFormField.delete({
+      where: {
+        id: input
+      }
+    });
+  }),
+  deleteQuestion: protectedProcedureAdmin.input(z.string()).mutation(({ ctx, input }) => {
+    return ctx.prisma.expertFormQuestion.delete({
+      where: {
+        id: input
+      }
+    });
+  })
 });

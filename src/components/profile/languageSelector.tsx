@@ -10,9 +10,8 @@ import Button from '@/components/ui-component/Button';
 
 const Loader = lazy(() => import('@/components/ui-component/Loader'));
 
-
 interface Props {
-  user?: User & { details?: UserDetails & { cities?: Cities & { Countries?: Countries | null } | null } | null };
+  user?: User & { details?: (UserDetails & { cities?: (Cities & { Countries?: Countries | null }) | null }) | null };
 }
 
 const LanguageSelector = ({ user }: Props) => {
@@ -23,11 +22,10 @@ const LanguageSelector = ({ user }: Props) => {
   const updateUser = api.users.update.useMutation();
 
   useEffect(() => {
-    if (selectedLanguage === "" && languages) {
-      setSelectedLanguage(languages[0]!.abbreviation)
+    if (selectedLanguage === '' && languages) {
+      setSelectedLanguage(languages[0]!.abbreviation);
     }
-  }, [languages, selectedLanguage])
-
+  }, [languages, selectedLanguage]);
 
   const canSave = selectedLanguage !== user?.details?.language;
 
@@ -36,7 +34,7 @@ const LanguageSelector = ({ user }: Props) => {
       updateUser.mutate({
         id: user!.id,
         details: {
-          language: selectedLanguage,
+          language: selectedLanguage
         }
       });
     }
@@ -58,13 +56,14 @@ const LanguageSelector = ({ user }: Props) => {
         onChange={(ev) => setSelectedLanguage(ev.target.value)}
         helperText={t('helper-language')}
       >
-        {languages && languages.map((option) => {
-          return (
-            <MenuItem key={option.id} value={option.abbreviation}>
-              {option.abbreviation}
-            </MenuItem>
-          );
-        })}
+        {languages &&
+          languages.map((option) => {
+            return (
+              <MenuItem key={option.id} value={option.abbreviation}>
+                {option.abbreviation}
+              </MenuItem>
+            );
+          })}
       </TextField>
       <div className="flex w-full justify-end max-sm:justify-center">
         {<Button label={t('save')} onClick={doSave} disabled={updateUser.isLoading || !canSave} />}

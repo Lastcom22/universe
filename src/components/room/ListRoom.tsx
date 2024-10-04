@@ -18,11 +18,11 @@ import { type EdgeConfig } from '@/types/edge_config';
 import { pickColorBasedOnBackground } from '@/utils/color';
 import { env } from '@/env.mjs';
 
-const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeConfig} & WithLanguageProps & WithPermissionProps) => {
+const ListRoom = ({ getLanguageId, checkPermission, settings }: { settings: EdgeConfig } & WithLanguageProps & WithPermissionProps) => {
   const router = useRouter();
   const t = useTranslations('RoomList');
 
-  //settings 
+  //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
 
   const isAllowed = checkPermission('create_room');
@@ -58,9 +58,14 @@ const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeC
 
   return (
     <>
-      <div className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${cmsDisabled ? '-mt-10': 'sm:mt-14 sm:bg-neutral-200 max-sm:mt-[-43px]'} sm:fixed`}  style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}>
+      <div
+        className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${
+          cmsDisabled ? '-mt-10' : 'max-sm:mt-[-43px] sm:mt-14 sm:bg-neutral-200'
+        } sm:fixed`}
+        style={{ color: pickColorBasedOnBackground(env.NEXT_PUBLIC_HEADER_COLOR ?? '#FFFFFF') }}
+      >
         <div className="w-10/12 p-2">
-          <div className={`mx-auto flex w-64 ${cmsDisabled ? '': 'border-t border-white pt-3'} text-center text-sm`}>
+          <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'} text-center text-sm`}>
             <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
               {t('Filter')}
               {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
@@ -82,24 +87,22 @@ const ListRoom = ({ getLanguageId, checkPermission, settings }: {settings: EdgeC
           </div>
         </Collapse>
       </div>
-      <div className={`${cmsDisabled ? 'sm:-mt-14': 'mt-8'} w-full max-w-6xl`}>
-      <div className="my-9 flex w-full justify-between">
+      <div className={`${cmsDisabled ? 'sm:-mt-14' : 'mt-8'} w-full max-w-6xl`}>
+        <div className="my-9 flex w-full justify-between">
           <div>
-            <h2 className='font-medium'>{t('room')}</h2>
+            <h2 className="font-medium">{t('room')}</h2>
           </div>
           <div>
-          {isAllowed && (
-            <Link href={'/rooms/create'}>
-              <CircularButton tooltip={t('create_room')} />
-            </Link>
-          )}
+            {isAllowed && (
+              <Link href={'/rooms/create'}>
+                <CircularButton tooltip={t('create_room')} />
+              </Link>
+            )}
           </div>
         </div>
         <div className="grid grid-cols-1 gap-x-4 gap-y-12 sm:grid-cols-2">
           {rooms.map((room) => {
-            return (
-              <RoomCard key={`room-${room.id}`} room={room as RoomPropsCard} getLanguageId={getLanguageId} />
-            );
+            return <RoomCard key={`room-${room.id}`} room={room as RoomPropsCard} getLanguageId={getLanguageId} />;
           })}
         </div>
         <div className="mt-5 flex justify-end">

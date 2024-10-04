@@ -24,15 +24,15 @@ export const ContestVisibilityStatus = ({ contest, getLanguageId }: { contest: C
             <h4 className="pb-2">{t('visibilityStatus.title')}</h4>
             <div className="flex flex-col gap-2 max-sm:max-w-fit">
               {contest.visibility === ContestVisibility.PRIVATE && (
-                <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-1 py-0.5  label-text-xs text-white max-sm:w-auto">
+                <div className="label-text-xs flex w-fit items-center justify-start gap-1 rounded bg-primary px-1  py-0.5 text-white max-sm:w-auto">
                   <FontAwesomeIcon icon={faLock as IconProp} size="xs" />
                   {t('visibilityStatus.button')}
                 </div>
               )}
 
               {contest.room && (
-                <Link href={`/rooms/${contest.room.id}/view`} target='_blank'>
-                  <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-2 py-1 text-xs text-white hover:bg-secondary duration-300">
+                <Link href={`/rooms/${contest.room.id}/view`} target="_blank">
+                  <div className="flex w-fit items-center justify-start gap-1 rounded bg-primary px-2 py-1 text-xs text-white duration-300 hover:bg-secondary">
                     <FontAwesomeIcon icon={faComments as IconProp} size="xs" />
                     {roomInfo?.name}
                   </div>

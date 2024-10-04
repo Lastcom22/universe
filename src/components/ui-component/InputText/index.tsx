@@ -42,8 +42,9 @@ const InputText = React.forwardRef(
         <TitleRequired id={id} title={title} required={required} />
         <input
           required={required}
-          className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''
-            }`}
+          className={`my-2 block w-full rounded border border-[#ccc] p-1 px-3 text-[#555] disabled:cursor-not-allowed disabled:bg-[#eee] ${
+            className ?? ''
+          }`}
           id={id}
           ref={ref}
           name={name}
@@ -60,7 +61,7 @@ const InputText = React.forwardRef(
             }
           }}
         />
-        <p className="text-right label-text-xs text-primary">{subtitle}</p>
+        <p className="label-text-xs text-right text-primary">{subtitle}</p>
       </div>
     );
   }

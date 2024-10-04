@@ -22,7 +22,10 @@ const ExtraFieldViewUser = ({ user }: { user: UserView }) => {
               <span>: {DateTimeFormat(new Date(extraField.value), langUser[1])}</span>
             </div>
           ) : extraField?.userExtraField?.type === 'CHECK' ? (
-            <div key={extraField.id} className={`${extraField?.userExtraField?.class ?? ''} ${extraField?.userExtraField?.hide ? 'hidden' : ''} mb-5`}>
+            <div
+              key={extraField.id}
+              className={`${extraField?.userExtraField?.class ?? ''} ${extraField?.userExtraField?.hide ? 'hidden' : ''} mb-5`}
+            >
               <span className="font-semibold">{extraField?.userExtraField?.title}</span>
               <span>
                 :
@@ -38,7 +41,10 @@ const ExtraFieldViewUser = ({ user }: { user: UserView }) => {
               </span>
             </div>
           ) : (
-            <div key={extraField.id} className={`${extraField?.userExtraField?.class ?? ''} ${extraField?.userExtraField?.hide ? 'hidden' : ''} mb-5`}>
+            <div
+              key={extraField.id}
+              className={`${extraField?.userExtraField?.class ?? ''} ${extraField?.userExtraField?.hide ? 'hidden' : ''} mb-5`}
+            >
               <span className="font-semibold">{extraField?.userExtraField?.title}</span>
               <span>: {extraField.value}</span>
             </div>

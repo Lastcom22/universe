@@ -49,8 +49,7 @@ const CreateContest = ({
   WithPermissionProps &
   WithLanguageProps &
   WithPermissionProps &
-  WithNotificationContestProps
-) => {
+  WithNotificationContestProps) => {
   const t = useTranslations('Contest');
   const disabledRoom = setting.rooms.disabled === 'true';
 

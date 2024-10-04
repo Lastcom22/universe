@@ -115,8 +115,8 @@ const IdeaActionBar = ({
 
   if (ideaToUserIsLoading || !userMe) return <Loader />;
 
-  const EditIdea = AuthorizedToEdit({idea: idea, user: userMe })
-  const AuthorizedvoteIdea = AuthorizedToVote({idea:idea, user: userMe, hasVoted: ideaToUser?.hasVoted ?? false, AUTOVOTES: voteAllow })
+  const EditIdea = AuthorizedToEdit({ idea: idea, user: userMe });
+  const AuthorizedvoteIdea = AuthorizedToVote({ idea: idea, user: userMe, hasVoted: ideaToUser?.hasVoted ?? false, AUTOVOTES: voteAllow });
 
   return (
     <>
@@ -134,19 +134,19 @@ const IdeaActionBar = ({
           </Tooltip>
         )}
         {EditIdea.message && (
-        <Tooltip title={t(EditIdea.message)}>
-          <Link href={EditIdea.Authorized ? `/ideas/${idea.id}/update` : '#'}>
-            <ButtonCircle
-              ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
-              ideaViewClass={true}
-              onlyOnceClick={false}
-              icon={faPencil as IconProp}
-              active={!EditIdea.Authorized}
-            />
-          </Link>
-        </Tooltip>
-      )}
-       
+          <Tooltip title={t(EditIdea.message)}>
+            <Link href={EditIdea.Authorized ? `/ideas/${idea.id}/update` : '#'}>
+              <ButtonCircle
+                ideaCardClass="bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white"
+                ideaViewClass={true}
+                onlyOnceClick={false}
+                icon={faPencil as IconProp}
+                active={!EditIdea.Authorized}
+              />
+            </Link>
+          </Tooltip>
+        )}
+
         {SendToUser && (
           <>
             <PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
@@ -170,7 +170,9 @@ const IdeaActionBar = ({
               <ButtonCircle
                 ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}
                 ideaViewClass={true}
-                classActive={`${ideaToUser?.hasVoted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''} ${!AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''}  `}
+                classActive={`${ideaToUser?.hasVoted ? `hover:cursor-no-drop bg-secondaryDark text-white` : ''} ${
+                  !AuthorizedvoteIdea.Authorized ? 'hover:cursor-no-drop' : ''
+                }  `}
                 onlyOnceClick={false}
                 icon={faThumbsUp as IconProp}
                 active={!AuthorizedvoteIdea.Authorized}

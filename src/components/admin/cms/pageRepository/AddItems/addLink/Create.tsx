@@ -47,7 +47,7 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
 
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>([]);
 
-  const [newWindows, setNewWindows] = useState(false)
+  const [newWindows, setNewWindows] = useState(false);
 
   const [category, setCategory] = useState<string>('');
 
@@ -100,7 +100,17 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
     }
   }, [openFlash]);
 
-  function manageLanguageInputs({ langId, name, description, link }: { langId: string; name?: string; description?: string, link?: string }) {
+  function manageLanguageInputs({
+    langId,
+    name,
+    description,
+    link
+  }: {
+    langId: string;
+    name?: string;
+    description?: string;
+    link?: string;
+  }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
     if (langInputIndex === -1) {
@@ -144,23 +154,28 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>'
+      )
+    ) {
       setOpenFlash(true);
       return;
     }
 
-    setLoading(true)
+    setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
-    
+
     if (img && img.length > 0) {
-        imageUrl =
-          (
-            await uploadFn(img, () => {
-              withImageSuccess = false;
-            })
-          )[0] ?? '';
-      }
+      imageUrl =
+        (
+          await uploadFn(img, () => {
+            withImageSuccess = false;
+          })
+        )[0] ?? '';
+    }
 
     if (withImageSuccess) {
       create
@@ -190,11 +205,11 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
   };
 
   const ITEM_HEIGHT = 48;
-console.log(languageInputs)
+  console.log(languageInputs);
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('TitleLink')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -274,7 +289,7 @@ console.log(languageInputs)
           subtitle={t('subtitleimagen')}
         />
 
-<SelectWithTitle
+        <SelectWithTitle
           title={t('categoryTitle')}
           onChange={(val) => setCategory(val)}
           className="rounded-md border-2 px-4 focus:outline-none"
@@ -297,8 +312,7 @@ console.log(languageInputs)
           subtitle={t('subtitleTag')}
         />
 
-
-         <FormGroup>
+        <FormGroup>
           <FormControlLabel
             className="mt-4"
             control={<Checkbox />}
@@ -308,10 +322,7 @@ console.log(languageInputs)
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
@@ -319,10 +330,10 @@ console.log(languageInputs)
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

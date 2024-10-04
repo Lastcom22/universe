@@ -3,7 +3,7 @@
 /* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import  { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
 import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
@@ -35,7 +35,6 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const [openFlash, setOpenFlash] = useState(false);
 
-
   const router = useRouter();
   const [slug, setSlug] = useState('');
   const [imagen, setImage] = useState<File[]>([]);
@@ -53,7 +52,6 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
 
   const [languageIds, setLanguageIds] = useState<string[]>([languageId]);
-
 
   const languageOptions = useMemo(() => {
     return (
@@ -115,11 +113,15 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   const save = api.pages.create.useMutation();
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') || !slug) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') ||
+      !slug
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -165,7 +167,7 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -253,10 +255,7 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
@@ -264,10 +263,10 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

@@ -34,20 +34,33 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
     return null;
   }
 
-
   return (
     <>
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          <div className="sm:w-4/6 w-full bg-white px-5 py-5 pb-10 shadow shadow-gray-400">
-            <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500 mb-10" active={false} icon={faArrowLeft as IconProp} onlyOnceClick={false} onClick={() => goToIndex()} />
+          <div className="w-full bg-white px-5 py-5 pb-10 shadow shadow-gray-400 sm:w-4/6">
+            <ButtonCircle
+              ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500 mb-10"
+              active={false}
+              icon={faArrowLeft as IconProp}
+              onlyOnceClick={false}
+              onClick={() => goToIndex()}
+            />
             <div className="flex justify-between">
               <h1>{roleData.name}</h1>
-              {isAllowedToUpdate && <ButtonCircle ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500" onlyOnceClick={false} icon={faPencil as IconProp} active={false} onClick={() => goToUpdate(roleData.id)} />}
+              {isAllowedToUpdate && (
+                <ButtonCircle
+                  ideaCardClass="bg-white border border-solid border-blue-500 text-blue-500"
+                  onlyOnceClick={false}
+                  icon={faPencil as IconProp}
+                  active={false}
+                  onClick={() => goToUpdate(roleData.id)}
+                />
+              )}
             </div>
             <div className="mb-6">
-              <h3 className='border-b w-1/5 my-3 uppercase'>{t('permission')}</h3>
+              <h3 className="my-3 w-1/5 border-b uppercase">{t('permission')}</h3>
               <ul>
                 {roleData.permissions.map((permission) => {
                   return <li key={permission.identifier}>{permission.name}</li>;
@@ -55,7 +68,7 @@ const DetailRole = ({ checkPermission }: WithPermissionProps) => {
               </ul>
             </div>
             <div>
-              <h3 className="border-b w-1/5 mb-3 uppercase">{t('user')}</h3>
+              <h3 className="mb-3 w-1/5 border-b uppercase">{t('user')}</h3>
               <ul>
                 {roleData.users.map((user) => {
                   return <li key={user.email}>{user.email}</li>;

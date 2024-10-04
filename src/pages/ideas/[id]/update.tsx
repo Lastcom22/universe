@@ -67,9 +67,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
-  const EditIdea = AuthorizedToEdit({idea: ideaDb, user: {id: userSession?.user.id ?? null} })
+  const EditIdea = AuthorizedToEdit({ idea: ideaDb, user: { id: userSession?.user.id ?? null } });
 
-  if(!EditIdea.Authorized){
+  if (!EditIdea.Authorized) {
     return {
       redirect: {
         permanent: false,
@@ -77,8 +77,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-
-
 
   return {
     props: {
@@ -88,7 +86,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ...ideaDb,
         category: {
           ...ideaDb.category,
-          createdAt: ideaDb.category.createdAt.getTime(),
+          createdAt: ideaDb.category.createdAt.getTime()
         },
         createdAt: ideaDb.createdAt.getTime(),
         updatedAt: ideaDb.createdAt.getTime(),
@@ -101,15 +99,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null,
           passwordUpdatedAt: ideaDb.createdBy.passwordUpdatedAt?.getTime() ?? null
         },
-        ideaToContest: ideaDb.ideaToContest.map((contest)=>({
-         ...contest,
-         contest: {
-          ...contest.contest,
-          startDate: contest.contest.startDate.getTime(),
-          endDate: contest.contest.endDate.getTime(),
-          deliberationDate: contest.contest.deliberationDate?.getTime() ?? null,
-          voteDate: contest.contest.voteDate?.getTime() ?? null
-         }
+        ideaToContest: ideaDb.ideaToContest.map((contest) => ({
+          ...contest,
+          contest: {
+            ...contest.contest,
+            startDate: contest.contest.startDate.getTime(),
+            endDate: contest.contest.endDate.getTime(),
+            deliberationDate: contest.contest.deliberationDate?.getTime() ?? null,
+            voteDate: contest.contest.voteDate?.getTime() ?? null
+          }
         })),
         authors: ideaDb.authors.map((x) => {
           return {
@@ -124,7 +122,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         }),
         bag: null,
         userInteractions: ideaDb.userInteractions.map((x) => {
-          return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime()};
+          return { ...x, createdAt: x.createdAt.getTime(), updatedAt: x.updatedAt.getTime() };
         }),
         comments: ideaDb.comments.map((x) => {
           return { ...x, createdAt: x.createdAt.getTime() };

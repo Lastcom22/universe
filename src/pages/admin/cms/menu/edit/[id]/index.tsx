@@ -40,7 +40,7 @@ const EditMenuItem = ({
   const [title, setTitle] = useState(menuItem.title);
   const [url, setUrl] = useState<string | undefined>(menuItem.url ?? undefined);
   const [position, setPosition] = useState(menuItem.position);
-  const [type, setType] = useState<string | undefined>(menuItem.type === CmsMenuItemType.MENU_ITEM ? "0" : "1");
+  const [type, setType] = useState<string | undefined>(menuItem.type === CmsMenuItemType.MENU_ITEM ? '0' : '1');
   const [parent, setParent] = useState<string | undefined>(menuItem.parentId ?? undefined);
   const [translations, setTranslations] = useState<{ [key: string]: string }>(defaultTranslations);
   const [openFlash, setOpenFlash] = useState(false);
@@ -63,7 +63,9 @@ const EditMenuItem = ({
         url,
         parent,
         position,
-        translations: Object.keys(translations).filter((cl) => translations[cl]).map((tr) => ({ langId: tr, text: translations[tr], itemId: id }))
+        translations: Object.keys(translations)
+          .filter((cl) => translations[cl])
+          .map((tr) => ({ langId: tr, text: translations[tr], itemId: id }))
       })
       .then(() => {
         router.back();
@@ -74,10 +76,10 @@ const EditMenuItem = ({
   };
 
   return (
-    <div className="flex h-full flex-col justify-start gap-6  bg-white p-10 rounded">
+    <div className="flex h-full flex-col justify-start gap-6  rounded bg-white p-10">
       {openFlash && (
-          <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
-        )}
+        <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
+      )}
       <div className="flex gap-2">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />
@@ -141,7 +143,7 @@ const EditMenuItem = ({
           );
         })}
       </div>
-      <Button label="Update" classButton='text-white' onClick={handleClick} />
+      <Button label="Update" classButton="text-white" onClick={handleClick} />
     </div>
   );
 };
@@ -150,7 +152,11 @@ export default EditMenuItem;
 
 EditMenuItem.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditMenuItem.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='menu' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="menu" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
@@ -186,19 +192,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const formattedItems = cmsMenuItems.map((menu) => ({
     ...menu,
     createdAt: DateTimeFormat(menu.createdAt),
-    updatedAt: DateTimeFormat(menu.updatedAt),
+    updatedAt: DateTimeFormat(menu.updatedAt)
   }));
 
-  const formattedMenuItem = {...menuItem, 
+  const formattedMenuItem = {
+    ...menuItem,
     createdAt: DateTimeFormat(menuItem.createdAt),
     updatedAt: DateTimeFormat(menuItem.updatedAt),
     parent: {
-    ...menuItem.parent,
-    createdAt: DateTimeFormat(menuItem.parent?.createdAt),
-    updatedAt: DateTimeFormat(menuItem.parent?.updatedAt),
+      ...menuItem.parent,
+      createdAt: DateTimeFormat(menuItem.parent?.createdAt),
+      updatedAt: DateTimeFormat(menuItem.parent?.updatedAt)
     }
-   
-  }
+  };
   return {
     props: {
       messages,

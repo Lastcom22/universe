@@ -31,11 +31,12 @@ const UpdatePage = ({
     tags: tagsItems[];
   };
 }) => {
-  return <>
-  {items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} />}
-  {items.type === 'LINK' && <UpdateItemLinkRepository item={items} />}
-  </>;
-
+  return (
+    <>
+      {items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} />}
+      {items.type === 'LINK' && <UpdateItemLinkRepository item={items} />}
+    </>
+  );
 };
 
 export default UpdatePage;
@@ -43,7 +44,7 @@ export default UpdatePage;
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='updateItems' variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage="updateItems" variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -51,12 +52,12 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const { id } = context.query;
 
   const repositoryActive = setting.cms.repositorios === 'true';
 
-  if(!repositoryActive) {
+  if (!repositoryActive) {
     return {
       redirect: {
         permanent: false,

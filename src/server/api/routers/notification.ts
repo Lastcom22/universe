@@ -88,14 +88,14 @@ export const notificationRouter = createTRPCRouter({
       });
     }),
 
-    sendCommunications: protectedProcedureAdmin.mutation(async({ctx})=> {
-      await ctx.prisma.$transaction(async (tx) => {
-        await createNotification({
-          tx: tx,
-          notificationCodes: ['CommunicationsToAllUsers'],
-        });
-      })
-    }),
+  sendCommunications: protectedProcedureAdmin.mutation(async ({ ctx }) => {
+    await ctx.prisma.$transaction(async (tx) => {
+      await createNotification({
+        tx: tx,
+        notificationCodes: ['CommunicationsToAllUsers']
+      });
+    });
+  }),
 
   delete: protectedProcedureAdmin
     .input(

@@ -41,24 +41,24 @@ function MyApp({ Component, pageProps: { session, messages, now, ...pageProps } 
   const fontFamilies = {
     universe_bpd: 'NeoSansStd, sans-serif',
     universe_repsol: 'Repsol, sans-serif',
-    default: 'sans-serif, sans-serif',
+    default: 'sans-serif, sans-serif'
   };
-  
+
   const fontWeights = {
-    universe_repsol: 'bold',
+    universe_repsol: 'bold'
   };
-  
+
   const clientFontFamily = fontFamilies[env.NEXT_PUBLIC_CONFIG_CLIENT as keyof typeof fontFamilies] || fontFamilies.default;
-  
+
   const clientFontWeight = fontWeights[env.NEXT_PUBLIC_CONFIG_CLIENT as keyof typeof fontWeights];
-  
+
   const theme = createTheme({
     typography: {
       fontFamily: clientFontFamily,
       allVariants: {
-        fontWeight: clientFontWeight || 'normal',
-      },
-    },
+        fontWeight: clientFontWeight || 'normal'
+      }
+    }
   });
 
   return (

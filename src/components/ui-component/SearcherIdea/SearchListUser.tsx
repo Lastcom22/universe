@@ -36,12 +36,8 @@ function SearchListUser({ userId, settings, draft, fav }: { userId: string; draf
           isFirst={currentPage === 0}
           isLast={(currentPage + 1) * elementsPerPage >= totalIdeas}
           goToPage={(pageNum: number) => () => setCurrentPage(pageNum)}
-          prevPage={() =>
-            setCurrentPage((prev) => Math.max(0, prev - 1))
-          }
-          nextPage={() =>
-            setCurrentPage((prev) => Math.min(Math.ceil(totalIdeas / elementsPerPage) - 1, prev + 1))
-          }
+          prevPage={() => setCurrentPage((prev) => Math.max(0, prev - 1))}
+          nextPage={() => setCurrentPage((prev) => Math.min(Math.ceil(totalIdeas / elementsPerPage) - 1, prev + 1))}
           firstPage={() => setCurrentPage(0)}
           lastPage={() => setCurrentPage(Math.ceil(totalIdeas / elementsPerPage) - 1)}
         />

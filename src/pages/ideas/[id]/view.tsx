@@ -39,7 +39,7 @@ export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const userSession = await getServerAuthSession(context);
 
   const userId = userSession?.user.id ?? '';
@@ -142,7 +142,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     };
   }
 
-
   //settings
   const require_login = setting?.login.require_login === 'true';
   if (!userSession?.user && require_login) {
@@ -153,7 +152,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       }
     };
   }
-
 
   return {
     props: {

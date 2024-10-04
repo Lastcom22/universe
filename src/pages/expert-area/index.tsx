@@ -24,7 +24,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const expertAreaDisabled = setting?.features_activation.expert_area_disabled === 'true';
-  
+
   if (expertAreaDisabled) {
     return {
       redirect: {

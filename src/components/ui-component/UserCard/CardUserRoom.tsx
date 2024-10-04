@@ -20,18 +20,18 @@ type UserDetails = {
 
 type Cities = {
   name?: string | null;
-}
+};
 
 type Countries = {
   name?: string | null;
-}
+};
 
 type User = {
-  id: string
+  id: string;
   name?: string | null;
   image?: string | null;
   createdAt: Date;
-}
+};
 
 export type userOnLyNames = User & {
   details?: (UserDetails & { cities?: (Cities & { Countries?: Countries | null }) | null }) | null;

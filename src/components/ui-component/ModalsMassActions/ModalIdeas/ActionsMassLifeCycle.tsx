@@ -18,7 +18,7 @@ type props = {
 };
 
 const ModalsMassActionsLifeCycle = ({ sendNotifications, idsSelect, openModal, closeModal }: props & WithNotificationProps) => {
-    const t = useTranslations(`AdminIdeas.modalMass`);
+  const t = useTranslations(`AdminIdeas.modalMass`);
   const { data: lifeCycleData, isLoading: isLoadingLifeCycle } = api.lifeCycle.getAll.useQuery();
   const [lifeCycle, setLifeCycle] = useState('');
   const [loading, setLoading] = useState(false);
@@ -43,18 +43,18 @@ const ModalsMassActionsLifeCycle = ({ sendNotifications, idsSelect, openModal, c
     <Dialog disablePortal open={openModal} onClose={closeModal}>
       <DialogTitle>{t('dialogTitle')}</DialogTitle>
       <DialogContent>
-          <>
-            <SelectWithTitle
-              containerClassName="mb-0"
-              id="select-status"
-              loading={isLoadingLifeCycle}
-              className="mt-1 text-xs"
-              value={lifeCycle}
-              onChange={(val) => setLifeCycle(val)}
-              options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
-              label={t('status')}
-            />
-          </>
+        <>
+          <SelectWithTitle
+            containerClassName="mb-0"
+            id="select-status"
+            loading={isLoadingLifeCycle}
+            className="mt-1 text-xs"
+            value={lifeCycle}
+            onChange={(val) => setLifeCycle(val)}
+            options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
+            label={t('status')}
+          />
+        </>
       </DialogContent>
       <DialogActions>
         <Button onClick={closeModal}>{t('cancel')}</Button>

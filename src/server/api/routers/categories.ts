@@ -45,7 +45,7 @@ export const categoryRouter = createTRPCRouter({
               gte: input?.gte,
               lte: input?.lte
             }
-          },
+          }
         });
         return resultR;
       } else {
@@ -57,7 +57,7 @@ export const categoryRouter = createTRPCRouter({
               gte: input?.gte,
               lte: input?.lte
             }
-          },
+          }
         });
         return resultD;
       }

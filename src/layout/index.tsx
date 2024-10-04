@@ -22,7 +22,7 @@ import Loader from '@/components/ui-component/Loader';
 
 const BaseGuard = ({ children }: { children: ReactElement | null }): JSX.Element => {
   const { status } = useSession();
-  if (status === 'loading') return <Loader/>
+  if (status === 'loading') return <Loader />;
   return <>{children}</>;
 };
 

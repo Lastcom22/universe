@@ -70,7 +70,11 @@ function Page({
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout variant={LAYOUT.base} guard={GUARDS.SimplePage}>{page}</Layout>;
+  return (
+    <Layout variant={LAYOUT.base} guard={GUARDS.SimplePage}>
+      {page}
+    </Layout>
+  );
 };
 
 Page.messages = ['ActivateUser', 'changePassword', ...Layout.messages];
@@ -103,7 +107,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   }
   let success = false;
 
-  if (!user.emailVerified && (forceChangePassWord && !IsAdmin) && !user.passwordUpdatedAt) {
+  if (!user.emailVerified && forceChangePassWord && !IsAdmin && !user.passwordUpdatedAt) {
     return {
       props: {
         messages,

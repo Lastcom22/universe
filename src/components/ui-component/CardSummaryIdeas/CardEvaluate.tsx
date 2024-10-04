@@ -1,4 +1,4 @@
-import React, {type MouseEventHandler } from 'react';
+import React, { type MouseEventHandler } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import type { IconProp } from '@fortawesome/fontawesome-svg-core';
 import Button from '../Button';
@@ -18,19 +18,18 @@ const CardEvaluate = ({
   texBtn: string;
   onClick?: MouseEventHandler<HTMLButtonElement>;
 }) => {
-
   return (
-    <div className="m-1 flex max-sm:w-full w-1/4  flex-row rounded border bg-white py-3 shadow-md">
+    <div className="m-1 flex w-1/4 flex-row  rounded border bg-white py-3 shadow-md max-sm:w-full">
       <div className="m-3">
         <p className="my-1">
           <b>
-            <FontAwesomeIcon icon={icon} size="lg" className='mr-1'/>
-            {num && <span className="text-black text-lg" > {num} </span>}
+            <FontAwesomeIcon icon={icon} size="lg" className="mr-1" />
+            {num && <span className="text-lg text-black"> {num} </span>}
           </b>
-          {textDes && <div className="text-secondary text-lg"> {textDes} </div>}
+          {textDes && <div className="text-lg text-secondary"> {textDes} </div>}
         </p>
-        <div className='flex justify-end'>
-         <Button onClick={onClick} iconRight={iconBtn} label={texBtn} />
+        <div className="flex justify-end">
+          <Button onClick={onClick} iconRight={iconBtn} label={texBtn} />
         </div>
       </div>
     </div>

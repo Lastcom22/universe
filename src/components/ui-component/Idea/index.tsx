@@ -310,7 +310,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
             <div
               style={{ background: !winner ? colorCard : '' }}
               className={`${
-                (winner || featured) ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
+                winner || featured ? 'flex flex-row justify-between bg-violet-900 px-1 py-1' : 'justify-items-end px-1 py-1'
               } rounded-t  text-white`}
             >
               {winner && (
@@ -318,7 +318,11 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
                   <FontAwesomeIcon icon={faTrophy as IconProp} className="pl-2" />
                 </div>
               )}
-              {featured && <div className='flex items-center'><FontAwesomeIcon icon={faStar as IconProp} className="pl-2" size="lg" /></div>}
+              {featured && (
+                <div className="flex items-center">
+                  <FontAwesomeIcon icon={faStar as IconProp} className="pl-2" size="lg" />
+                </div>
+              )}
               <IdeaStatisticsBar color={isIdeaWinner ? idea.tag?.color ?? '#000000' : colorCard} idea={idea} size="xs" />
             </div>
             <div>

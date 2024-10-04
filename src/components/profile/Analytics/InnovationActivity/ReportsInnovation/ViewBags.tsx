@@ -109,11 +109,9 @@ const ViewBags = ({
     ]
   };
 
- 
-
   const infoBag = dataBag?.bagInfo.find((x) => x.languageId === LangId)?.name ?? dataBag?.bagInfo[0]?.name ?? '';
 
-  const sortedUserToKarma = [...usersData ?? []].sort((a, b) => {
+  const sortedUserToKarma = [...(usersData ?? [])].sort((a, b) => {
     const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     return totalKarmasB - totalKarmasA;

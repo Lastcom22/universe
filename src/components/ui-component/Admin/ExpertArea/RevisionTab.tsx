@@ -178,8 +178,8 @@ const RevisionTab = ({ idea, setting }: { idea: FullIdea; setting: EdgeConfig })
         {Object.keys(revisionsByUserAndForm).reduce((acc, user) => {
           const forms = revisionsByUserAndForm[user]!;
           const userInfo = forms.tech[0]?.user || forms.viability[0]?.user;
-          const commentViability = forms.viability[0]?.comment?.body ?? '' as string;
-          const commentTech = forms.tech[0]?.comment?.body ?? '' as string;
+          const commentViability = forms.viability[0]?.comment?.body ?? ('' as string);
+          const commentTech = forms.tech[0]?.comment?.body ?? ('' as string);
           const createdAt = forms.tech[0]?.createdAt || forms.viability[0]?.createdAt;
 
           if (!userInfo) return acc;

@@ -12,7 +12,7 @@ import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 
 export type contentCarrousel = {
   id: string;
-}
+};
 
 const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content: { ids: contentCarrousel[] } }) => {
   const t = useTranslations('AdminConfig');
@@ -20,8 +20,8 @@ const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content
   const localeText = LangDataGrid();
 
   const [create, setCreate] = useState<'SLIDE' | 'VIDEO' | undefined>();
-  const ids = content.ids?.map((id) => id)
-  const allIds = ids?.map(item => item.id);
+  const ids = content.ids?.map((id) => id);
+  const allIds = ids?.map((item) => item.id);
 
   const { data, isLoading, refetch } = api.carrousel.getAll.useQuery({ id: allIds ?? [] });
 
@@ -98,8 +98,18 @@ const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content
       headerName: 'Actions',
       getActions(params) {
         return [
-          <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/config/cms_carousels/${params.id}/view`)} />,
-          <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/config/cms_carousels/${params.id}/update`)} />,
+          <GridActionsCellItem
+            showInMenu
+            key={'view'}
+            label={t('view')}
+            onClick={redirect(`/admin/config/cms_carousels/${params.id}/view`)}
+          />,
+          <GridActionsCellItem
+            showInMenu
+            key={'edit'}
+            label={t('edit')}
+            onClick={redirect(`/admin/config/cms_carousels/${params.id}/update`)}
+          />,
           <GridActionsCellItem showInMenu key={'delete'} label="Delete" onClick={() => doRemove(params.id as string)} />
         ];
       }

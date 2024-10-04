@@ -1,5 +1,5 @@
 export type MenuProps = {
-	selectedItem: string[];
-	selectedId: string | null;
-	drawerOpen: boolean;
-}
+  selectedItem: string[];
+  selectedId: string | null;
+  drawerOpen: boolean;
+};

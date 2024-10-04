@@ -13,16 +13,16 @@ export type IdeaLanguageInputInfo = {
 const CategoryInfo = ({
   language,
   languageInfo,
-  manageValues,
+  manageValues
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
-  manageValues: ({ langId, name }: { langId: string; name?: string; }) => void;
+  manageValues: ({ langId, name }: { langId: string; name?: string }) => void;
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   return (
-    <div className='cursor-pointer rounded-lg bg-slate-100 py-1 px-3'>
+    <div className="cursor-pointer rounded-lg bg-slate-100 px-3 py-1">
       <InputText
         title={t('menu-item-title')}
         required={true}

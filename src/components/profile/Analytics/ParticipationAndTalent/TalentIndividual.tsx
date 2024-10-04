@@ -49,9 +49,9 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
 
   if (isLoadingUserToKarma || isLoadingUserWithIdeas || isLoadingUserWithIdeasEvolved) {
     return (
-      <div className='flex justify-center'>
-      <CircularProgress />
-    </div>
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
     );
   }
 
@@ -65,14 +65,13 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
     const totalIdeasA = a.ideas.length;
     const totalIdeasB = b.ideas.length;
     return totalIdeasB - totalIdeasA;
-  })
+  });
 
   const sortedUserToIdeasEvolved = userWithIdeasEvolved?.sort((a, b) => {
     const totalIdeasA = a.ideas.length;
     const totalIdeasB = b.ideas.length;
     return totalIdeasB - totalIdeasA;
-  })
-
+  });
 
   return (
     <div>
@@ -112,9 +111,8 @@ const TalentIndividual = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
                   })}
                   <Menu anchorEl={anchorEl} open={openKarma} onClose={handleClose}>
                     <Link href={`/users/${selectedRow?.id ?? ''}/view`}>
-                    <MenuItem>{t('view')}</MenuItem>
+                      <MenuItem>{t('view')}</MenuItem>
                     </Link>
-                   
                   </Menu>
                 </TableBody>
               </Table>

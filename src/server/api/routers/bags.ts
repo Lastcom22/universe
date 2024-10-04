@@ -37,15 +37,14 @@ export const bagsRouter = createTRPCRouter({
     .query(({ ctx, input }) => {
       return ctx.prisma.bag.findUnique({
         where: {
-          id: input.id,
-
+          id: input.id
         },
         select: {
           bagInfo: {
             select: {
-             id: true,
-             languageId: true,
-             name: true
+              id: true,
+              languageId: true,
+              name: true
             }
           },
           ideas: {
@@ -55,27 +54,28 @@ export const bagsRouter = createTRPCRouter({
               createdAt: {
                 gte: input?.gte,
                 lte: input?.lte
-              }},
-              select: {
-                id: true,
-                createdAt: true,
-                updatedAt: true,
-                ideaToContest: {
-                  select: {
-                    contestId: true
-                  }
-                },
-                status: {
-                  select: {
-                    id: true,
-                    LifeCycleGroup: {
-                      select: {
-                        order: true
-                      }
+              }
+            },
+            select: {
+              id: true,
+              createdAt: true,
+              updatedAt: true,
+              ideaToContest: {
+                select: {
+                  contestId: true
+                }
+              },
+              status: {
+                select: {
+                  id: true,
+                  LifeCycleGroup: {
+                    select: {
+                      order: true
                     }
                   }
                 }
               }
+            }
           }
         }
       });

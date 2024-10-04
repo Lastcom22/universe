@@ -19,7 +19,7 @@ import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import Loader from '@/components/ui-component/Loader';
 import { getServerAuthSession } from '@/server/auth';
 
-const AcceptContribution = ({ setting, SessionUserId }: { setting: EdgeConfig; SessionUserId?: string}) => {
+const AcceptContribution = ({ setting, SessionUserId }: { setting: EdgeConfig; SessionUserId?: string }) => {
   const router = useRouter();
   const t = useTranslations('AcceptContribution');
   const [showAlert, setShowAlert] = useState(true);
@@ -31,12 +31,12 @@ const AcceptContribution = ({ setting, SessionUserId }: { setting: EdgeConfig; S
     setShowAlert(false);
   };
 
-  if(isLoading) return <Loader />
+  if (isLoading) return <Loader />;
   const accessAllowed = commentData?.idea.authors.some((aut) => aut.id === SessionUserId);
 
   const statusContrubitions = commentData?.idea.status.contribute;
 
-  if(!statusContrubitions || !accessAllowed) return <NotAuthorized />
+  if (!statusContrubitions || !accessAllowed) return <NotAuthorized />;
 
   return (
     <>
@@ -61,7 +61,7 @@ const AcceptContribution = ({ setting, SessionUserId }: { setting: EdgeConfig; S
               <div className="w-full rounded border border-y-0 border-l-4 border-r-0 border-primary bg-[#e8e8e8] p-8 text-sm shadow-md">
                 <h1 className="pb-2">{t('sugested_contribution')}</h1>
                 <div className="mb-5 flex flex-row">
-                  <div className="flex-1 items-start text-secondary">{commentData?.user.name ?? '' as string}</div>
+                  <div className="flex-1 items-start text-secondary">{commentData?.user.name ?? ('' as string)}</div>
                   <span className="ml-auto rounded bg-transparent p-1 text-xs text-black">
                     {commentData?.createdAt.toLocaleDateString('es-ES')}
                   </span>
@@ -111,7 +111,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AcceptContribution.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
   const userSession = await getServerAuthSession(context);
-
 
   return {
     props: {

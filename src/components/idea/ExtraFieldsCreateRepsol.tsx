@@ -1,34 +1,45 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { type IdeaType, type IdeaExtraField } from "@prisma/client"
-import ExtraFieldDisplay from "../ui-component/ExtraFieldDisplay"
-import { useEffect, useState, type SetStateAction } from "react";
-import { type ExtraFieldsCreate } from "./CreateIdea";
+import { type IdeaType, type IdeaExtraField } from '@prisma/client';
+import ExtraFieldDisplay from '../ui-component/ExtraFieldDisplay';
+import { useEffect, useState, type SetStateAction } from 'react';
+import { type ExtraFieldsCreate } from './CreateIdea';
 
-const ExtraFieldRepsol = ({ ideaExtraFields, setExtraField, extraField, type }: { ideaExtraFields?: IdeaExtraField[]; setExtraField: (value: SetStateAction<ExtraFieldsCreate[]>) => void; extraField: ExtraFieldsCreate[]; type: IdeaType }) => {
+const ExtraFieldRepsol = ({
+  ideaExtraFields,
+  setExtraField,
+  extraField,
+  type
+}: {
+  ideaExtraFields?: IdeaExtraField[];
+  setExtraField: (value: SetStateAction<ExtraFieldsCreate[]>) => void;
+  extraField: ExtraFieldsCreate[];
+  type: IdeaType;
+}) => {
   const extraFieldTypeIdea = ['8', '16', '18', '20', '22', '24'];
   const extraFieldTypeExperience = ['5', '6', '7'];
 
   const [extraFileFilter, setExtraFileFilter] = useState<IdeaExtraField[]>([]);
 
   useEffect(() => {
-    const initialFilter = (type === 'IMPROVABLE' || type === 'POSITIVE') 
-      ? ideaExtraFields?.filter((e) => extraFieldTypeExperience.includes(e.id)) 
-      : ideaExtraFields?.filter((e) => extraFieldTypeIdea.includes(e.id));
+    const initialFilter =
+      type === 'IMPROVABLE' || type === 'POSITIVE'
+        ? ideaExtraFields?.filter((e) => extraFieldTypeExperience.includes(e.id))
+        : ideaExtraFields?.filter((e) => extraFieldTypeIdea.includes(e.id));
     setExtraFileFilter(initialFilter ?? []);
-    setExtraField([])
+    setExtraField([]);
   }, [type]);
 
   const handleAddExtraField = (fieldId: string) => {
     if (ideaExtraFields && fieldId) {
       const newField = ideaExtraFields.find((x) => x.identification === fieldId);
-      const findInState = extraFileFilter.find((x)=> x.id === newField?.id);
+      const findInState = extraFileFilter.find((x) => x.id === newField?.id);
 
       if (newField && !findInState) {
         setExtraFileFilter((prevFields) => {
-            const updatedFields = [...prevFields, newField];
-            updatedFields.sort((a, b) => a.position - b.position);
-            return updatedFields;
-          });
+          const updatedFields = [...prevFields, newField];
+          updatedFields.sort((a, b) => a.position - b.position);
+          return updatedFields;
+        });
       }
     }
   };

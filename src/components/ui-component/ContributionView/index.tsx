@@ -16,7 +16,7 @@ import useUserLanguage from '@/hooks/useUserLanguage';
 import { googleTranslations } from '@/services/googleTranslateService';
 import Image from 'next/image';
 import { CircularProgress } from '@mui/material';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import NameUser from '@/utils/formatUserName/nameFormat';
 
 interface Props {
@@ -27,12 +27,10 @@ interface Props {
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
 const ContributionView = ({ comment, userId, settings }: Props) => {
-
   //settings
   const configTranslations = settings.features_activation.google_translations === 'true';
   const ComplaintsForUser = settings.features_activation.abuse_reports === 'true';
 
-  
   const langUser = useUserLanguage();
   const t = useTranslations('IdeaComment');
   const router = useRouter();
@@ -82,7 +80,7 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
   const imageUser = comment.user.details?.image ?? comment.user.image;
 
   useMemo(() => {
-    if(configTranslations){
+    if (configTranslations) {
       const dataTranslations = googleTranslations(comment.body);
       dataTranslations
         .then((r) => {
@@ -92,7 +90,6 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
         })
         .catch((err) => console.log(err));
     }
-   
   }, [LangUser, comment.body, configTranslations]);
 
   const asynTranslations = () => {

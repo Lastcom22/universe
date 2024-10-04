@@ -79,7 +79,9 @@ const RankingUsersWidget = ({
               <MenuItem value="points">{t('points')}</MenuItem>
               <MenuItem value="manual">{t('manual')}</MenuItem>
             </Select>
-            {data[lan.abbreviation]?.desc && data[lan.abbreviation]?.desc === 'manual' && <Button classButton="my-4" label={t('seeUser')} onClick={handelClickAdd} />}
+            {data[lan.abbreviation]?.desc && data[lan.abbreviation]?.desc === 'manual' && (
+              <Button classButton="my-4" label={t('seeUser')} onClick={handelClickAdd} />
+            )}
           </TabPanel>
         );
       })}

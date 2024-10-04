@@ -21,8 +21,8 @@ export const historicVotedRouters = createTRPCRouter({
 
     if (!userSession) return;
 
-    const categoryIds = userSession.categories.map(category => category.id);
-    const contestIds = userSession.contests.map(contest => contest.id);
+    const categoryIds = userSession.categories.map((category) => category.id);
+    const contestIds = userSession.contests.map((contest) => contest.id);
     const sevenDaysAgo = subDays(new Date(), 7);
 
     // Registros de los últimos 7 días
@@ -69,7 +69,7 @@ export const historicVotedRouters = createTRPCRouter({
         idea: {
           createdAt: 'desc'
         }
-      },
+      }
     });
   })
 });

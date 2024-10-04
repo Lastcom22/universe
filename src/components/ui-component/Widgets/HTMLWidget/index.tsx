@@ -7,12 +7,12 @@ const HTMLWidget = ({ widget }: { widget: { type: string; content: Prisma.JsonVa
   const langUser = useUserLanguage();
   const locale = langUser[1]?.toUpperCase() ?? 'es';
 
-  const widgetContent = widget.content as {[key:string]: string}
+  const widgetContent = widget.content as { [key: string]: string };
 
   const keys = Object.keys(widgetContent);
   const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : keys.length ? widgetContent[keys[0]!]! : '';
 
-  return <div className="max-w-6xl mx-auto container mb-5 gap-12 py-8 quill-content max-sm:px-2">{ParceHtmlDOMPurify(content)}</div>;
-}
+  return <div className="container quill-content mx-auto mb-5 max-w-6xl gap-12 py-8 max-sm:px-2">{ParceHtmlDOMPurify(content)}</div>;
+};
 
 export default HTMLWidget;

@@ -10,11 +10,10 @@ type LifeCycleHistoric = {
 type LifeCycle = {
   order: number;
   name: string;
-}
+};
 type LifeCycleGroup = {
   order: number;
-}
-
+};
 
 type ExtendedIdea = onlyIdea & {
   lifeCycleHistoric: (LifeCycleHistoric & {

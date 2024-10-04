@@ -23,7 +23,7 @@ const NewPassword = ({
 
   // settings
   const loginType = setting?.login.type === 'username';
-  const passwordValidationChars = setting?.login.password_validation_char || ''; 
+  const passwordValidationChars = setting?.login.password_validation_char || '';
 
   const [errors, setErrors] = useState('');
   const [openFlash, setOpenFlash] = useState(false);
@@ -46,7 +46,7 @@ const NewPassword = ({
       setPasswordError(t('errors.password.invalid'));
       return;
     }
-    if (passwordValidationChars && !new RegExp(`[${passwordValidationChars}]`).test(password)){
+    if (passwordValidationChars && !new RegExp(`[${passwordValidationChars}]`).test(password)) {
       setPasswordError(t('errors.password.invalidChars', { chars: passwordValidationChars }));
       return;
     }

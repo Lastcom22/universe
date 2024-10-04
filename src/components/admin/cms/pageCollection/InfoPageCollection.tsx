@@ -14,7 +14,7 @@ export type IdeaLanguageInputInfo = {
 const PageCollectionInfo = ({
   language,
   languageInfo,
-  manageValues,
+  manageValues
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
@@ -22,9 +22,8 @@ const PageCollectionInfo = ({
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
-
   return (
-    <div className='cursor-pointer rounded-lg bg-slate-100 py-1 px-3'>
+    <div className="cursor-pointer rounded-lg bg-slate-100 px-3 py-1">
       <InputText
         title={t('menu-item-title')}
         required={true}
@@ -47,9 +46,9 @@ const PageCollectionInfo = ({
         required
         removeHeight
         textValue={languageInfo?.info.description}
-        placeholder='...'
+        placeholder="..."
         subtitle={t('charactersMax')}
-        id='pagecollection'
+        id="pagecollection"
       />
     </div>
   );

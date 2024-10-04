@@ -8,7 +8,7 @@ import type {
   PageItemCollectionToTranslation,
   PagesCollectionItems,
   PageCollectionItemAttachment,
-  pageToLanguage,
+  pageToLanguage
 } from '@prisma/client';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import Widgets from '@/components/widgets';
@@ -25,9 +25,14 @@ export type FullPage = Page & {
   PagesCollectionItems: CollectionItemFull[];
 };
 
-const ViewPageSimple = ({ page, settings, outBackground, slug, getLanguageId }: { page: FullPage; settings: EdgeConfig; slug: string; outBackground: boolean; } & WithLanguageProps) => {
+const ViewPageSimple = ({
+  page,
+  settings,
+  outBackground,
+  slug,
+  getLanguageId
+}: { page: FullPage; settings: EdgeConfig; slug: string; outBackground: boolean } & WithLanguageProps) => {
   const languageId = getLanguageId();
-
 
   useEffect(() => {
     function toggleCollapse(event: Event) {
@@ -60,26 +65,22 @@ const ViewPageSimple = ({ page, settings, outBackground, slug, getLanguageId }: 
 
   return (
     <div className={`${outBackground ? '' : 'p-2 shadow-md'}`}>
-    <div className="flex items-center justify-center">
-      {page.image && (
-        <div className="w-full mb-10" style={{ height: '300px', position: 'relative' }}>
-          <img 
-            src={page.image ?? ''} 
-            alt={page.title} 
-            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-          />
+      <div className="flex items-center justify-center">
+        {page.image && (
+          <div className="mb-10 w-full" style={{ height: '300px', position: 'relative' }}>
+            <img src={page.image ?? ''} alt={page.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          </div>
+        )}
+      </div>
+      <div className="mx-auto">
+        <div>
+          <div className="quill-content mx-auto">{ParceHtmlDOMPurify(info?.description ?? '')}</div>
         </div>
-      )}
-    </div>
-    <div className="mx-auto">
-      <div>
-        <div className="mx-auto quill-content">{ParceHtmlDOMPurify(info?.description ?? '')}</div>
+      </div>
+      <div className="mx-auto w-full max-w-6xl p-9">
+        <Widgets slug={slug} settings={settings} />
       </div>
     </div>
-    <div className="mx-auto w-full max-w-6xl p-9">
-      <Widgets slug={slug} settings={settings} />
-    </div>
-  </div>
   );
 };
 

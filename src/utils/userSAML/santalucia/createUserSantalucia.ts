@@ -28,7 +28,7 @@ const mapAttributesToUser = (attributes: SAMLAttributesSantalucia) => {
     sap_id: attributes['nameid'],
     first_name: attributes['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'],
     last_name: attributes['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname'],
-    company: attributes['Company'],
+    company: attributes['Company']
   };
 };
 
@@ -50,12 +50,12 @@ async function findOrCreateUser(userFormat: ReturnType<typeof mapAttributesToUse
         details: {
           create: {
             firstName: userFormat.first_name ?? '',
-            firstLastName: userFormat.last_name ?? '',
-          },
+            firstLastName: userFormat.last_name ?? ''
+          }
         },
         valueExtraFields: {
-          create: createExtraFields(userFormat),
-        },
+          create: createExtraFields(userFormat)
+        }
       },
       include: { role: true }
     });
@@ -69,11 +69,11 @@ function createExtraFields(userFormat: ReturnType<typeof mapAttributesToUser>) {
   return [
     {
       value: userFormat.company ?? 'error',
-      userExtraFieldId: 'clydiawcl0000lc0ct9ptxsfv',
+      userExtraFieldId: 'clydiawcl0000lc0ct9ptxsfv'
     },
     {
       value: userFormat.sap_id ?? 'error',
-      userExtraFieldId: 'clyj5i52r0000l30c95jf9fw6',
+      userExtraFieldId: 'clyj5i52r0000l30c95jf9fw6'
     }
   ];
 }
@@ -86,6 +86,6 @@ function formatUserResponse(user: User & { role: Role | null }) {
     createdAt: user?.createdAt?.getTime(),
     updatedAt: user?.updatedAt?.getTime(),
     emailVerified: user?.emailVerified?.getTime() ?? null,
-    passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null,
+    passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null
   };
 }

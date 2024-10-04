@@ -8,7 +8,7 @@ const initBucket = () => {
   return () => {
     if (!alreadyInit) {
       const storage = new Storage(
-        env.GS_CREDS_FROM_FILE === "true" // this is junky buuuuuut, the env.mjs doesnt allow us to set this variable to boolean -_(' ')_-
+        env.GS_CREDS_FROM_FILE === 'true' // this is junky buuuuuut, the env.mjs doesnt allow us to set this variable to boolean -_(' ')_-
           ? {
               keyFilename: env.GCS_CREDENTIALS
             }
@@ -19,8 +19,7 @@ const initBucket = () => {
                 private_key: CREDS_PRIVATE_KEY,
                 client_email: env.GS_CREDS_CLIENT_EMAIL,
                 client_id: env.GS_CREDS_CLIENT_ID
-              },
-
+              }
             }
       );
 
@@ -31,7 +30,7 @@ const initBucket = () => {
   };
 };
 // create the getBucket singleton
-const getBucket = initBucket()
+const getBucket = initBucket();
 
 export const getBucketFiles = () => {
   const bucket = getBucket();
@@ -46,15 +45,15 @@ export const saveFile = (filename: string, data: Buffer, contentType?: string | 
   if (!bucket) {
     throw new Error('No bucket configured');
   }
-  let fileBuffer: string | Buffer = data
-  let extra: SaveOptions = {}
+  let fileBuffer: string | Buffer = data;
+  let extra: SaveOptions = {};
   if (contentType === 'image/jpeg') {
-    const base64source = data.toString('base64').replace(/^data:image\/(png|gif|jpeg);base64,/,'')
-    fileBuffer = new Buffer(base64source, 'base64')
+    const base64source = data.toString('base64').replace(/^data:image\/(png|gif|jpeg);base64,/, '');
+    fileBuffer = new Buffer(base64source, 'base64');
     extra = {
       contentType
-    }
-  } 
+    };
+  }
 
   return bucket
     .file(filename)

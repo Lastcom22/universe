@@ -27,17 +27,15 @@ const ConfigRanking = () => {
   });
   const localeText = LangDataGrid();
   const tname = t('name');
-  const tid = t('id')
+  const tid = t('id');
   const tposition = t('position');
   const tactions = t('actions');
-
 
   const deleteFn = api.ranking.delete.useMutation();
   const router = useRouter();
 
   const columns: GridColDef[] = [
-
-    { field: 'id', headerName: tid, width: 280, },
+    { field: 'id', headerName: tid, width: 280 },
     {
       field: 'name',
       headerName: tname,
@@ -46,21 +44,27 @@ const ConfigRanking = () => {
         return params.row.user.name;
       }
     },
-    { field: 'position', headerName: tposition, width: 150, type:'number'},
+    { field: 'position', headerName: tposition, width: 150, type: 'number' },
     {
-      field: 'actions', headerName: tactions, type: 'actions', getActions(params) {
+      field: 'actions',
+      headerName: tactions,
+      type: 'actions',
+      getActions(params) {
         return [
           <GridActionsCellItem
             showInMenu
-            key={"delete"}
+            key={'delete'}
             label={t('delete')}
             onClick={() => {
-              const row = params.row as GridRowParams<Ranking>
-              deleteFn.mutateAsync((row.id as string))
-                .then(() => router.reload()).catch(err => console.log(err))
-            }} />
-        ]
-      },
+              const row = params.row as GridRowParams<Ranking>;
+              deleteFn
+                .mutateAsync(row.id as string)
+                .then(() => router.reload())
+                .catch((err) => console.log(err));
+            }}
+          />
+        ];
+      }
     }
   ];
   const rows = ranking.data;
@@ -92,8 +96,12 @@ const ConfigRanking = () => {
 export default ConfigRanking;
 ConfigRanking.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ConfigRanking.getLayout = function getLayout(page: ReactElement) {
- return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
-}
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
+};
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ConfigRanking.messages);

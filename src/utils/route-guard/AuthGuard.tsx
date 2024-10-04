@@ -41,7 +41,6 @@ const AuthGuard = ({ children, requiredUser }: GuardProps) => {
     });
     return null;
   } else if (session && (session.user.isBlocked || !session.user.confirmed)) {
-   
     signOut({ callbackUrl: '/login' }).catch((err) => {
       console.error(err);
     });

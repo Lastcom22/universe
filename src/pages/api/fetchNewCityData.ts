@@ -13,18 +13,20 @@ interface LocationData {
 
 const fetchNewCityData = async (newCity: string, NameCountry: string): Promise<LocationData> => {
   try {
-  
     const apiKey = env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? '';
-     const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(newCity + ' ' + NameCountry)}&key=${apiKey}&language=en`;
-     const response = await fetch(apiUrl);
-     
-     const data = await response.json();
+    const apiUrl = `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(
+      newCity + ' ' + NameCountry
+    )}&key=${apiKey}&language=en`;
+    const response = await fetch(apiUrl);
 
+    const data = await response.json();
 
     if (data.status === 'OK' && data.results.length > 0) {
       const result = data.results[0];
       const formattedAddress = result.formatted_address;
-      const countryComponent = result.address_components.find((component: { types: string | string[]; }) => component.types.includes('country'));
+      const countryComponent = result.address_components.find((component: { types: string | string[] }) =>
+        component.types.includes('country')
+      );
       const country = countryComponent ? countryComponent.long_name : 'Unknown';
 
       const location = result.geometry.location;
@@ -52,6 +54,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     res.status(200).json(result);
   } catch (error) {
     console.error('Error en la API fetchNewCityData:', error);
-    res.status(500).json({ success: false, message: "error finding city" });
+    res.status(500).json({ success: false, message: 'error finding city' });
   }
 }

@@ -7,9 +7,9 @@ export const MENULIST = {
 };
 export type MenuListVariant = keyof typeof MENULIST;
 
-const menuItems: {[key in MenuListVariant]: NavItemType[]} = {
-  default: [ withCmsMenu ],
-  cms: [ cmsMenu ]
+const menuItems: { [key in MenuListVariant]: NavItemType[] } = {
+  default: [withCmsMenu],
+  cms: [cmsMenu]
 };
 
 export default menuItems;

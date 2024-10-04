@@ -1,19 +1,22 @@
-import DetailPermission from "@/components/permissions/DetailPermission";
-import { getUserLocaleMessages } from "@/utils/messages";
-import { type GetServerSidePropsContext } from "next";
-import { type ReactElement } from "react";
-import Layout from "@/layout";
-import { GUARDS, LAYOUT } from "@/constants";
-import { env } from "@/env.mjs";
-import { get } from "@vercel/edge-config";
+import DetailPermission from '@/components/permissions/DetailPermission';
+import { getUserLocaleMessages } from '@/utils/messages';
+import { type GetServerSidePropsContext } from 'next';
+import { type ReactElement } from 'react';
+import Layout from '@/layout';
+import { GUARDS, LAYOUT } from '@/constants';
+import { env } from '@/env.mjs';
+import { get } from '@vercel/edge-config';
 
 function Page() {
-
-  return <DetailPermission/>
+  return <DetailPermission />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 Page.messages = ['ViewPermission', 'Unauthorized', ...Layout.messages];
@@ -30,4 +33,3 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   };
 }
-

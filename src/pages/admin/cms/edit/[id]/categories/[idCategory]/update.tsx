@@ -6,17 +6,17 @@ import { type GetServerSidePropsContext } from 'next';
 import UpdateCategory from '@/components/admin/cms/pageRepository/category/updateCategory/update';
 import React, { type ReactElement } from 'react';
 import { prisma } from '@/server/db';
-import type{ Language, PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
+import type { Language, PageRepositoryCategory, RepositoryCategoryToTranslation } from '@prisma/client';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
 export type categoryRepositoryTranslation = PageRepositoryCategory & {
-    translations: TranslatedCategory[]
-}
+  translations: TranslatedCategory[];
+};
 
-const CategoryUpdate = ({ IdCategory, category }: { IdCategory: string, category: categoryRepositoryTranslation }) => {
+const CategoryUpdate = ({ IdCategory, category }: { IdCategory: string; category: categoryRepositoryTranslation }) => {
   return <UpdateCategory IdCategory={IdCategory} category={category} />;
 };
 
@@ -24,7 +24,7 @@ export default CategoryUpdate;
 CategoryUpdate.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CategoryUpdate.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='category' variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage="category" variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );

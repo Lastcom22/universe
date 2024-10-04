@@ -4,48 +4,51 @@ import { z } from 'zod';
 
 export const CarrouselRouter = createTRPCRouter({
   getAll: protectedOrPublicProcedure
-  .input(
-    z.object({
-      id: z.array(z.string())
-    }))
-  .query(({ ctx, input }) => {
-    return ctx.prisma.cms_carousels.findMany({
-      where: {
-        id:{
-          in: input.id
+    .input(
+      z.object({
+        id: z.array(z.string())
+      })
+    )
+    .query(({ ctx, input }) => {
+      return ctx.prisma.cms_carousels.findMany({
+        where: {
+          id: {
+            in: input.id
+          },
+          active: true
         },
-        active: true
-      },
-      orderBy: {
-        position: 'asc'
-      },
-      include: {
-        translations: {
-          include: {
-            lang: true
+        orderBy: {
+          position: 'asc'
+        },
+        include: {
+          translations: {
+            include: {
+              lang: true
+            }
           }
         }
-      }
-    });
-  }),
+      });
+    }),
   getById: protectedProcedure
-  .input(
-    z.object({
-      id: z.string()
-    })).query(({input, ctx }) => {
-    return ctx.prisma.cms_carousels.findFirst({
-      where: {
-        id: input.id
-      },
-      include: {
-        translations: {
-          include: {
-            lang: true
+    .input(
+      z.object({
+        id: z.string()
+      })
+    )
+    .query(({ input, ctx }) => {
+      return ctx.prisma.cms_carousels.findFirst({
+        where: {
+          id: input.id
+        },
+        include: {
+          translations: {
+            include: {
+              lang: true
+            }
           }
         }
-      }
-    });
-  }),
+      });
+    }),
 
   create: protectedProcedure
     .input(
@@ -89,7 +92,7 @@ export const CarrouselRouter = createTRPCRouter({
       });
     }),
 
-    Update: protectedProcedure
+  Update: protectedProcedure
     .input(
       z.object({
         id: z.string(),
@@ -110,13 +113,13 @@ export const CarrouselRouter = createTRPCRouter({
         textAlign: z.enum([TextAlignType.DEFAULT, TextAlignType.TEXT_LEFT, TextAlignType.TEXT_RIGHT])
       })
     )
-    .mutation(async({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       return ctx.prisma.$transaction(async (tx) => {
         await tx.carouselToTranslation.deleteMany({ where: { carouseld: input.id } });
 
         await tx.cms_carousels.update({
           where: {
-           id: input.id
+            id: input.id
           },
           data: {
             position: input.position,
@@ -132,18 +135,16 @@ export const CarrouselRouter = createTRPCRouter({
                 })
               }
             },
-            ...(input.deleteImage ? {image: null}: {}),
-            ...(input.image ? { image: input.image}: {}),
+            ...(input.deleteImage ? { image: null } : {}),
+            ...(input.image ? { image: input.image } : {}),
             type: input.type,
             textAlign: input.textAlign
           }
         });
-      })
-     
-     
+      });
     }),
 
-  delete: protectedProcedure.input(z.object({id: z.string()})).mutation(({ ctx, input }) => {
-    return ctx.prisma.cms_carousels.update({ where: { id: input.id }, data: {active: false} });
+  delete: protectedProcedure.input(z.object({ id: z.string() })).mutation(({ ctx, input }) => {
+    return ctx.prisma.cms_carousels.update({ where: { id: input.id }, data: { active: false } });
   })
 });

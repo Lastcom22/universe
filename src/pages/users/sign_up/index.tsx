@@ -8,7 +8,7 @@ import { get } from '@vercel/edge-config';
 import type { EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
 
-const sign_up = ({ setting }: {setting: EdgeConfig}) => {
+const sign_up = ({ setting }: { setting: EdgeConfig }) => {
   return <Register settings={setting.login} />;
 };
 
@@ -22,15 +22,15 @@ export default sign_up;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, sign_up.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
-  if(setting.login.require_register === 'false'){
+  if (setting.login.require_register === 'false') {
     return {
       redirect: {
         permanent: false,
         destination: '/404'
       }
-    }
+    };
   }
 
   return {

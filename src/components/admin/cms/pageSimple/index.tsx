@@ -95,7 +95,7 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
   }
 
   const removeLanguage = (id: string) => {
-    setValue(value - 1)
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
@@ -114,12 +114,12 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
 
   const save = api.pages.create.useMutation();
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+    if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.name || !input?.info.description) || !slug) {
       setOpenFlash(true);
       return;
     }
 
-    setLoading(true)
+    setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -164,9 +164,8 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
 
   return (
     <>
-    
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('add_page_simple')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -245,16 +244,22 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
           subtitle={t('page_directoryAndCollection.subtitleimagen')}
         />
         <FormGroup>
-          <FormControlLabel control={<Checkbox />} label={t('page_directoryAndCollection.checkboxMenu')} onChange={(e: any) => setMenuShow(e.target.checked as boolean)} />
-          <b className='text-[11px]'>{t('page_directoryAndCollection.checkboxMenuDesc')}</b>
-          <FormControlLabel className='mt-4' control={<Checkbox />} label={t('page_directoryAndCollection.checkboxEmail')} onChange={(e: any) => setEmailShow(e.target.checked as boolean)} />
+          <FormControlLabel
+            control={<Checkbox />}
+            label={t('page_directoryAndCollection.checkboxMenu')}
+            onChange={(e: any) => setMenuShow(e.target.checked as boolean)}
+          />
+          <b className="text-[11px]">{t('page_directoryAndCollection.checkboxMenuDesc')}</b>
+          <FormControlLabel
+            className="mt-4"
+            control={<Checkbox />}
+            label={t('page_directoryAndCollection.checkboxEmail')}
+            onChange={(e: any) => setEmailShow(e.target.checked as boolean)}
+          />
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('page_directoryAndCollection.addPage')}
           </Button>
 
@@ -262,10 +267,10 @@ const CreatePageSimple = ({ getLanguageId, uploadFn }: WithLanguageProps & WithU
             {t('page_directoryAndCollection.cancel')}
           </Button>
           {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+            <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+              <CircularProgress className="text-secondary" />
+            </div>
+          )}
         </div>
       </div>
     </>

@@ -137,7 +137,7 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
   const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+    if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.name || !input?.info.description) || !slug) {
       setOpenFlash(true);
       return;
     }
@@ -229,7 +229,7 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updatePageDirectory')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData

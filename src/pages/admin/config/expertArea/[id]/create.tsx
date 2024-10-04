@@ -45,10 +45,16 @@ const CreateQuestion = ({ id }: { id: string }) => {
 
   return (
     <>
-     <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('add_new_question')} />
-        <TextField className='my-4 w-full' required label={t('name')} value={name} onChange={(ev) => setName(ev.target.value)} />
-        <TextField className='my-4 w-full' label={t('weight')} type={'number'} value={weight} onChange={(ev) => setWeight(parseInt(ev.target.value))} />
+        <TextField className="my-4 w-full" required label={t('name')} value={name} onChange={(ev) => setName(ev.target.value)} />
+        <TextField
+          className="my-4 w-full"
+          label={t('weight')}
+          type={'number'}
+          value={weight}
+          onChange={(ev) => setWeight(parseInt(ev.target.value))}
+        />
         <Button classButton="text-white" label={t('add_new_question')} onClick={doCreate} disabled={!name} />
         {loading && <Loader />}
       </div>
@@ -59,7 +65,11 @@ const CreateQuestion = ({ id }: { id: string }) => {
 export default CreateQuestion;
 CreateQuestion.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 CreateQuestion.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

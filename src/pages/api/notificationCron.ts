@@ -18,7 +18,8 @@ async function sendAllNotifications() {
 
     const fontFaceStyle = getFontFaceStyle(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-    const htmlBody = (text: string) => `<!DOCTYPE html><html><head><style>${fontFaceStyle}</style></head><body><div>${text}</div></body></html>`;
+    const htmlBody = (text: string) =>
+      `<!DOCTYPE html><html><head><style>${fontFaceStyle}</style></head><body><div>${text}</div></body></html>`;
 
     const emails = notifications.map((noty) => {
       if (!noty.user) {

@@ -7,7 +7,7 @@ interface props {
   value: string;
   title: string;
   options: string;
-  required: boolean
+  required: boolean;
 }
 const CheckboxField = ({ value, title, onChange, options, required }: props) => {
   const [checkedValues, setCheckedValues] = useState<{ [key: string]: boolean }>({});
@@ -39,26 +39,25 @@ const CheckboxField = ({ value, title, onChange, options, required }: props) => 
 
   return (
     <>
-    <FormLabel component="legend">{title}</FormLabel>
-    <FormGroup>
-      {options?.split(',').map((option, index) => (
-        <FormControlLabel
-          required={required}
-          key={index}
-          control={
-            <Checkbox
-              checked={checkedValues[option.trim()] || false}
-              onChange={(event) => handleCheckboxChange(event)}
-              name={option.trim()}
-              value={option.trim()}
-            />
-          }
-          label={option.trim()}
-        />
-      ))}
-    </FormGroup>
+      <FormLabel component="legend">{title}</FormLabel>
+      <FormGroup>
+        {options?.split(',').map((option, index) => (
+          <FormControlLabel
+            required={required}
+            key={index}
+            control={
+              <Checkbox
+                checked={checkedValues[option.trim()] || false}
+                onChange={(event) => handleCheckboxChange(event)}
+                name={option.trim()}
+                value={option.trim()}
+              />
+            }
+            label={option.trim()}
+          />
+        ))}
+      </FormGroup>
     </>
-   
   );
 };
 

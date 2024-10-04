@@ -4,7 +4,7 @@ import { nullifyPassword } from '@/utils/excludePassword';
 import { z } from 'zod';
 
 export const rankingRouter = createTRPCRouter({
-  getAll: protectedOrPublicProcedure.query(async({ ctx }) => {
+  getAll: protectedOrPublicProcedure.query(async ({ ctx }) => {
     const result = await ctx.prisma.ranking.findMany({
       include: {
         user: {
@@ -19,16 +19,15 @@ export const rankingRouter = createTRPCRouter({
         }
       },
       orderBy: {
-        position: 'asc',
+        position: 'asc'
       }
     });
-    result.forEach((u)=> {
+    result.forEach((u) => {
       u.user = nullifyPassword(u.user);
-    })
-
+    });
   }),
 
-  getAllInView: protectedOrPublicProcedure.query(async({ ctx }) => {
+  getAllInView: protectedOrPublicProcedure.query(async ({ ctx }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.ranking.findMany({
       include: {
@@ -53,12 +52,12 @@ export const rankingRouter = createTRPCRouter({
         }
       },
       orderBy: {
-        position: 'asc',
+        position: 'asc'
       }
     });
 
     if (isUc3m) {
-      result.forEach((us)=>{
+      result.forEach((us) => {
         us.user.name = null;
         us.user.email = null;
         if (us.user.details) {
@@ -66,28 +65,33 @@ export const rankingRouter = createTRPCRouter({
           us.user.details.secondLastName = null;
           us.user.details.firstName = null;
         }
-      })
+      });
     }
 
-    result.forEach((u)=> {
-      u.user = nullifyPassword(u.user)
-    })
+    result.forEach((u) => {
+      u.user = nullifyPassword(u.user);
+    });
 
     return result;
   }),
 
-  create: protectedProcedureAdmin.input(z.object({
-    id: z.string(),
-    position: z.string(),
-  })).mutation(({ctx, input}) => {
-    return ctx.prisma.ranking.create({
-      data: {
-        userId: input.id,
-        position: input.position,
-      }
-    })
-  }),
+  create: protectedProcedureAdmin
+    .input(
+      z.object({
+        id: z.string(),
+        position: z.string()
+      })
+    )
+    .mutation(({ ctx, input }) => {
+      return ctx.prisma.ranking.create({
+        data: {
+          userId: input.id,
+          position: input.position
+        }
+      });
+    }),
 
-  delete: protectedProcedureAdmin.input(z.string()).mutation(({ctx, input}) => {return ctx.prisma.ranking.delete({where: {id: input}})})
-
+  delete: protectedProcedureAdmin.input(z.string()).mutation(({ ctx, input }) => {
+    return ctx.prisma.ranking.delete({ where: { id: input } });
+  })
 });

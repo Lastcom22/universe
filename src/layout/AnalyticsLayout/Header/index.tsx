@@ -8,20 +8,20 @@ const Header = () => {
 
   return (
     <div className="w-full max-sm:text-black">
-    <div className="m-auto flex w-full">
-      {/* Logo */}
-      <div className="flex items-center justify-start">
-        <Link href={'/analytics'}>
-          <Typography variant='h1' className='text-lg max-sm:text-white'>{t("logo")}</Typography>
-        </Link>
-      </div>
-      
-      {/* Perfil */}
-      <div className="flex justify-end flex-grow">
-        {<ProfileAnalytics />}
+      <div className="m-auto flex w-full">
+        {/* Logo */}
+        <div className="flex items-center justify-start">
+          <Link href={'/analytics'}>
+            <Typography variant="h1" className="text-lg max-sm:text-white">
+              {t('logo')}
+            </Typography>
+          </Link>
+        </div>
+
+        {/* Perfil */}
+        <div className="flex flex-grow justify-end">{<ProfileAnalytics />}</div>
       </div>
     </div>
-  </div>
   );
 };
 

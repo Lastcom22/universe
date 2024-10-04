@@ -36,7 +36,7 @@ const CardForPoints = ({ settings }: { settings: EdgeConfig }) => {
           <UserCard key={user.id} user={user} setting={settings} />
         ))}
       </div>
-      <div className="flex justify-end max-sm:mx-5 mt-6">
+      <div className="mt-6 flex justify-end max-sm:mx-5">
         <Button iconRight={faArrowRight as IconProp} classButton="justify-end" label={t('seeUser')} onClick={handelClick} />{' '}
       </div>
     </>

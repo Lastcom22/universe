@@ -76,7 +76,7 @@ export const roomRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.room.count({
-          where: { AND: [{ access: input.filter }, { active: true }, ...(!isAdmin ? [{ secret: false }] : [])] },
+          where: { AND: [{ access: input.filter }, { active: true }, ...(!isAdmin ? [{ secret: false }] : [])] }
         })
       ]);
     }),
@@ -252,7 +252,7 @@ export const roomRouter = createTRPCRouter({
               active: true
             },
             include: {
-              contestInfo: true,
+              contestInfo: true
             }
           }
         }

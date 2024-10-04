@@ -57,7 +57,7 @@ const InfoIdea = ({ idea, settings }: { idea: FullIdea; settings: EdgeConfig }) 
           <b>{t('Content')}: </b>
         </Typography>
         <div className="line-clamp-3 max-h-20 overflow-hidden">
-          <Typography variant="subtitle1" className='quill-content'>
+          <Typography variant="subtitle1" className="quill-content">
             {parse(idea?.description ?? '')}
           </Typography>
         </div>

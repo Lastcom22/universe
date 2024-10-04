@@ -33,15 +33,15 @@ const ContestActionBar = ({ contest }: { contest: ContestProps }) => {
   return (
     <div className="flex w-full flex-col rounded">
       <div className="flex flex-row justify-end pt-5">
-      <ModalConfirmationDelete
-            ref={dialogRef}
-            open={open}
-            closeModal={handleClose}
-            onConfirm={doDelete}
-            messageDialog={t('modalDelete.messageDeleteContest')}
-            textButton={t('modalDelete.textButton')}
-          />
-      <Tooltip title="Ver Notificaciones">
+        <ModalConfirmationDelete
+          ref={dialogRef}
+          open={open}
+          closeModal={handleClose}
+          onConfirm={doDelete}
+          messageDialog={t('modalDelete.messageDeleteContest')}
+          textButton={t('modalDelete.textButton')}
+        />
+        <Tooltip title="Ver Notificaciones">
           <Link href={`/contests/${contest.id}/notifications`}>
             <ButtonCircle
               ideaCardClass="bg-white text-secondary hover:shadow-2xl hover:bg-secondary hover:text-white"

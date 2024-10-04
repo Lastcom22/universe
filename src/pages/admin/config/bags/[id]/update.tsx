@@ -37,7 +37,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const bag = await prisma.bag.findUnique({
     where: {
-      id: id,
+      id: id
     },
     include: {
       bagInfo: true

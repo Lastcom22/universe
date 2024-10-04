@@ -12,17 +12,16 @@ import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 
 const App = () => {
-
-   const t = useTranslations('changePassword')
+  const t = useTranslations('changePassword');
 
   return (
-    <div className="flex sm:w-1/3 items-center justify-center mt-9">
-    <div className="w-full rounded-lg bg-white p-8 shadow-md">
-      <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
-      <Divider className="mb-5" />
-      <ChangePassword />
+    <div className="mt-9 flex items-center justify-center sm:w-1/3">
+      <div className="w-full rounded-lg bg-white p-8 shadow-md">
+        <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
+        <Divider className="mb-5" />
+        <ChangePassword />
+      </div>
     </div>
-  </div>
   );
 };
 

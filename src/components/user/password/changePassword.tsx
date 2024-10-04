@@ -10,7 +10,7 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import { api } from '@/utils/api';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 
-const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
+const ChangePassword = ({ sendNotifications }: WithNotificationProps) => {
   const t = useTranslations('changePassword');
   const [errors, setErrors] = useState('');
   const [email, setEmail] = useState('');
@@ -33,7 +33,7 @@ const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
     const isValid = /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email);
     if (!isValid) {
       setEmailError(t('InvalidEmail'));
-      setErrors(t('InvalidEmail'))
+      setErrors(t('InvalidEmail'));
       setOpenFlash(true);
       return false;
     } else if (!userFound) {
@@ -52,19 +52,19 @@ const ChangePassword = ({sendNotifications}: WithNotificationProps) => {
   const sendEmail = api.users.createTokenChangePassword.useMutation();
 
   const doSend = () => {
-    setIsLoading(true)
+    setIsLoading(true);
     if (validations()) {
       sendEmail
         .mutateAsync({
           email
         })
         .then(() => {
-            router.push('/login?emailChangePassword=true')
-            sendNotifications();
+          router.push('/login?emailChangePassword=true');
+          sendNotifications();
         })
         .catch((err) => console.log(err));
     }
-    setIsLoading(false)
+    setIsLoading(false);
   };
 
   const handleEmailChange = (event: ChangeEvent<HTMLInputElement>) => {

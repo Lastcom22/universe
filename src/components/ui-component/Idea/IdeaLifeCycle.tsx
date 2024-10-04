@@ -18,9 +18,8 @@ interface Props {
 }
 
 const IdeaLifeCycle = ({ currentCycle, image, detailView, size, isCard, avatarSize, width }: Props) => {
-  
   const { data: groupCycles, isLoading: lifeCycleGroupIsLoading } = api.lifeCycleGroup.getAll.useQuery();
- 
+
   if (lifeCycleGroupIsLoading || !groupCycles) return <>...</>;
 
   return (

@@ -8,7 +8,7 @@ import Button from '@/components/ui-component/Button';
 import { useTranslations } from 'next-intl';
 import { Skeleton } from '@mui/material';
 
-const CardManual = ({ settings }: {settings: EdgeConfig }) => {
+const CardManual = ({ settings }: { settings: EdgeConfig }) => {
   const router = useRouter();
   const t = useTranslations('Home.ranking');
   const { data: ranking, isLoading: loadingranking } = api.ranking.getAllInView.useQuery();
@@ -36,7 +36,7 @@ const CardManual = ({ settings }: {settings: EdgeConfig }) => {
         ))}
       </div>
 
-      <div className="flex justify-end max-sm:mx-5 mt-6">
+      <div className="mt-6 flex justify-end max-sm:mx-5">
         <Button iconRight={faArrowRight as IconProp} classButton="justify-end" label={t('seeUser')} onClick={handelClick} />{' '}
       </div>
     </>

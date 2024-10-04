@@ -12,7 +12,7 @@ import RepositoryPageEdit, { type Repository } from '@/components/ui-component/A
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import CollectionPageEdit, { type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
-import SimpleHtmlPageEdit, {type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
+import SimpleHtmlPageEdit, { type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
@@ -25,18 +25,22 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & { widgets: WidgetType[]; pageInfo: (pageToLanguage & { language: Language })[]; directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[] } & Repository & ItemCollection & { categories: FullRepositoryCategory[] };
+  page: Page & {
+    widgets: WidgetType[];
+    pageInfo: (pageToLanguage & { language: Language })[];
+    directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+  } & Repository &
+    ItemCollection & { categories: FullRepositoryCategory[] };
   languages: Language[];
   widgets: Widget[];
 }) => {
-
   const translate = useLocalizeOrDefault();
 
-  const translated = translate<pageToLanguage & { language: Language; }>(page);
+  const translated = translate<pageToLanguage & { language: Language }>(page);
   return (
     <>
       <div className="h-full min-h-fit w-full rounded bg-white p-5">
-        <h1 className='mb-10'>{translated?.name ?? page.title}</h1>
+        <h1 className="mb-10">{translated?.name ?? page.title}</h1>
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
         {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
@@ -51,12 +55,16 @@ export default EditPage;
 
 EditPage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 EditPage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='pagina' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="pagina" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, EditPage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const { id } = context.query;
 
   const page = await prisma.page.findUniqueOrThrow({
@@ -102,7 +110,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         orderBy: {
           position: 'asc'
         },
-        where:{
+        where: {
           active: true
         },
         include: {
@@ -127,20 +135,18 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const cmsDisabled = setting.cms.innovation_portal_level === 'false';
 
-  if ((cmsDisabled && (page.type === 'DIRECTORY' || page.type === 'COLLECTION'))){
+  if (cmsDisabled && (page.type === 'DIRECTORY' || page.type === 'COLLECTION')) {
     return {
       redirect: {
         permanent: false,
         destination: '/404'
       }
-    }
+    };
   }
-  
-
 
   const widgets = await prisma.widget.findMany();
 
-  const languages = await prisma.language.findMany()
+  const languages = await prisma.language.findMany();
 
   const formattedPage = {
     ...page,
@@ -171,16 +177,14 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       directoryPage: {
         ...item.directoryPage,
         createdAt: DateTimeFormat(item.directoryPage.createdAt),
-        updatedAt: DateTimeFormat(item.directoryPage.updatedAt),
+        updatedAt: DateTimeFormat(item.directoryPage.updatedAt)
       }
     })),
-    categories: page.categories.map((cate)=> ({
+    categories: page.categories.map((cate) => ({
       ...cate,
       createdAt: DateTimeFormat(cate.createdAt),
       updatedAt: DateTimeFormat(cate.updatedAt)
     }))
-    
-
   };
 
   return {

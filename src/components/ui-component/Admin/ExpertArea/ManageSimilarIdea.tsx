@@ -48,8 +48,7 @@ const ManageSimilarIdeasModal = ({
   open: boolean;
   evaluatingIdea: string | null;
   setOpen: (opn: boolean) => void;
-} &
-  WithNotificationProps) => {
+} & WithNotificationProps) => {
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
 
   const t = useTranslations('AdminExpertArea.similarIdeas');
@@ -259,10 +258,7 @@ const ManageSimilarIdeasModal = ({
         )}
         <div className="mb-5 rounded p-4 shadow-md">
           <b>{t('content')} </b>
-          <div className="line-clamp-3 max-h-20 overflow-hidden quill-content">
-            {' '}
-            {parse(data?.description ?? '')}
-          </div>
+          <div className="quill-content line-clamp-3 max-h-20 overflow-hidden"> {parse(data?.description ?? '')}</div>
         </div>
         <Divider />
         <div className="mt-3 flex justify-end">
@@ -325,7 +321,7 @@ const ManageSimilarIdeasModal = ({
                     return (
                       <div className="my-5" key={duplicate.id}>
                         <a href={`/ideas/${duplicate.mainIdea.id}/view`} target="_blank" className="text-blue-500 hover:text-secondary">
-                          { duplicate.mainIdea?.title}
+                          {duplicate.mainIdea?.title}
                         </a>
                         <div className="mt-3">
                           <Button

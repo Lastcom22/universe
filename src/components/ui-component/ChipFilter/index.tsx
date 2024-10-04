@@ -24,15 +24,15 @@ const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
               color: colorText
             },
             '& .MuiChip-deleteIcon:hover': {
-              color: 'gray',
+              color: 'gray'
             },
             color: colorText,
             height: 'auto',
-            paddingY: .5,
+            paddingY: 0.5,
             '& .MuiChip-label': {
               display: 'block',
-              whiteSpace: 'normal',
-            },
+              whiteSpace: 'normal'
+            }
           }}
           label={label}
           onDelete={() => onDelete?.()}
@@ -46,12 +46,12 @@ const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
           className="bg-white"
           label={label}
           sx={{
-           height: 'auto',
-           paddingY: .5,
+            height: 'auto',
+            paddingY: 0.5,
             '& .MuiChip-label': {
               display: 'block',
-              whiteSpace: 'normal',
-            },
+              whiteSpace: 'normal'
+            }
           }}
           onClick={() => onClick?.()}
         />

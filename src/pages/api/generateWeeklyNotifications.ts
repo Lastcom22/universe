@@ -134,7 +134,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
     });
 
-    const expertsData = users.map(userExpert => {
+    const expertsData = users.map((userExpert) => {
       return {
         userId: userExpert.id,
         ideasCategory: userExpert.categories.reduce((acc, category) => acc + category.ideas.length, 0),
@@ -156,7 +156,6 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
 
     const sendDateDefault = new Date();
     sendDateDefault.setMinutes(sendDateDefault.getMinutes() - 10);
-
 
     await prisma.$transaction(async (tx) => {
       await sendNotificationsMonth({

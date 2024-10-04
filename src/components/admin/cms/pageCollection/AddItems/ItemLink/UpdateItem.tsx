@@ -6,7 +6,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
+import {
+  InputLabel,
+  Tab,
+  Tabs,
+  IconButton,
+  Menu,
+  MenuItem,
+  Button,
+  FormGroup,
+  FormControlLabel,
+  Checkbox,
+  CircularProgress
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -17,7 +29,7 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
 import React, { useState, useEffect, useMemo, type BaseSyntheticEvent, useRef } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-import type{ Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
+import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import AddItemLinkInfo from './infoLink';
@@ -32,7 +44,17 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollectionItems & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment} } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItemLink = ({
+  item,
+  getLanguageId,
+  uploadFn
+}: {
+  item: PagesCollectionItems & {
+    translations: (PageItemToTranslation & { language: Language })[];
+    attachments: PageCollectionItemAttachment;
+  };
+} & WithLanguageProps &
+  WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const dialogRef = useRef();
   const router = useRouter();
@@ -43,7 +65,7 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
   const [position, setPosition] = useState(item.position);
 
   const [value, setValue] = useState(0);
-  const [newWindows, setNewWindows] = useState(item.openNewPage)
+  const [newWindows, setNewWindows] = useState(item.openNewPage);
   const [imagen, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(item?.image ? [item.image] : [])]);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
@@ -58,12 +80,12 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
     item.translations.map((info) => {
       return {
         languageId: info.langId,
-        info: { name: info.title, description: info.body, link: info.url ?? ''}
+        info: { name: info.title, description: info.body, link: info.url ?? '' }
       };
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x) => x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -79,12 +101,21 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
     }
   }, [openFlash]);
 
-
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
 
-  function manageLanguageInputs({ langId, name, description, link }: { langId: string; name?: string; description?: string, link?: string }) {
+  function manageLanguageInputs({
+    langId,
+    name,
+    description,
+    link
+  }: {
+    langId: string;
+    name?: string;
+    description?: string;
+    link?: string;
+  }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
     if (langInputIndex === -1) {
@@ -127,11 +158,16 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) => !input?.info.name || !input?.info.description || !input?.info.link || input?.info.description === '<p><br></p>'
+      )
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let imageUrl = '';
     let withImageSuccess = true;
 
@@ -203,21 +239,20 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
       .catch((err) => console.log(err));
   };
 
-
   const ITEM_HEIGHT = 48;
 
   return (
     <>
-    <ModalConfirmationDelete
-            ref={dialogRef}
-            open={open}
-            closeModal={handleClose}
-            onConfirm={deleteImage}
-            messageDialog={t('modalDelete.messageDialog')}
-            textButton={t('modalDelete.textButton')}
-          />
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={deleteImage}
+        messageDialog={t('modalDelete.messageDialog')}
+        textButton={t('modalDelete.textButton')}
+      />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('update_link')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -299,7 +334,7 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
           removeImgCallback={removeImgCallback}
         />
 
-          <FormGroup>
+        <FormGroup>
           <FormControlLabel
             className="mt-4"
             control={<Checkbox checked={newWindows} />}
@@ -309,10 +344,7 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
@@ -320,10 +352,10 @@ const UpdateItemLink = ({ item, getLanguageId, uploadFn }: { item: PagesCollecti
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

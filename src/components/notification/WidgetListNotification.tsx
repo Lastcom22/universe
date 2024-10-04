@@ -81,7 +81,7 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
                 )}
                 <div
                   onClick={() => goToNotificationObject({ id: not.id, link: not.link })}
-                  className="cursor-pointer px-3 py-2 text-xs hover:text-secondary quill-content"
+                  className="quill-content cursor-pointer px-3 py-2 text-xs hover:text-secondary"
                 >
                   {parse(not.text)}
                 </div>
@@ -91,7 +91,7 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
         </div>
       ) : (
         <div className="rounded p-4 text-center text-gray-600">
-          <FeedbackIcon className='text-secondary' />
+          <FeedbackIcon className="text-secondary" />
           <p className="text-sm">No tienes notificaciones nuevas</p>
         </div>
       )}

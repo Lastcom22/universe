@@ -11,7 +11,6 @@ import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 
 const App = ({ email }: { email: string }) => {
-  
   return <SendEmail email={email} />;
 };
 
@@ -35,9 +34,9 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     where: {
       email: decodedEmail
     }
-  })
+  });
 
-  if(!email || !user || user.confirmed){
+  if (!email || !user || user.confirmed) {
     return {
       redirect: {
         permanent: false,
