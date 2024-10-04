@@ -14,7 +14,7 @@ export type IdeaLanguageInputInfo = {
 const PageDirectoryInfo = ({
   language,
   languageInfo,
-  manageValues,
+  manageValues
 }: {
   language: Language;
   languageInfo?: IdeaLanguageInputInfo;
@@ -22,7 +22,7 @@ const PageDirectoryInfo = ({
 }) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   return (
-    <div className='cursor-pointer rounded-lg bg-slate-100 py-1 px-3'>
+    <div className="cursor-pointer rounded-lg bg-slate-100 px-3 py-1">
       <InputText
         title={t('menu-item-title')}
         required={true}
@@ -42,7 +42,7 @@ const PageDirectoryInfo = ({
           manageValues({ langId: language.id, description: val });
         }}
         value={languageInfo?.info.description}
-        className="cursor-pointer rounder-md border-1 bg-inherit px-4 py-2 min-h-20 focus:outline-none"
+        className="rounder-md border-1 min-h-20 cursor-pointer bg-inherit px-4 py-2 focus:outline-none"
         style={{ minHeight: '90px' }}
         subtitle={t('charactersMax')}
       />

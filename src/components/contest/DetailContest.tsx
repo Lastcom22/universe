@@ -12,27 +12,27 @@ import { type EdgeConfig } from '@/types/edge_config';
 
 type counts = {
   _count: {
-    _all: number | null
+    _all: number | null;
   };
   _sum: {
-    totalComments: number | null
-    totalViews: number | null
-    totalVotes: number | null
-  }
-}
+    totalComments: number | null;
+    totalViews: number | null;
+    totalVotes: number | null;
+  };
+};
 
 export type ContestProps = Contest & {
   contestInfo: ContestToLanguage[];
   counts?: counts;
-  winningIdeas?: (IdeaView & {tag: Tags | null})[];
+  winningIdeas?: (IdeaView & { tag: Tags | null })[];
   ideas: (IdeaToContest & {
-    idea: IdeaView & {tag: Tags | null};
+    idea: IdeaView & { tag: Tags | null };
   })[];
-  room: (Room & {roomInfo: RoomToLanguage[]} | null)
+  room: (Room & { roomInfo: RoomToLanguage[] }) | null;
   categories: Category[];
 };
 
-const DetailContest = ({setting, getLanguageId }: {setting: EdgeConfig} & WithLanguageProps) => {
+const DetailContest = ({ setting, getLanguageId }: { setting: EdgeConfig } & WithLanguageProps) => {
   const router = useRouter();
   const now = new Date();
 
@@ -49,13 +49,13 @@ const DetailContest = ({setting, getLanguageId }: {setting: EdgeConfig} & WithLa
 
   return (
     <div className="flex w-full max-w-6xl flex-col">
-      <BreadcrumbsIdea id={idContest} name={contestData?.contestInfo[0]?.title ?? 'none'}/>
+      <BreadcrumbsIdea id={idContest} name={contestData?.contestInfo[0]?.title ?? 'none'} />
       <div className="mb-5 flex flex-row max-sm:flex-col">
         <ContestDetail contest={contestData} getLanguageId={getLanguageId} />
-        
-        <SidebarContestDetail contest={contestData} getLanguageId={getLanguageId}/>
+
+        <SidebarContestDetail contest={contestData} getLanguageId={getLanguageId} />
       </div>
-      {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} setting={setting}/>}
+      {contestData.startDate <= now && <ContestLastestIdeas contest={contestData} setting={setting} />}
     </div>
   );
 };

@@ -6,7 +6,7 @@ import type { Language, PageCollectionItemAttachment, PageItemToTranslation, Pag
 import { type GetServerSidePropsContext } from 'next';
 import React, { type ReactElement } from 'react';
 import Admin from '../../';
-import UpdateItemArchive from '@/components/admin/cms/pageCollection/AddItems/ItemArchive/UpdateItem'
+import UpdateItemArchive from '@/components/admin/cms/pageCollection/AddItems/ItemArchive/UpdateItem';
 import UpdateItemModal from '@/components/admin/cms/pageCollection/AddItems/ItemModal/UpdateItem';
 import UpdateItemLink from '@/components/admin/cms/pageCollection/AddItems/ItemLink/UpdateItem';
 import UpdateItemArticle from '@/components/admin/cms/pageCollection/AddItems/ItemArticle/UpdateItem';
@@ -19,17 +19,18 @@ import { type EdgeConfig } from '@/types/edge_config';
 const UpdatePage = ({
   items
 }: {
-  items: PagesCollectionItems & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment}
+  items: PagesCollectionItems & {
+    translations: (PageItemToTranslation & { language: Language })[];
+    attachments: PageCollectionItemAttachment;
+  };
 }) => {
-
   return (
     <>
-        {items.type === 'ARCHIVE' && <UpdateItemArchive item={items}/>}
-        {items.type === 'MODAL' && <UpdateItemModal item={items}/>}
-        {items.type === 'ARTICLE' && <UpdateItemArticle item={items}/>}
-        {items.type === 'LINK' && <UpdateItemLink item={items}/>}
-        {items.type === 'VIDEO' && <UpdateItemVideo item={items}/>}
-       
+      {items.type === 'ARCHIVE' && <UpdateItemArchive item={items} />}
+      {items.type === 'MODAL' && <UpdateItemModal item={items} />}
+      {items.type === 'ARTICLE' && <UpdateItemArticle item={items} />}
+      {items.type === 'LINK' && <UpdateItemLink item={items} />}
+      {items.type === 'VIDEO' && <UpdateItemVideo item={items} />}
     </>
   );
 };
@@ -38,25 +39,28 @@ export default UpdatePage;
 
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='updateItems' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="updateItems" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const { id } = context.query;
 
   const cmsDisabled = setting.cms.innovation_portal_level === 'false';
 
-  if (cmsDisabled){
+  if (cmsDisabled) {
     return {
       redirect: {
         permanent: false,
         destination: '/404'
       }
-    }
+    };
   }
-
 
   const items = await prisma.pagesCollectionItems.findUniqueOrThrow({
     where: {
@@ -65,7 +69,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       attachments: true,
       translations: {
-        include:{
+        include: {
           lang: true
         }
       }
@@ -77,13 +81,12 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
     createdAt: DateTimeFormat(items?.createdAt),
     updatedAt: DateTimeFormat(items.updatedAt),
-    attachments: items.attachments.map((att)=>({
+    attachments: items.attachments.map((att) => ({
       ...att,
       createdAt: DateTimeFormat(att?.createdAt),
       updatedAt: DateTimeFormat(att?.updatedAt)
     }))
-  }
-  
+  };
 
   return {
     props: {

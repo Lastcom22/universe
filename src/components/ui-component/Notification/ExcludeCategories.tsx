@@ -7,8 +7,8 @@ import type { Category, Notification } from '@prisma/client';
 
 type props = {
   notification: Notification & { excluded_categories: Category[] };
-  setToAddCategories: Dispatch<SetStateAction<AutocompleteInput[]>>
-  setDeletedCategories: Dispatch<SetStateAction<AutocompleteInput[]>>
+  setToAddCategories: Dispatch<SetStateAction<AutocompleteInput[]>>;
+  setDeletedCategories: Dispatch<SetStateAction<AutocompleteInput[]>>;
 };
 
 const ExcludeCategories = ({ notification, setDeletedCategories, setToAddCategories }: props) => {
@@ -30,16 +30,22 @@ const ExcludeCategories = ({ notification, setDeletedCategories, setToAddCategor
     );
   }, [categoryData]);
 
-  const deleteCategory = useCallback((val: AutocompleteInput) => {
-    setDeletedCategories((prev) => [...prev, val]);
-    setAutoCompleteValueCategory((autoCompleteValue) => autoCompleteValue.filter((filterCategories) => val.id !== filterCategories.id));
-  }, [setDeletedCategories]);
+  const deleteCategory = useCallback(
+    (val: AutocompleteInput) => {
+      setDeletedCategories((prev) => [...prev, val]);
+      setAutoCompleteValueCategory((autoCompleteValue) => autoCompleteValue.filter((filterCategories) => val.id !== filterCategories.id));
+    },
+    [setDeletedCategories]
+  );
 
-  const addCategory = useCallback((val: AutocompleteInput | AutocompleteInput[]) => {
-    const newCategory = !Array.isArray(val) ? [val] : val;
-    setToAddCategories(newCategory);
-    setAutoCompleteValueCategory(newCategory);
-  }, [setToAddCategories]);
+  const addCategory = useCallback(
+    (val: AutocompleteInput | AutocompleteInput[]) => {
+      const newCategory = !Array.isArray(val) ? [val] : val;
+      setToAddCategories(newCategory);
+      setAutoCompleteValueCategory(newCategory);
+    },
+    [setToAddCategories]
+  );
 
   return (
     <>

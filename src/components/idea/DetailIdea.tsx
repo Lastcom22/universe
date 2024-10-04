@@ -20,7 +20,7 @@ import CommentsPublicSeccion from '../ui-component/IdeaComment/publicComments';
 import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
 import { type EdgeConfig } from '@/types/edge_config';
 
-const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
+const DetailIdea = ({ setting }: { setting: EdgeConfig }) => {
   const t = useTranslations('DetailIdea');
   const router = useRouter();
   const { data } = useSession();
@@ -52,7 +52,7 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
     return null;
   }
 
-  const experCatgory = userMe?.categories.some((c)=> c.id === ideaData.categoryId);
+  const experCatgory = userMe?.categories.some((c) => c.id === ideaData.categoryId);
 
   const userExpert = userMe?.contests?.some((userContest) =>
     ideaData.ideaToContest.some((ideaContest) => ideaContest.contestId === userContest.id)
@@ -73,11 +73,7 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
   return (
     <>
       {ideaData.reportDuplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
-      {ideaCreateSuccess ? (
-        <FlashMessage open={true} severity="success" title={t('createSuccess')} />
-      ) : (
-        ''
-      )}
+      {ideaCreateSuccess ? <FlashMessage open={true} severity="success" title={t('createSuccess')} /> : ''}
       {ideaData.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') ? (
         <FlashMessage open={true} severity="warning" title={t('reportAbuse')} />
       ) : (
@@ -86,19 +82,17 @@ const DetailIdea = ({setting}: {setting: EdgeConfig}) => {
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.title ?? 'none'} />
         <div className="mb-24 flex flex-col sm:flex-row">
-          <IdeaDetail idea={ideaData} userMeId={user?.id} settings={setting}/>
-          <SidebarIdeaDetail idea={ideaData}  settings={setting}/>
+          <IdeaDetail idea={ideaData} userMeId={user?.id} settings={setting} />
+          <SidebarIdeaDetail idea={ideaData} settings={setting} />
         </div>
-        {
-          user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors, setting.evaluation_idea) && (
-            <div className="mt-2">
+        {user && ShowEvaluation(!!ideaData.ideaToContest, userExpert, experCatgory, userAutors, setting.evaluation_idea) && (
+          <div className="mt-2">
             <IdeaEvaluations idea={ideaData} settings={setting} />
           </div>
-          )
-        }
+        )}
         {user ? (
           <div>
-            <IdeaComment idea={ideaData} settings={setting}/>
+            <IdeaComment idea={ideaData} settings={setting} />
           </div>
         ) : (
           <CommentsPublicSeccion ideaId={ideaData.id} />

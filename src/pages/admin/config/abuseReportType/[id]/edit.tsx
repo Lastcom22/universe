@@ -19,7 +19,9 @@ function Page({ data }: { data: dataAbuseReportType }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
   );
 };
 

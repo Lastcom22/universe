@@ -44,17 +44,17 @@ const ModalsMassActionsRoomsUsers = ({ idsSelect, openNewRoom, handleClose, open
     <Dialog open={openNewRoom} onClose={handleClose}>
       <DialogTitle>{openDeleteRoom ? t('TitleDel') : t('titleAdd')}</DialogTitle>
       <DialogContent>
-          <div>
-            <SelectWithTitle
-              containerClassName="mb-0"
-              id="select-category"
-              loading={isLoadingRoom}
-              value={roomId}
-              options={rooms?.map((r) => ({ text: r.roomInfo[0]?.name ?? '', value: r.id })) ?? []}
-              label={'Room'}
-              onChange={(val) => setRoomId(val)}
-            />
-          </div>
+        <div>
+          <SelectWithTitle
+            containerClassName="mb-0"
+            id="select-category"
+            loading={isLoadingRoom}
+            value={roomId}
+            options={rooms?.map((r) => ({ text: r.roomInfo[0]?.name ?? '', value: r.id })) ?? []}
+            label={'Room'}
+            onChange={(val) => setRoomId(val)}
+          />
+        </div>
       </DialogContent>
       <DialogActions>
         <Button onClick={handleClose}>{t('cancel')}</Button>

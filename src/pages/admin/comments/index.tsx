@@ -46,10 +46,9 @@ const AdminComments = () => {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
   const localeText = LangDataGrid();
-  const t = useTranslations('AdminComments')
+  const t = useTranslations('AdminComments');
 
   const id = router.query.id;
-
 
   const getDefaultFilters = () => {
     const defaultFilters = [];
@@ -75,7 +74,6 @@ const AdminComments = () => {
     }
   }, [id]);
 
-
   const [paginationModel, setPaginationModel] = useState({
     pageSize: 20,
     page: 0
@@ -86,7 +84,7 @@ const AdminComments = () => {
     logicOperator: 'and'
   });
 
-const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
+  const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
     paginationModel,
     filterModel
   });
@@ -109,23 +107,29 @@ const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
 
   const doDelete = (commentId: string, ideaId: string) => {
     if (window.confirm(t('Delete'))) {
-    setLoading(true);
-    deleteFn
-      .mutateAsync({ commentId, ideaId })
-      .then(() => {
-        router.reload();
-      })
-      .catch((err) => {
-        console.error(err);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+      setLoading(true);
+      deleteFn
+        .mutateAsync({ commentId, ideaId })
+        .then(() => {
+          router.reload();
+        })
+        .catch((err) => {
+          console.error(err);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
     }
   };
 
   const columns: GridColDef<FullComment>[] = [
-    { field: 'id', headerName: 'ID', filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'), width: 200, pinnable: true },
+    {
+      field: 'id',
+      headerName: 'ID',
+      filterOperators: getGridStringOperators().filter((operator) => operator.value !== 'isAnyOf'),
+      width: 200,
+      pinnable: true
+    },
     { field: 'body', headerName: t('Comment'), width: 200 },
     {
       field: 'idea.title',
@@ -143,7 +147,6 @@ const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
       valueGetter(params) {
         const idea = params.row.idea;
         return idea?.title;
-        
       }
     },
     {
@@ -174,7 +177,7 @@ const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
           <GridActionsCellItem
             showInMenu
             key={'delete'}
-            label={t("Delete")}
+            label={t('Delete')}
             onClick={() => {
               doDelete(params.id as string, params.row.idea.id);
             }}
@@ -217,10 +220,9 @@ const { data, isLoading } = api.comment.getAllInAdmin.useQuery({
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: CustomToolbar }}
-
           filterModel={filterModel as GridFilterModel}
           onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
@@ -233,7 +235,7 @@ export default AdminComments;
 AdminComments.messages = ['AdminComments', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminComments.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='comments' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="comments" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -242,8 +244,6 @@ AdminComments.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminComments.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
-
-  
 
   return {
     props: {

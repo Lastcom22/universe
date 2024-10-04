@@ -48,7 +48,7 @@ const ViewNotifications = ({ id }: { id: string }) => {
                 <b>{t('text.title')}: </b>
                 <div className="prose">{parse(x.defaultText)}</div>
               </p>
-              <p className='quill-content'>
+              <p className="quill-content">
                 <b>{t('email.title')}: </b>
                 {parse(x.defaultEmailText)}
               </p>

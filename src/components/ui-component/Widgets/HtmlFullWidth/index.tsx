@@ -7,13 +7,12 @@ const HtmlFullWidthWidget = ({ widget }: { widget: { type: string; content: Pris
   const langUser = useUserLanguage();
   const locale = langUser[1]?.toUpperCase() ?? 'es';
 
-
-  const widgetContent = widget.content as {[key:string]: string}
+  const widgetContent = widget.content as { [key: string]: string };
 
   const keys = Object.keys(widgetContent);
   const content = widgetContent.hasOwnProperty(locale) ? widgetContent[locale]! : keys.length ? widgetContent[keys[0]!]! : '';
 
-  return <div className="mb-5 quill-content">{ParceHtmlDOMPurify(content)}</div>;
+  return <div className="quill-content mb-5">{ParceHtmlDOMPurify(content)}</div>;
 };
 
 export default HtmlFullWidthWidget;

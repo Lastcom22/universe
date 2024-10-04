@@ -7,7 +7,7 @@ export interface WithLanguageProps {
 
 const withLanguage = <P extends object>(WrappedComponent: React.ComponentType<P>): React.FC<Omit<P, 'getLanguageId'>> => {
   const Component = ({ ...props }: Omit<P, 'getLanguageId'>) => {
-    const [language] = useUserLanguage()
+    const [language] = useUserLanguage();
     const getLanguageId = useCallback(() => {
       return language;
     }, [language]);

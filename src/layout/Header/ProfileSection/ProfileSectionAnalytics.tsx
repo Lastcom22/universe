@@ -19,7 +19,6 @@ type options = {
   onClick?: string;
 };
 
-
 const ProfileAnalytics = () => {
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
 

@@ -7,7 +7,7 @@ import Image from 'next/image';
 
 ChartJS.register(...registerables);
 
-const ReturnOfInvestment = ({release_date}: {release_date: string }) => {
+const ReturnOfInvestment = ({ release_date }: { release_date: string }) => {
   const t = useTranslations('Analytics.ViewQualityOfIdeas');
   const [dataImplanted, setDataImplanted] = useState<number[]>([]);
   const [dataLatente, setDataLatente] = useState<number[]>([]);
@@ -15,7 +15,7 @@ const ReturnOfInvestment = ({release_date}: {release_date: string }) => {
   const [interval, setInterval] = useState<string>('day');
 
   const { data: roiData, isLoading: isLoadingROI } = api.analytics.getROIAnalytics.useQuery({
-    gte: release_date,
+    gte: release_date
   });
 
   useEffect(() => {
@@ -32,9 +32,9 @@ const ReturnOfInvestment = ({release_date}: {release_date: string }) => {
     scales: {
       y: {
         beginAtZero: true,
-        precision: 0,
-      },
-    },
+        precision: 0
+      }
+    }
   };
 
   const clearDataLatente = dataLatente.every((numero) => numero === 0);
@@ -48,16 +48,16 @@ const ReturnOfInvestment = ({release_date}: {release_date: string }) => {
         data: dataLatente,
         fill: true,
         backgroundColor: 'rgba(75,192,192,0.2)',
-        borderColor: 'rgba(75,192,192,1)',
+        borderColor: 'rgba(75,192,192,1)'
       },
       {
         label: `${t('ROIImplantado')} ${t(interval)}`,
         data: dataImplanted,
         fill: true,
         backgroundColor: 'rgba(255, 99, 132, 0.2)',
-        borderColor: 'rgba(255, 99, 132, 1)',
-      },
-    ],
+        borderColor: 'rgba(255, 99, 132, 1)'
+      }
+    ]
   };
 
   if (isLoadingROI) return <>...</>;

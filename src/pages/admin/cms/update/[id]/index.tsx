@@ -44,7 +44,7 @@ export default UpdatePage;
 UpdatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 UpdatePage.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='updatePage' variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage="updatePage" variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -52,7 +52,7 @@ UpdatePage.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, UpdatePage.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const cmsDisabled = setting.cms.innovation_portal_level === 'false';
   const { id } = context.query;
 
@@ -95,13 +95,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  if ((cmsDisabled && (page.type === 'COLLECTION' || page.type === 'DIRECTORY'))){
+  if (cmsDisabled && (page.type === 'COLLECTION' || page.type === 'DIRECTORY')) {
     return {
       redirect: {
         permanent: false,
         destination: '/404'
       }
-    }
+    };
   }
 
   const formattedPage = {

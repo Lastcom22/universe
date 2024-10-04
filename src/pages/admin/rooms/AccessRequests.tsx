@@ -14,7 +14,7 @@ import { type roomFull } from '.';
 import AdminRooms from '@/components/admin/room/AccessRequests';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 
 type props = RoomInvitation & { room: roomFull; user: User };
 
@@ -27,7 +27,7 @@ export default Page;
 Page.messages = ['AdminExpertArea', 'AdminIdeas', ...Admin.messages, ...Layout.messages];
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='requestAccess' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="requestAccess" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -36,18 +36,18 @@ Page.getLayout = function getLayout(page: ReactElement) {
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, Page.messages);
 
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const disabledRoom = setting.rooms.disabled === 'true';
 
-  if(disabledRoom) {
+  if (disabledRoom) {
     return {
-        redirect: {
-          permanent: false,
-          destination: '/404'
-        }
-      };
-}
+      redirect: {
+        permanent: false,
+        destination: '/404'
+      }
+    };
+  }
 
   const roomInvitation = await prisma.roomInvitation.findMany({
     include: {
@@ -73,8 +73,8 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
       roomInvitation: roomInvitation.map((roomi) => ({
         ...roomi,
         room: {
-        ...roomi.room,
-        createdAt: roomi.room.createdAt.getTime()
+          ...roomi.room,
+          createdAt: roomi.room.createdAt.getTime()
         },
         createdAt: roomi.createdAt.getTime(),
         user: {

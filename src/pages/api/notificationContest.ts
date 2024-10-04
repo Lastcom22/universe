@@ -5,7 +5,11 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { startOfDay, addDays, isFuture } from 'date-fns';
 import type { Contest, ContestToLanguage } from '@prisma/client';
 
-async function sendNotification(notificationCodes: string[], contest: Contest & {contestInfo: ContestToLanguage[]}, sendingDate: Date | null) {
+async function sendNotification(
+  notificationCodes: string[],
+  contest: Contest & { contestInfo: ContestToLanguage[] },
+  sendingDate: Date | null
+) {
   console.log(`Sending notification for contest ${contest.id}`);
   if (!sendingDate || sendingDate === null) return;
   const objectId = contest.id;

@@ -13,7 +13,12 @@ interface ClientData {
 const MetaTags = () => {
   const clientData: ClientData = clientsData.clients[env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_repsol'] || undefined;
 
-  if (!clientData) return <Head><link rel="icon" href={env.NEXT_PUBLIC_FAVICON} /></Head>;
+  if (!clientData)
+    return (
+      <Head>
+        <link rel="icon" href={env.NEXT_PUBLIC_FAVICON} />
+      </Head>
+    );
   return (
     <Head>
       <meta name="description" content={clientData.description} />

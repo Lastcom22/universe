@@ -9,13 +9,17 @@ import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 
 const CreatePage = () => {
-  return <CreatePageSimple />
+  return <CreatePageSimple />;
 };
 
 export default CreatePage;
 CreatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreatePage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='createPage' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="createPage" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

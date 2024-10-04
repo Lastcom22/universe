@@ -3,11 +3,11 @@ import TabPanel from '@/components/ui-component/TabPanel';
 import { Tab, Tabs } from '@mui/material';
 import type { Language, Page, PageToWidget, pageToLanguage } from '@prisma/client';
 import { useTranslations } from 'next-intl';
-import React, {  useState } from 'react';
+import React, { useState } from 'react';
 import parse from 'html-react-parser';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type Repository } from './RepositoryPageEdit';
-import {type FullRepositoryCategory } from './PageSimpleHtml';
+import { type FullRepositoryCategory } from './PageSimpleHtml';
 
 export type WidgetType = PageToWidget;
 type PageType = Page &
@@ -48,11 +48,15 @@ const DirectoryPageEdit = ({ page, getLanguageId }: { page: PageType } & WithLan
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('title')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(info?.name ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(info?.name ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('body')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(info?.description ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(info?.description ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('menuSelect')}</TableCell>

@@ -25,7 +25,7 @@ const CardGeneral = ({ icon, info, counter, url, title, tooltip, link, textLink 
           </Tooltip>
         )}
       </h5>
-      <h1 className={`mb-4 mt-2 text-5xl ${counter === 0 ? 'text-gray-400': ''}`}>{counter}</h1>
+      <h1 className={`mb-4 mt-2 text-5xl ${counter === 0 ? 'text-gray-400' : ''}`}>{counter}</h1>
       {link ? (
         <h6 className="text-sm font-thin text-gray-500">
           {info}

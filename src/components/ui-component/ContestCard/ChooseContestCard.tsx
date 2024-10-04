@@ -12,11 +12,15 @@ import { type ContestToLanguage } from '@prisma/client';
 
 export type contestCardChoose = {
   id: string;
-  image?: string | null
+  image?: string | null;
   contestInfo: ContestToLanguage[];
 };
 
-const ContestCardChoose = ({ contest, getLanguageId, cardChoose }: { cardChoose: boolean; contest: contestCardChoose } & WithLanguageProps) => {
+const ContestCardChoose = ({
+  contest,
+  getLanguageId,
+  cardChoose
+}: { cardChoose: boolean; contest: contestCardChoose } & WithLanguageProps) => {
   const router = useRouter();
   const t = useTranslations('ChooseActivity');
 

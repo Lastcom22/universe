@@ -11,22 +11,20 @@ import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 //Video and link
 const ItemsInfo = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
-
-const {data, isLoading} = api.pages.getAllItem.useQuery({id})
+  const { data, isLoading } = api.pages.getAllItem.useQuery({ id });
 
   const t = useTranslations('AdminCms');
   const LanguageId = getLanguageId();
   const langUser = useUserLanguage();
- 
 
-  if(isLoading) return <>....</>
+  if (isLoading) return <>....</>;
 
   const infoItem = data?.translations.find((x) => x.langId === LanguageId) ?? data?.translations[0];
   const infoPage = data?.page.pageInfo.find((x) => x.languageId === LanguageId) ?? data?.page.pageInfo[0];
 
   return (
     <>
-    <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <TableContainer component={Paper} className="w-full p-4">
           <Table aria-label="simple table">
             <TableHead>
@@ -49,41 +47,34 @@ const {data, isLoading} = api.pages.getAllItem.useQuery({id})
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('title')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(infoItem?.title ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(infoItem?.title ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('body')}</TableCell>
-                <TableCell align="left" className='quill-content'>{parse(infoItem?.body ?? '')}</TableCell>
+                <TableCell align="left" className="quill-content">
+                  {parse(infoItem?.body ?? '')}
+                </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('Link')}</TableCell>
                 <TableCell align="left">
                   {infoItem?.url && (
-                    <Link
-                    href={`${infoItem?.url ?? ''}`}
-                    target="_blank"
-                    className="text-blue-700 hover:text-orange-500"
-                  >
-                    {'Link'}
-                  </Link>
+                    <Link href={`${infoItem?.url ?? ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
+                      {'Link'}
+                    </Link>
                   )}
-                
                 </TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('position')}</TableCell>
-                <TableCell align="left">
-                 {data?.position ?? ''}
-                </TableCell>
+                <TableCell align="left">{data?.position ?? ''}</TableCell>
               </TableRow>
               <TableRow>
                 <TableCell align="left">{t('pageName')}</TableCell>
                 <TableCell align="left">
-                <Link
-                    href={`/${data?.page.path ?? ''}`}
-                    target="_blank"
-                    className="text-blue-700 hover:text-orange-500"
-                  >
+                  <Link href={`/${data?.page.path ?? ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
                     {infoPage?.name ?? ''}
                   </Link>
                 </TableCell>
@@ -107,8 +98,7 @@ const {data, isLoading} = api.pages.getAllItem.useQuery({id})
         </TableContainer>
       </div>
     </>
-);
-
+  );
 };
 
 export default withLanguage(ItemsInfo);

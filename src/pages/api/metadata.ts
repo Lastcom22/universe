@@ -9,14 +9,11 @@ export default (req: NextApiRequest, res: NextApiResponse) => {
 
     // Modificar la metadata para añadir la fecha de expiración
     const validUntilDate = new Date();
-    
+
     validUntilDate.setFullYear(validUntilDate.getFullYear() + 1); // Añadir un año a la fecha actual
     const validUntilString = validUntilDate.toISOString();
 
-    const metadataWithValidUntil = metadata.replace(
-      /validUntil="[^"]*"/,
-      `validUntil="${validUntilString}"`
-    );
+    const metadataWithValidUntil = metadata.replace(/validUntil="[^"]*"/, `validUntil="${validUntilString}"`);
 
     // Escribir la metadata en un archivo
     fs.writeFile('metadata.xml', metadataWithValidUntil, (err) => {

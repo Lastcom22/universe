@@ -7,14 +7,18 @@ import Admin from '..';
 import CreateStatus from '@/components/admin/status/create';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 
-function Page({setting}: {setting: EdgeConfig}) {
-  return <CreateStatus settings={setting} />
+function Page({ setting }: { setting: EdgeConfig }) {
+  return <CreateStatus settings={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="status" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export default Page;

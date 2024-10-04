@@ -19,7 +19,9 @@ function Page({ data }: { data: dataCarrousel }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
   );
 };
 

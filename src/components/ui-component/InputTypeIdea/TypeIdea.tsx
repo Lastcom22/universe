@@ -9,7 +9,7 @@ type props = {
   value: string;
 };
 
-const InputTypeIdea = ({traslations, value, setType }: props) => {
+const InputTypeIdea = ({ traslations, value, setType }: props) => {
   const t = useTranslations(traslations);
   const types = [
     { value: 'IDEA', text: 'idea' },

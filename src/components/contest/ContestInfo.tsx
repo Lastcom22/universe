@@ -53,9 +53,8 @@ const ContestInfo = ({
           type="search"
           value={info?.info.title}
         />
-         {
-          setting.contest.contest_description === 'true' && (
-            <SimpleTextInput
+        {setting.contest.contest_description === 'true' && (
+          <SimpleTextInput
             title={t('description.title')}
             required={true}
             theme="snow"
@@ -65,8 +64,7 @@ const ContestInfo = ({
             selectorContainer={t('description.description')}
             textValue={info?.info.description}
           />
-          )
-         }
+        )}
         <SimpleTextInput
           title={t('additionalInformation.title')}
           required={false}

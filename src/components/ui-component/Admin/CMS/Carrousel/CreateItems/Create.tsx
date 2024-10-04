@@ -154,11 +154,14 @@ const AddItem = ({
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || (!input?.info.description && !input?.info.link))) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || (!input?.info.description && !input?.info.link))
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
 
@@ -203,7 +206,7 @@ const AddItem = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={type === 'VIDEO' ? t('createVideo') : t('createSlide')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -299,10 +302,7 @@ const AddItem = ({
           </Select>
         </FormControl>
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {type === 'VIDEO' ? t('addVideo') : t('addSlide')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.reload()}>
@@ -311,9 +311,9 @@ const AddItem = ({
         </div>
         {loading && (
           <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

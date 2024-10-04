@@ -1,7 +1,7 @@
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
-import type { IdeaExtraField } from "@prisma/client";
+import type { IdeaExtraField } from '@prisma/client';
 
 import Layout from '@/layout';
 import ListIdeaExtraField from '@/components/ideaExtraField/ListIdeaExtraField';
@@ -15,7 +15,11 @@ function Page({ ideasExtraFields }: { ideasExtraFields: IdeaExtraField[] }) {
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms}>
+      {page}
+    </Layout>
+  );
 };
 
 Page.messages = ['Permissions', 'CreateEditExtraFields', 'Pagination', 'Unauthorized', ...Layout.messages];
@@ -30,7 +34,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     orderBy: {
       position: 'asc'
     }
-  })
+  });
 
   return {
     props: {

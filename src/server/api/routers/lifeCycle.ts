@@ -25,7 +25,7 @@ export const lifeCycleRouter = createTRPCRouter({
     });
   }),
 
-  getAllFromExpert: protectedProcedure.query(async({ ctx }) => {
+  getAllFromExpert: protectedProcedure.query(async ({ ctx }) => {
     const userIdSession = ctx.session.user.id;
 
     const userSession = await ctx.prisma.user.findUnique({
@@ -36,9 +36,9 @@ export const lifeCycleRouter = createTRPCRouter({
         categories: true,
         contests: true
       }
-    })
+    });
 
-    if(!userSession) return;
+    if (!userSession) return;
 
     return ctx.prisma.lifeCycle.findMany({
       where: {
@@ -59,7 +59,7 @@ export const lifeCycleRouter = createTRPCRouter({
                           none: {}
                         },
                         categoryId: {
-                          in: userSession.categories.map(category => category.id)
+                          in: userSession.categories.map((category) => category.id)
                         }
                       }
                     ]
@@ -69,7 +69,7 @@ export const lifeCycleRouter = createTRPCRouter({
                       some: {
                         contest: {
                           id: {
-                            in: userSession.contests.map(contest => contest.id)
+                            in: userSession.contests.map((contest) => contest.id)
                           }
                         }
                       }
@@ -107,7 +107,7 @@ export const lifeCycleRouter = createTRPCRouter({
             }
           },
           _count: {
-             select: {
+            select: {
               ideas: {
                 where: {
                   active: true,
@@ -118,7 +118,7 @@ export const lifeCycleRouter = createTRPCRouter({
                   }
                 }
               }
-             }
+            }
           }
         }
       });

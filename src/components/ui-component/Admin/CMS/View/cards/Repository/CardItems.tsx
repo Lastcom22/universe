@@ -47,7 +47,7 @@ const RepositoryItemView = ({ slug, item, bucketName }: { slug: string; item: Re
   return (
     <Link href={`/${slug}/${item.id}`}>
       <div className="flex">
-        <div className="relative h-96 rounded flex-1 m-2 bg-white hover:shadow-lg">
+        <div className="relative m-2 h-96 flex-1 rounded bg-white hover:shadow-lg">
           {item.type === PageRepositoryItemType.ATTACHMENT &&
             (typeFile === 'application/pdf' ? (
               <div>
@@ -59,29 +59,34 @@ const RepositoryItemView = ({ slug, item, bucketName }: { slug: string; item: Re
                 height={250}
                 src={item.attachments[0]?.path ?? ''}
                 alt={'Error'}
-                className="h-40 max-h-screen rounded-t object-cover w-full"
+                className="h-40 max-h-screen w-full rounded-t object-cover"
               />
-            ): 
-            (
+            ) : (
               <Image
-              width={270}
-              height={250}
-              src="/assets/images/cms_file.png"
-              alt={'Error'}
-              className="h-40 max-h-screen rounded-t object-cover w-full"
-            />
+                width={270}
+                height={250}
+                src="/assets/images/cms_file.png"
+                alt={'Error'}
+                className="h-40 max-h-screen w-full rounded-t object-cover"
+              />
             ))}
 
           <div>
             {item.type === PageRepositoryItemType.LINK && (
-              <Image width={270} height={250} src={item.image || '/assets/images/cms_file.png'} alt={'error'} className="h-40 max-h-screen rounded-t	object-cover w-full" />
+              <Image
+                width={270}
+                height={250}
+                src={item.image || '/assets/images/cms_file.png'}
+                alt={'error'}
+                className="h-40 max-h-screen w-full	rounded-t object-cover"
+              />
             )}
           </div>
           <div className="z-2 10 absolute right-0 top-36 h-9 w-7 rounded-tl-md bg-white px-2 py-0">
             {item.type === PageRepositoryItemType.LINK && <FontAwesomeIcon icon={faLink as IconProp} size="xs" className="" />}
             {item.type === PageRepositoryItemType.ATTACHMENT && <FontAwesomeIcon icon={faFilePdf as IconProp} size="xs" className="" />}
           </div>
-          <div className=" px-3 py-4 flex-1 m-2">
+          <div className=" m-2 flex-1 px-3 py-4">
             <h3 className="h-8">{translation.title}</h3>
             <HTMLEllipsis unsafeHTML={translation.body} maxLine={2} ellipsis="..." basedOn="letters" className="mt-6 pt-10 text-sm" />
             <p className="absolute right-2 top-80 text-right text-xs">{DateTimeFormat(item.createdAt, langUser[1], 'short', true)}</p>

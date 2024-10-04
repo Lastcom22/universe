@@ -86,11 +86,10 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
   //setings
   const readonlyLogin = settings.profile.readonly_login_field_on_profile === 'true';
   const readonlyNameAndLastName = settings.profile.readonly_name_and_last_name_profile === 'true';
-  const readonlyLocation = settings.profile.readonly_location_on_profile === 'true'; 
+  const readonlyLocation = settings.profile.readonly_location_on_profile === 'true';
   const typeLogin = settings.login.type;
   const geoname = settings.login.geoname === 'true';
   const allMandatoryfield = settings.login.make_all_fillable_fields_mandatory === 'true';
-
 
   const t = useTranslations('Edit');
   const [state, dispatch] = useReducer(reducer, {
@@ -269,10 +268,10 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
       return;
     }
     if (allMandatoryfield) {
-        if(!state.details?.firstLastName || !state.details?.firstName || !state.details?.secondLastName) {
-          setOpenFlash(true);
-          return;
-        }
+      if (!state.details?.firstLastName || !state.details?.firstName || !state.details?.secondLastName) {
+        setOpenFlash(true);
+        return;
+      }
     }
     setIsLoading(true);
 

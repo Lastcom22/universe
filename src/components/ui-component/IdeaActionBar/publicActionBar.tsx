@@ -10,16 +10,13 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 
-const IdeaActionBarPublic = ({
-  idea
-}: { idea: IdeaView }) => {
+const IdeaActionBarPublic = ({ idea }: { idea: IdeaView }) => {
   const router = useRouter();
 
   const t = useTranslations('IdeaDetail');
 
   const [openPopover, setOpenPopover] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState<HTMLButtonElement | null>(null);
-
 
   const handleClickPopover = (e: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(e.currentTarget);
@@ -31,9 +28,9 @@ const IdeaActionBarPublic = ({
     setOpenPopover(false);
   };
 
-  const redirect = () =>{
-    router.push({pathname: '/login', query: {redirect_to: `/ideas/${idea.id}/view`} }).then(()=> router.reload())
-  }
+  const redirect = () => {
+    router.push({ pathname: '/login', query: { redirect_to: `/ideas/${idea.id}/view` } }).then(() => router.reload());
+  };
 
   return (
     <>
@@ -51,7 +48,7 @@ const IdeaActionBarPublic = ({
             />
           </div>
         </Tooltip>
-        <Tooltip title={t('vote')}>    
+        <Tooltip title={t('vote')}>
           <div>
             <ButtonCircle
               ideaCardClass={`bg-white text-secondary hover:shadow-md hover:bg-secondary hover:text-white`}

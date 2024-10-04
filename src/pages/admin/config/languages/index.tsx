@@ -28,10 +28,10 @@ const ConfigLanguages = () => {
     initialState: {}
   });
   const localeText = LangDataGrid();
-  const tname = t('name')
-  const tactions = t('actions')
-  const tactive = t('active')
-  const tabbreviation = t('abbreviation')
+  const tname = t('name');
+  const tactions = t('actions');
+  const tactive = t('active');
+  const tabbreviation = t('abbreviation');
 
   const columns: GridColDef[] = [
     { field: 'id', headerName: 'ID', width: 240 },
@@ -50,13 +50,25 @@ const ConfigLanguages = () => {
     },
     { field: 'abbreviation', headerName: tabbreviation },
     {
-      field: 'actions', headerName: tactions, type: 'actions', getActions(params: GridRowParams<Language>) {
+      field: 'actions',
+      headerName: tactions,
+      type: 'actions',
+      getActions(params: GridRowParams<Language>) {
         return [
-          <GridActionsCellItem showInMenu key={"activate"} label={params.row.active ? t('deactivate') : t('activate')} onClick={() => { activateFn.mutateAsync({ active: !params.row.active, id: params.row.id }).then(() => router.reload()).catch(err => console.log(err)) }} />
-        ]
-      },
+          <GridActionsCellItem
+            showInMenu
+            key={'activate'}
+            label={params.row.active ? t('deactivate') : t('activate')}
+            onClick={() => {
+              activateFn
+                .mutateAsync({ active: !params.row.active, id: params.row.id })
+                .then(() => router.reload())
+                .catch((err) => console.log(err));
+            }}
+          />
+        ];
+      }
     }
-
   ];
   const rows = Language.data;
 
@@ -87,7 +99,11 @@ const ConfigLanguages = () => {
 export default ConfigLanguages;
 ConfigLanguages.messages = ['ConfigLanguages', ...Admin.messages, ...Layout.messages];
 ConfigLanguages.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

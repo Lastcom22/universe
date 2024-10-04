@@ -135,7 +135,11 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
   const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') || !slug) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') ||
+      !slug
+    ) {
       setOpenFlash(true);
       return;
     }
@@ -225,7 +229,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -315,10 +319,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>

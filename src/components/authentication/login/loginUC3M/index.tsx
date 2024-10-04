@@ -39,20 +39,11 @@ const LoginUC3M = ({ providers, settings }: { providers: Provider[]; settings: E
       <div className="mb-6">
         <div className="flex">
           <h3 className="my-6 font-serif text-3xl font-medium no-underline">Iniciar sesión</h3>
-          <Tooltip
-            title={'Accede mediante credenciales'}
-            placement="top-end"
-            arrow
-          >
+          <Tooltip title={'Accede mediante credenciales'} placement="top-end" arrow>
             <HelpRoundedIcon className="my-auto mb-11 text-lg text-gray-500" />
           </Tooltip>
         </div>
-        <Button
-          primary
-          label="Acceso por credenciales"
-          onClick={() => setLoginCredentials((prev) => !prev)}
-          classButton="w-full"
-        />
+        <Button primary label="Acceso por credenciales" onClick={() => setLoginCredentials((prev) => !prev)} classButton="w-full" />
       </div>
       <div ref={scrollRef}>
         {isVisible && (

@@ -23,7 +23,7 @@ type LanguageInputInfo = {
 const CreatePage = () => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
-  const languageInputs: LanguageInputInfo[] = []
+  const languageInputs: LanguageInputInfo[] = [];
   const [title, setTitle] = useState('');
   const [slug, setSlug] = useState('');
 
@@ -47,10 +47,12 @@ const CreatePage = () => {
 
   return (
     <>
-      <div className="h-full min-h-fit w-full flex gap-4 bg-white py-12 px-5">
+      <div className="flex h-full min-h-fit w-full gap-4 bg-white px-5 py-12">
         <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />
         <TextField value={slug} variant="standard" label={t('menu-item-slug')} onChange={(ev) => setSlug(ev.target.value)} />
-        <Button className='border border-solid border-blue-500' onClick={handleClick}>{t('add')}</Button>
+        <Button className="border border-solid border-blue-500" onClick={handleClick}>
+          {t('add')}
+        </Button>
       </div>
     </>
   );
@@ -59,7 +61,11 @@ const CreatePage = () => {
 export default CreatePage;
 CreatePage.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 CreatePage.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='cms' variant={LAYOUT.cms} guard={GUARDS.CMS}>{page}</Layout>;
+  return (
+    <Layout namePage="cms" variant={LAYOUT.cms} guard={GUARDS.CMS}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

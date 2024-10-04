@@ -42,7 +42,7 @@ const ContestDetail = ({ contest, getLanguageId }: { contest: ContestProps } & W
           )}
         </div>
         {contest.legalBases && (
-          <div className="my-4 rounded border bg-white p-3 text-sm text-gray-500 shadow-md w-2/12">
+          <div className="my-4 w-2/12 rounded border bg-white p-3 text-sm text-gray-500 shadow-md">
             <FontAwesomeIcon icon={hovered ? (faDownload as IconProp) : (faFile as IconProp)} className="pr-2" />
             <Link
               href={contest.legalBases}

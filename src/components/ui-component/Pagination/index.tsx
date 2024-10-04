@@ -64,9 +64,9 @@ const Pagination = ({
                   onClick={goToPage(pageNum)}
                 />
               ))}
-              {pages.length > 0 && pages[pages.length - 1]! < (Math.ceil(total / elementsPerPage) - 1) && (
+              {pages.length > 0 && pages[pages.length - 1]! < Math.ceil(total / elementsPerPage) - 1 && (
                 <>
-                  <span className='mx-3 ml-5'>...</span>
+                  <span className="mx-3 ml-5">...</span>
                   <PaginationButton
                     label={Math.ceil(total / elementsPerPage).toString()}
                     icon={faAngleLeft as IconProp}

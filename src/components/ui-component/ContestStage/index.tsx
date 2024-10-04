@@ -72,7 +72,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
         <FontAwesomeIcon icon={faCalendarPlus as IconProp} className="pr-2" size="lg"></FontAwesomeIcon>
         {contest.startDate.toLocaleDateString('es-ES')}
       </div>
-      <div className="justify-end py-2 label-text-xs text-primary">
+      <div className="label-text-xs justify-end py-2 text-primary">
         {GetStringDatesDifference(futureDatesInfo)}
         {t('contestStage.subtitleNext')}
       </div>
@@ -85,7 +85,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
         <FontAwesomeIcon icon={faCalendarDays as IconProp} className="pr-2" size="lg"></FontAwesomeIcon>
         {datesInfo.days.toString() + 'd : ' + datesInfo.hours.toString() + 'h : ' + datesInfo.minutes.toString() + 'm'}
       </div>
-      <div className="justify-end py-3 label-text-xs text-primary">
+      <div className="label-text-xs justify-end py-3 text-primary">
         {GetStringDatesDifference(datesInfo)}
         {t('contestStage.subtitleActive')}
       </div>
@@ -114,12 +114,12 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
                 : contest.voteDate &&
                   contest.voteDate < now &&
                   ((contest.deliberationDate && contest.deliberationDate > now) || contest.endDate > now)
-                  ? t('contestStage.barTitle.vote')
-                  : contest.deliberationDate && contest.deliberationDate < now && contest.endDate > now
-                    ? t('contestStage.barTitle.deliberating')
-                    : contest.endDate < now
-                      ? t('contestStage.barTitle.finished')
-                      : t('contestStage.barTitle.active')}
+                ? t('contestStage.barTitle.vote')
+                : contest.deliberationDate && contest.deliberationDate < now && contest.endDate > now
+                ? t('contestStage.barTitle.deliberating')
+                : contest.endDate < now
+                ? t('contestStage.barTitle.finished')
+                : t('contestStage.barTitle.active')}
             </p>
             <LinearProgress color="inherit" variant="determinate" value={percent} style={{ height: 20 }} sx={{ borderRadius: 1 }} />
           </div>
@@ -127,8 +127,8 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
             {contest.startDate > now
               ? dateFutureContest
               : contest.startDate <= now && contest.endDate >= now
-                ? dateActiveContest
-                : datePastContest}
+              ? dateActiveContest
+              : datePastContest}
           </div>
         </div>
         <div className="flex w-full flex-col gap-2 border bg-neutral-100 px-4 py-3">

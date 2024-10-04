@@ -36,7 +36,7 @@ const AdminGuard = ({ children }: GuardProps) => {
     router.push('/402').catch((err) => {
       console.error(err);
     });
-    return null
+    return null;
   }
 
   return children;

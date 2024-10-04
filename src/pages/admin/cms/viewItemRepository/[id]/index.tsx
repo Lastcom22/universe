@@ -21,7 +21,7 @@ export default ViewItemRepository;
 ViewItemRepository.messages = ['AdminCms', ...Admin.messages, ...Layout.messages];
 ViewItemRepository.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='items' variant={LAYOUT.cms} guard={GUARDS.CMS}>
+    <Layout namePage="items" variant={LAYOUT.cms} guard={GUARDS.CMS}>
       {page}
     </Layout>
   );
@@ -29,12 +29,12 @@ ViewItemRepository.getLayout = function getLayout(page: ReactElement) {
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, ViewItemRepository.messages);
-  const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const { id } = context.query;
 
   const repositoryActive = setting.cms.repositorios === 'true';
 
-  if(!repositoryActive) {
+  if (!repositoryActive) {
     return {
       redirect: {
         permanent: false,

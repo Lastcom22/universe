@@ -82,7 +82,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
           require={requireIdeaExtraField as boolean}
           setRequire={() => setRequireIdeaExtraField((prev) => !prev)}
           mutation={() => createIdeaExtraField()}
-          hide={hidenInView as boolean} 
+          hide={hidenInView as boolean}
           setHide={() => setHidenInView((prev) => !prev)}
           position={position}
           setPosition={(val) => setPosition(val)}

@@ -72,13 +72,15 @@ const TechTab = ({
         }
 
         setSaving(true);
-        const commentObject = comment ? await commentCreate.mutateAsync({
-          body: comment,
-          ideaId: idea.id,
-          isContribution: false,
-          type: 'REVISION',
-          userId: session.user.id
-        }) : null;
+        const commentObject = comment
+          ? await commentCreate.mutateAsync({
+              body: comment,
+              ideaId: idea.id,
+              isContribution: false,
+              type: 'REVISION',
+              userId: session.user.id
+            })
+          : null;
 
         await doAddRevision(commentObject?.id);
       } catch (error) {

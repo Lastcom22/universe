@@ -109,7 +109,7 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
   const save = api.pages.create.useMutation();
 
   const handleClick = () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+    if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.name || !input?.info.description) || !slug) {
       setOpenFlash(true);
       return;
     }
@@ -137,7 +137,7 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('title')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -222,10 +222,7 @@ const CreatePageDirectory = ({ getLanguageId }: WithLanguageProps) => {
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
 

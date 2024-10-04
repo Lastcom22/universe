@@ -61,7 +61,7 @@ const PageSimpleInfo = ({
             }}
           />
         )}
-        {viewing !== 'code' && <div className='quill-content'> {ParceHtmlDOMPurify(languageInfo?.info.description ?? '')}</div>}
+        {viewing !== 'code' && <div className="quill-content"> {ParceHtmlDOMPurify(languageInfo?.info.description ?? '')}</div>}
       </div>
     </div>
   );

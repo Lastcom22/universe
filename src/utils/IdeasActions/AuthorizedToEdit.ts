@@ -1,14 +1,16 @@
 import type { Bag, Contest, Idea, IdeaToContest, LifeCycle, User } from '@prisma/client';
 import { isBefore } from 'date-fns';
 
-type AuthorizedIdea = Idea & {
-  status?: LifeCycle;
-  authors: User[];
-  bag?: Bag | null;
-  ideaToContest?: (IdeaToContest & { contest?: Contest })[];
-} | null;
+type AuthorizedIdea =
+  | (Idea & {
+      status?: LifeCycle;
+      authors: User[];
+      bag?: Bag | null;
+      ideaToContest?: (IdeaToContest & { contest?: Contest })[];
+    })
+  | null;
 
-type user = User | {id: string | null};
+type user = User | { id: string | null };
 
 const AuthorizedToEdit = ({ idea, user }: { idea: AuthorizedIdea; user: user }) => {
   const isAuthor = idea?.authors.some((aut) => aut.id === user.id);
@@ -26,18 +28,20 @@ const AuthorizedToEdit = ({ idea, user }: { idea: AuthorizedIdea; user: user }) 
 
   const now = new Date();
 
-  const blockEditContestDeliberationDate = ideaToContest && ideaToContest?.[0]?.contest?.deliberationDate && isBefore(ideaToContest?.[0]?.contest.deliberationDate, now);
+  const blockEditContestDeliberationDate =
+    ideaToContest && ideaToContest?.[0]?.contest?.deliberationDate && isBefore(ideaToContest?.[0]?.contest.deliberationDate, now);
 
-  if (blockEditContestDeliberationDate) return { Authorized: false, message: 'errorEditContest'};
+  if (blockEditContestDeliberationDate) return { Authorized: false, message: 'errorEditContest' };
 
-  const blockEditContestVoteDate = ideaToContest && ideaToContest?.[0]?.contest?.voteDate && isBefore(ideaToContest?.[0]?.contest.voteDate, now);
+  const blockEditContestVoteDate =
+    ideaToContest && ideaToContest?.[0]?.contest?.voteDate && isBefore(ideaToContest?.[0]?.contest.voteDate, now);
 
-  if (blockEditContestVoteDate) return { Authorized: false, message: 'errorEditContest'};
+  if (blockEditContestVoteDate) return { Authorized: false, message: 'errorEditContest' };
 
   return {
-    Authorized: true, message: 'edit'
-  }
-
+    Authorized: true,
+    message: 'edit'
+  };
 };
 
 export default AuthorizedToEdit;

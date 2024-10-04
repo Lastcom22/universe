@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from 'react'
+import React from 'react';
 import { TextareaAutosize } from '@mui/material';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 
@@ -13,7 +13,7 @@ interface TextAreaWithTitleProps {
   rows?: number;
   style?: React.CSSProperties;
   subtitle?: string;
-  value?: string
+  value?: string;
   onChange?: (value: any) => void;
 }
 const TextAreaWithTitle = React.forwardRef(
@@ -35,10 +35,11 @@ const TextAreaWithTitle = React.forwardRef(
           onChange={(ev) => {
             if (onChange) onChange(ev.target.value);
           }}
-          className={`my-2 block w-full rounded-md border border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee] ${className ?? ''
-            }`}
+          className={`my-2 block w-full rounded-md border border-[#ccc] p-1 px-4 py-2 text-[#555] focus:outline-none disabled:cursor-not-allowed disabled:bg-[#eee] ${
+            className ?? ''
+          }`}
         />
-        <p className="text-right label-text-xs ">{subtitle}</p>
+        <p className="label-text-xs text-right ">{subtitle}</p>
       </div>
     );
   }

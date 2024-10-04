@@ -7,7 +7,7 @@ import { type ReactElement } from 'react';
 import Admin from '..';
 import { GridActionsCellItem, type GridRowParams, useGridApiRef } from '@mui/x-data-grid-premium';
 import { DataGridPremium, useKeepGroupedColumnsHidden, type GridColDef, type GridValueGetterParams } from '@mui/x-data-grid-premium';
-import type{ Countries, Cities } from '@prisma/client';
+import type { Countries, Cities } from '@prisma/client';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import Link from 'next/link';
 import { Button } from '@mui/material';
@@ -44,26 +44,38 @@ const ConfigCities = () => {
         return params.row.name;
       }
     },
-    { field: 'country', headerName: tcountry, width: 250, valueGetter(params: GridValueGetterParams<Cities & {Countries: Countries}>) {
-      return params.row.Countries.name;
-    } },
-    { field: 'latitude', headerName: tlatitude, type: 'number' },
-    { field: 'longitude', headerName: tlongitude, type: 'number'  },
     {
-      field: 'actions', headerName: tactions, type: 'actions', getActions(params) {
+      field: 'country',
+      headerName: tcountry,
+      width: 250,
+      valueGetter(params: GridValueGetterParams<Cities & { Countries: Countries }>) {
+        return params.row.Countries.name;
+      }
+    },
+    { field: 'latitude', headerName: tlatitude, type: 'number' },
+    { field: 'longitude', headerName: tlongitude, type: 'number' },
+    {
+      field: 'actions',
+      headerName: tactions,
+      type: 'actions',
+      getActions(params) {
         return [
           <GridActionsCellItem
             showInMenu
-            key={"delete"}
+            key={'delete'}
             label={t('delete')}
             onClick={() => {
-              const row = params.row as GridRowParams<Cities>
+              const row = params.row as GridRowParams<Cities>;
               if (window.confirm(t('delete'))) {
-              deleteFn.mutateAsync((row.id as string))
-                .then(() => router.reload()).catch(err => console.log(err))}
-            }} />
-        ]
-      },
+                deleteFn
+                  .mutateAsync(row.id as string)
+                  .then(() => router.reload())
+                  .catch((err) => console.log(err));
+              }
+            }}
+          />
+        ];
+      }
     }
   ];
   const rows = cities.data;
@@ -95,7 +107,11 @@ const ConfigCities = () => {
 export default ConfigCities;
 ConfigCities.messages = ['ConfigCities', ...Admin.messages, ...Layout.messages];
 ConfigCities.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

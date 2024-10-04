@@ -3,7 +3,7 @@ import ChipFilter from '../../ChipFilter';
 import { IconButton } from '@mui/material';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
-import {type LifeCycle } from '@prisma/client';
+import { type LifeCycle } from '@prisma/client';
 
 type SeeMore = {
   openLanguage: boolean;
@@ -28,7 +28,7 @@ type props = {
   lifeCycles: LifeCycle[];
 };
 
-const FilterStatus = ({seeMore,setSeeMore,handleFilterClick,activeFilters, lifeCycles}: props ) => {
+const FilterStatus = ({ seeMore, setSeeMore, handleFilterClick, activeFilters, lifeCycles }: props) => {
   const t = useTranslations('Ideas');
 
   return (

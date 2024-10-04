@@ -8,7 +8,19 @@
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
 import { type AutocompleteRenderInputParams } from '@mui/material';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, CircularProgress, FormControlLabel, Checkbox } from '@mui/material';
+import {
+  InputLabel,
+  Tab,
+  Tabs,
+  IconButton,
+  Menu,
+  MenuItem,
+  Button,
+  FormGroup,
+  CircularProgress,
+  FormControlLabel,
+  Checkbox
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import FormControl from '@mui/material/FormControl';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
@@ -21,7 +33,7 @@ import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
 import React, { useState, useEffect, useMemo, useCallback, type BaseSyntheticEvent, type SyntheticEvent, useRef } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-import type{ dataCarrousel } from '@/pages/admin/config/cms_carousels/[id]/update';
+import type { dataCarrousel } from '@/pages/admin/config/cms_carousels/[id]/update';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AddItemInfo from './info';
@@ -71,7 +83,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([...data.translations.map((x)=> x.langId)]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...data.translations.map((x) => x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -144,11 +156,14 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
   const Update = api.carrousel.Update.useMutation();
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || (!input?.info.description && !input?.info.link))) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || (!input?.info.description && !input?.info.link))
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
 
@@ -162,16 +177,15 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
     }
 
     if (withImageSuccess) {
-      Update
-        .mutateAsync({
-          id: data.id,
-          position,
-          textAlign: alingText,
-          image: imageUrl,
-          deleteImage: !uploadedImages.length,
-          type: data?.type ?? 'SLIDE',
-          translations: languageInputs
-        })
+      Update.mutateAsync({
+        id: data.id,
+        position,
+        textAlign: alingText,
+        image: imageUrl,
+        deleteImage: !uploadedImages.length,
+        type: data?.type ?? 'SLIDE',
+        translations: languageInputs
+      })
         .then(() => router.back())
         .catch((err) => console.log(err))
         .finally(() => console.log('ready'));
@@ -224,16 +238,16 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
 
   return (
     <>
-     <ModalConfirmationDelete
-            ref={dialogRef}
-            open={open}
-            closeModal={handleClose}
-            onConfirm={deleteImage}
-            messageDialog={t('messageDialog')}
-            textButton={t('textButton')}
-          />
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={deleteImage}
+        messageDialog={t('messageDialog')}
+        textButton={t('textButton')}
+      />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={data.type === 'VIDEO' ? t('updateVideo') : t('updateSlide')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -303,17 +317,17 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
           onChange={(ev) => setPosition(parseInt(ev.target.value))}
         />
         {data.type === 'SLIDE' && (
-           <InputFieldWithTitle
-           title={t('imagen')}
-           required={false}
-           id="input-file-image-room"
-           type={'file'}
-           onChange={onImageUpload}
-           inputProps={{ multiple: false, accept: ['image/*'] }}
-           subtitle={t('subtitleimagen')}
-           images={uploadedImages}
-           removeImgCallback={removeImgCallback}
-         />
+          <InputFieldWithTitle
+            title={t('imagen')}
+            required={false}
+            id="input-file-image-room"
+            type={'file'}
+            onChange={onImageUpload}
+            inputProps={{ multiple: false, accept: ['image/*'] }}
+            subtitle={t('subtitleimagen')}
+            images={uploadedImages}
+            removeImgCallback={removeImgCallback}
+          />
         )}
 
         <FormControl fullWidth>
@@ -331,10 +345,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
           </Select>
         </FormControl>
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('update')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
@@ -343,9 +354,9 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
         </div>
         {loading && (
           <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

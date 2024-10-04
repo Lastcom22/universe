@@ -1,6 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import {type ideaQualityOfIdeas } from '@/components/profile/Analytics/qualityOfIdeas/ViewQualityOfIdeas';
+import { type ideaQualityOfIdeas } from '@/components/profile/Analytics/qualityOfIdeas/ViewQualityOfIdeas';
 import type { FormQuestion, FullIdea } from '@/components/ui-component/Admin/ExpertArea/RevisionModal';
 import type { Comment, ExpertAnswer, ExpertFormField, User } from '@prisma/client';
 
@@ -23,9 +23,9 @@ export const calculateAverage = (
     const weightedScore = (item.expertField.weight / 100) * questionWeightPercentage;
     return acc + weightedScore;
   }, 0);
-  
+
   return Math.round(totalEvaluation);
- };
+};
 
 const useAverageIdeaRevisions = () => {
   return (idea: FullIdea | ideaQualityOfIdeas) => {

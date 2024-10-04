@@ -94,7 +94,7 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
       pinnable: true,
       type: 'singleSelect',
       valueOptions() {
-        return lifeCycleGroup?.map((group)=> group.name) ?? []
+        return lifeCycleGroup?.map((group) => group.name) ?? [];
       },
       valueGetter: (params) => {
         return params.row.LifeCycleGroup.name;
@@ -108,7 +108,7 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
         return [
           <GridActionsCellItem showInMenu key={'view'} label={t('view')} onClick={redirect(`/admin/status/${params.id}/view`)} />,
           <GridActionsCellItem showInMenu key={'edit'} label={t('edit')} onClick={redirect(`/admin/status/${params.id}/edit`)} />,
-          <GridActionsCellItem showInMenu key={'del'} label={t('delete')} onClick={()=>deleteSatus(params.id as string)} />
+          <GridActionsCellItem showInMenu key={'del'} label={t('delete')} onClick={() => deleteSatus(params.id as string)} />
         ];
       }
     }
@@ -150,7 +150,7 @@ const AdminStatus = ({ status, lifeCycleGroup }: { status: statusWithCount[]; li
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           slots={{ toolbar: CustomToolbar }}
         />
@@ -163,7 +163,7 @@ export default AdminStatus;
 AdminStatus.messages = ['AdminStatus', 'modalDeleteMass', ...Admin.messages, ...Layout.messages];
 AdminStatus.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="status" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

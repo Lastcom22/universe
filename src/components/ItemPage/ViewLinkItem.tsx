@@ -18,7 +18,6 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
   const langUser = useUserLanguage();
   const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000', '#fff');
 
-
   const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
 
   return (
@@ -36,7 +35,7 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
             <div className="flex gap-7">
               <PopoverSocialMediaRepository item={repositoryItem} />
               <Link href={info?.url ?? '#'} target={'_blank'}>
-                <div className="inline-block rounded bg-primary p-2 text-xs hover:bg-primaryDark" style={{color: colorText}}>
+                <div className="inline-block rounded bg-primary p-2 text-xs hover:bg-primaryDark" style={{ color: colorText }}>
                   Open Link
                 </div>
               </Link>
@@ -46,9 +45,10 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
 
         <hr className="ml-10 mt-10 " />
         <div className="px-10 py-10">
-          <div className='quill-content'>{parse(info?.body ?? '')}</div>
+          <div className="quill-content">{parse(info?.body ?? '')}</div>
           <div className="mt-5 text-xs">
-            Published at: {repositoryItem?.createdAt ? DateTimeFormat(new Date(repositoryItem.createdAt), langUser[1]) : 'Fecha no disponible'}
+            Published at:{' '}
+            {repositoryItem?.createdAt ? DateTimeFormat(new Date(repositoryItem.createdAt), langUser[1]) : 'Fecha no disponible'}
           </div>
         </div>
       </div>

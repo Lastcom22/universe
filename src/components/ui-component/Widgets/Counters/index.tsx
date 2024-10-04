@@ -21,34 +21,34 @@ const CounterSection = () => {
   }
 
   return (
-    <div className='max-w-7xl mx-auto'>
-    <section className={`${!isbpd ? 'bg-gray-200' : ''} mb-9 px-6 py-12 `}>
-      <div className="container mx-auto">
-        <div className="-mx-4 flex flex-wrap justify-center">
-          <div className="mb-4 w-full px-4 lg:mb-0 lg:w-1/3">
-            <div className="rounded-lg bg-white p-6 text-center shadow-lg">
-              <FontAwesomeIcon icon={faLightbulb as IconProp} className="mb-2 text-4xl text-secondary" />
-              <p className="text-xl font-semibold">{t('ideas')}</p>
-              <p className="text-3xl font-bold">{ideas}</p>
+    <div className="mx-auto max-w-7xl">
+      <section className={`${!isbpd ? 'bg-gray-200' : ''} mb-9 px-6 py-12 `}>
+        <div className="container mx-auto">
+          <div className="-mx-4 flex flex-wrap justify-center">
+            <div className="mb-4 w-full px-4 lg:mb-0 lg:w-1/3">
+              <div className="rounded-lg bg-white p-6 text-center shadow-lg">
+                <FontAwesomeIcon icon={faLightbulb as IconProp} className="mb-2 text-4xl text-secondary" />
+                <p className="text-xl font-semibold">{t('ideas')}</p>
+                <p className="text-3xl font-bold">{ideas}</p>
+              </div>
             </div>
-          </div>
-          <div className="mb-4 w-full px-4 lg:mb-0 lg:w-1/3">
-            <div className="rounded-lg bg-white p-6 text-center shadow-lg">
-              <FontAwesomeIcon icon={faTrophy as IconProp} className="mb-2 text-4xl text-headerAnalytics" />
-              <p className="text-xl font-semibold">{t('contests')}</p>
-              <p className="text-3xl font-bold">{contest}</p>
+            <div className="mb-4 w-full px-4 lg:mb-0 lg:w-1/3">
+              <div className="rounded-lg bg-white p-6 text-center shadow-lg">
+                <FontAwesomeIcon icon={faTrophy as IconProp} className="mb-2 text-4xl text-headerAnalytics" />
+                <p className="text-xl font-semibold">{t('contests')}</p>
+                <p className="text-3xl font-bold">{contest}</p>
+              </div>
             </div>
-          </div>
-          <div className="w-full px-4 lg:w-1/3">
-            <div className="rounded-lg bg-white p-6 text-center shadow-lg">
-              <FontAwesomeIcon icon={faUsers as IconProp} className="mb-2 text-4xl text-primary" />
-              <p className="text-xl font-semibold">{t('innovators')}</p>
-              <p className="text-3xl font-bold">{users}</p>
+            <div className="w-full px-4 lg:w-1/3">
+              <div className="rounded-lg bg-white p-6 text-center shadow-lg">
+                <FontAwesomeIcon icon={faUsers as IconProp} className="mb-2 text-4xl text-primary" />
+                <p className="text-xl font-semibold">{t('innovators')}</p>
+                <p className="text-3xl font-bold">{users}</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
     </div>
   );
 };

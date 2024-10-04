@@ -51,7 +51,12 @@ export default function FormDialogUsers({ idsSelect }: { idsSelect: string[] }) 
       </Menu>
 
       {(DeleteRooms || openAddRoom) && (
-        <ModalsMassActionsRoomsUsers idsSelect={idsSelect} openDeleteRoom={DeleteRooms} openNewRoom={openAddRoom} handleClose={CloseDialog} />
+        <ModalsMassActionsRoomsUsers
+          idsSelect={idsSelect}
+          openDeleteRoom={DeleteRooms}
+          openNewRoom={openAddRoom}
+          handleClose={CloseDialog}
+        />
       )}
     </React.Fragment>
   );

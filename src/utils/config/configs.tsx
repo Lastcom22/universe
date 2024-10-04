@@ -2,19 +2,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import { useEffect, useState } from 'react';
 
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
- const fetchConfig = async (client: string) => {
+const fetchConfig = async (client: string) => {
   try {
-   const apiUrl = '/api/edgeConfig';
+    const apiUrl = '/api/edgeConfig';
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
+        'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ client }),
+      body: JSON.stringify({ client })
     });
     if (response.ok) {
       const result = await response.json();

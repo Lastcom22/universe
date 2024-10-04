@@ -1,7 +1,7 @@
 import { Avatar } from '@mui/material';
 import { useTranslations } from 'next-intl';
 
-const AvatarEntry = ({ label, value, namespace = "AdminUsers" }: { label: string; namespace?: string; value: string | null }) => {
+const AvatarEntry = ({ label, value, namespace = 'AdminUsers' }: { label: string; namespace?: string; value: string | null }) => {
   const t = useTranslations(namespace);
 
   return (

@@ -9,7 +9,11 @@ function DateTimeFormat(fecha?: Date, langUser?: string, dateStyle?: 'long' | 'm
     const formatter = new Intl.DateTimeFormat(lang, { dateStyle: styleDate, timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
     return formatter.format(fecha);
   } else {
-    const formatter = new Intl.DateTimeFormat(lang, { dateStyle: styleDate, timeStyle: 'medium', timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME });
+    const formatter = new Intl.DateTimeFormat(lang, {
+      dateStyle: styleDate,
+      timeStyle: 'medium',
+      timeZone: env.NEXT_PUBLIC_CONFIG_ZONETIME
+    });
     return formatter.format(fecha);
   }
 }

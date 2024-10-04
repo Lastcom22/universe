@@ -8,8 +8,7 @@ interface AdviceProps {
 
 export const Advice = ({ advice, className, parentClassName }: AdviceProps) => {
   return (
-    <div
-      className={`${parentClassName}`}>
+    <div className={`${parentClassName}`}>
       <div className={`${className}`}>{advice}</div>
     </div>
   );

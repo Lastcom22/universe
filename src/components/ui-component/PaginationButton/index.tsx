@@ -1,25 +1,27 @@
-import { type IconProp } from "@fortawesome/fontawesome-svg-core"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { type IconProp } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 interface Props {
-	label: string
-	icon: IconProp
-    onClick: () => void
-    iconStart?: boolean
-    iconEnd?: boolean,
-    active?: boolean,
+  label: string;
+  icon: IconProp;
+  onClick: () => void;
+  iconStart?: boolean;
+  iconEnd?: boolean;
+  active?: boolean;
 }
 
-const PaginationButton = ({label, icon, onClick, iconEnd, iconStart, active}: Props) => {
-	return <>
-        <button onClick={onClick}>
-            <div className={`${active ? 'bg-primary text-white':'bg-white text'} py-2 px-2 ml-2 text-sm border rounded`}>
-                {iconStart && <FontAwesomeIcon icon={icon} size="xs" />}
-                <span className="px-2">{label}</span>
-                {iconEnd && <FontAwesomeIcon icon={icon} size="xs" />}
-            </div>
-        </button>
-	</>
-}
+const PaginationButton = ({ label, icon, onClick, iconEnd, iconStart, active }: Props) => {
+  return (
+    <>
+      <button onClick={onClick}>
+        <div className={`${active ? 'bg-primary text-white' : 'text bg-white'} ml-2 rounded border px-2 py-2 text-sm`}>
+          {iconStart && <FontAwesomeIcon icon={icon} size="xs" />}
+          <span className="px-2">{label}</span>
+          {iconEnd && <FontAwesomeIcon icon={icon} size="xs" />}
+        </div>
+      </button>
+    </>
+  );
+};
 
-export default PaginationButton
+export default PaginationButton;

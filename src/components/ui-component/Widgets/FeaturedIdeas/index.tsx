@@ -7,9 +7,9 @@ import { env } from '@/env.mjs';
 
 export interface FeaturedContent {
   ids: {
-    id: string
-    label: string
-  }[]
+    id: string;
+    label: string;
+  }[];
 }
 
 const FeaturedIdeas = ({ widget, setting }: { widget: WidgetType & { content: FeaturedContent }; setting: EdgeConfig }) => {
@@ -29,13 +29,18 @@ const FeaturedIdeas = ({ widget, setting }: { widget: WidgetType & { content: Fe
   }
   const [ideas, total] = data;
 
-
   return (
-    <div className="mb-10 max-sm:p-3 max-w-6xl mx-auto">
+    <div className="mx-auto mb-10 max-w-6xl max-sm:p-3">
       <h2 className={`mb-5 border-b pb-5 ${IsBpd ? 'text-[#00558c]' : ''}`}>{t('featured_ideas_header')}</h2>
-      <div className={`${total === 1 ? 'grid w-full grid-cols-1 gap-x-4 gap-y-12': 'grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0' }`}>
+      <div
+        className={`${
+          total === 1
+            ? 'grid w-full grid-cols-1 gap-x-4 gap-y-12'
+            : 'grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0'
+        }`}
+      >
         {ideas.map((idea) => {
-          return <IdeaComponent featured fullWidth={(total === 1 && !isMobile)} key={`idea-${idea.id}`} idea={idea} settings={setting}/>;
+          return <IdeaComponent featured fullWidth={total === 1 && !isMobile} key={`idea-${idea.id}`} idea={idea} settings={setting} />;
         })}
       </div>
     </div>

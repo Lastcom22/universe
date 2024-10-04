@@ -3,7 +3,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
+import {
+  InputLabel,
+  Tab,
+  Tabs,
+  IconButton,
+  Menu,
+  MenuItem,
+  Button,
+  FormGroup,
+  FormControlLabel,
+  Checkbox,
+  CircularProgress
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -17,7 +29,7 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AddItemInfo from './info';
 import type { PageToWidget } from '@prisma/client';
-import {type contentTypeCardWidget } from '../view';
+import { type contentTypeCardWidget } from '../view';
 import FlashMessage from '@/utils/flash-messages/messages';
 
 type LanguageInputInfo = {
@@ -26,7 +38,7 @@ type LanguageInputInfo = {
     name: string | undefined;
     description: string | undefined;
     link: string | undefined;
-    titleLink:  string | undefined;
+    titleLink: string | undefined;
   };
 };
 
@@ -54,7 +66,7 @@ const AddItemCardWidget = ({
 
   const { data: languageData } = api.language.getAll.useQuery();
 
-  const [newWindows, setNewWindows] = useState<boolean>(false)
+  const [newWindows, setNewWindows] = useState<boolean>(false);
 
   const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>([]);
 
@@ -94,7 +106,10 @@ const AddItemCardWidget = ({
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
     if (langInputIndex === -1) {
-      const input = [...languageInputs, { languageId: langId, info: { name: name, description: description, link: link, titleLink: titleLink } }];
+      const input = [
+        ...languageInputs,
+        { languageId: langId, info: { name: name, description: description, link: link, titleLink: titleLink } }
+      ];
       setLanguageInputs(input);
     } else {
       const newLangInput = {
@@ -151,11 +166,21 @@ const AddItemCardWidget = ({
   const [img, setImg] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || !input?.info.titleLink || !input?.info.link || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some(
+        (input) =>
+          !input?.info.name ||
+          !input?.info.description ||
+          !input?.info.titleLink ||
+          !input?.info.link ||
+          input?.info.description === '<p><br></p>'
+      )
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let withImageSuccess = true;
     let imageUrl = '';
 
@@ -199,7 +224,7 @@ const AddItemCardWidget = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('create')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -267,18 +292,18 @@ const AddItemCardWidget = ({
           className="my-4 w-full"
           onChange={(ev) => setPosition(parseInt(ev.target.value))}
         />
-      
-          <TextFieldWithTitle
-            title={t('imagen')}
-            required={false}
-            id="input-file-image-room"
-            type={'file'}
-            inputProps={{ multiple: false, accept: ['image/*'] }}
-            onChange={onImageUpload}
-            subtitle={t('subtitleimagen')}
-          />
 
-          <FormGroup>
+        <TextFieldWithTitle
+          title={t('imagen')}
+          required={false}
+          id="input-file-image-room"
+          type={'file'}
+          inputProps={{ multiple: false, accept: ['image/*'] }}
+          onChange={onImageUpload}
+          subtitle={t('subtitleimagen')}
+        />
+
+        <FormGroup>
           <FormControlLabel
             className="mt-4"
             control={<Checkbox checked={newWindows} />}
@@ -287,13 +312,9 @@ const AddItemCardWidget = ({
           />
         </FormGroup>
 
-       
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
-           {t('save')}
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
+            {t('save')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
             {t('cancel')}
@@ -301,9 +322,9 @@ const AddItemCardWidget = ({
         </div>
         {loading && (
           <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

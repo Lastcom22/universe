@@ -7,14 +7,14 @@ const addKarmaPoints = async (tx: Prisma.TransactionClient, userId: string, code
     }
   });
 
-  if(!karma) return;
+  if (!karma) return;
 
   const user = await tx.user.findUniqueOrThrow({
     where: {
       id: userId
     }
   });
-  
+
   await tx.userToKarma.create({
     data: {
       originId: originId,
@@ -31,8 +31,6 @@ const addKarmaPoints = async (tx: Prisma.TransactionClient, userId: string, code
       id: userId
     }
   });
-
-
 };
 
 export default addKarmaPoints;

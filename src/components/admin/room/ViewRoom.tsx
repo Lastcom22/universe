@@ -84,45 +84,49 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
     setSelectedRow(row);
   };
   const doDelete = (id: string) => {
-    deleteMutation.mutateAsync({ id: id }).then(()=> router.reload()).catch((err) => console.log(err));
+    deleteMutation
+      .mutateAsync({ id: id })
+      .then(() => router.reload())
+      .catch((err) => console.log(err));
   };
 
   const HandleClickLeave = () => {
     leaveIdeaRoom
-    .mutateAsync({
-      id: selectedRow?.id ?? '',
-    })
-    .then(() => {
-      sendNotifications();
-      router.reload();
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+      .mutateAsync({
+        id: selectedRow?.id ?? ''
+      })
+      .then(() => {
+        sendNotifications();
+        router.reload();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   };
 
   const HandleClickDeleteIdea = () => {
     deleteIdea
-    .mutateAsync({
-      id: selectedRow?.id ?? '',
-    })
-    .then(() => {
-      sendNotifications();
-      router.reload();
-    })
-    .catch((err) => {
-      console.log(err);
-    });
+      .mutateAsync({
+        id: selectedRow?.id ?? ''
+      })
+      .then(() => {
+        sendNotifications();
+        router.reload();
+      })
+      .catch((err) => {
+        console.log(err);
+      });
   };
-
 
   return (
     <>
-    <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end">
         <Link href={`/rooms/${room.id}/update`}>
-          <Button className="border border-solid border-blue-500 mx-5">{t('editRoom')}</Button>
+          <Button className="mx-5 border border-solid border-blue-500">{t('editRoom')}</Button>
         </Link>
-          <Button className="border border-solid border-blue-500" onClick={()=> doDelete(room.id)}>{t('deleteRoom')}</Button>
+        <Button className="border border-solid border-blue-500" onClick={() => doDelete(room.id)}>
+          {t('deleteRoom')}
+        </Button>
       </div>
       <div className="w-full rounded">
         <Tabs
@@ -154,7 +158,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                   <TableCell align="left">{t('Translations')}</TableCell>
                   <TableCell align="left">
                     {room.roomInfo.map((l, i) => (
-                      <Chip className='mr-2' key={i} label={l.language.name} />
+                      <Chip className="mr-2" key={i} label={l.language.name} />
                     ))}
                   </TableCell>
                 </TableRow>
@@ -178,7 +182,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                   <TableCell align="left">{t('categories')}</TableCell>
                   <TableCell align="left">
                     {room.categories.map((c, i) => (
-                      <Chip className='mr-2' key={i} label={c.name} />
+                      <Chip className="mr-2" key={i} label={c.name} />
                     ))}
                   </TableCell>
                 </TableRow>
@@ -216,7 +220,9 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
               <TableBody>
                 <TableRow>
                   <TableCell align="left">{t('descriptionPublic')}</TableCell>
-                  <TableCell align="left" className='quill-content'>{parse(translated.publicDescription ?? '')}</TableCell>
+                  <TableCell align="left" className="quill-content">
+                    {parse(translated.publicDescription ?? '')}
+                  </TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('description')}</TableCell>
@@ -250,10 +256,10 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                       <TableCell align="left">{DateTimeFormat(new Date(u.createdAt), langUser[1])}</TableCell>
                       <TableCell align="left">{DateTimeFormat(new Date(u.updatedAt), langUser[1])}</TableCell>
                       <TableCell align="left">
-                      <Tooltip title={t('deleteuser')}>
-                        <IconButton onClick={() => updateLeaveRoom(true, u.id)}>
-                          <DeleteIcon />
-                        </IconButton>
+                        <Tooltip title={t('deleteuser')}>
+                          <IconButton onClick={() => updateLeaveRoom(true, u.id)}>
+                            <DeleteIcon />
+                          </IconButton>
                         </Tooltip>
                       </TableCell>
                     </>
@@ -288,13 +294,30 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                       <>
                         <TableCell align="left">
                           <div className="flex items-center">
-                            <span> <Link href={`/admin/ideas/${i.id}`} className="text-blue-700 hover:text-orange-500">{i?.title ?? ''}</Link></span>
+                            <span>
+                              {' '}
+                              <Link href={`/admin/ideas/${i.id}`} className="text-blue-700 hover:text-orange-500">
+                                {i?.title ?? ''}
+                              </Link>
+                            </span>
                           </div>
                         </TableCell>
-                        <TableCell align="left"><Link href={`/admin/users/${i.createdBy.id}/view`} className="text-blue-700 hover:text-orange-500">{i.createdBy.name ?? ''}</Link></TableCell>
-                        <TableCell align="left"><Link href={`/admin/categories/${i.category.id}`} className="text-blue-700 hover:text-orange-500">{i.category.name}</Link></TableCell>
+                        <TableCell align="left">
+                          <Link href={`/admin/users/${i.createdBy.id}/view`} className="text-blue-700 hover:text-orange-500">
+                            {i.createdBy.name ?? ''}
+                          </Link>
+                        </TableCell>
+                        <TableCell align="left">
+                          <Link href={`/admin/categories/${i.category.id}`} className="text-blue-700 hover:text-orange-500">
+                            {i.category.name}
+                          </Link>
+                        </TableCell>
                         <TableCell align="left">{i.totalVotes}</TableCell>
-                        <TableCell align="left"><Link href={`/admin/comments/`} className="text-blue-700 hover:text-orange-500">{i.totalComments}</Link></TableCell>
+                        <TableCell align="left">
+                          <Link href={`/admin/comments/`} className="text-blue-700 hover:text-orange-500">
+                            {i.totalComments}
+                          </Link>
+                        </TableCell>
                         <TableCell align="left">{DateTimeFormat(new Date(i.updatedAt), langUser[1])}</TableCell>
                         <TableCell align="left">
                           <IconButton aria-label="Example" onClick={(event) => handleClick(event, i)}>

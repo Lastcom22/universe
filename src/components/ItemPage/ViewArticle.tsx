@@ -16,7 +16,10 @@ type CollectionItemFull = PagesCollectionItems & {
   translations: (PageItemCollectionToTranslation & { lang: Language })[];
 };
 
-const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
+const ViewArticleItem = ({
+  repositoryItem: CollectionItem,
+  getLanguageId
+}: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
@@ -28,7 +31,7 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
   return (
     <>
       <div className="flex w-full">
-        <BreadcrumbsIdea id={CollectionItem?.id} name={info?.title ?? ''}/>
+        <BreadcrumbsIdea id={CollectionItem?.id} name={info?.title ?? ''} />
       </div>
 
       <div className="w-full bg-white p-10 shadow-md">
@@ -37,26 +40,16 @@ const ViewArticleItem = ({ repositoryItem: CollectionItem, getLanguageId }: { re
         <div className="px-10 py-10">
           <div className="mt-5">
             {CollectionItem?.image && (
-              <Image
-              src={CollectionItem?.image ?? ''}
-              width={500}
-              height={500}
-              alt="error de la imagen"
-              className="h-auto w-full "
-            />
+              <Image src={CollectionItem?.image ?? ''} width={500} height={500} alt="error de la imagen" className="h-auto w-full " />
             )}
           </div>
         </div>
-        <div className='flex justify-end '>
-          <div className='bg-primary p-1 rounded-lg text-neutral-50 text-sm'>
-          {FormatRelativeDate(isoString ?? '', langUser[1] === 'EN')}
+        <div className="flex justify-end ">
+          <div className="rounded-lg bg-primary p-1 text-sm text-neutral-50">
+            {FormatRelativeDate(isoString ?? '', langUser[1] === 'EN')}
           </div>
-         
-          </div>
-        <div className="p-8 quill-content">
-          
-          {parse(info?.body ?? '')}
         </div>
+        <div className="quill-content p-8">{parse(info?.body ?? '')}</div>
       </div>
     </>
   );

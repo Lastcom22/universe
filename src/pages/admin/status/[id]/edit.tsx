@@ -16,16 +16,16 @@ export type statusAndGroup = LifeCycle & {
 };
 
 export type NotificationStatus = Notification & {
-  info: NotificationToLanguage[]
-}
+  info: NotificationToLanguage[];
+};
 
-function Page({ status, notification, setting }: { status: statusAndGroup; notification:  NotificationStatus; setting: EdgeConfig}) {
-  return <EditStatus status={status} notification={notification} settings={setting}/>;
+function Page({ status, notification, setting }: { status: statusAndGroup; notification: NotificationStatus; setting: EdgeConfig }) {
+  return <EditStatus status={status} notification={notification} settings={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="status" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -51,7 +51,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
 
   const notification = await prisma.notification.findFirst({
     where: {
-     code: status?.id
+      code: status?.id
     },
     include: {
       info: true

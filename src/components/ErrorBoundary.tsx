@@ -2,19 +2,19 @@
 import React, { type ReactNode } from 'react';
 
 interface Props {
-	children?: ReactNode;
+  children?: ReactNode;
 }
 interface State {
-	hasError: boolean;
-	error: Error | null
+  hasError: boolean;
+  error: Error | null;
 }
 
 class ErrorBoundary extends React.Component<Props, State> {
-	public state: State = {
-		hasError: false,
-		error: null
-	}
-	
+  public state: State = {
+    hasError: false,
+    error: null
+  };
+
   public static getDerivedStateFromError(error: Error) {
     return { hasError: true, error: error };
   }
@@ -24,15 +24,15 @@ class ErrorBoundary extends React.Component<Props, State> {
 
   public render() {
     if (this.state.hasError) {
-		console.log(this.state.error)
-		return (
-			<div>
-				<h2>Oops, there is an error!</h2>
-				<button type='button' onClick={() => this.setState({ hasError: false })}>
-					Try again?
-				</button>
-			</div>
-		)
+      console.log(this.state.error);
+      return (
+        <div>
+          <h2>Oops, there is an error!</h2>
+          <button type="button" onClick={() => this.setState({ hasError: false })}>
+            Try again?
+          </button>
+        </div>
+      );
     }
     return this.props.children;
   }

@@ -43,7 +43,10 @@ const CreateRoom = ({
   uploadFn,
   checkPermission,
   getLanguageId
-}: {settings: EdgeConfig; languageData: Language[] } & WithSnackbarProps & WithUploadFileProps & WithPermissionProps & WithLanguageProps) => {
+}: { settings: EdgeConfig; languageData: Language[] } & WithSnackbarProps &
+  WithUploadFileProps &
+  WithPermissionProps &
+  WithLanguageProps) => {
   const t = useTranslations('Room');
   const router = useRouter();
 
@@ -99,8 +102,8 @@ const CreateRoom = ({
   const categoryOptions: AutocompleteInput[] = useMemo(() => {
     return (
       categoryData?.map((category) => {
-          return { id: category.id, label: category.name };
-        }) ?? []
+        return { id: category.id, label: category.name };
+      }) ?? []
     );
   }, [categoryData]);
 
@@ -136,10 +139,7 @@ const CreateRoom = ({
       languageInputs.some((input) => {
         const isDescriptionInvalid = descriptionRoom && (!input?.info.description || input?.info.description === '<p><br></p>');
         return (
-          !input?.info.name ||
-          isDescriptionInvalid ||
-          !input?.info.publicDescription ||
-          input?.info.publicDescription === '<p><br></p>'
+          !input?.info.name || isDescriptionInvalid || !input?.info.publicDescription || input?.info.publicDescription === '<p><br></p>'
         );
       })
     ) {

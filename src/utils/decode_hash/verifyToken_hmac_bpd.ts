@@ -11,7 +11,7 @@ export const decodeToken = (token: string) => {
   return { payload, signature };
 };
 
-export const verifyTokenHmac = (data: { payload: string, signature: string }, secret: string): boolean => {
+export const verifyTokenHmac = (data: { payload: string; signature: string }, secret: string): boolean => {
   const { payload, signature } = data;
 
   const { expiration } = formatPayloadBpd(payload);
@@ -38,8 +38,6 @@ export const formatPayloadBpd = (payload: string) => {
     sapId,
     firstName,
     lastName,
-    expiration: new Date(Number(expiration) * 1000),
+    expiration: new Date(Number(expiration) * 1000)
   };
 };
-
-

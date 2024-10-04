@@ -6,7 +6,19 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, FormGroup, FormControlLabel, Checkbox, CircularProgress } from '@mui/material';
+import {
+  InputLabel,
+  Tab,
+  Tabs,
+  IconButton,
+  Menu,
+  MenuItem,
+  Button,
+  FormGroup,
+  FormControlLabel,
+  Checkbox,
+  CircularProgress
+} from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import ClearIcon from '@mui/icons-material/Clear';
@@ -20,7 +32,15 @@ import React, { useState, useEffect, useMemo, useCallback, type BaseSyntheticEve
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
-import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PageRepositoryCategory, PageRepositoryItem, PageRepositoryItemCategory, tagsItems } from '@prisma/client';
+import type {
+  Language,
+  PageCollectionItemAttachment,
+  PageItemToTranslation,
+  PageRepositoryCategory,
+  PageRepositoryItem,
+  PageRepositoryItemCategory,
+  tagsItems
+} from '@prisma/client';
 import AddItemArchiveRepoitoryInfo from './infoArchiveItem';
 import FlashMessage from '@/utils/flash-messages/messages';
 
@@ -32,13 +52,25 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: PageRepositoryItem & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment; tags: tagsItems[]; categories: PageRepositoryItemCategory & {category: PageRepositoryCategory}[] } } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItemArchiveRepository = ({
+  item,
+  getLanguageId,
+  uploadFn
+}: {
+  item: PageRepositoryItem & {
+    translations: (PageItemToTranslation & { language: Language })[];
+    attachments: PageCollectionItemAttachment;
+    tags: tagsItems[];
+    categories: PageRepositoryItemCategory & { category: PageRepositoryCategory }[];
+  };
+} & WithLanguageProps &
+  WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   const router = useRouter();
   const [position, setPosition] = useState(item.position);
 
-  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(item.tags.map((tag)=> tag.name));
+  const [autoCompleteValueTag, setAutoCompleteValueTag] = useState<string[]>(item.tags.map((tag) => tag.name));
 
   const [value, setValue] = useState(0);
   const [category, setCategory] = useState<string>(item.categories[0]?.category.id ?? '');
@@ -47,7 +79,7 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
   const [loading, setLoading] = useState(false);
   const [openFlash, setOpenFlash] = useState(false);
 
-  const [showInScialNetwoks, setShowInScialNetwoks] = useState(item.socialNetworks)
+  const [showInScialNetwoks, setShowInScialNetwoks] = useState(item.socialNetworks);
 
   const languageId = getLanguageId();
 
@@ -56,20 +88,20 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
 
   const { data: languageData } = api.language.getAll.useQuery();
 
-  const { data: categoryData } = api.pages.getCategoryItem.useQuery({idPage: item.pageId});
+  const { data: categoryData } = api.pages.getCategoryItem.useQuery({ idPage: item.pageId });
 
   const { data: tagData } = api.pages.getAllTags.useQuery();
 
   const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>(
     item.translations.map((info) => {
-        return {
-          languageId: info.langId,
-          info: { name: info.title, description: info.body }
-        };
-      }) ?? ([] as LanguageInputInfo[])
+      return {
+        languageId: info.langId,
+        info: { name: info.title, description: info.body }
+      };
+    }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x)=> x.langId)]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...item.translations.map((x) => x.langId)]);
 
   const categories: SelectInput[] = useMemo(() => {
     return (
@@ -158,11 +190,14 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>')
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let withAttachments = true;
 
     const processedFile = {
@@ -186,22 +221,21 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
         )[0] ?? '';
     }
     if (withAttachments) {
-        const operationsTags = {
-            toDelete: deletedTags,
-            toAdd: toAddTags.filter((tag) => !deletedTags.includes(tag))
-          };
-      Update
-        .mutateAsync({
-          id: item.id,
-          listToDeleteTags: operationsTags.toDelete,
-          listToAddTags: operationsTags.toAdd,
-          categoryId: category,
-          attachment: processedFile,
-          position,
-          ShowInScialNetwoks: showInScialNetwoks,
-          type: 'ATTACHMENT',
-          translations: languageInputs
-        })
+      const operationsTags = {
+        toDelete: deletedTags,
+        toAdd: toAddTags.filter((tag) => !deletedTags.includes(tag))
+      };
+      Update.mutateAsync({
+        id: item.id,
+        listToDeleteTags: operationsTags.toDelete,
+        listToAddTags: operationsTags.toAdd,
+        categoryId: category,
+        attachment: processedFile,
+        position,
+        ShowInScialNetwoks: showInScialNetwoks,
+        type: 'ATTACHMENT',
+        translations: languageInputs
+      })
         .then(() => router.back())
         .catch((err) => console.log(err))
         .finally(() => console.log('ready'));
@@ -217,13 +251,12 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
     setFile(fileList);
   };
 
-
   const ITEM_HEIGHT = 48;
 
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('editItemRepositoryArchive')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -327,7 +360,7 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
           subtitle={t('subtitleimagen')}
         />
 
-         <FormGroup>
+        <FormGroup>
           <FormControlLabel
             className="mt-4"
             control={<Checkbox checked={showInScialNetwoks} />}
@@ -348,10 +381,10 @@ const UpdateItemArchiveRepository = ({ item, getLanguageId, uploadFn }: { item: 
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

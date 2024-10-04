@@ -32,7 +32,6 @@ type PropsAnalytic = {
   id?: string;
 };
 
-
 const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalytic & WithLanguageProps) => {
   const t = useTranslations('Analytics.InnovationActivity');
   const LangId = getLanguageId();
@@ -50,7 +49,6 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     idContest: id ?? ''
   });
 
-
   const [selectedRow, setSelectedRow] = React.useState<User | null>(null);
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -67,18 +65,34 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     setSelectedRow(row);
   };
 
-  if (isLoadingContest || isLoading || !data){
+  if (isLoadingContest || isLoading || !data) {
     return (
-      <div className='flex justify-center'>
+      <div className="flex justify-center">
         <CircularProgress />
       </div>
     );
   }
 
-  const { dataValues,totalInfo, filteredObjectsContest, ideasInContest, interval, endDateContest, labels, startDateContest, DataCategory, UserToIdeas, contestInfo, possibleUser, labelsCategory, totalOnlyRead, subtractionUser, totalOnlyCommentAnVote, subtractionUserCommentAnVote } = data;
-    
+  const {
+    dataValues,
+    totalInfo,
+    filteredObjectsContest,
+    ideasInContest,
+    interval,
+    endDateContest,
+    labels,
+    startDateContest,
+    DataCategory,
+    UserToIdeas,
+    contestInfo,
+    possibleUser,
+    labelsCategory,
+    totalOnlyRead,
+    subtractionUser,
+    totalOnlyCommentAnVote,
+    subtractionUserCommentAnVote
+  } = data;
 
-  
   //data in ideas
   const options = {
     responsive: true,
@@ -103,8 +117,6 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
   };
 
   //category data chart
-
-  
 
   const dataCategory = {
     labels: labelsCategory,
@@ -163,7 +175,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
     ]
   };
 
-  const sortedUserToKarma = [...usersData ?? []].sort((a, b) => {
+  const sortedUserToKarma = [...(usersData ?? [])].sort((a, b) => {
     const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     return totalKarmasB - totalKarmasA;
@@ -174,8 +186,11 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
       <div className="bg-headerAnalytics p-4 text-white">
         <h3>
           {contestInfo?.find((lan) => lan.languageId === LangId)?.title ?? contestInfo?.[0]?.title ?? ''}
-          <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }}  />
-          <h5>{`${t('from')} ${DateTimeFormat(startDateContest, langUser[1])} ${t('until')} ${DateTimeFormat(endDateContest, langUser[1])}`}</h5>
+          <Chip label="Contest" sx={{ backgroundColor: '#777777', color: 'white' }} />
+          <h5>{`${t('from')} ${DateTimeFormat(startDateContest, langUser[1])} ${t('until')} ${DateTimeFormat(
+            endDateContest,
+            langUser[1]
+          )}`}</h5>
         </h3>
       </div>
       <div className="border border-black p-4">

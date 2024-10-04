@@ -76,7 +76,7 @@ const PopoverSocialMediaRepository = ({ item, getLanguageId }: { item: FullRepos
         )}
       </div>
     </div>
-  );  
+  );
 };
 
 export default withLanguage(PopoverSocialMediaRepository);

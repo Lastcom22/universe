@@ -75,8 +75,8 @@ export async function sessionUserRtve(user: UserRtve) {
             }
           },
           valueExtraFields: {
-            create: createExtraFields(user),
-          },
+            create: createExtraFields(user)
+          }
         },
         include: { role: true }
       });
@@ -102,7 +102,7 @@ function createExtraFields(user: UserRtve) {
   return [
     {
       value: user.sap_id ?? '',
-      userExtraFieldId: 'cm0biy8zv0000l60czeckouby',
+      userExtraFieldId: 'cm0biy8zv0000l60czeckouby'
     }
   ];
 }

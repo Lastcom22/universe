@@ -130,7 +130,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         createdAt: userMe.createdAt.getTime(),
         updatedAt: userMe.updatedAt.getTime(),
         emailVerified: userMe.emailVerified?.getTime() ?? null,
-        passwordUpdatedAt: userMe.passwordUpdatedAt?.getTime() ?? null,
+        passwordUpdatedAt: userMe.passwordUpdatedAt?.getTime() ?? null
       }
     }
   };

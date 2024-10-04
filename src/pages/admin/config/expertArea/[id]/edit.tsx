@@ -60,29 +60,31 @@ const Question = ({ question, total, elems, id }: { question: FullQuestion; tota
     <div className="h-fit bg-white p-8 shadow-lg">
       <h2 className="text-lg font-semibold">
         {question.name} | {t('weight')}: {question.weight} ({getPercentage(question.weight, total, elems)})
-        <div className='flex justify-end'>
+        <div className="flex justify-end">
           <Link href={`/admin/config/expertArea/${question.id}/update`}>
-            <EditIcon className='text-green-500' />
+            <EditIcon className="text-green-500" />
           </Link>
           <IconButton onClick={() => doDeleteQuestion(question.id)}>
-            <DeleteIcon className='text-red-500' />
+            <DeleteIcon className="text-red-500" />
           </IconButton>
         </div>
       </h2>
       <div className="mt-8">
-        {question.fields.sort((a, b) => b.weight - a.weight).map((field) => {
-          return (
-            <div key={field.id} className="flex">
-              <div className="flex-1">{field.name}</div>
-              <div>{field.weight}</div>
-              <div>
-                <IconButton onClick={() => doDeleteField(field.id)}>
-                  <DeleteIcon />
-                </IconButton>
+        {question.fields
+          .sort((a, b) => b.weight - a.weight)
+          .map((field) => {
+            return (
+              <div key={field.id} className="flex">
+                <div className="flex-1">{field.name}</div>
+                <div>{field.weight}</div>
+                <div>
+                  <IconButton onClick={() => doDeleteField(field.id)}>
+                    <DeleteIcon />
+                  </IconButton>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
         <div>
           <Link href={`/admin/config/expertArea/${id}/${question.id}/create`} className={'font-semibold text-blue-500'}>
             {t('create_new_field')}
@@ -110,7 +112,7 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
           router.push(`/admin/config/expertArea/${id}/create`).catch((err) => console.error(err));
         }}
       />
-      <div className="grid sm:grid-cols-3 max-sm:grid-cols-1 gap-4 w-full">
+      <div className="grid w-full gap-4 max-sm:grid-cols-1 sm:grid-cols-3">
         {form.questions.map((question) => (
           <Question key={question.id} question={question} total={total} elems={form.questions.length} id={id} />
         ))}
@@ -122,7 +124,11 @@ const EditExpertForm = ({ form, id }: { form: ExpertForm & { questions: FullQues
 export default EditExpertForm;
 EditExpertForm.messages = ['AdminConfig', 'Breadcrumbs', ...Admin.messages, ...Layout.messages];
 EditExpertForm.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

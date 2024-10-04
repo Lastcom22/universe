@@ -32,10 +32,10 @@ interface ExtraFieldsCreate {
   type: ExtraFieldType;
 }
 
-const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login']} & WithNotificationProps) => {
+const Register = ({ settings, sendNotifications }: { settings: EdgeConfig['login'] } & WithNotificationProps) => {
   const t = useTranslations('Login.sign_up');
   //settins
-  const passwordValidationChars = settings.password_validation_char || ''; 
+  const passwordValidationChars = settings.password_validation_char || '';
   const geoname = settings.geoname === 'true';
   const emailDomainRegExp = settings.domain_regexp_of_email_in_registration;
   const allMandatoryfield = settings.make_all_fillable_fields_mandatory === 'true';
@@ -110,7 +110,7 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
     } else if (!emailAvailability?.available) {
       newErrors.email = t('emailNotAVailable');
     } else if (!new RegExp(emailDomainRegExp).test(formValues.email)) {
-      newErrors.email = t('errors.email.invalidDomain', {domain: emailDomainRegExp });
+      newErrors.email = t('errors.email.invalidDomain', { domain: emailDomainRegExp });
     }
 
     //usernameType
@@ -155,13 +155,12 @@ const Register = ({ settings, sendNotifications }: {settings: EdgeConfig['login'
     }
 
     if (allMandatoryfield) {
-      if(!formValues.name){
-        newErrors.name = t('errors.required')
+      if (!formValues.name) {
+        newErrors.name = t('errors.required');
       }
-      if(!formValues.lastName){
-        newErrors.lastName = t('errors.required')
+      if (!formValues.lastName) {
+        newErrors.lastName = t('errors.required');
       }
-
     }
 
     if (userExtraFields && extraField) {

@@ -20,7 +20,11 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: string, category: categoryRepositoryTranslation } & WithLanguageProps) => {
+const UpdateCategory = ({
+  IdCategory,
+  category,
+  getLanguageId
+}: { IdCategory: string; category: categoryRepositoryTranslation } & WithLanguageProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -39,11 +43,11 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
 
   const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>(
     category.translations?.map((info) => {
-        return {
-          languageId: info.langId,
-          info: { name: info.title ?? ''}
-        };
-      }) ?? ([] as LanguageInputInfo[])
+      return {
+        languageId: info.langId,
+        info: { name: info.title ?? '' }
+      };
+    }) ?? ([] as LanguageInputInfo[])
   );
 
   useMemo(() => {
@@ -105,16 +109,15 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
   };
 
   const doCreate = () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name)) {
+    if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.name)) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
-    Update
-      .mutateAsync({
-        CategoryId: IdCategory,
-        translations: languageInputs
-      })
+    setLoading(true);
+    Update.mutateAsync({
+      CategoryId: IdCategory,
+      translations: languageInputs
+    })
       .then(() => {
         router.back();
       })
@@ -128,7 +131,7 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleCategory')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -201,10 +204,10 @@ const UpdateCategory = ({ IdCategory, category, getLanguageId }: { IdCategory: s
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

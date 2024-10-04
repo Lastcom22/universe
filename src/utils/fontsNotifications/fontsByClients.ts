@@ -1,12 +1,11 @@
-import { env } from "@/env.mjs";
+import { env } from '@/env.mjs';
 
 type FontFamily = {
   fontName: string;
   fontUrlWoff2?: string;
   fontUrlWoff?: string;
-  fontWeight?: number
+  fontWeight?: number;
 };
-
 
 type FontFamilies = {
   [key: string]: FontFamily;
@@ -26,15 +25,14 @@ const fontFamilies: FontFamilies = {
     fontWeight: 300
   },
   default: {
-    fontName: 'sans-serif',
-  },
+    fontName: 'sans-serif'
+  }
 };
 
 export const getFontFaceStyle = (client: keyof FontFamilies): string => {
   const font = fontFamilies[client] || fontFamilies.default;
 
-  if(!font) return '';
-
+  if (!font) return '';
 
   if (client === 'default') {
     return `

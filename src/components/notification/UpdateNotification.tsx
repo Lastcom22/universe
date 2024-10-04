@@ -62,7 +62,7 @@ const UpdateNotification = ({
   const [toAddCategories, setToAddCategories] = useState<AutocompleteInput[]>([]);
   const [deletedCategories, setDeletedCategories] = useState<AutocompleteInput[]>([]);
 
-  console.log(emailsToExternal)
+  console.log(emailsToExternal);
   useEffect(() => {
     setLanguageIds((prev) => [...prev, ...(notification?.info?.map((x) => x.languageId) ?? [])]);
   }, [notification]);
@@ -83,7 +83,7 @@ const UpdateNotification = ({
     );
     setName(notification?.name ?? '');
     setActive(notification?.active ?? false);
-    setEmailsToExternal(notification?.externalEmails ?? '')
+    setEmailsToExternal(notification?.externalEmails ?? '');
   }, [notification]);
 
   function manageLanguageInputs({
@@ -290,7 +290,11 @@ const UpdateNotification = ({
                   type="text"
                   subtitle={t('EmailsToExternalExperts.description')}
                 />
-                <ExcludeCategories setDeletedCategories={setDeletedCategories} setToAddCategories={setToAddCategories} notification={notification}/>
+                <ExcludeCategories
+                  setDeletedCategories={setDeletedCategories}
+                  setToAddCategories={setToAddCategories}
+                  notification={notification}
+                />
               </>
             )}
             <div className="flex w-full flex-1 flex-row justify-end">

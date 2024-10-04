@@ -36,14 +36,13 @@ type LanguageInputInfo = {
 };
 
 type props = Page &
-ItemCollection & {
-  categories: FullRepositoryCategory[];
-  pageInfo: (pageToLanguage & { language: Language })[];
-  directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
-};
+  ItemCollection & {
+    categories: FullRepositoryCategory[];
+    pageInfo: (pageToLanguage & { language: Language })[];
+    directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+  };
 
-const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & WithLanguageProps & WithUploadFileProps) => {
-  
+const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const router = useRouter();
   const [slug, setSlug] = useState(page.path ?? '');
@@ -117,7 +116,7 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
   }
 
   const removeLanguage = (id: string) => {
-    setValue(value - 1)
+    setValue(value - 1);
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
@@ -136,12 +135,12 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
 
   const Update = api.pages.UpdatePage.useMutation();
 
-  const handleClick = async() => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description) || !slug) {
+  const handleClick = async () => {
+    if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.name || !input?.info.description) || !slug) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
 
     let imageUrl = '';
     let withImageSuccess = true;
@@ -156,8 +155,7 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
         )[0] ?? '';
     }
     if (withImageSuccess) {
-      await Update
-      .mutateAsync({
+      await Update.mutateAsync({
         pageId: page.id,
         title: 'Page simple',
         path: slug,
@@ -168,10 +166,10 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
         menu: menuShow,
         email: emailShow
       })
-      .then(() =>  router.push('/admin/cms').catch((err)=> console.log(err)))
-      .catch((err) => {
-        console.log(err);
-      });
+        .then(() => router.push('/admin/cms').catch((err) => console.log(err)))
+        .catch((err) => {
+          console.log(err);
+        });
     }
   };
   const removeImgCallback = (imagePath: string) => {
@@ -216,19 +214,18 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
   };
   const ITEM_HEIGHT = 48;
 
-
   return (
     <>
-          <ModalConfirmationDelete
-            ref={dialogRef}
-            open={open}
-            closeModal={handleClose}
-            onConfirm={deleteImage}
-            messageDialog={t('modalDelete.messageDialog')}
-            textButton={t('modalDelete.textButton')}
-          />
+      <ModalConfirmationDelete
+        ref={dialogRef}
+        open={open}
+        closeModal={handleClose}
+        onConfirm={deleteImage}
+        messageDialog={t('modalDelete.messageDialog')}
+        textButton={t('modalDelete.textButton')}
+      />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updatePageSimple')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -297,7 +294,7 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
           className="my-4 w-full"
           onChange={(ev) => setSlug(ev.target.value)}
         />
-         <InputFieldWithTitle
+        <InputFieldWithTitle
           title={t('menu-item-image')}
           required={false}
           id="input-file-image-room"
@@ -308,10 +305,19 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
           images={uploadedImages}
           removeImgCallback={removeImgCallback}
         />
-         <FormGroup>
-          <FormControlLabel control={<Checkbox checked={menuShow} />} label={t('checkboxMenu')} onChange={(e: any)=> setMenuShow(e.target.checked as boolean)} />
-          <b className='text-[11px]'>{t('checkboxMenuDesc')}</b>
-          <FormControlLabel className='mt-4' control={<Checkbox checked={emailShow} />} label={t('checkboxEmail')} onChange={(e: any)=> setEmailShow(e.target.checked as boolean)}/>
+        <FormGroup>
+          <FormControlLabel
+            control={<Checkbox checked={menuShow} />}
+            label={t('checkboxMenu')}
+            onChange={(e: any) => setMenuShow(e.target.checked as boolean)}
+          />
+          <b className="text-[11px]">{t('checkboxMenuDesc')}</b>
+          <FormControlLabel
+            className="mt-4"
+            control={<Checkbox checked={emailShow} />}
+            label={t('checkboxEmail')}
+            onChange={(e: any) => setEmailShow(e.target.checked as boolean)}
+          />
         </FormGroup>
 
         <div className="flex w-full flex-row gap-2 pt-10">
@@ -327,10 +333,10 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, page }: {page: props} & Wit
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
     </>
   );

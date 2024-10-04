@@ -8,10 +8,18 @@ import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
 
 export type HTMLContent = {
-  [key: string]: string
-}
+  [key: string]: string;
+};
 
-const HtmlFullWidthWidget = ({ content, langs, updateFn }: { content: HTMLContent; langs: Language[]; updateFn: (content: HTMLContent) => void }) => {  
+const HtmlFullWidthWidget = ({
+  content,
+  langs,
+  updateFn
+}: {
+  content: HTMLContent;
+  langs: Language[];
+  updateFn: (content: HTMLContent) => void;
+}) => {
   const [value, setValue] = useState(0);
   const [viewing, setViewing] = useState<string | null>('code');
   const [data, setData] = useState<HTMLContent>(content);
@@ -25,8 +33,8 @@ const HtmlFullWidthWidget = ({ content, langs, updateFn }: { content: HTMLConten
   };
 
   useEffect(() => {
-    updateFn(data)
-  }, [updateFn,data])
+    updateFn(data);
+  }, [updateFn, data]);
 
   return (
     <>
@@ -53,7 +61,7 @@ const HtmlFullWidthWidget = ({ content, langs, updateFn }: { content: HTMLConten
                   }}
                 />
               )}
-              {viewing !== 'code' && <div className='quill-content'> {ParceHtmlDOMPurify(getDataForLan(data, lan))} </div>}
+              {viewing !== 'code' && <div className="quill-content"> {ParceHtmlDOMPurify(getDataForLan(data, lan))} </div>}
             </div>
           </TabPanel>
         );

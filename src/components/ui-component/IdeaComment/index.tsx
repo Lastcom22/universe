@@ -21,7 +21,6 @@ import ContributionView from '@/components/ui-component/ContributionView';
 
 const TAKE = 3;
 
-
 const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; settings: EdgeConfig } & WithNotificationProps) => {
   const t = useTranslations('IdeaComment');
   const [value, setValue] = useState('1');
@@ -33,7 +32,6 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
 
   //setting
   const contributionsActive = settings.abstract.allow_construct_on_ideas === 'true';
-
 
   const [parsedComments, setParsedComments] = useState<{ comments: CommentIdeaView[] }>({
     comments: []
@@ -128,9 +126,11 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
 
   return (
     <>
-      {contributions?.filter((c)=> c.accepted).map((contribution) => {
-        return <ContributionView settings={settings} key={`contribution-${contribution.id}`} comment={contribution} userId={user?.id} />;
-      })}
+      {contributions
+        ?.filter((c) => c.accepted)
+        .map((contribution) => {
+          return <ContributionView settings={settings} key={`contribution-${contribution.id}`} comment={contribution} userId={user?.id} />;
+        })}
       {isLoadingContribitions && <CircularProgress size={20} />}
       <div className="mt-10">
         <h2 className="mb-5 w-1/4 text-xl">{t('comment-title')}</h2>
@@ -140,7 +140,7 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
               <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
                 <TabList onChange={handleChange} aria-label="lab API tabs example">
                   <Tab label={t('comment')} value="1" />
-                  {(idea.status?.contribute && contributionsActive) && <Tab label={t('contribution')} value="2" />}
+                  {idea.status?.contribute && contributionsActive && <Tab label={t('contribution')} value="2" />}
                 </TabList>
               </Box>
               <TabPanel value="1">
@@ -204,9 +204,13 @@ const IdeaComment = ({ idea, settings, sendNotifications }: { idea: IdeaView; se
         </h2>
       </div>
       <div>
-      {contributions?.filter((c)=> !c.accepted).map((contribution) => {
-        return <ContributionView settings={settings} key={`contribution-${contribution.id}`} comment={contribution} userId={user?.id} />;
-      })}
+        {contributions
+          ?.filter((c) => !c.accepted)
+          .map((contribution) => {
+            return (
+              <ContributionView settings={settings} key={`contribution-${contribution.id}`} comment={contribution} userId={user?.id} />
+            );
+          })}
         {parsedComments?.comments
           ?.filter((idea) => idea.type === 'IDEA')
           .map((comment) => {

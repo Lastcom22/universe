@@ -1,9 +1,5 @@
+const IdeaStatusBar = () => {
+  return 'hola';
+};
 
-
-const IdeaStatusBar = () => { 
-
-    return 'hola'
-}
-
-
-export default IdeaStatusBar
+export default IdeaStatusBar;

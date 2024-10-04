@@ -23,12 +23,12 @@ export const citiesRouter = createTRPCRouter({
     });
   }),
 
-  getCityById: publicProcedure.input(z.string()).query(async({ ctx, input }) => {
-    const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+  getCityById: publicProcedure.input(z.string()).query(async ({ ctx, input }) => {
+    const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
     const showLocation = settings.listings.show_locations === 'true';
-    if(!showLocation) throw new Error('unauthorized');
-    
+    if (!showLocation) throw new Error('unauthorized');
+
     return ctx.prisma.cities.findFirst({
       where: {
         userDetails: {

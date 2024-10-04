@@ -107,7 +107,11 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
 export default ExpertAreaConfig;
 ExpertAreaConfig.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 ExpertAreaConfig.getLayout = function getLayout(page: ReactElement) {
-  return <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>{page}</Layout>;
+  return (
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+      {page}
+    </Layout>
+  );
 };
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {

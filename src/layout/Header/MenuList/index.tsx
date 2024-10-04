@@ -50,13 +50,13 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
   const roomDisabled = settings?.rooms.disabled === 'true';
   const expertAreaDisabled = settings?.features_activation.expert_area_disabled === 'true';
 
-  if(isLoading) return <></>
+  if (isLoading) return <></>;
 
   const filteredMenu = variant
     ? menuItems[variant].map((menuItem) => {
         if (menuItem.children && menuItem.children.length > 0) {
           const filteredChildren = menuItem.children.filter((child) => {
-            if ((child.id === 'room' && roomDisabled) || (child.id === 'expert-area' && expertAreaDisabled) ) {
+            if ((child.id === 'room' && roomDisabled) || (child.id === 'expert-area' && expertAreaDisabled)) {
               return false;
             }
             return userHasPermission(child.id, userRole);
@@ -82,10 +82,10 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
                   title: translate<FullMenuContent>(m).text,
                   children: m.children.map((ch) => ({
                     ...ch,
-                    title: translate<FullMenuContent>(ch).text,
+                    title: translate<FullMenuContent>(ch).text
                   }))
                 })) ?? []
-            )?.flatMap(item => item.children || []) || [])
+            )?.flatMap((item) => item.children || []) || [])
           ]
         }
       ]

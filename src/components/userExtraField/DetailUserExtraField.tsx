@@ -1,12 +1,12 @@
-import { api } from "@/utils/api";
-import { useRouter } from "next/router";
-import { Button } from "@mui/material";
-import { useTranslations } from "next-intl";
-import type { UserExtraField } from "@prisma/client";
-import { TextField } from "@mui/material"
+import { api } from '@/utils/api';
+import { useRouter } from 'next/router';
+import { Button } from '@mui/material';
+import { useTranslations } from 'next-intl';
+import type { UserExtraField } from '@prisma/client';
+import { TextField } from '@mui/material';
 import parse from 'html-react-parser';
-import useUserLanguage from "@/hooks/useUserLanguage";
-import DateTimeFormat from "@/utils/dates/DateTimeFormat";
+import useUserLanguage from '@/hooks/useUserLanguage';
+import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
 const TextEntry = ({
   label,
@@ -36,36 +36,40 @@ const TextEntry = ({
 };
 
 const DetailUserExtraField = ({ userExtraField }: { userExtraField: UserExtraField }) => {
-  const t = useTranslations("CreateEditExtraFields");
+  const t = useTranslations('CreateEditExtraFields');
   const router = useRouter();
   const langUser = useUserLanguage();
 
   const editUserExtraField = (id: string) => {
-    router.push(`/admin/config/userExtraFields/${id}/edit`).catch((err) => console.log(err))
-  }
+    router.push(`/admin/config/userExtraFields/${id}/edit`).catch((err) => console.log(err));
+  };
 
   const goToListUserExtrafield = () => {
-    router.push(`/admin/config/userExtraFields`).catch((err) => console.log(err))
-  }
+    router.push(`/admin/config/userExtraFields`).catch((err) => console.log(err));
+  };
 
-  const removeExtra = api.userExtraField.delete.useMutation()
-
+  const removeExtra = api.userExtraField.delete.useMutation();
 
   const removeExtraField = (id: string) => {
-    removeExtra.mutateAsync({
-      id: id
-    })
+    removeExtra
+      .mutateAsync({
+        id: id
+      })
       .then(() => goToListUserExtrafield())
-      .catch((err) => console.log(err))
-  }
+      .catch((err) => console.log(err));
+  };
 
   return (
     <>
       <div className="flex w-full justify-between gap-2">
         <h2>{userExtraField.title}</h2>
         <div>
-          <Button className="btn-bo mr-2" onClick={() => editUserExtraField(userExtraField.id)}>{t("edit")}</Button>
-          <Button className="btn-bo" onClick={() => removeExtraField(userExtraField.id)}>{t("delete")}</Button>
+          <Button className="btn-bo mr-2" onClick={() => editUserExtraField(userExtraField.id)}>
+            {t('edit')}
+          </Button>
+          <Button className="btn-bo" onClick={() => removeExtraField(userExtraField.id)}>
+            {t('delete')}
+          </Button>
         </div>
       </div>
       <div className="w-full rounded bg-white p-5 text-gray-600">
@@ -79,7 +83,7 @@ const DetailUserExtraField = ({ userExtraField }: { userExtraField: UserExtraFie
         <hr className="my-3" />
         <TextEntry label={'options'} value={userExtraField.options} />
         <hr className="my-3" />
-        <TextEntry label={'require'} value={userExtraField.required ? "true" : "false"} />
+        <TextEntry label={'require'} value={userExtraField.required ? 'true' : 'false'} />
         <hr className="my-3" />
         <TextEntry label={'createdAt'} value={DateTimeFormat(new Date(userExtraField.createdAt), langUser[1], 'medium')} />
         <hr className="my-3" />
@@ -87,7 +91,7 @@ const DetailUserExtraField = ({ userExtraField }: { userExtraField: UserExtraFie
         <hr className="my-3" />
       </div>
     </>
-  )
-}
+  );
+};
 
 export default DetailUserExtraField;

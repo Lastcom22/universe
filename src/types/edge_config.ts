@@ -10,7 +10,7 @@ export type EdgeConfig = {
     type: 'username' | 'email';
     sign_in_message: string;
     portal_public_access: string; // true o false
-    require_login: string, // true o false
+    require_login: string; // true o false
     password_validation_char: string; //%$#=
     session_cookies_expires: string; //8000
     authenticate_with_clean_layout: string; // true o false
@@ -33,7 +33,7 @@ export type EdgeConfig = {
     abuse_reports: string; // true o false
     send_to_friend: string; // true o false
     google_translations: string; // true o false
-    expert_area_disabled: string // true o false
+    expert_area_disabled: string; // true o false
   };
   votes: {
     allow_autovotes: string; // true o false
@@ -80,6 +80,6 @@ export type EdgeConfig = {
 
   abstract: {
     allow_construct_on_ideas: string; // true o false
-    reception_of_ideas: 'allow_open_ideas_reception' | 'allow_ideas_only_inside_concurso'
-  }
+    reception_of_ideas: 'allow_open_ideas_reception' | 'allow_ideas_only_inside_concurso';
+  };
 };

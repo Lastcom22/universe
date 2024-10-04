@@ -14,10 +14,8 @@ import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 
-
 const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguageProps) => {
-
-  const { data, isLoading } = api.pages.getAllItem.useQuery({ id })
+  const { data, isLoading } = api.pages.getAllItem.useQuery({ id });
   const localeText = LangDataGrid();
 
   const t = useTranslations('AdminCms');
@@ -25,13 +23,11 @@ const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguagePro
   const langUser = useUserLanguage();
   const [tab, setTab] = useState(0);
 
-
-
-  if (isLoading) return <>....</>
+  if (isLoading) return <>....</>;
 
   function bytesToMegabytes(bytes: number) {
     const megabytes = bytes / (1024 * 1024);
-    return megabytes.toFixed(2) + " MB";
+    return megabytes.toFixed(2) + ' MB';
   }
   const columns: GridColDef<PageCollectionItemAttachment>[] = [
     { field: 'id', headerName: 'ID', headerClassName: 'text-blue-500', width: 200, filterable: false, pinnable: true },
@@ -39,7 +35,7 @@ const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguagePro
       field: 'name',
       headerName: 'name',
       headerClassName: 'text-blue-500',
-      width: 400,
+      width: 400
     },
     {
       field: 'size',
@@ -58,7 +54,7 @@ const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguagePro
       width: 100,
 
       renderCell(params) {
-        return <Chip className="mr-2" label={params.row.type} />
+        return <Chip className="mr-2" label={params.row.type} />;
       }
     },
 
@@ -117,26 +113,24 @@ const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguagePro
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('title')}</TableCell>
-                  <TableCell align="left" className='quill-content'>{parse(infoItem?.title ?? '')}</TableCell>
+                  <TableCell align="left" className="quill-content">
+                    {parse(infoItem?.title ?? '')}
+                  </TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('body')}</TableCell>
-                  <TableCell align="left" className='quill-content'>{parse(infoItem?.body ?? '')}</TableCell>
+                  <TableCell align="left" className="quill-content">
+                    {parse(infoItem?.body ?? '')}
+                  </TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('position')}</TableCell>
-                  <TableCell align="left">
-                    {data?.position ?? ''}
-                  </TableCell>
+                  <TableCell align="left">{data?.position ?? ''}</TableCell>
                 </TableRow>
                 <TableRow>
                   <TableCell align="left">{t('pageName')}</TableCell>
                   <TableCell align="left">
-                    <Link
-                      href={`/${data?.page.path ?? ''}`}
-                      target="_blank"
-                      className="text-blue-700 hover:text-orange-500"
-                    >
+                    <Link href={`/${data?.page.path ?? ''}`} target="_blank" className="text-blue-700 hover:text-orange-500">
                       {infoPage?.name ?? ''}
                     </Link>
                   </TableCell>
@@ -167,18 +161,16 @@ const ViewArchiveItem = ({ id, getLanguageId }: { id: string } & WithLanguagePro
                   state: false
                 }}
                 componentsProps={{
-                  filterPanel: { sx: { maxWidth: "90vw" } }
+                  filterPanel: { sx: { maxWidth: '90vw' } }
                 }}
                 components={{ Toolbar: Toolbar }}
               />
             </div>
           )}
-
         </TabPanel>
       </div>
     </>
   );
-
 };
 
 export default withLanguage(ViewArchiveItem);

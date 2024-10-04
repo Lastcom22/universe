@@ -1,4 +1,4 @@
-import { prisma } from "@/server/db";
+import { prisma } from '@/server/db';
 
 type UserBpd = {
   email?: string;
@@ -14,7 +14,7 @@ export async function sessionUserBpd(user: UserBpd) {
 
   let userSession = await prisma.user.findUnique({
     where: { email: user.email },
-    include: { role: true },
+    include: { role: true }
   });
 
   if (!userSession) {
@@ -28,17 +28,17 @@ export async function sessionUserBpd(user: UserBpd) {
         name: user.sapId,
         emailVerified: dateNow,
         role: {
-          connect: { name: 'USER' },
+          connect: { name: 'USER' }
         },
         details: {
           create: {
             firstName: user.firstName,
             firstLastName: user.lastName,
             cityId: '203'
-          },
-        },
+          }
+        }
       },
-      include: { role: true },
+      include: { role: true }
     });
   }
 
@@ -49,7 +49,7 @@ export async function sessionUserBpd(user: UserBpd) {
       createdAt: userSession?.createdAt?.getTime(),
       updatedAt: userSession?.updatedAt?.getTime(),
       emailVerified: userSession?.emailVerified?.getTime() ?? null,
-      passwordUpdatedAt: userSession?.passwordUpdatedAt?.getTime() ?? null,
-    },
+      passwordUpdatedAt: userSession?.passwordUpdatedAt?.getTime() ?? null
+    }
   };
 }

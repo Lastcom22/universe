@@ -4,7 +4,7 @@ import Footer from '@/components/ui-component/Footer';
 import Header from '@/layout/Header';
 import Head from 'next/head';
 import { env } from '@/env.mjs';
-import {type EdgeConfig } from '@/types/edge_config';
+import { type EdgeConfig } from '@/types/edge_config';
 import { PlatformTitle } from '@/utils/title';
 interface Props {
   children: ReactNode;
@@ -32,10 +32,10 @@ const MinimalLayout: FC<Props> = ({ children, unauthorized, settings }) => {
         color="inherit"
         className={`${lineHeader ? 'border-b-2 border-headerLine bg-body' : ''} bg-header`}
         elevation={0}
-        sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '' :  'cover' }}
+        sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '' : 'cover' }}
       >
         <Toolbar sx={{ p: '10px' }}>
-          <Header empty={emptyHeader} unauthorized={unauthorized} settings={settings}/>
+          <Header empty={emptyHeader} unauthorized={unauthorized} settings={settings} />
         </Toolbar>
       </AppBar>
       <main className="flex min-h-screen flex-col items-center justify-center bg-body">

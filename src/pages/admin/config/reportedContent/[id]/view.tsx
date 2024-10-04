@@ -9,7 +9,11 @@ import { prisma } from '@/server/db';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 
-export type complaintsFull = Complaints & { abuseReportType: (AbuseReportType & {abuseReportTypeInfo: AbuseReportTypeToLanguage[]}); userReport: User; abuseReport: (AbuseReport & {ManagedBy?: User}) };
+export type complaintsFull = Complaints & {
+  abuseReportType: AbuseReportType & { abuseReportTypeInfo: AbuseReportTypeToLanguage[] };
+  userReport: User;
+  abuseReport: AbuseReport & { ManagedBy?: User };
+};
 
 function Page({ reports }: { reports: complaintsFull[] }) {
   return <ViewRepots Complaints={reports} />;
@@ -17,7 +21,7 @@ function Page({ reports }: { reports: complaintsFull[] }) {
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );
@@ -39,13 +43,13 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     include: {
       abuseReportType: {
         include: {
-            abuseReportTypeInfo: true
+          abuseReportTypeInfo: true
         }
       },
       userReport: true,
       abuseReport: {
-        include:{
-            ManagedBy: true
+        include: {
+          ManagedBy: true
         }
       }
     }
@@ -77,7 +81,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ...rep.userReport,
           emailVerified: rep.userReport?.emailVerified?.getTime() ?? null,
           passwordUpdatedAt: rep.userReport?.passwordUpdatedAt?.getTime() ?? null,
-          createdAt: rep.userReport?.createdAt.getTime()  ?? null,
+          createdAt: rep.userReport?.createdAt.getTime() ?? null,
           updatedAt: rep.userReport?.updatedAt.getTime() ?? null
         },
         abuseReport: {
@@ -88,7 +92,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             passwordUpdatedAt: rep.abuseReport.ManagedBy?.passwordUpdatedAt?.getTime() ?? null,
             createdAt: rep.abuseReport.ManagedBy?.createdAt.getTime() ?? null,
             updatedAt: rep.abuseReport.ManagedBy?.updatedAt.getTime() ?? null
-          },
+          }
         }
       }))
     }

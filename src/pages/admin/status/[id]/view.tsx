@@ -6,18 +6,18 @@ import { prisma } from '@/server/db';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
 import ViewStatus from '@/components/admin/status/viewStatus/view';
-import {type statusAndGroup } from './edit';
+import { type statusAndGroup } from './edit';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 
 function Page({ status, setting }: { status: statusAndGroup; setting: EdgeConfig }) {
-  return <ViewStatus status={status} settings={setting}/>;
+  return <ViewStatus status={status} settings={setting} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='status' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="status" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

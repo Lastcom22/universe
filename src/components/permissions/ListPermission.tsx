@@ -92,7 +92,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
               />
             </div>
           </div>
-          <div className="flex sm:w-4/6 flex-row bg-white px-5 pb-10 shadow shadow-gray-400">
+          <div className="flex flex-row bg-white px-5 pb-10 shadow shadow-gray-400 sm:w-4/6">
             {!isLoading && (
               <List className="w-full">
                 {permissions.map((p) => {
@@ -100,13 +100,15 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                     <ListItem
                       key={p.id}
                       secondaryAction={
-                        <div className='max-sm:-mr-4'>
-                          {isAllowedToUpdate && <FontAwesomeIcon
-                            icon={faPencil as IconProp}
-                            size="xs"
-                            className="px-2 hover:cursor-pointer"
-                            onClick={() => changeView(p.id, 'update')}
-                          />}
+                        <div className="max-sm:-mr-4">
+                          {isAllowedToUpdate && (
+                            <FontAwesomeIcon
+                              icon={faPencil as IconProp}
+                              size="xs"
+                              className="px-2 hover:cursor-pointer"
+                              onClick={() => changeView(p.id, 'update')}
+                            />
+                          )}
                           <FontAwesomeIcon
                             icon={faEye as IconProp}
                             size="xs"
@@ -118,20 +120,25 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
                               <CircularProgress size={15} />
                             </span>
                           )}
-                          {isAllowedToUpdate && <FontAwesomeIcon
-                            icon={faTrash as IconProp}
-                            size="xs"
-                            className="px-2 hover:cursor-pointer"
-                            onClick={() => {
-                              setPermissionToDelete(p.id);
-                              setOpen(true);
-                            }}
-                          />}
+                          {isAllowedToUpdate && (
+                            <FontAwesomeIcon
+                              icon={faTrash as IconProp}
+                              size="xs"
+                              className="px-2 hover:cursor-pointer"
+                              onClick={() => {
+                                setPermissionToDelete(p.id);
+                                setOpen(true);
+                              }}
+                            />
+                          )}
                         </div>
                       }
                     >
-                      <ListItemText className=''>
-                      <div style={{ wordBreak: 'break-all' }} className='max-sm:w-3/4'> {p.name} ({p.identifier})</div>
+                      <ListItemText className="">
+                        <div style={{ wordBreak: 'break-all' }} className="max-sm:w-3/4">
+                          {' '}
+                          {p.name} ({p.identifier})
+                        </div>
                       </ListItemText>
                     </ListItem>
                   );
@@ -139,7 +146,7 @@ const ListPermission = ({ checkPermission }: WithPermissionProps) => {
               </List>
             )}
           </div>
-          <div className="flex sm:w-4/6 justify-end">
+          <div className="flex justify-end sm:w-4/6">
             <Pagination
               viewing={viewing > totalPermissions ? totalPermissions : viewing}
               total={totalPermissions}

@@ -232,7 +232,7 @@ const AdminViewIdea = ({
             />
           </div>
         </TabPanel>
-        <TabPanel value={tab} index={1} className='quill-content'>
+        <TabPanel value={tab} index={1} className="quill-content">
           {parse(description)}
         </TabPanel>
         <TabPanel value={tab} index={2}>

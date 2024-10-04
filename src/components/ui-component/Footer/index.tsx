@@ -32,7 +32,7 @@ const Footer = ({ settings }: { settings: EdgeConfig }) => {
     <footer className="w-full">
       <div className="h-auto bg-tertiary pt-2">
         <div className="mx-auto mt-7 w-4/5 align-baseline">
-          <div className="sm:w-1/5 flex max-sm:justify-center">
+          <div className="flex max-sm:justify-center sm:w-1/5">
             <Link href={urlLogo} target="_blank">
               <FooterLogo />
             </Link>

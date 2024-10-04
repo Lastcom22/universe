@@ -21,7 +21,7 @@ type Item = { id: number; Plazo: string; beneficio: string; coste: string };
 
 export type GroupedData = Record<string, { data: Item[]; count: number }>;
 
-const SectionEvaluationViability = ({groupedData, title }: { groupedData: GroupedData, title: string }) => {
+const SectionEvaluationViability = ({ groupedData, title }: { groupedData: GroupedData; title: string }) => {
   const { data, isLoading } = api.expertFormField.expertFormQuestion.useQuery();
 
   ChartJS.register(...registerables);
@@ -53,7 +53,6 @@ const SectionEvaluationViability = ({groupedData, title }: { groupedData: Groupe
 
   if (!labels_y || !labels_x || !labels_Plazo) return <></>;
 
-  
   function getRandomColor(): string {
     const letters = '0123456789ABCDEF';
     let color = '#';
@@ -75,7 +74,6 @@ const SectionEvaluationViability = ({groupedData, title }: { groupedData: Groupe
       plazoColorMapping[label] = getRandomColor();
     }
   });
-
 
   const titleY = data.find((q) => q.name.includes('Beneficio'))?.name ?? 'Beneficio';
   const titlex = data.find((q) => q.name.includes('Coste'))?.name ?? 'Coste';

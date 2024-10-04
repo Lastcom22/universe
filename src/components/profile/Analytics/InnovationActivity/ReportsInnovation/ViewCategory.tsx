@@ -39,7 +39,6 @@ type PropsAnalytic = {
 const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: PropsAnalytic) => {
   const t = useTranslations('Analytics.InnovationActivity');
 
-
   const { data: dataIdea, isLoading: isLoadingIdea } = api.analytics.getAllCategoryAnalytics.useQuery({
     gte: rawDateStar,
     lte: rawDateEnd,
@@ -72,13 +71,13 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
 
   if (isLoading || isLoadingIdea || !dataIdea || !dataIdea) {
     return (
-      <div className='flex justify-center'>
-      <CircularProgress />
-    </div>
+      <div className="flex justify-center">
+        <CircularProgress />
+      </div>
     );
   }
 
-  const {labels, interval, dataValues, nameCategory, ideasInCategary} = dataIdea;
+  const { labels, interval, dataValues, nameCategory, ideasInCategary } = dataIdea;
 
   const options = {
     responsive: true,
@@ -102,7 +101,7 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
     ]
   };
 
-  const sortedUserToKarma = [...usersData ?? []].sort((a, b) => {
+  const sortedUserToKarma = [...(usersData ?? [])].sort((a, b) => {
     const totalKarmasA = a.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     const totalKarmasB = b.karmaHistoric.reduce((acc, elem) => acc + elem.karma.value, 0);
     return totalKarmasB - totalKarmasA;
@@ -141,7 +140,7 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
           )}
         </div>
 
-       <div className="my-16">
+        <div className="my-16">
           <h4 className="mb-4">{t('usersRoom')}</h4>
           <TableContainer component={Paper}>
             <Table sx={{ minWidth: 250 }} aria-label="simple table">

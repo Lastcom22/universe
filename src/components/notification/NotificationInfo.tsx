@@ -49,7 +49,7 @@ const NotificationInfo = ({
   return (
     <>
       <TitleRequired id={`language-${language.id}`} title={language.name} required={false} />
-      <Collapse in={true} timeout="auto" className="cursor-pointer rounded-lg bg-slate-100 py-1 px-3">
+      <Collapse in={true} timeout="auto" className="cursor-pointer rounded-lg bg-slate-100 px-3 py-1">
         <InputText
           title={t('subject.title')}
           required={true}
@@ -62,18 +62,18 @@ const NotificationInfo = ({
           placeholder={t('subject.description')}
           value={info?.info.defaultSubject}
         />
-          <InputText
-            title={t('link.title')}
-            required={true}
-            id={`create-notification-link-${language.id}`}
-            onChange={(val: string) => {
-              manageValues({ langId: language.id, link: val });
-            }}
-            className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
-            type="text"
-            placeholder={t('link.description')}
-            value={info?.info.defaultLink}
-          />
+        <InputText
+          title={t('link.title')}
+          required={true}
+          id={`create-notification-link-${language.id}`}
+          onChange={(val: string) => {
+            manageValues({ langId: language.id, link: val });
+          }}
+          className="cursor-pointer rounded-md bg-inherit px-4 py-2 focus:outline-none"
+          type="text"
+          placeholder={t('link.description')}
+          value={info?.info.defaultLink}
+        />
         <SimpleTextInput
           title={t('text.title')}
           required={true}
@@ -106,7 +106,7 @@ const NotificationInfo = ({
             <p className="label-text-xs text-right text-primary">{t('email.description')}</p>
           </>
         )}
-        {viewing !== 'code' && <div className='quill-content'>{ParceHtmlDOMPurify(info?.info.defaultEmailText ?? '')}</div> }
+        {viewing !== 'code' && <div className="quill-content">{ParceHtmlDOMPurify(info?.info.defaultEmailText ?? '')}</div>}
       </Collapse>
     </>
   );

@@ -44,7 +44,6 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
   const deleteFn = api.abuseReportType.delete.useMutation();
   const router = useRouter();
 
-
   const columns: GridColDef<AbuseReportType & { abuseReportTypeInfo: (AbuseReportTypeToLanguage & { language: Language })[] }>[] = [
     { field: 'id', headerName: tId, width: 80 },
     {
@@ -60,7 +59,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
       field: 'typeName',
       headerName: tfieldTypeName,
       width: 130,
-      type:'singleSelect',
+      type: 'singleSelect',
       valueOptions() {
         return ['ADVERTISING', 'COPYRIGHTED MATERIAL', 'FAKE', 'INAPPROPRIATE CONTENT', 'OFFENSIVE CONTENT'];
       }
@@ -113,11 +112,11 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
             label={t('delete')}
             onClick={() => {
               if (window.confirm(t('delete'))) {
-              const row = params.row.id;
-              deleteFn
-                .mutateAsync(row)
-                .then(() => router.reload())
-                .catch((err) => console.log(err));
+                const row = params.row.id;
+                deleteFn
+                  .mutateAsync(row)
+                  .then(() => router.reload())
+                  .catch((err) => console.log(err));
               }
             }}
           />
@@ -144,7 +143,7 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
           pagination
           checkboxSelection
           componentsProps={{
-            filterPanel: { sx: { maxWidth: "90vw" } }
+            filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           components={{ Toolbar: Toolbar }}
         />
@@ -163,7 +162,7 @@ export default app;
 app.messages = ['AdminConfig', ...Admin.messages, ...Layout.messages];
 app.getLayout = function getLayout(page: ReactElement) {
   return (
-    <Layout namePage='settings' variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
+    <Layout namePage="settings" variant={LAYOUT.cms} guard={GUARDS.BACKOFFICE}>
       {page}
     </Layout>
   );

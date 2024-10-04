@@ -30,8 +30,8 @@ export const lifeCycleHistoricRouter = createTRPCRouter({
 
     if (!userSession) return;
 
-    const categoryIds = userSession.categories.map(category => category.id);
-    const contestIds = userSession.contests.map(contest => contest.id);
+    const categoryIds = userSession.categories.map((category) => category.id);
+    const contestIds = userSession.contests.map((contest) => contest.id);
     const sevenDaysAgo = subDays(new Date(), 7);
 
     return ctx.prisma.historicVoted.findMany({

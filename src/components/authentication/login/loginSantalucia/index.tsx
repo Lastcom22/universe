@@ -33,14 +33,13 @@ const LoginSantalucia = ({ providers, settings }: { providers: Provider[]; setti
     }
   }, [loginCredentials, credentialsProvider, settings]);
 
-  
-  if(!GoogleProvider) return <>..</>;
+  if (!GoogleProvider) return <>..</>;
 
   return (
     <div className="sm:w-1/4">
       <div className="mb-20">
         <h3 className="ont-medium my-6 font-serif text-3xl no-underline">Accede sin contraseña</h3>
-        <Button label="Acceso a túiddeas" classButton="w-full" onClick={()=> router.push('/api/auth/login/saml')}/>
+        <Button label="Acceso a túiddeas" classButton="w-full" onClick={() => router.push('/api/auth/login/saml')} />
       </div>
       <div className="mb-6">
         <div className="flex">

@@ -108,7 +108,7 @@ const CreateNotificationRepsol = async ({ tx, newIdeaInfo, codeNotification, ide
   const data = await Promise.all(
     users.map(async (us) => {
       const languageAbbr = us.details?.language.toUpperCase() ?? langDefault;
-      const settings = await get(env.NEXT_PUBLIC_CONFIG_CLIENT) as EdgeConfig;
+      const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
       const languageId = (await tx.language.findUnique({ where: { abbreviation: languageAbbr } }))?.id;
       const notInfo = notification?.info.find((x) => x.languageId === languageId) ?? notification?.info[0];

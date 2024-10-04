@@ -13,13 +13,15 @@ export const permissionRouter = createTRPCRouter({
         .optional()
     )
     .query(({ ctx, input }) => {
-      const where = input?.filterName ? {OR: [{name: {contains: input.filterName}}, {identifier: {contains: input.filterName}}]} : undefined
+      const where = input?.filterName
+        ? { OR: [{ name: { contains: input.filterName } }, { identifier: { contains: input.filterName } }] }
+        : undefined;
 
       return ctx.prisma.$transaction([
         ctx.prisma.permission.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where 
+          where
         }),
         ctx.prisma.permission.count({
           where
@@ -91,7 +93,7 @@ export const permissionRouter = createTRPCRouter({
 
       return ctx.prisma.permission.update({ data: permission, where: { id: id } });
     }),
-    delete: protectedProcedureAdmin
+  delete: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string()
