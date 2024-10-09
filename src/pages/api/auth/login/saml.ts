@@ -47,17 +47,17 @@ export default async (req: NextApiRequest, res: NextApiResponse) => {
         if (error) {
           reject(error);
         }
-        resolve(loginUrl);
+        const url = new URL(loginUrl);
+        if (env.PARTNERSPID) {
+          url.searchParams.append('PartnerSpId', env.PARTNERSPID);
+        }
+        resolve(url.toString());
       });
     });
 
   try {
     const loginUrl = await createLoginRequestUrl(identityProvider);
-    const partnerSpId = env.PARTNERSPID ? encodeURIComponent(env.PARTNERSPID) : null;
-
-    const loginUrlWithPartnerSpId = partnerSpId ? `${loginUrl}&PartnerSpId=${partnerSpId}` : loginUrl;
-
-    return res.redirect(loginUrlWithPartnerSpId as string);
+    return res.redirect(loginUrl as string);
   } catch (error) {
     console.error(error);
     return res.status(500).send('Unexpected System Error');
