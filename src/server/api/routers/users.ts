@@ -662,7 +662,7 @@ export const usersRouter = createTRPCRouter({
               create: {
                 firstName: input.firstName || '',
                 firstLastName: input.firstLastName || '',
-                language: input.language,
+                language: input.language || 'ES',
                 cityId: cityId || ''
               }
             }
