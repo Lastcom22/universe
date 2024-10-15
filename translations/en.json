@@ -124,32 +124,32 @@
     "/users": "Users",
     "/rooms": "Rooms",
     "admin": {
-        "admin": "Home",
-        "users": "Users",
-        "ideas": "Ideas",
-        "category": "Categories",
-        "status": "Status",
-        "comments": "Comments",
-        "expertArea": "Expert Area",
-        "paginas": "Pages",
-        "cms": "CMS",
-        "menu": "Menu",
-        "createPage": "Create Page",
-        "addItem": "Create Item",
-        "widgets": "Widgets",
-        "updatePage": "Update Page",
-        "pagina": "Page",
-        "updateItems": "Update Item",
-        "items": "Items",
-        "footer": "Footer Items",
-        "rooms": "Rooms",
-        "room": "Room",
-        "requestAccess": "Access Requests",
-        "settings": "Settings",
-        "notifications": "Notifications",
-        "areaAdmin": "Admin Area"
+      "admin": "Home",
+      "users": "Users",
+      "ideas": "Ideas",
+      "category": "Categories",
+      "status": "Status",
+      "comments": "Comments",
+      "expertArea": "Expert Area",
+      "paginas": "Pages",
+      "cms": "CMS",
+      "menu": "Menu",
+      "createPage": "Create Page",
+      "addItem": "Create Item",
+      "widgets": "Widgets",
+      "updatePage": "Update Page",
+      "pagina": "Page",
+      "updateItems": "Update Item",
+      "items": "Items",
+      "footer": "Footer Items",
+      "rooms": "Rooms",
+      "room": "Room",
+      "requestAccess": "Access Requests",
+      "settings": "Settings",
+      "notifications": "Notifications",
+      "areaAdmin": "Admin Area"
     }
-},
+  },
   "Footer": {
     "copyright": "Copyright © 2023. All Rights Reserved.",
     "rate_our_software": "Rate our software at"
@@ -247,7 +247,7 @@
     },
     "ProfileSection": {
       "login": "Login",
-      "register":"Sign up",
+      "register": "Sign up",
       "admin-area": "Admin Area",
       "expert-area": "Expert Area",
       "analytics": "Analytics",
@@ -292,7 +292,7 @@
         "ideasInFinalStage": "Ideas in Final Stage",
         "userWithIdeas": "Users with Published Ideas",
         "ideasInContest": "Ideas in Contests"
-      },      
+      },
       "ideaToContest": "% within contest",
       "FinalStage": "% of the total ideas",
       "ideaFinalOrOutputStage": "% are in the final or Output stage",
@@ -318,7 +318,7 @@
       "title4": "Ideas in Final Stage"
     },
     "ParticipationAndTalentConten": {
-      "csv":{
+      "csv": {
         "download": "Download CSV",
         "usersActive": "Active Users",
         "totalRecords": "Total Records",
@@ -327,7 +327,7 @@
         "usersWithOnlyVotesOrComments": "Users with Only Votes or Comments",
         "readersOnly": "Readers Only"
       },
-      "users":"Users",
+      "users": "Users",
       "rest": "Rest",
       "commentsByTime": "Comentarios by",
       "likesByTime": "Vote by",
@@ -378,8 +378,8 @@
       "titleCard7": "Votes"
     },
     "InnovationActivity": {
-      "users":"Users",
-      "bag":"Bag",
+      "users": "Users",
+      "bag": "Bag",
       "rest": "Rest",
       "thereAreNoUsers": " There are no users in this ranking for the selected period",
       "IdeasOutActivity": "Ideas outside other innovation activities",
@@ -483,7 +483,7 @@
       "day": "day",
       "month": "month",
       "year": "year",
-      "ideas":" Ideas",
+      "ideas": " Ideas",
       "rest": "Rest",
       "ROILatent": "Cumulative Latent ROI by",
       "ROIImplantado": "Implemented ROI accumulated by",
@@ -513,14 +513,12 @@
       "ReturnOfInvestment": "Return on Investment"
     }
   },
-
   "modalDeleteMass": {
     "title": "Delete",
     "btn": "Mass actions",
     "desc": "Are you sure to delete these elements?",
     "Cancel": "Cancel"
   },
-
   "AdminConfig": {
     "details": "Details",
     "ContentDetailsVideo": "Video Details",
@@ -684,17 +682,17 @@
       }
     },
     "Sacks": {
-      "details":"Details",
+      "details": "Details",
       "description": "Description",
-      "createArt":"Creation Date",
-      "updateArt":"Modification Date",
-      "view":"View",
-      "update":"Update",
-      "delete":"Delete",
+      "createArt": "Creation Date",
+      "updateArt": "Modification Date",
+      "view": "View",
+      "update": "Update",
+      "delete": "Delete",
       "votes": "Votes",
-      "comments":"Comments",
+      "comments": "Comments",
       "visible": "Visibles",
-      "edit":"Edit",
+      "edit": "Edit",
       "searchSimilar": "In search similar",
       "fieldId": "Id",
       "fieldTranslations": "Translations",
@@ -732,7 +730,7 @@
         "Delete": "Delete",
         "cancel": "Cancel",
         "Create": "Create Bag",
-        "update":"Save"
+        "update": "Save"
       }
     },
     "CSV": {
@@ -882,8 +880,8 @@
       "idea": "Idea",
       "positive": "Positive Experience",
       "improvable": "Improvable Experience"
-    },  
-    "nameContest": "Contest name",  
+    },
+    "nameContest": "Contest name",
     "select_category": "Select category",
     "send_idea": "Create an idea",
     "save_draft": "Save Draft",
@@ -951,7 +949,7 @@
       "idea": "Idea",
       "positive": "Positive Experience",
       "improvable": "Improvable Experience"
-    },  
+    },
     "select_category": "Select category",
     "send_idea": "Update an idea",
     "save_draft": "Save Draft",
@@ -1020,10 +1018,10 @@
     "message": "We are sorry, you are unauthorized to see the page you are looking for."
   },
   "IdeaDetail": {
-    "viewTranslations":"See translation",
+    "viewTranslations": "See translation",
     "manage": "Manage",
     "share": "Share",
-    "voted":"Voted idea",
+    "voted": "Voted idea",
     "vote": "Vote Idea",
     "favorite": "Mark as favorite",
     "UnMarkFavorite": "Unmark as favorite",
@@ -1093,7 +1091,7 @@
     "viewTranslations": "See translation",
     "publicCommentsTitle": "To maintain the high quality of the content, you must log in to leave a comment",
     "singIn": "Sing In",
-    "comment":"Comment",
+    "comment": "Comment",
     "contribution": "contribution",
     "ErrorCommentState": "This idea cannot be commented on at this time due to its status.",
     "ErrorCommentBag": "This idea cannot be commented on by the bag it belongs to",
@@ -1117,8 +1115,8 @@
   "Breadcrumbs": {
     "home": "Home",
     "view": "view",
-    "rooms":"Rooms",
-    "contests":"Contest",
+    "rooms": "Rooms",
+    "contests": "Contest",
     "admin": "Administration Area",
     "notifications": "Notifications"
   },
@@ -1472,7 +1470,6 @@
   "IndexRole": {
     "title": "Roles"
   },
-
   "Room": {
     "withoutExtrafields": {
       "title": "Without extrafields"
@@ -1761,7 +1758,7 @@
   "CreateEditExtraFields": {
     "title": "Title",
     "class": "Class",
-    "position":"Position",
+    "position": "Position",
     "optionsDetails": "one,two,three",
     "placeholder": "Placeholder",
     "description": "Description",
@@ -1940,7 +1937,7 @@
     "comment": "Comment: ",
     "confirm": "Confirm",
     "flashMessage": {
-     "title": "You must complete the entire assessment."
+      "title": "You must complete the entire assessment."
     },
     "similarIdeas": {
       "btncancel": "Cancel",
@@ -2061,7 +2058,7 @@
       "title": "Title",
       "bag": "Bag",
       "NameUser": "Name",
-      "lastname":"Last Name",
+      "lastname": "Last Name",
       "country": "Country",
       "city": "City",
       "tag": "Tag",
@@ -2082,6 +2079,10 @@
       "actions": "Actions",
       "evaluate": "Evaluate",
       "createdBy": "Created By",
+      "roi": "ROI",
+      "attachment": "Attachments",
+      "featured": "Featured",
+      "email": "Email",
       "room": {
         "title": "Name",
         "AccessPolicy": "Access Policy",
@@ -2177,19 +2178,26 @@
   },
   "AdminUsers": {
     "grid": {
-     "createdAt":"Created At ",
-     "name":"Name",
-     "lastName": "lastName",
-     "expert":"Evaluation areas",
-     "updatedAt":"Updated At ",
-     "emailVerified": "Date of verification",
-     "country": "Country",
-     "city": "City",
-     "totalKarma": "Total Karma",
-     "voted": "Votes",
-     "votedRecivid": "Returned votes",
-     "comments": "Comments",
-     "CommentResivid": "Returned Comments"
+      "createdAt": "Created At ",
+      "name": "Name",
+      "lastName": "lastName",
+      "expert": "Evaluation areas",
+      "updatedAt": "Updated At ",
+      "emailVerified": "Date of verification",
+      "country": "Country",
+      "city": "City",
+      "totalKarma": "Total Karma",
+      "voted": "Votes",
+      "votedRecivid": "Returned votes",
+      "comments": "Comments",
+      "CommentResivid": "Returned Comments",
+      "views": "Views",
+      "TotalContests": "No. of Contests",
+      "room": "Rooms",
+      "contest": "Contests",
+      "urlActivation": "Activation Link",
+      "bio": "Bio",
+      "web": "Website"
     },
     "updatedAt": "Last modification",
     "confirm": "Confirm",
@@ -2269,7 +2277,7 @@
     "save": "Save changes",
     "feature": "Featured",
     "comments": "Comments",
-    "voted":"Votes",
+    "voted": "Votes",
     "modalMass": {
       "btn": "Mass Actions",
       "menuStatus": "Change Status",
@@ -2343,7 +2351,6 @@
     "ideas": "Ideas",
     "view": "View"
   },
-
   "AdminStatus": {
     "flashMessage": {
       "title": "The action cannot be performed. Please review all required fields!"
@@ -2381,7 +2388,6 @@
       "textButton": "Confirm"
     }
   },
-
   "FormatRelativeDate": {
     "day": "day",
     "days": "days",

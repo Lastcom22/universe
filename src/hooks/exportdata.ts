@@ -9,6 +9,7 @@ import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { stripHtml } from '@/pages/admin/ideas';
 import { type IdeaExtraField } from '@prisma/client';
 import type { Formats, TranslationValues } from 'next-intl';
+import { format } from 'date-fns';
 
 export type utilsPropsExel = {
   t: (key: string, values?: TranslationValues | undefined, formats?: Partial<Formats> | undefined) => string;
@@ -67,30 +68,34 @@ const useExportData = (pageSize: number, utils: utilsPropsExel) => {
       return {
         id: item.id,
         [t('grid.title')]: item.title || '',
-        [t('grid.status')]: item.state || '',
         [t('grid.createdBy')]: item.createdBy.name || '',
-        [t('grid.category')]: item.category?.name || '',
-        AverageViability: averageViability(item),
-        AverageTech: averageTech(item),
-        'Total Votos': item.totalVotes,
-        Comentarios: item.totalComments,
-        [t('grid.status')]: item.status.name,
-        [t('grid.createdAt')]: DateTimeFormat(new Date(item.createdAt as unknown as number), langUser[1]),
-        [t('grid.NameUser')]: item.createdBy.details?.firstName,
+        [t('grid.email')]: item.createdBy.email || '',
+        [t('grid.userName')]: item.createdBy.details?.firstName || '',
         [t('grid.lastname')]: item.createdBy.details?.firstLastName || '',
-        [t('grid.country')]: item.createdBy.details?.cities?.Countries?.name || '',
         [t('grid.city')]: item.createdBy.details?.cities?.name || '',
-        [t('grid.contest')]:
-          item.ideaToContest?.[0]?.contest.contestInfo.find((c) => c.languageId === langUser[0])?.title ??
-          item.ideaToContest?.[0]?.contest.contestInfo[0]?.title ??
-          '',
-        [t('grid.Room')]: item.Room?.roomInfo.find((r) => r.languageId === langUser[0])?.name ?? item.Room?.roomInfo[0]?.name ?? '',
+        [t('grid.country')]: item.createdBy.details?.cities?.Countries?.name || '',
+        [t('grid.category')]: item.category?.name || '',
+        Comentarios: item.totalComments,
+        'Total Votos': item.totalVotes,
+        [t('grid.status')]: item.status.name || '',
         [t('grid.bag')]: item.bag?.bagInfo?.find((r) => r.languageId === langUser[0])?.name ?? item.bag?.bagInfo?.[0]?.name ?? '',
-        [t('grid.tag')]: item.tag?.name || '',
+        [t('grid.contest')]:
+        item.ideaToContest?.[0]?.contest.contestInfo.find((c) => c.languageId === langUser[0])?.title ??
+        item.ideaToContest?.[0]?.contest.contestInfo[0]?.title ??
+        '',
         Tags: formatTags(item),
+        [t('grid.tag')]: item.tag?.name || '',
         [t('grid.views')]: item.totalViews,
+        [t('grid.featured')]: item.featured,
+        AverageTech: averageTech(item),
+        AverageViability: averageViability(item),
+        [t('grid.createdAt')]: DateTimeFormat(new Date(item.createdAt as unknown as number), langUser[1]),
+        [t('grid.updatedAt')]: DateTimeFormat(new Date(item.updatedAt as unknown as number), langUser[1]),
+        [t('grid.attachment')]: !!item.attachments.length,
+        [t('grid.roi')]: item.ROI,
         [t('grid.url')]: `${basePath}/ideas/${item.id}/view`,
         [t('grid.body')]: stripHtml(item.description ?? ''),
+        [t('grid.Room')]: item.Room?.roomInfo.find((r) => r.languageId === langUser[0])?.name ?? item.Room?.roomInfo[0]?.name ?? '',
         ...extraFieldsData
       };
     });
@@ -100,7 +105,11 @@ const useExportData = (pageSize: number, utils: utilsPropsExel) => {
     const worksheet = XLSX.utils.json_to_sheet(data);
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, worksheet, 'Ideas');
-    XLSX.writeFile(workbook, 'ideas_export.xlsx');
+
+    const currentDate = format(new Date(), 'yyyy-MM-dd'); 
+    const fileName = `ideas_export_${currentDate}.xlsx`;
+  
+    XLSX.writeFile(workbook, fileName);
   };
 
   const startExport = () => {
