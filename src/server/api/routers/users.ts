@@ -302,16 +302,41 @@ export const usersRouter = createTRPCRouter({
             },
             select: {
               id: true,
+              ideaToContest: {
+                select: {
+                  contest: {
+                    select: {
+                      contestInfo: true
+                    }
+                  }
+                }
+              },
               totalVotes: true,
-              totalComments: true
+              totalComments: true,
+              totalViews: true
             }
           },
           categories: true,
+          contests: {
+            select: {
+              contestInfo: true
+            }
+          },
+          rooms: {
+            select: {
+              roomInfo: true
+            }
+          },
           details: {
             include: {
               cities: {
-                include: {
-                  Countries: true
+                select: {
+                  name: true,
+                  Countries: {
+                    select: {
+                      name: true
+                    }
+                  }
                 }
               }
             }
@@ -326,7 +351,11 @@ export const usersRouter = createTRPCRouter({
           ...u,
           totalIdeas: u.ideas.length,
           totalVoteInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalVotes, 0) ?? 0,
-          totalCommentsInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalComments, 0) ?? 0
+          totalViewInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalViews, 0) ?? 0,
+          totalCommentsInIdeas: u.ideas.reduce((acc, elem) => acc + elem.totalComments, 0) ?? 0,
+          contestsParticipated: [
+            ...new Set(u.ideas.map((idea) => idea.ideaToContest[0]?.contest?.contestInfo[0]?.title).filter((name) => name))
+          ]
         })),
         totalUser,
         totalPages: Math.ceil(totalUser / pageSize)
