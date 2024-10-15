@@ -785,6 +785,11 @@ export const ideasRouter = createTRPCRouter({
               roomInfo: true
             }
           },
+          attachments: {
+           select: {
+            id: true
+           }
+          },
           ideaToContest: {
             include: {
               contest: {

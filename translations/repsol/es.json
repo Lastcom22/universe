@@ -2100,6 +2100,10 @@
         "actions": "Acciones",
         "evaluate": "Evaluar",
         "createdBy": "Creado por",
+        "roi": "Roi",
+        "attachment": "Adjuntos",
+        "featured": "Destacada",
+        "email":"Correo electrónico",
         "room": {
           "title": "Nombre",
           "AccessPolicy": "Política de Acceso",
@@ -2207,7 +2211,14 @@
         "voted": "Votos",
         "votedRecivid": "Votos recibidos",
         "comments": "Comentarios",
-        "CommentResivid": "Comentarios recibidos"
+        "CommentResivid": "Comentarios recibidos",
+        "views":"Vistas",
+        "TotalContests": "N° Concursos",
+        "room":"Salas",
+        "contest":"Concursos",
+        "urlActivation": "Enlace de activación",
+        "bio":"Bio",
+        "web":"Web"
       },
       "updatedAt": "Última modificación",
       "createdAt": "Fecha de creación",
