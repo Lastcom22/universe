@@ -698,6 +698,7 @@ export const ideasRouter = createTRPCRouter({
           },
           createdBy: {
             include: {
+              valueExtraFields: true,
               details: {
                 include: {
                   cities: {
@@ -801,6 +802,7 @@ export const ideasRouter = createTRPCRouter({
           },
           createdBy: {
             include: {
+              valueExtraFields: true,
               details: {
                 include: {
                   cities: {
