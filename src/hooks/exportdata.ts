@@ -7,13 +7,14 @@ import { type FullIdea } from '@/components/ui-component/Admin/ExpertArea/Revisi
 import useAverageIdeaRevisions from './useAverageIdeaRevisions';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { stripHtml } from '@/pages/admin/ideas';
-import { type IdeaExtraField } from '@prisma/client';
+import type { UserExtraField, IdeaExtraField } from '@prisma/client';
 import type { Formats, TranslationValues } from 'next-intl';
 import { format } from 'date-fns';
 
 export type utilsPropsExel = {
   t: (key: string, values?: TranslationValues | undefined, formats?: Partial<Formats> | undefined) => string;
   ideaExtraFields: IdeaExtraField[];
+  userExtraFields: UserExtraField[]
   langUser: (string | undefined)[];
   basePath: string;
 };
@@ -24,7 +25,7 @@ const useExportData = (pageSize: number, utils: utilsPropsExel) => {
   const [isExporting, setIsExporting] = useState(false);
   const calcAverage = useAverageIdeaRevisions();
 
-  const { basePath, ideaExtraFields, langUser, t } = utils;
+  const { basePath, ideaExtraFields, userExtraFields, langUser, t } = utils;
 
   const averageViability = (idea: FullIdea) => {
     const { viabilityAverage } = calcAverage(idea);
@@ -65,12 +66,18 @@ const useExportData = (pageSize: number, utils: utilsPropsExel) => {
         return acc;
       }, {} as Record<string, string>);
 
+      const extraFieldsUserData = userExtraFields.reduce((acc, field) => {
+        const ideaExtrafield = item.createdBy?.valueExtraFields?.find((f) => f.userExtraFieldId === field.id);
+        acc[field.title] = stripHtml(ideaExtrafield?.value ?? '');
+        return acc;
+      }, {} as Record<string, string>);
+
       return {
         id: item.id,
         [t('grid.title')]: item.title || '',
         [t('grid.createdBy')]: item.createdBy.name || '',
         [t('grid.email')]: item.createdBy.email || '',
-        [t('grid.userName')]: item.createdBy.details?.firstName || '',
+        [t('grid.NameUser')]: item.createdBy.details?.firstName || '',
         [t('grid.lastname')]: item.createdBy.details?.firstLastName || '',
         [t('grid.city')]: item.createdBy.details?.cities?.name || '',
         [t('grid.country')]: item.createdBy.details?.cities?.Countries?.name || '',
@@ -83,6 +90,7 @@ const useExportData = (pageSize: number, utils: utilsPropsExel) => {
         item.ideaToContest?.[0]?.contest.contestInfo.find((c) => c.languageId === langUser[0])?.title ??
         item.ideaToContest?.[0]?.contest.contestInfo[0]?.title ??
         '',
+        [t('grid.Room')]: item.Room?.roomInfo.find((r) => r.languageId === langUser[0])?.name ?? item.Room?.roomInfo[0]?.name ?? '',
         Tags: formatTags(item),
         [t('grid.tag')]: item.tag?.name || '',
         [t('grid.views')]: item.totalViews,
@@ -95,8 +103,8 @@ const useExportData = (pageSize: number, utils: utilsPropsExel) => {
         [t('grid.roi')]: item.ROI,
         [t('grid.url')]: `${basePath}/ideas/${item.id}/view`,
         [t('grid.body')]: stripHtml(item.description ?? ''),
-        [t('grid.Room')]: item.Room?.roomInfo.find((r) => r.languageId === langUser[0])?.name ?? item.Room?.roomInfo[0]?.name ?? '',
-        ...extraFieldsData
+        ...extraFieldsData,
+        ...extraFieldsUserData
       };
     });
   };

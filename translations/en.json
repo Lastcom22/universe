@@ -2186,7 +2186,7 @@
       "emailVerified": "Date of verification",
       "country": "Country",
       "city": "City",
-      "totalKarma": "Total Karma",
+      "totalKarma": "Points",
       "voted": "Votes",
       "votedRecivid": "Returned votes",
       "comments": "Comments",
