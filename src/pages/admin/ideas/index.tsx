@@ -25,7 +25,7 @@ import { useMemo, useState, type ReactElement } from 'react';
 import Admin from '..';
 import React from 'react';
 import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Category, IdeaExtraField, LifeCycle } from '@prisma/client';
+import type { Category, IdeaExtraField, LifeCycle, UserExtraField } from '@prisma/client';
 import { IdeaState } from '@prisma/client';
 import { prisma } from '@/server/db';
 import { useRouter } from 'next/router';
@@ -92,9 +92,11 @@ type ColumnVisibilityModel = {
 const AdminIdeas = ({
   categories,
   status,
-  ideaExtraFields
+  ideaExtraFields,
+  userExtraFields
 }: {
   ideaExtraFields: IdeaExtraField[];
+  userExtraFields: UserExtraField[];
   categories: Category[];
   status: LifeCycle[];
 }) => {
@@ -138,7 +140,24 @@ const AdminIdeas = ({
     }
   }));
 
+  const extraColumnsUsers = userExtraFields.map((field) => ({
+    field: `extraField.${field.id}`,
+    headerName: field.title,
+    headerClassName: 'text-blue-500',
+    width: 100,
+    filterable: true,
+    valueGetter: (params: GridValueGetterParams<FullIdea>) => {
+      const userExtra = params.row.createdBy?.valueExtraFields?.find((f) => f.userExtraFieldId === field.id);
+      return stripHtml(userExtra?.value ?? '');
+    }
+  }));
+
   const extraColumnsHide = extraColumns.reduce<ColumnVisibilityModel>((acc, column) => {
+    acc[column.field] = false;
+    return acc;
+  }, {});
+
+  const extraColumnsUserHide = extraColumnsUsers.reduce<ColumnVisibilityModel>((acc, column) => {
     acc[column.field] = false;
     return acc;
   }, {});
@@ -160,7 +179,8 @@ const AdminIdeas = ({
           country: false,
           lastName: false,
           nombre: false,
-          ...extraColumnsHide
+          ...extraColumnsHide,
+          ...extraColumnsUserHide
         }
       },
       ...(state
@@ -516,6 +536,7 @@ const AdminIdeas = ({
       }
     },
     ...extraColumns,
+    ...extraColumnsUsers,
     {
       field: 'actions',
       type: 'actions',
@@ -548,7 +569,7 @@ const AdminIdeas = ({
         <GridToolbarColumnsButton />
         <GridToolbarFilterButton />
         <GridToolbarDensitySelector />
-        <ExportButton basePath={basePath} ideaExtraFields={ideaExtraFields} langUser={langUser} t={t} />
+        <ExportButton basePath={basePath} userExtraFields={userExtraFields} ideaExtraFields={ideaExtraFields} langUser={langUser} t={t} />
         <div>
           <FormDialog idsSelect={idRows} />
         </div>
@@ -623,13 +644,19 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const ideaExtraFields = await prisma.ideaExtraField.findMany();
+  const ideaExtraFields = await prisma.ideaExtraField.findMany({ orderBy: { position: 'asc' } });
+  const userExtraFields = await prisma.userExtraField.findMany({ orderBy: { position: 'asc' } });
 
   return {
     props: {
       messages,
       setting,
       ideaExtraFields: ideaExtraFields.map((extra) => ({
+        ...extra,
+        updatedAt: extra.updatedAt.getTime(),
+        createdAt: extra.createdAt.getTime()
+      })),
+      userExtraFields: userExtraFields.map((extra) => ({
         ...extra,
         updatedAt: extra.updatedAt.getTime(),
         createdAt: extra.createdAt.getTime()

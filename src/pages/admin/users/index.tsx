@@ -498,7 +498,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const messages = await getUserLocaleMessages(context, AdminUsers.messages);
   const setting = await get(env.NEXT_PUBLIC_CONFIG_CLIENT);
 
-  const userExtraFields = await prisma.userExtraField.findMany();
+  const userExtraFields = await prisma.userExtraField.findMany({ orderBy: { position: 'asc' } });
 
   return {
     props: {
