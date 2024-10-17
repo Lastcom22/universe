@@ -2,6 +2,7 @@ import { type dataCity } from '@/components/authentication/register';
 import { prisma } from '@/server/db';
 import { fetchNewCityData } from '@/utils/geocode/apiService';
 import type { Role, User } from '@prisma/client';
+import { v4 as uuidv4 } from 'uuid';
 
 export type samlUserRepsol = {
   attributes: {
@@ -50,6 +51,8 @@ async function findOrCreateUser(email: string, samlUser: samlUserRepsol) {
         confirmed: true,
         emailVerified: new Date(),
         role: { connect: { name: 'USER' } },
+        password: uuidv4(),
+        salt: uuidv4(),
         details: {
           create: {
             firstName: getAttributeValue(samlUser.attributes.name),
@@ -111,11 +114,11 @@ async function findOrCreateCity(cityData: dataCity) {
 function createExtraFields(samlUser: samlUserRepsol) {
   return [
     {
-      value: getAttributeValue(samlUser.attributes.department) ?? 'error',
+      value: getAttributeValue(samlUser.attributes.department) ?? '',
       userExtraFieldId: 'clz7fki0l0000mb0ct0hqsv98'
     },
     {
-      value: getAttributeValue(samlUser.attributes.sapid) ?? 'error',
+      value: getAttributeValue(samlUser.attributes.sapid) ?? '',
       userExtraFieldId: 'clz7fljh20001jv0cw2cliudw'
     }
   ];
