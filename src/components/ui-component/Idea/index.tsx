@@ -387,7 +387,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
               ))}
           </div>
 
-          <div className="h-18 flex flex-row rounded-b border-t border-t-neutral-300 bg-neutral-100">
+          <div className="h-20 flex flex-row rounded-b border-t border-t-neutral-300 bg-neutral-100">
             <div className="flex w-2/5 flex-none flex-row items-center p-2">
               {idea.authors.length === 1 ? (
                 <NameWithInitial
@@ -417,7 +417,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
             )}
             {AuthorizedvoteIdea.message && user && (
               <Tooltip title={t(AuthorizedvoteIdea.message)}>
-                <div className="flex- none flex items-center border-l align-middle">
+                <div className="flex items-center border-l align-middle">
                   <ButtonCircle
                     ideaCardClass="bg-transparent text-secondary hover:bg-secondary hover:text-white"
                     ideaViewClass={false}
