@@ -6,7 +6,8 @@ export const CarrouselRouter = createTRPCRouter({
   getAll: protectedOrPublicProcedure
     .input(
       z.object({
-        id: z.array(z.string())
+        id: z.array(z.string()),
+        visible: z.boolean().optional()
       })
     )
     .query(({ ctx, input }) => {
@@ -15,7 +16,8 @@ export const CarrouselRouter = createTRPCRouter({
           id: {
             in: input.id
           },
-          active: true
+          active: true,
+          visible: input.visible
         },
         orderBy: {
           position: 'asc'
@@ -55,6 +57,7 @@ export const CarrouselRouter = createTRPCRouter({
       z.object({
         position: z.number(),
         image: z.string().optional(),
+        visible: z.boolean(),
         type: z.enum([CarouselItemType.SLIDE, CarouselItemType.VIDEO]),
         translations: z.array(
           z.object({
@@ -86,6 +89,7 @@ export const CarrouselRouter = createTRPCRouter({
             }
           },
           image: input.image,
+          visible: input.visible,
           type: input.type,
           textAlign: input.textAlign
         }
@@ -97,6 +101,7 @@ export const CarrouselRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         position: z.number(),
+        visible: z.boolean(),
         image: z.string().optional(),
         deleteImage: z.boolean(),
         type: z.enum([CarouselItemType.SLIDE, CarouselItemType.VIDEO]),
@@ -123,6 +128,7 @@ export const CarrouselRouter = createTRPCRouter({
           },
           data: {
             position: input.position,
+            visible: input.visible,
             translations: {
               createMany: {
                 data: input.translations.map((lang) => {

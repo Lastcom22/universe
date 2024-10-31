@@ -1,13 +1,7 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable prefer-const */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
+import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress, FormControlLabel, Checkbox } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import FormControl from '@mui/material/FormControl';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
@@ -18,7 +12,7 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
-import React, { useState, useEffect, useMemo, type BaseSyntheticEvent } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AddItemInfo from './info';
@@ -43,20 +37,20 @@ const AddItem = ({
   uploadFn
 }: { type: 'VIDEO' | 'SLIDE'; widget: PageToWidget; content: { ids: contentCarrousel[] } } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.CreateCarrousel');
+  const languageId = getLanguageId();
+  const router = useRouter();
+
   const [openFlash, setOpenFlash] = useState(false);
 
   const [ids, setIds] = useState<contentCarrousel[]>(content.ids || []);
-
-  const router = useRouter();
   const [position, setPosition] = useState(0);
-
   const [loading, setLoading] = useState(false);
+  const [img, setImg] = useState<File[]>([]);
+  const [visible, setVisible] = useState(true);
 
   const [value, setValue] = useState(0);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
-
-  const languageId = getLanguageId();
 
   const { data: languageData } = api.language.getAll.useQuery();
 
@@ -151,8 +145,6 @@ const AddItem = ({
       });
   };
 
-  const [img, setImg] = useState<File[]>([]);
-
   const handleClick = async () => {
     if (
       languageInputs.length === 0 ||
@@ -178,6 +170,7 @@ const AddItem = ({
       create
         .mutateAsync({
           position,
+          visible,
           textAlign: alingText,
           image: imageUrl,
           type: type,
@@ -193,7 +186,7 @@ const AddItem = ({
     }
   };
 
-  const onImageUpload = (e: BaseSyntheticEvent) => {
+  const onImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.files as FileList;
 
     if (!value) return;
@@ -301,6 +294,12 @@ const AddItem = ({
             <MenuItem value={'TEXT_LEFT'}>TEXT_LEFT</MenuItem>
           </Select>
         </FormControl>
+        <FormControlLabel
+          className="mt-4"
+          control={<Checkbox checked={visible} />}
+          label={'Visible'}
+          onChange={(e: React.ChangeEvent<unknown>, checked: boolean) => setVisible(checked)}
+        />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {type === 'VIDEO' ? t('addVideo') : t('addSlide')}

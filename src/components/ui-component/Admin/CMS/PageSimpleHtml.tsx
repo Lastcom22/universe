@@ -111,6 +111,11 @@ const SimpleHtmlPageEdit = ({
       renderCell(params) {
         return (params as { value: Widget }).value.name;
       }
+    },  
+    {
+      field: 'visible',
+      headerName: t('visible'),
+      type: 'boolean'
     },
     {
       field: 'position',

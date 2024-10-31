@@ -334,12 +334,8 @@
         "UrlVideo": "URL del video",
         "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
       },
-      "SLIDE": "Diapositiva",
-      "video": "Video",
       "createdAt": "Fecha de creación",
       "updatedAt": "Actualizado el",
-      "addSLIDE": "Agregar Diapositiva",
-      "addVideo": "Agregar Video",
       "createRanking": {
         "create_ranking_error": "Error al crear el ranking",
         "add_ranking": "Crear Ranking",
@@ -1825,6 +1821,9 @@
       "delete": "Eliminar",
       "confirmDeleteItems": "¿Estás seguro de que deseas eliminar este elemento?",
       "confirmDelete": "¿Estás seguro de que deseas eliminar esta página?",
+      "visible": "Visible",
+      "addSLIDE": "Agregar Diapositiva",
+      "SLIDE": "Diapositiva",
       "createArt": "Fecha de Creación",
       "updateArt": "Fecha de Modificación",
       "imagen": "Imagen",
