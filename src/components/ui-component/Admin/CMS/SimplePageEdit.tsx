@@ -91,6 +91,11 @@ const SimplePageEdit = ({ id, page, widgets, languages }: { id: string; page: Pa
       }
     },
     {
+      field: 'visible',
+      headerName: t('visible'),
+      type: 'boolean'
+    },
+    {
       field: 'position',
       headerName: 'Order',
       type: 'number',

@@ -50,29 +50,28 @@ type LanguageInputInfo = {
 
 const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } & WithLanguageProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.UpdateCarrousel');
-
   const router = useRouter();
   const dialogRef = useRef();
+  const languageId = getLanguageId();
 
   const [position, setPosition] = useState(data?.position ?? 0);
-  const [open, setOpen] = useState(false);
-
-  const [loading, setLoading] = useState(false);
-  const [openFlash, setOpenFlash] = useState(false);
-
+  const [visible, setVisible] = useState(data?.visible ?? true);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(data?.image ? [data.image] : [])]);
   const [imagen, setImage] = useState<File[]>([]);
-
   const [value, setValue] = useState(0);
+  const [imagePath, setImagePath] = useState<string>('');
+  const [alingText, setAlingText] = useState<'DEFAULT' | 'TEXT_LEFT' | 'TEXT_RIGHT'>(data.textAlign);
+  const [languageIds, setLanguageIds] = useState<string[]>([...data.translations.map((x) => x.langId)]);
+
+
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [openFlash, setOpenFlash] = useState(false);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const openMenu = Boolean(anchorEl);
 
-  const languageId = getLanguageId();
-  const [imagePath, setImagePath] = useState<string>('');
 
   const { data: languageData } = api.language.getAll.useQuery();
-
-  const [alingText, setAlingText] = useState<'DEFAULT' | 'TEXT_LEFT' | 'TEXT_RIGHT'>(data.textAlign);
 
   const [languageInputs, setLanguageInputs] = useState<LanguageInputInfo[]>(
     data.translations.map((info) => {
@@ -82,8 +81,6 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
       };
     }) ?? ([] as LanguageInputInfo[])
   );
-
-  const [languageIds, setLanguageIds] = useState<string[]>([...data.translations.map((x) => x.langId)]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -180,6 +177,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
       Update.mutateAsync({
         id: data.id,
         position,
+        visible,
         textAlign: alingText,
         image: imageUrl,
         deleteImage: !uploadedImages.length,
@@ -344,6 +342,12 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
             <MenuItem value={'TEXT_LEFT'}>TEXT_LEFT</MenuItem>
           </Select>
         </FormControl>
+        <FormControlLabel
+          className="mt-4"
+          control={<Checkbox checked={visible} />}
+          label={'Visible'}
+          onChange={(e: React.ChangeEvent<unknown>, checked: boolean) => setVisible(checked)}
+        />
         <div className="flex w-full flex-row gap-2 pt-10">
           <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('update')}

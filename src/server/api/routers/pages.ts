@@ -200,6 +200,9 @@ export const pageRouter = createTRPCRouter({
         },
         include: {
           widgets: {
+            where: {
+              visible: true
+            },
             include: {
               widget: true
             }
@@ -284,7 +287,8 @@ export const pageRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         content: z.any().optional(),
-        position: z.number().optional()
+        position: z.number().optional(),
+        visible: z.boolean().optional()
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -292,7 +296,8 @@ export const pageRouter = createTRPCRouter({
       const result = await ctx.prisma.pageToWidget.update({
         data: {
           ...(input.hasOwnProperty('content') ? { content: input.content } : {}),
-          ...(input.hasOwnProperty('position') ? { position: input.position } : {})
+          ...(input.hasOwnProperty('position') ? { position: input.position } : {}),
+          ...(input.hasOwnProperty('visible') ? { visible: input.visible } : {}),
         },
         where: {
           id: input.id
@@ -444,7 +449,7 @@ export const pageRouter = createTRPCRouter({
         ctx.prisma.pagesCollectionItems.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] },
           orderBy: { position: 'asc' },
           include: {
             attachments: true,
@@ -456,7 +461,7 @@ export const pageRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.pagesCollectionItems.count({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] }
         })
       ]);
     }),
@@ -543,7 +548,7 @@ export const pageRouter = createTRPCRouter({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
           orderBy: input?.sort ?? undefined,
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined,
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] },
 
           include: {
             attachments: true,
@@ -561,7 +566,7 @@ export const pageRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.pageRepositoryItem.count({
-          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] } ?? undefined
+          where: { AND: [...(input?.filters ? [input?.filters] : []), { active: true, pageId: input?.idPage }] }
         })
       ]);
     }),
