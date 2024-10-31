@@ -13,7 +13,7 @@ import Admin from '../../../';
 import type { AutocompleteInput } from '@/components/ui-component/AutocompleteWithTitle';
 import type { HTMLContent } from '@/components/ui-component/Admin/Widgets/HTMLWidget';
 import type { SlideVideoContent } from '@/components/ui-component/Admin/Widgets/SlideVideoWidget';
-import { Button } from '@mui/material';
+import { Button, Checkbox, FormControlLabel } from '@mui/material';
 import type { RankingContent } from '@/components/ui-component/Admin/Widgets/RankingUsers';
 import RankingUsersWidget from '@/components/ui-component/Admin/Widgets/RankingUsers';
 import { useTranslations } from 'next-intl';
@@ -42,6 +42,9 @@ const EditPage = ({
 }) => {
   const t = useTranslations('AdminCms');
   const router = useRouter();
+
+  const [visible, setVisible] = useState(widget.visible);
+
   const [data, setData] = useState(widget.content);
   const update = api.pages.updateWidget.useMutation();
 
@@ -69,7 +72,8 @@ const EditPage = ({
     update
       .mutateAsync({
         id: pageToWidget,
-        content: data
+        content: data,
+        visible
       })
       .then(() => {
         router.back();
@@ -83,14 +87,22 @@ const EditPage = ({
       <div className="h-full min-h-fit w-full bg-white p-6">
         {getWidgetEditor(widget, { updateFn })}
         {widget.widget.label !== 'Carrousel' && widget.widget.label !== 'cards' && (
-          <Button
-            className="border border-solid border-blue-500"
-            onClick={() => {
-              doUpdate();
-            }}
-          >
-            {t('update_btn')}
-          </Button>
+          <section className="flex items-end gap-3">
+            <FormControlLabel
+              className="mt-4"
+              control={<Checkbox checked={visible} />}
+              label={'Visible'}
+              onChange={(e: React.ChangeEvent<unknown>, checked: boolean) => setVisible(checked)}
+            />
+            <Button
+              className="border border-solid border-blue-500"
+              onClick={() => {
+                doUpdate();
+              }}
+            >
+              {t('update_btn')}
+            </Button>
+          </section>
         )}
       </div>
     </>

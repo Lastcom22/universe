@@ -20,6 +20,10 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
   const allIds = ids?.map((item) => item.id);
   const [playerWidth, setPlayerWidth] = useState(600);
 
+  const { data, isLoading } = api.carrousel.getAll.useQuery({ id: allIds ?? [], visible: true });
+
+  const languageId = getLanguageId();
+  
   useEffect(() => {
     const handleResize = () => {
       const newWidth = window.innerWidth >= 768 ? 600 : 300;
@@ -32,9 +36,7 @@ const Carrousel = ({ widget, getLanguageId }: { widget: { type: string; content:
     };
   }, []);
 
-  const { data, isLoading } = api.carrousel.getAll.useQuery({ id: allIds ?? [] });
 
-  const languageId = getLanguageId();
   if (isLoading) {
     return (
       <div className="mx-auto mb-12 w-full max-w-6xl">

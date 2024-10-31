@@ -15,7 +15,7 @@ export type contentCarrousel = {
 };
 
 const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content: { ids: contentCarrousel[] } }) => {
-  const t = useTranslations('AdminConfig');
+  const t = useTranslations('AdminCms');
   const router = useRouter();
   const localeText = LangDataGrid();
 
@@ -83,6 +83,12 @@ const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content
       }
     },
     {
+      field: 'visible',
+      width: 220,
+      type: 'boolean',
+      headerName: t('visible')
+    },
+    {
       field: 'createdAt',
       width: 220,
       headerName: t('createdAt')
@@ -144,7 +150,12 @@ const CarrouselViewItems = ({ widget, content }: { widget: PageToWidget; content
           {t('addVideo')}
         </Button>
       </div>
-      <DataGridPremium columns={columns} localeText={localeText} pagination rows={data} />
+      <DataGridPremium
+        columns={columns}
+        localeText={localeText}
+        pagination
+        rows={data}
+      />
     </div>
   );
 };
