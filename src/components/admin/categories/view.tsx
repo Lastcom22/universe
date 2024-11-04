@@ -51,6 +51,7 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
         (
           await uploadFn(image, () => {
             withImageSuccess = false;
+            setLoading(false)
             toggleToast(t('upload_image_error'));
           })
         )[0] ?? '';
@@ -106,7 +107,7 @@ const AdminViewCategory = ({ category, toggleToast, uploadFn }: { category: Cate
         )}
       </div>
       <div className="w-full rounded bg-white p-5 shadow-md">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
       <div className='my-2'>
         <TextEntry label="title" value={name} namespace={'AdminCategories'} editing={isUpdating} setData={(val) => setName(val)} />
         </div>

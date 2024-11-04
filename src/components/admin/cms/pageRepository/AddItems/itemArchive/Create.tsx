@@ -34,6 +34,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AddItemArchiveRepoitoryInfo from './infoArchiveItem';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -43,7 +44,7 @@ type LanguageInputInfo = {
   };
 };
 
-const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & WithLanguageProps & WithUploadFileProps) => {
+const AddItemArchiveRepository = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPage: string } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -176,13 +177,13 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
       processedFile.size = `${file[0]?.size ?? ''}`;
       processedFile.type = file[0]?.type ?? '';
 
-      processedFile.path =
-        (
-          await uploadFn(file, () => {
-            withAttachments = false;
-            console.log('error al subir imagen');
-          })
-        )[0] ?? '';
+      const result = await uploadFn(file, () => {
+        withAttachments = false;
+        setLoading(false);
+        toggleToast(t('upload_attachments_error'));
+      });
+    
+      processedFile.path = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withAttachments) {
       create
@@ -216,7 +217,7 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('AddItemsArchiveRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -345,4 +346,4 @@ const AddItemArchiveRepository = ({ idPage, getLanguageId, uploadFn }: { idPage:
   );
 };
 
-export default withLanguage(withUploadFile(AddItemArchiveRepository));
+export default withSnackbar(withLanguage(withUploadFile(AddItemArchiveRepository)));

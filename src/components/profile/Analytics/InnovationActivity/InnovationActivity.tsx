@@ -26,6 +26,7 @@ const ActivityInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, getLa
   const t = useTranslations('Analytics.InnovationActivity');
   const LangId = getLanguageId();
   const [selectedOption, setSelectedOption] = useState<Option | null>(null);
+  const [openFlash, setOpenFlash] = useState(true);
 
   const { data: contestActive, isLoading: IsloadingContestActive } = api.contest.getAnalyticsActive.useQuery({
     gte: rawDateStar,
@@ -129,7 +130,7 @@ const ActivityInnovation = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, getLa
         />
       </div>
       <div className="my-9">
-        {!selectedOption && <FlashMessage open severity="info" title={t('flashMessage')} />}
+        {(!selectedOption && openFlash) && <FlashMessage open onClose={() => setOpenFlash(false)} severity="info" message={t('flashMessage')} />}
         {selectedOption && selectedOption.type === 'room' && (
           <ViewRoom dateStart={dateStart} dateEnd={dateEnd} rawDateStar={rawDateStar} rawDateEnd={rawDateEnd} id={selectedOption.id} />
         )}

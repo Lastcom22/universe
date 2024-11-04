@@ -89,7 +89,7 @@ const ChangePassword = ({ user, setting }: { user?: User & { details: UserDetail
       {loading && <Loader />}
       {!loading && (
         <>
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="success" title={t('successChangePass')} />}
+          {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open severity="success" message={t('successChangePass')} />}
           <div className="flex flex-col gap-5">
             <TextField
               helperText={passwordError}

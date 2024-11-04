@@ -108,14 +108,15 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
     <>
       <div>
         <div className="pb-1">
-          {emailChangePassword && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('sendEmailChangePassword')} />}
+          {emailChangePassword && (
+            <FlashMessage onClose={() => setOpenFlash(false)} open severity="info" message={t('sendEmailChangePassword')} />
+          )}
           <div className="flex w-full flex-col gap-3">
             {openFlash && (
               <FlashMessage
-                setOpenFlash={setOpenFlash}
+                onClose={() => setOpenFlash(false)}
                 open
-                severity="error"
-                title={
+                message={
                   newMessageMigrations
                     ? ((
                         <>

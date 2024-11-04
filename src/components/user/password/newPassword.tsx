@@ -107,9 +107,9 @@ const NewPassword = ({
     <>
       <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('changePassword')}</h2>
       {activationChangePassword && openFlashInfo && (
-        <FlashMessage setOpenFlash={setOpenFlashInfo} open severity="info" title={t('infoChangePass')} />
+        <FlashMessage onClose={() => setOpenFlashInfo(false)} open severity="info" message={t('infoChangePass')} />
       )}
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={errors} />}
+      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={errors} />}
       <Divider className="mb-5" />
       <div>
         <div className="pb-1">

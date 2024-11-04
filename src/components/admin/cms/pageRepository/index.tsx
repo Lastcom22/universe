@@ -22,6 +22,7 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import PageRepositoryInfo from './infoPageRepository';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -31,7 +32,7 @@ type LanguageInputInfo = {
   };
 };
 
-const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & WithUploadFileProps) => {
+const CreatePageRepository = ({ getLanguageId, toggleToast, uploadFn }: WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -126,13 +127,13 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
     let withImageSuccess = true;
 
     if (imagen && imagen.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(imagen, () => {
-            withImageSuccess = false;
-            console.log('error al subir imagen');
-          })
-        )[0] ?? '';
+      const result = await uploadFn(imagen, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withImageSuccess) {
       save
@@ -167,7 +168,7 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -272,4 +273,4 @@ const CreatePageRepository = ({ getLanguageId, uploadFn }: WithLanguageProps & W
   );
 };
 
-export default withLanguage(withUploadFile(CreatePageRepository));
+export default withSnackbar(withLanguage(withUploadFile(CreatePageRepository)));

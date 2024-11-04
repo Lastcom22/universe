@@ -159,6 +159,7 @@ const CreateStatus = ({
         (
           await uploadFn(image, () => {
             withImageSuccess = false;
+            setLoading(false)
             toggleToast(t('upload_image_error'));
           })
         )[0] ?? '';
@@ -223,7 +224,7 @@ const CreateStatus = ({
     <>
       <div className="flex w-full items-center justify-center">
         <div className="flex h-full min-h-fit flex-col justify-center bg-white px-5 py-12 sm:w-2/3 sm:gap-4">
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
           <h2 className="my-3">{t('createStatus')}</h2>
           <TitleRequired id={'name'} title={t('name')} required noneMargin />
           <TextField id="outlined-basic" value={title} variant="outlined" className="w-full" onChange={(ev) => setTitle(ev.target.value)} />

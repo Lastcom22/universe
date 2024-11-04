@@ -69,7 +69,7 @@ const CreateMenuItem = ({ languages, cmsMenuItems }: { languages: Language[]; cm
       {loading && <Loader />}
       <div className="flex h-full flex-col justify-start gap-6 rounded bg-white p-10">
         {openFlash && (
-          <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
+          <FlashMessage onClose={() => setOpenFlash(false)} open message={t('page_directoryAndCollection.flashMessage.title')} />
         )}
         <div className="flex gap-2">
           <TextField value={title} variant="standard" label={t('menu-item-title')} onChange={(ev) => setTitle(ev.target.value)} />

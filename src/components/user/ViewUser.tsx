@@ -24,7 +24,7 @@ import type {
   UserExtraField
 } from '@prisma/client';
 import { type IdeaView } from '../ui-component/Idea';
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import FlashMessage from '@/utils/flash-messages/messages';
@@ -73,6 +73,8 @@ const ViewUser = ({
 }) => {
   const t = useTranslations('ViewUser');
   const { data: session } = useSession();
+  const userReport = user.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED');
+  const [openFlash, setOpenFlash] = useState(userReport);
   const ComplaintsForUser = setting.features_activation.abuse_reports === 'true';
 
   const userMeId = session?.user.id;
@@ -86,7 +88,7 @@ const ViewUser = ({
 
   return (
     <>
-      {user.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') && <FlashMessage open severity="warning" title={t('reportAbuse')} />}
+      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open severity="warning" message={t('reportAbuse')} />}
       <div>
         <div>{user && <UserInfo user={user} settings={setting} />}</div>
         {user.valueExtraFields.length > 0 && (

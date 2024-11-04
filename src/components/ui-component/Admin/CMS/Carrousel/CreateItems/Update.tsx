@@ -38,6 +38,7 @@ import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AddItemInfo from './info';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -48,7 +49,7 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dataCarrousel } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.UpdateCarrousel');
   const router = useRouter();
   const dialogRef = useRef();
@@ -165,12 +166,13 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
     let imageUrl = '';
 
     if (imagen && imagen.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(imagen, () => {
-            withImageSuccess = false;
-          })
-        )[0] ?? '';
+      const result = await uploadFn(imagen, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (withImageSuccess) {
@@ -245,7 +247,7 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
         textButton={t('textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={data.type === 'VIDEO' ? t('updateVideo') : t('updateSlide')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -366,4 +368,4 @@ const UpdateItems = ({ data, getLanguageId, uploadFn }: { data: dataCarrousel } 
   );
 };
 
-export default withLanguage(withUploadFile(UpdateItems));
+export default withSnackbar(withLanguage(withUploadFile(UpdateItems)));

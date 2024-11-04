@@ -160,7 +160,8 @@
       "flashMessage": {
         "title": "No puede ser actualizado. ¡Por favor revise todos los campos requeridos!"
       },
-      "create_city_error": "There was an error creating the city, please try again.",
+      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+      "create_city_error": "Hubo un error al crear la ciudad, inténtalo de nuevo.",
       "account": "Cuenta",
       "password": "Contraseña",
       "newPassword": "Nueva Contraseña",
@@ -279,6 +280,7 @@
       "edit": "Editar",
       "addCard": "Añadir Tarjeta",
       "cardWidget": {
+        "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
         "flashMessage": {
           "title": "No puede ser publicado. ¡Por favor revise todos los campos requeridos!"
         },
@@ -299,6 +301,7 @@
         "textButton": "Confirmar"
       },
       "UpdateCarrousel": {
+        "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
         "flashMessage": {
           "title": "No puede ser modificado. ¡Por favor revise todos los campos requeridos!"
         },
@@ -317,6 +320,7 @@
         "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
       },
       "CreateCarrousel": {
+        "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
         "flashMessage": {
           "title": "No puede ser creado. ¡Por favor revise todos los campos requeridos!"
         },
@@ -527,7 +531,10 @@
       "type": "Tipo",
       "descType": "Seleccione un tipo",
       "reason": "Razon",
-      "send": "Enviar denuncia"
+      "send": "Enviar denuncia",
+      "flashMessage": {
+        "title": "Por favor revise todos los campos requeridos!!"
+      }
     },
     "Ideas": {
       "filter_status": "Filtrar por estado",
@@ -672,6 +679,8 @@
       "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez."
     },
     "UpdateIdea": {
+      "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+      "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez.",
       "attachments": {
         "title": "Nombre de adjuntos",
         "delete": "¿Borrar?"
@@ -1518,6 +1527,7 @@
         "false": "No"
       },
       "save": "Guardar",
+      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "create_room_error": "Ocurrió un error creando la sala, por favor pruebe otra vez.",
       "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
     },
@@ -1874,6 +1884,8 @@
         "flashMessage": {
           "title": "Por favor revise todos los campos requeridos"
         },
+        "upload_attachments_error":"Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez.",
+        "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
         "updateRepository": "Editar pagina repositorio",
         "addFile": "Agregar Archivo",
         "add_link": "Agregar Enlace",
@@ -2345,9 +2357,11 @@
       "room_exclusive": "Exclusiva para salas",
       "selectable": "Seleccionable",
       "ideas": "Ideas",
-      "view": "Ver"
+      "view": "Ver",
+      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez."
     },
     "AdminStatus": {
+      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "flashMessage": {
         "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
       },

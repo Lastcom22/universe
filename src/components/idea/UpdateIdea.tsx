@@ -125,6 +125,7 @@ const UpdateIdea = ({
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
 
   const [openFlash, setOpenFlash] = useState(false);
+  const [errorAttchments, setErrorAttchments] = useState<null | string>(null);
 
   const [toAddAuthors, setToAddAuthors] = useState<AutocompleteInput[]>([]);
   const [deletedAuthors, setDeletedAuthors] = useState<AutocompleteInput[]>([]);
@@ -209,10 +210,10 @@ const UpdateIdea = ({
   };
 
   useMemo(() => {
-    if (openFlash) {
+    if (openFlash || errorAttchments) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [openFlash]);
+  }, [openFlash, errorAttchments]);
 
   const deleteAttchments = (id: string) => {
     setDeletedAttachmentIds((prevIds) => [...prevIds, id]);
@@ -264,6 +265,8 @@ const UpdateIdea = ({
           await uploadFn(image, () => {
             withImageSuccess = false;
             toggleToast(t('upload_image_error'));
+            setErrorAttchments('upload_image_error');
+            setLoading(false);
           })
         )[0] ?? '';
     }
@@ -292,7 +295,8 @@ const UpdateIdea = ({
           (
             await uploadFn(dataUpload, () => {
               withAttachmentSuccess = false;
-              console.log('error al subir archivos');
+              setErrorAttchments('upload_attachments_error');
+              setLoading(false);
             })
           )[0] ?? '';
 
@@ -481,7 +485,8 @@ const UpdateIdea = ({
           />
           <div className="flex justify-center">
             <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 ${contributionId ? '' : 'sm:w-4/6'} `}>
-              {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+              {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
+              {errorAttchments && <FlashMessage open variant='snackbar' onClose={() => setErrorAttchments(null)} message={t(errorAttchments)} />}
               <div>
                 <IdeaInfo title={title} description={description} setDescription={setDescription} setTitle={setTitle} />
               </div>

@@ -26,6 +26,7 @@ import PageDirectoryInfo from './InfoPageDirectory';
 import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import type { FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -42,7 +43,7 @@ type props = Page &
     directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
   };
 
-const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & WithLanguageProps & WithUploadFileProps) => {
+const PageDirectoryUpdate = ({ getLanguageId, toggleToast, uploadFn, page }: { page: props } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const router = useRouter();
   const [slug, setSlug] = useState(page.path ?? '');
@@ -152,7 +153,8 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
         (
           await uploadFn(imagen, () => {
             withImageSuccess = false;
-            console.log('error al subir imagen');
+            setLoading(false);
+            toggleToast(t('upload_image_error'));
           })
         )[0] ?? '';
     }
@@ -229,7 +231,7 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updatePageDirectory')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -346,4 +348,4 @@ const PageDirectoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } 
   );
 };
 
-export default withLanguage(withUploadFile(PageDirectoryUpdate));
+export default withSnackbar(withLanguage(withUploadFile(PageDirectoryUpdate)));

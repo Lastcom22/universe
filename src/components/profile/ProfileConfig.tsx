@@ -8,8 +8,9 @@ import { type ChangeEvent, useState } from 'react';
 import Button from '../ui-component/Button';
 import Loader from '../ui-component/Loader';
 import TextFieldWithTitle from '../ui-component/TextFieldWithTitle';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
-const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetails | null } } & WithUploadFileProps) => {
+const ProfileConfig = ({ user, toggleToast, uploadFn }: { user?: User & { details: UserDetails | null } } & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('Edit');
   const [bio, setBio] = useState<string>(user?.details?.bio ?? '');
   const [web, setWeb] = useState<string>(user?.details?.web ?? '');
@@ -36,13 +37,14 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
       processedFile.name = imageFile[0]?.name ?? '';
       processedFile.size = `${imageFile[0]?.size ?? ''}`;
       processedFile.type = imageFile[0]?.type ?? '';
-
-      processedFile.path =
-        (
-          await uploadFn(imageFile, () => {
-            withImage = false;
-          })
-        )[0] ?? '';
+    
+      const result = await uploadFn(imageFile, () => {
+        withImage = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      processedFile.path = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (!user?.id) return;
@@ -53,7 +55,8 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
       webFormat = `https://${web}`;
     }
 
-    update
+    if(withImage) {
+      update
       .mutateAsync({
         id: user.id,
         bio,
@@ -66,6 +69,7 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
       .catch((err) => {
         console.error(err);
       });
+    }
   };
 
   const onfileUpload = (e: ChangeEvent<HTMLInputElement>) => {
@@ -111,4 +115,4 @@ const ProfileConfig = ({ user, uploadFn }: { user?: User & { details: UserDetail
   );
 };
 
-export default withUploadFile(ProfileConfig);
+export default withSnackbar(withUploadFile(ProfileConfig));
