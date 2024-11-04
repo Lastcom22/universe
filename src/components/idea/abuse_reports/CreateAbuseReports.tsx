@@ -61,7 +61,7 @@ const CreateAbuseReport = ({ getLanguageId, id, type }: { id: string; type: Type
   return (
     <div className="flex justify-center">
       <div className="h-1/2 max-w-2xl sm:w-1/2">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open severity="error" message={t('flashMessage.title')} />}
         <h1 className="mb-4 flex justify-center text-2xl font-bold">{t('title')}</h1>
         <div className="space-y-4 rounded-md bg-white p-6 shadow-lg">
           <h4 className="mb-4 flex">{t('description')}</h4>

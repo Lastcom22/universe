@@ -31,6 +31,7 @@ import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmation
 import { type dataWidgetCard } from '@/pages/admin/config/cardWidget/[id]/update';
 import AddItemInfo from './info';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -42,7 +43,7 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWidgetCard } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dataWidgetCard } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.cardWidget');
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -174,12 +175,13 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
     let imageUrl = '';
 
     if (imagen && imagen.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(imagen, () => {
-            withImageSuccess = false;
-          })
-        )[0] ?? '';
+      const result = await uploadFn(imagen, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (withImageSuccess) {
@@ -252,7 +254,7 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
         textButton={t('textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateTitle')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -360,4 +362,4 @@ const UpdateItemCardWidget = ({ data, getLanguageId, uploadFn }: { data: dataWid
   );
 };
 
-export default withLanguage(withUploadFile(UpdateItemCardWidget));
+export default withSnackbar(withLanguage(withUploadFile(UpdateItemCardWidget)));

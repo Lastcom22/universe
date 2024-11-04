@@ -27,7 +27,7 @@ type CheckboxData = {
   label: string;
 };
 
-const UpdateBag = ({ bag, getLanguageId }:{bag: bagUpdate} & WithSnackbarProps & WithLanguageProps) => {
+const UpdateBag = ({ bag, getLanguageId }: { bag: bagUpdate } & WithSnackbarProps & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   const { data: languageData } = api.language.getAll.useQuery();
@@ -159,7 +159,7 @@ const UpdateBag = ({ bag, getLanguageId }:{bag: bagUpdate} & WithSnackbarProps &
   const ITEM_HEIGHT = 48;
   return (
     <>
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('newBag')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>

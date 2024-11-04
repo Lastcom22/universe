@@ -19,11 +19,17 @@ import { RoleName } from '@prisma/client';
 import CommentsPublicSeccion from '../ui-component/IdeaComment/publicComments';
 import { ShowEvaluation } from '@/utils/config/showEvaluationInIdea';
 import { type EdgeConfig } from '@/types/edge_config';
+import { useState } from 'react';
 
 const DetailIdea = ({ setting }: { setting: EdgeConfig }) => {
   const t = useTranslations('DetailIdea');
   const router = useRouter();
   const { data } = useSession();
+
+  const [showDuplicate, setShowDuplicate] = useState(true);
+  const [showCreateSuccess, setShowCreateSuccess] = useState(true);
+  const [showReportAbuse, setShowReportAbuse] = useState(true);
+
   const user = data?.user;
   const userAdmin = user?.role?.name === RoleName.ADMIN;
 
@@ -72,12 +78,19 @@ const DetailIdea = ({ setting }: { setting: EdgeConfig }) => {
 
   return (
     <>
-      {ideaData.reportDuplicate ? <FlashMessage open={true} severity="warning" title={t('duplicate')} /> : ''}
-      {ideaCreateSuccess ? <FlashMessage open={true} severity="success" title={t('createSuccess')} /> : ''}
-      {ideaData.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') ? (
-        <FlashMessage open={true} severity="warning" title={t('reportAbuse')} />
-      ) : (
-        ''
+      {ideaData.reportDuplicate && showDuplicate && (
+        <FlashMessage open={showDuplicate} severity="warning" message={t('duplicate')} onClose={() => setShowDuplicate(false)} />
+      )}
+      {ideaCreateSuccess && showCreateSuccess && (
+        <FlashMessage
+          open={showCreateSuccess}
+          severity="success"
+          message={t('createSuccess')}
+          onClose={() => setShowCreateSuccess(false)}
+        />
+      )}
+      {ideaData.AbuseReport?.some((abuse) => abuse.status !== 'IGNORED') && showReportAbuse && (
+        <FlashMessage open={showReportAbuse} severity="warning" message={t('reportAbuse')} onClose={() => setShowReportAbuse(false)} />
       )}
       <div className="flex w-full max-w-6xl flex-col">
         <BreadcrumbsIdea id={idIdea} name={ideaData?.title ?? 'none'} />

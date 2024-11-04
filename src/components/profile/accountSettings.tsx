@@ -284,7 +284,7 @@ const AccountSettings = ({ user, settings, toggleToast }: Props & WithSnackbarPr
 
   return (
     <>
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
       <InputText
         id={'user-username-inpt'}
         title={t('username')}

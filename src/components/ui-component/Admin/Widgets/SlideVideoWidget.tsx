@@ -6,11 +6,11 @@ import CodeIcon from '@mui/icons-material/Code';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { InputLabel, Tab, Tabs, CircularProgress, ToggleButtonGroup, ToggleButton, TextareaAutosize } from '@mui/material';
 import type { Language } from '@prisma/client';
-import parse from 'html-react-parser';
 import React, { type BaseSyntheticEvent, useEffect, useState } from 'react';
 import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
 import TextFieldWithTitle from '../../TextFieldWithTitle';
 import { ParceHtmlDOMPurify } from '@/utils/sanitizedHtml';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 export type SlideVideoContent = {
   [key: string]: {
@@ -25,12 +25,13 @@ const SlideVideoWidget = ({
   content,
   langs,
   updateFn,
+  toggleToast,
   uploadFn
 }: {
   content: SlideVideoContent;
   langs: Language[];
   updateFn: (content: SlideVideoContent) => void;
-} & WithUploadFileProps) => {
+} & WithSnackbarProps & WithUploadFileProps) => {
   const [value, setValue] = useState(0);
   const [data, setData] = useState<SlideVideoContent>(content);
   const [isLoadingMultimedia, setLoadingMultimedia] = useState(false);
@@ -48,14 +49,13 @@ const SlideVideoWidget = ({
 
     if (file && file.length > 0) {
       setLoading(true);
-      imageUrl =
-        (
-          await uploadFn(file, () => {
-            withImageSuccess = false;
-            console.log('error');
-            setLoading(false);
-          })
-        )[0] ?? '';
+      const result = await uploadFn(file, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast('Error video');
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (withImageSuccess) {
@@ -169,4 +169,4 @@ const SlideVideoWidget = ({
   );
 };
 
-export default withUploadFile(SlideVideoWidget);
+export default withSnackbar(withUploadFile(SlideVideoWidget));

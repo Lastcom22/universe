@@ -109,7 +109,7 @@ const CreateIdea = ({
   const [type, setType] = useState<IdeaType>('IDEA');
 
   const [openFlash, setOpenFlash] = useState(false);
-  const [errorImg, setErrorImg] = useState(false);
+  const [errorAttchments, setErrorAttchments] = useState<null | string>(null);
 
   const [category, setCategory] = useState<string>('');
 
@@ -184,10 +184,10 @@ const CreateIdea = ({
   };
 
   useMemo(() => {
-    if (openFlash || errorImg) {
+    if (openFlash || errorAttchments) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [openFlash, errorImg]);
+  }, [openFlash, errorAttchments]);
 
   const createIdea = async (extraParams: { state: 'DRAFT' | 'PUBLISHED' | 'DELETED' }) => {
     setLoading(true);
@@ -228,7 +228,7 @@ const CreateIdea = ({
       'image/x-icon'
     ];
     if (image && image[0]?.type && !acceptedImageTypes.includes(image[0]?.type)) {
-      setErrorImg(true);
+      setErrorAttchments('upload_image_error');
       setLoading(false);
       return;
     }
@@ -238,7 +238,7 @@ const CreateIdea = ({
         (
           await uploadFn(image, () => {
             withImageSuccess = false;
-            toggleToast(t('upload_image_error'));
+            setErrorAttchments('upload_image_error');
             setLoading(false);
           })
         )[0] ?? '';
@@ -261,7 +261,8 @@ const CreateIdea = ({
           (
             await uploadFn(dataUpload, () => {
               withAttachmentSuccess = false;
-              console.log('error al subir archivos');
+              setErrorAttchments('upload_attachments_error');
+              setLoading(false);
             })
           )[0] ?? '';
 
@@ -344,8 +345,8 @@ const CreateIdea = ({
       {isAllowed === false && <NotAuthorized />}
       {isAllowed && (
         <>
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
-          {errorImg && <FlashMessage setOpenFlash={setErrorImg} open severity="error" title={t('flashMessage.errorImg')} />}
+          {openFlash && <FlashMessage open onClose={() => setOpenFlash(false)} message={t('flashMessage.title')} />}
+          {errorAttchments && <FlashMessage open variant='snackbar' onClose={() => setErrorAttchments(null)} message={t(errorAttchments)} />}
 
           <div className="mx-auto flex flex-col items-center">
             {contestInfo && (

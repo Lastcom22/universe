@@ -89,8 +89,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
   ];
 
   const doSave = () => {
- 
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.title) || !typeName) {
+    if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.title) || !typeName) {
       setOpenFlash(true);
       return;
     }
@@ -126,7 +125,7 @@ const CreateAbuseType = ({ toggleToast, getLanguageId }: WithSnackbarProps & Wit
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('AddAbuseReportType')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData

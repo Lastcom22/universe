@@ -23,6 +23,7 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import AddItemLinkInfoRepository from './InfoLink';
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -33,7 +34,7 @@ type LanguageInputInfo = {
   };
 };
 
-const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: string } & WithLanguageProps & WithUploadFileProps) => {
+const AddItemLinkRepository = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPage: string } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -169,12 +170,13 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
     let imageUrl = '';
 
     if (img && img.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(img, () => {
-            withImageSuccess = false;
-          })
-        )[0] ?? '';
+      const result = await uploadFn(img, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (withImageSuccess) {
@@ -209,7 +211,7 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('TitleLink')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -339,4 +341,4 @@ const AddItemLinkRepository = ({ idPage, getLanguageId, uploadFn }: { idPage: st
   );
 };
 
-export default withLanguage(withUploadFile(AddItemLinkRepository));
+export default withSnackbar(withLanguage(withUploadFile(AddItemLinkRepository)));

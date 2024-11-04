@@ -21,6 +21,8 @@ import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import type{ Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
 import AddItemArchiveInfo from './infoArchive';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+
 
 type LanguageInputInfo = {
   languageId: string;
@@ -30,7 +32,7 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesCollectionItems & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment} } & WithLanguageProps & WithUploadFileProps) => {
+const UpdateItemArchive = ({ item, getLanguageId, toggleToast, uploadFn }: { item: PagesCollectionItems & {translations: (PageItemToTranslation &  { language: Language })[]; attachments: PageCollectionItemAttachment} } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   const router = useRouter();
@@ -138,13 +140,13 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
       processedFile.size = `${file[0]?.size ?? ''}`;
       processedFile.type = file[0]?.type ?? '';
 
-      processedFile.path =
-        (
-          await uploadFn(file, () => {
-            withAttachments = false;
-            console.log('error al subir imagen');
-          })
-        )[0] ?? '';
+      const result = await uploadFn(file, () => {
+        withAttachments = false;
+        setLoading(false);
+        toggleToast(t('upload_attachments_error'));
+      });
+    
+      processedFile.path = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withAttachments) {
       update
@@ -176,7 +178,7 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateFile')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -277,4 +279,4 @@ const UpdateItemArchive = ({ item, getLanguageId, uploadFn }: { item: PagesColle
   );
 };
 
-export default withLanguage(withUploadFile(UpdateItemArchive));
+export default withSnackbar(withLanguage(withUploadFile(UpdateItemArchive)));

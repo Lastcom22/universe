@@ -31,6 +31,7 @@ import AddItemInfo from './info';
 import type { PageToWidget } from '@prisma/client';
 import { type contentTypeCardWidget } from '../view';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -46,8 +47,9 @@ const AddItemCardWidget = ({
   widget,
   content,
   getLanguageId,
+  toggleToast,
   uploadFn
-}: { widget: PageToWidget; content: { ids: contentTypeCardWidget[] } } & WithLanguageProps & WithUploadFileProps) => {
+}: { widget: PageToWidget; content: { ids: contentTypeCardWidget[] } } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.cardWidget');
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -185,12 +187,13 @@ const AddItemCardWidget = ({
     let imageUrl = '';
 
     if (img && img.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(img, () => {
-            withImageSuccess = false;
-          })
-        )[0] ?? '';
+      const result = await uploadFn(img, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (withImageSuccess) {
@@ -224,7 +227,7 @@ const AddItemCardWidget = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('create')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -330,4 +333,4 @@ const AddItemCardWidget = ({
   );
 };
 
-export default withLanguage(withUploadFile(AddItemCardWidget));
+export default withSnackbar(withLanguage(withUploadFile(AddItemCardWidget)));

@@ -19,6 +19,7 @@ import AddItemInfo from './info';
 import type { PageToWidget } from '@prisma/client';
 import { type contentCarrousel } from '../View';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -34,8 +35,9 @@ const AddItem = ({
   widget,
   content,
   getLanguageId,
+  toggleToast,
   uploadFn
-}: { type: 'VIDEO' | 'SLIDE'; widget: PageToWidget; content: { ids: contentCarrousel[] } } & WithLanguageProps & WithUploadFileProps) => {
+}: { type: 'VIDEO' | 'SLIDE'; widget: PageToWidget; content: { ids: contentCarrousel[] } } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.CreateCarrousel');
   const languageId = getLanguageId();
   const router = useRouter();
@@ -158,12 +160,13 @@ const AddItem = ({
     let imageUrl = '';
 
     if (img && img.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(img, () => {
-            withImageSuccess = false;
-          })
-        )[0] ?? '';
+      const result = await uploadFn(img, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (withImageSuccess) {
@@ -199,7 +202,7 @@ const AddItem = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={type === 'VIDEO' ? t('createVideo') : t('createSlide')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -318,4 +321,4 @@ const AddItem = ({
   );
 };
 
-export default withLanguage(withUploadFile(AddItem));
+export default withSnackbar(withLanguage(withUploadFile(AddItem)));

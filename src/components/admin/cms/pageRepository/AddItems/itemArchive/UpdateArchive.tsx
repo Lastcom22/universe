@@ -43,6 +43,7 @@ import type {
 } from '@prisma/client';
 import AddItemArchiveRepoitoryInfo from './infoArchiveItem';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -55,6 +56,7 @@ type LanguageInputInfo = {
 const UpdateItemArchiveRepository = ({
   item,
   getLanguageId,
+  toggleToast,
   uploadFn
 }: {
   item: PageRepositoryItem & {
@@ -64,6 +66,7 @@ const UpdateItemArchiveRepository = ({
     categories: PageRepositoryItemCategory & { category: PageRepositoryCategory }[];
   };
 } & WithLanguageProps &
+  WithSnackbarProps &
   WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
@@ -212,13 +215,13 @@ const UpdateItemArchiveRepository = ({
       processedFile.size = `${file[0]?.size ?? ''}`;
       processedFile.type = file[0]?.type ?? '';
 
-      processedFile.path =
-        (
-          await uploadFn(file, () => {
-            withAttachments = false;
-            console.log('error al subir imagen');
-          })
-        )[0] ?? '';
+      const result = await uploadFn(file, () => {
+        withAttachments = false;
+        setLoading(false);
+        toggleToast(t('upload_attachments_error'));
+      });
+    
+      processedFile.path = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withAttachments) {
       const operationsTags = {
@@ -256,7 +259,7 @@ const UpdateItemArchiveRepository = ({
   return (
     <>
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('editItemRepositoryArchive')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -390,4 +393,4 @@ const UpdateItemArchiveRepository = ({
   );
 };
 
-export default withLanguage(withUploadFile(UpdateItemArchiveRepository));
+export default withSnackbar(withLanguage(withUploadFile(UpdateItemArchiveRepository)));

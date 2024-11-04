@@ -276,7 +276,7 @@ const Register = ({ settings, sendNotifications }: { settings: EdgeConfig['login
     <>
       <div className="mt-10 flex items-center justify-center sm:w-1/2">
         <div className="w-full rounded-lg bg-white p-8 shadow-md">
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
           <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('createAccount')}</h2>
           <Divider className="mb-5" />
           <div className="text-sm">
