@@ -40,7 +40,7 @@ const SendEmail = ({ email, sendNotifications }: { email: string } & WithNotific
 
   return (
     <div className="-mt-16 flex h-screen flex-col items-center justify-center">
-      {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="info" title={t('info')} />}
+      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open severity="info" message={t('info')} />}
       <div className="rounded bg-white p-8 shadow-md sm:w-2/4">
         <h2 className="mb-6 text-2xl font-semibold">{t('title')}</h2>
         <div className="my-8 flex justify-end">

@@ -58,7 +58,7 @@ const CreateMenuItem = ({ languages }: { languages: Language[] }) => {
       {loading && <Loader />}
       <div className="flex h-full flex-col justify-start gap-6 rounded bg-white p-10">
         {openFlash && (
-          <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('page_directoryAndCollection.flashMessage.title')} />
+          <FlashMessage onClose={() => setOpenFlash(false)} open message={t('page_directoryAndCollection.flashMessage.title')} />
         )}
         <div className="flex gap-2">
           <TextField value={url} variant="standard" label={t('menu-item-url')} onChange={(ev) => setUrl(ev.target.value)} />

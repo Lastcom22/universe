@@ -105,7 +105,7 @@ const ViewRoom = ({
   return (
     <>
       <div className="flex w-full max-w-6xl flex-col">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="success" title={t('successJoin')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open severity="success" message={t('successJoin')} />}
         <BreadcrumbsIdea id={roomId} name={roomData.roomInfo[0]?.name ?? 'none'} />
         <div className="mb-5 flex flex-row max-sm:flex-col ">
           <RoomDetail room={roomData} getLanguageId={getLanguageId} />

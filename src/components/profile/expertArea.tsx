@@ -21,6 +21,7 @@ import CardEvaluate from '../ui-component/CardSummaryIdeas/CardEvaluate';
 import { type EdgeConfig } from '@/types/edge_config';
 import type { Idea, LifeCycle } from '@prisma/client';
 import Link from 'next/link';
+import { useState } from 'react';
 
 type ideaExpert = Idea & { status?: LifeCycle };
 
@@ -35,6 +36,8 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
 
   const { data: session } = useSession();
   const { data: userData } = api.users.get.useQuery({ id: session?.user.id! });
+
+  const [openFlash, setOpenFlash] = useState(true);
 
   const pastDate = new Date();
   pastDate.setDate(pastDate.getDate() - 7);
@@ -212,7 +215,7 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
             <Typography variant="h6">{t('secctionIdea')}</Typography>
           </div>
           <div className="my-6 rounded-lg border-solid p-4">
-            <FlashMessage open={true} severity="info" title={t('flashMessageExpert')} />
+            <FlashMessage open={openFlash} onClose={() => setOpenFlash(false)} severity="info" message={t('flashMessageExpert')} />
             <ListIdeas expert={true} setting={setting} />
           </div>
         </>

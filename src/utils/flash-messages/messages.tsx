@@ -1,62 +1,29 @@
-import { IconButton, Stack, Collapse } from '@mui/material';
-import { Alert, type AlertColor } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import { useState } from 'react';
+import React from 'react';
+import Snackbar from '@mui/material/Snackbar';
+import Alert from '@mui/material/Alert';
+import { Collapse } from '@mui/material';
 
-type FlashMessageProps = {
-  severity: AlertColor;
-  title: string;
+interface FlashMessageProps {
+  message: string;
+  severity?: 'error' | 'warning' | 'info' | 'success';
   open: boolean;
-  setOpenFlash?: (open: boolean) => void;
-};
+  onClose: () => void;
+  variant?: 'snackbar' | 'collapse';
+}
 
-const FlashMessage = ({ severity, title, open, setOpenFlash }: FlashMessageProps) => {
-  const [openunde, setOpenUnde] = useState(true);
-
-  return (
-    <Stack sx={{ width: '100%', mb: 2 }} spacing={2}>
-      {setOpenFlash === undefined ? (
-        <Collapse in={openunde}>
-          <Alert
-            action={
-              <IconButton
-                aria-label="close"
-                color="inherit"
-                size="small"
-                onClick={() => {
-                  setOpenUnde(false);
-                }}
-              >
-                <CloseIcon fontSize="inherit" />
-              </IconButton>
-            }
-            severity={severity}
-          >
-            {title}
-          </Alert>
-        </Collapse>
-      ) : (
-        <Collapse in={open}>
-          <Alert
-            action={
-              <IconButton
-                aria-label="close"
-                color="inherit"
-                size="small"
-                onClick={() => {
-                  setOpenFlash(false);
-                }}
-              >
-                <CloseIcon fontSize="inherit" />
-              </IconButton>
-            }
-            severity={severity}
-          >
-            {title}
-          </Alert>
-        </Collapse>
-      )}
-    </Stack>
+const FlashMessage = ({ message, severity = 'error', open, onClose, variant = 'snackbar' }: FlashMessageProps) => {
+  return variant === 'collapse' ? (
+    <Snackbar open={open} autoHideDuration={6000} onClose={onClose}>
+      <Alert onClose={onClose} severity={severity} sx={{ width: '100%' }}>
+        {message}
+      </Alert>
+    </Snackbar>
+  ) : (
+    <Collapse in={open}>
+      <Alert onClose={onClose} severity={severity} sx={{ width: '100%', mb: 2 }}>
+        {message}
+      </Alert>
+    </Collapse>
   );
 };
 

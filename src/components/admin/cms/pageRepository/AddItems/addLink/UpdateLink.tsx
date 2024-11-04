@@ -34,6 +34,7 @@ import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import AddItemLinkInfoRepository from './InfoLink';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -47,6 +48,7 @@ type LanguageInputInfo = {
 const UpdateItemLinkRepository = ({
   item,
   getLanguageId,
+  toggleToast,
   uploadFn
 }: {
   item: PageRepositoryItem & {
@@ -56,6 +58,7 @@ const UpdateItemLinkRepository = ({
     categories: PageRepositoryItemCategory & { category: PageRepositoryCategory }[];
   };
 } & WithLanguageProps &
+  WithSnackbarProps &
   WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
@@ -218,12 +221,13 @@ const UpdateItemLinkRepository = ({
     let imageUrl = '';
 
     if (imagen && imagen.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(imagen, () => {
-            withImageSuccess = false;
-          })
-        )[0] ?? '';
+      const result = await uploadFn(imagen, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
     if (withImageSuccess) {
@@ -305,7 +309,7 @@ const UpdateItemLinkRepository = ({
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('TitleLinkUpdate')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -442,4 +446,4 @@ const UpdateItemLinkRepository = ({
   );
 };
 
-export default withLanguage(withUploadFile(UpdateItemLinkRepository));
+export default withSnackbar(withLanguage(withUploadFile(UpdateItemLinkRepository)));

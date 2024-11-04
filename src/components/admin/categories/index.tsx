@@ -45,6 +45,7 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
         (
           await uploadFn(image, () => {
             withImageSuccess = false;
+            setLoading(false)
             toggleToast(t('upload_image_error'));
           })
         )[0] ?? '';
@@ -87,7 +88,7 @@ const CreatePage = ({ toggleToast, uploadFn }: WithSnackbarProps & WithUploadFil
     <>
       <div className="flex justify-center items-center w-full">
         <div className="flex h-full flex-col min-h-fit sm:gap-4 bg-white py-12 px-5 sm:w-1/3 justify-center">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
           <TextField
             id="outlined-basic"
             value={title}

@@ -180,6 +180,7 @@ const CreateContest = ({
         (
           await uploadFn(image, () => {
             withImageSuccess = false;
+            setLoading(false)
             toggleToast(t('upload_image_error'));
           })
         )[0] ?? '';
@@ -190,6 +191,7 @@ const CreateContest = ({
         (
           await uploadFn(legalBases, () => {
             withLegalBasesSuccess = false;
+            setLoading(false)
             toggleToast(t('upload_legal_bases_error'));
           })
         )[0] ?? '';
@@ -316,7 +318,7 @@ const CreateContest = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
           <div className="flex justify-center">
             <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
               <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>

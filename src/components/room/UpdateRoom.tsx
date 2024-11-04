@@ -190,6 +190,7 @@ const UpdateRoom = ({
         (
           await uploadFn(image, () => {
             withImageSuccess = false;
+            setLoading(false)
             toggleToast(t('upload_image_error'));
           })
         )[0] ?? '';
@@ -319,7 +320,7 @@ const UpdateRoom = ({
       {!isAllowed && <NotAuthorized />}
       {isAllowed && (
         <>
-          {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+          {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
           <ModalConfirmationDelete
             ref={dialogRef}
             open={open}

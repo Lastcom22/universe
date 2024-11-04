@@ -26,6 +26,7 @@ import PageRepositoryInfo from './infoPageRepository';
 import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
 import type { FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 import FlashMessage from '@/utils/flash-messages/messages';
+import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -42,7 +43,7 @@ type props = Page &
     directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
   };
 
-const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & WithLanguageProps & WithUploadFileProps) => {
+const RepositoryUpdate = ({ getLanguageId, toggleToast, uploadFn, page }: { page: props } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const router = useRouter();
   const [slug, setSlug] = useState(page.path ?? '');
@@ -149,13 +150,13 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
     let withImageSuccess = true;
 
     if (imagen && imagen.length > 0) {
-      imageUrl =
-        (
-          await uploadFn(imagen, () => {
-            withImageSuccess = false;
-            console.log('error al subir imagen');
-          })
-        )[0] ?? '';
+      const result = await uploadFn(imagen, () => {
+        withImageSuccess = false;
+        setLoading(false);
+        toggleToast(t('upload_image_error'));
+      });
+    
+      imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withImageSuccess) {
       await Update.mutateAsync({
@@ -229,7 +230,7 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
         textButton={t('modalDelete.textButton')}
       />
       <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-        {openFlash && <FlashMessage setOpenFlash={setOpenFlash} open={true} severity="error" title={t('flashMessage.title')} />}
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateRepository')} />
         <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
           {languageData
@@ -336,4 +337,4 @@ const RepositoryUpdate = ({ getLanguageId, uploadFn, page }: { page: props } & W
   );
 };
 
-export default withLanguage(withUploadFile(RepositoryUpdate));
+export default withSnackbar(withLanguage(withUploadFile(RepositoryUpdate)));
