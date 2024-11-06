@@ -49,6 +49,7 @@ import NameUser from '@/utils/formatUserName/nameFormat';
 import { useTranslations } from 'next-intl';
 import AuthorizedToVote from '@/utils/IdeasActions/AuthorizedToVote';
 import { stripHtml } from '@/pages/admin/ideas';
+import { ImageIdea } from '../ImageIdea';
 
 export type IdeaView = Idea & {
   authors: (User & { details?: UserDetails | null })[];
@@ -326,13 +327,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
               <IdeaStatisticsBar color={isIdeaWinner ? idea.tag?.color ?? '#000000' : colorCard} idea={idea} size="xs" />
             </div>
             <div>
-              <Image
-                alt={idea.category.name}
-                src={idea.image || idea.category.image || ''}
-                width={350}
-                height={300}
-                className="h-52 w-full object-cover"
-              />
+              <ImageIdea title={idea.category.name} url={idea.image || idea.category.image || ''} isCard  />
             </div>
             <div className="h-72 bg-white px-4 pt-3">
               <p className="h-7 text-xs">{idea.category.name}</p>

@@ -1,8 +1,7 @@
 const uploadFile = async (files: File[]) => {
   const urls = await Promise.all(
     files.map(async (file) => {
-      // Obtén la URL firmada de tu API
-      const res = await fetch(`/api/upload?fileName=${encodeURIComponent(file.name)}&contentType=${file.type}`);
+      const res = await fetch(`/api/upload?fileName=${encodeURIComponent(file.name)}&contentType=${encodeURIComponent(file.type)}`);
       const { url, readUrl } = (await res.json()) as { url: string; readUrl: string; fileName: string };
 
       const uploadRes = await fetch(url, {
