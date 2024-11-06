@@ -17,6 +17,7 @@ import { type EdgeConfig } from '@/types/edge_config';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import { env } from '@/env.mjs';
 import { CircularProgress } from '@mui/material';
+import { ImageIdea } from '../ImageIdea';
 
 const langDefault = env.NEXT_PUBLIC_CONFIG_DEFAULT_INTERFACE_LANGUAGE;
 
@@ -100,14 +101,7 @@ const IdeaDetail = ({
         {isTranslations ? <h1 className="mb-5 text-xl ">{translations}</h1> : <h1 className="mb-5 text-xl ">{idea?.title ?? ''}</h1>}
         <div className="bg-white shadow-md max-sm:mt-7">
           <div className="h-auto max-h-96 w-auto bg-slate-100">
-            <Image
-              alt={idea?.title ?? ''}
-              src={idea.image || idea.category.image || ''}
-              className="align-center m-auto h-auto max-h-96 w-auto border bg-transparent text-center"
-              width={0}
-              height={0}
-              sizes="150vw"
-            />
+            <ImageIdea title={idea?.title ?? ''} url={idea.image || idea.category.image || ''} isCard={false} />
           </div>
           <div className="rounded-b p-10">
             <div className="quill-content mb-5">{parse(description ?? '')}</div>
