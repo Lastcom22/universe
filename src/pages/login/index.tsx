@@ -66,6 +66,17 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
   const skip_sso = context.query.skip_sso === 'true';
   const userSession = await getServerAuthSession(context);
 
+  const error = context.query.error as string;
+
+  if(error) {
+    return {
+      redirect: {
+        permanent: false,
+        destination: '/error'
+      }
+    };
+  }
+
   if ((client === 'universe_uc3m' || client === 'universe_hackia' || client === 'universe_repsol') && !skip_sso && !userSession) {
     return {
       redirect: {
