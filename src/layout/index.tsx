@@ -50,9 +50,7 @@ export default function Layout({ variant = LAYOUT.main, fullWidth, namePage, req
 
   const layouts = {
     [LAYOUT.minimal]: (
-      <AuthGuard>
-        <MinimalLayout settings={settings}>{children}</MinimalLayout>
-      </AuthGuard>
+      <MinimalLayout settings={settings}>{children}</MinimalLayout>
     ),
     [LAYOUT.noauth]: (
       <GuestGuard>
