@@ -101,7 +101,7 @@ const IdeaDetail = ({
         {isTranslations ? <h1 className="mb-5 text-xl ">{translations}</h1> : <h1 className="mb-5 text-xl ">{idea?.title ?? ''}</h1>}
         <div className="bg-white shadow-md max-sm:mt-7">
           <div className="h-auto max-h-96 w-auto bg-slate-100">
-            <ImageIdea title={idea?.title ?? ''} url={idea.image || idea.category.image || ''} isCard={false} />
+            <ImageIdea title={idea?.title ?? ''} url={idea.image || idea.category.image || ''} className='align-center m-auto h-auto max-h-96 w-auto border bg-transparent text-center' />
           </div>
           <div className="rounded-b p-10">
             <div className="quill-content mb-5">{parse(description ?? '')}</div>

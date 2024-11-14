@@ -1,7 +1,7 @@
 import { type Bucket, Storage, type SaveOptions } from '@google-cloud/storage';
 import { env } from '@/env.mjs';
 
-const initBucket = () => {
+export const initBucket = () => {
   let alreadyInit = false;
   let bucket: Bucket | null = null;
   const CREDS_PRIVATE_KEY = env.GS_CREDS_PRIVATE_KEY?.replace(/\\n/g, '\n');
@@ -60,7 +60,7 @@ export const saveFile = (filename: string, data: Buffer, contentType?: string | 
     .save(fileBuffer, extra)
     .then(() => {
       const expirationDate = new Date();
-      expirationDate.setFullYear(expirationDate.getFullYear() + 1);
+      expirationDate.setFullYear(expirationDate.getFullYear() + 10);
       return bucket.file(filename).getSignedUrl({
         action: 'read',
         expires: expirationDate

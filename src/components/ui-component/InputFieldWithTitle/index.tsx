@@ -1,8 +1,8 @@
 import { TextField } from '@mui/material';
 import { type BaseSyntheticEvent } from 'react';
 import TitleRequired from '@/components/ui-component/TitleRequired';
-import Image from 'next/image';
 import React from 'react';
+import { ImageIdea } from '../ImageIdea';
 
 interface InputFieldWithTitleProps {
   description?: string;
@@ -51,7 +51,7 @@ export const InputFieldWithTitle = ({
                     x
                   </button>
                 )}
-                <Image src={img} width={200} height={150} alt="" />
+                <ImageIdea title='img' url={img} width={200} height={150} />
               </div>
             ))}
           </div>

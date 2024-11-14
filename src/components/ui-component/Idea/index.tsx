@@ -327,7 +327,7 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
               <IdeaStatisticsBar color={isIdeaWinner ? idea.tag?.color ?? '#000000' : colorCard} idea={idea} size="xs" />
             </div>
             <div>
-              <ImageIdea title={idea.category.name} url={idea.image || idea.category.image || ''} isCard  />
+              <ImageIdea title={idea.category.name} url={idea.image || idea.category.image || ''} height={300}  width={350} className='h-52 w-full object-cover' />
             </div>
             <div className="h-72 bg-white px-4 pt-3">
               <p className="h-7 text-xs">{idea.category.name}</p>
