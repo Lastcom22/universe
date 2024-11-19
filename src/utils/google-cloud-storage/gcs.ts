@@ -1,7 +1,7 @@
 import { type Bucket, Storage, type SaveOptions } from '@google-cloud/storage';
 import { env } from '@/env.mjs';
 
-const initBucket = () => {
+export const initBucket = () => {
   let alreadyInit = false;
   let bucket: Bucket | null = null;
   const CREDS_PRIVATE_KEY = env.GS_CREDS_PRIVATE_KEY?.replace(/\\n/g, '\n');
