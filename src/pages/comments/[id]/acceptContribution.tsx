@@ -39,8 +39,7 @@ const AcceptContribution = ({ setting, SessionUserId }: { setting: EdgeConfig; S
   if (!statusContrubitions || !accessAllowed) return <NotAuthorized />;
 
   return (
-    <>
-      <div className="flex w-full flex-col">
+    <div className="flex w-full flex-col">
         <div className={`${showAlert ? '' : 'hidden'} my-4 w-full rounded border-2 border-[#A9DAE4] bg-[#D0EFF5] p-8 text-sm shadow-md`}>
           <div className="mb-5 flex flex-row">
             <div className="flex-1 items-start text-cyan-700">
@@ -85,7 +84,6 @@ const AcceptContribution = ({ setting, SessionUserId }: { setting: EdgeConfig; S
           </div>
         )}
       </div>
-    </>
   );
 };
 

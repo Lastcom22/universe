@@ -23,8 +23,7 @@ const ItemsInfo = ({ id, getLanguageId }: { id: string } & WithLanguageProps) =>
   const infoPage = data?.page.pageInfo.find((x) => x.languageId === LanguageId) ?? data?.page.pageInfo[0];
 
   return (
-    <>
-      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
+    <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <TableContainer component={Paper} className="w-full p-4">
           <Table aria-label="simple table">
             <TableHead>
@@ -97,7 +96,6 @@ const ItemsInfo = ({ id, getLanguageId }: { id: string } & WithLanguageProps) =>
           </Table>
         </TableContainer>
       </div>
-    </>
   );
 };
 

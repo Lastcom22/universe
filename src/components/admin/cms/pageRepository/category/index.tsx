@@ -102,8 +102,7 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
   };
 
   return (
-    <>
-      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
+    <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleCategory')} />
         <LanguageTabs
@@ -144,7 +143,6 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
           </div>
         )}
       </div>
-    </>
   );
 };
 

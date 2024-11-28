@@ -36,7 +36,7 @@ const ConfigKarma = () => {
       field: 'code',
       headerName: 'Code',
       renderCell(params) {
-        return <>{params.value ?? ''}</>;
+        return params.value as string ?? '';
       }
     },
     {
@@ -69,8 +69,7 @@ const ConfigKarma = () => {
   const rows = karma.data;
 
   return (
-    <>
-      <div className="h-[600px] min-h-fit w-full bg-white sm:h-[500px]">
+    <div className="h-[600px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
@@ -93,7 +92,6 @@ const ConfigKarma = () => {
           slots={{ toolbar: Toolbar }}
         />
       </div>
-    </>
   );
 };
 

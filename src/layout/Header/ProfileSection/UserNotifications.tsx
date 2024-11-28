@@ -31,8 +31,7 @@ const UserNotification = ({ id }: { id: string }) => {
   };
 
   return (
-    <>
-      <div className="absolute bottom-2 right-0 pr-2 pt-4 sm:top-0">
+    <div className="absolute bottom-2 right-0 pr-2 pt-4 sm:top-0">
         <StyledBadge badgeContent={notificationsCount} color="primary" overlap="circular">
           <FontAwesomeIcon
             icon={faBell as IconProp}
@@ -41,8 +40,7 @@ const UserNotification = ({ id }: { id: string }) => {
             size="lg"
           />
         </StyledBadge>
-        <>
-          <Collapse
+        <Collapse
             orientation="vertical"
             in={openNotifications}
             timeout="auto"
@@ -58,9 +56,7 @@ const UserNotification = ({ id }: { id: string }) => {
               }}
             />
           </Collapse>
-        </>
       </div>
-    </>
   );
 };
 

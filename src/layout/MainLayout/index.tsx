@@ -47,7 +47,7 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
     ? api.contest.checkActiveContests.useQuery()
     : { data: true, isLoading: false };
 
-  if (cmsDisabled && !isMobile) return <></>;
+  if (cmsDisabled && !isMobile) return null;
 
   const roomDisabled = settings?.rooms.disabled === 'true';
 
@@ -60,8 +60,7 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
   }
 
   return (
-    <>
-      <div className={`flex w-full justify-center gap-4 bg-neutral-200 p-3 text-sm ${!contestsActive ? 'h-14' : ''}`}>
+    <div className={`flex w-full justify-center gap-4 bg-neutral-200 p-3 text-sm ${!contestsActive ? 'h-14' : ''}`}>
         <div className="flex gap-4 text-sm sm:w-2/3 sm:items-center sm:justify-center">
           {filteredLinks?.map((item) => {
             const isActive = router.pathname === item.url;
@@ -92,7 +91,6 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
           </div>
         )}
       </div>
-    </>
   );
 };
 

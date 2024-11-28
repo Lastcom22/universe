@@ -172,8 +172,7 @@ const RoomSideBar = ({
   };
 
   return (
-    <>
-      <div className="flex w-1/4 flex-col rounded pb-8 pt-5 max-sm:w-full">
+    <div className="flex w-1/4 flex-col rounded pb-8 pt-5 max-sm:w-full">
         <ModalConfirmationDelete
           ref={dialogRef}
           open={open}
@@ -234,8 +233,7 @@ const RoomSideBar = ({
               {room.users.slice(0, 3).map((user) => {
                 const imageUser = user.details?.image ?? user.image;
                 return (
-                  <>
-                    <div key={user.id} className="flex flex-row max-sm:flex-wrap">
+                  <div key={user.id} className="flex flex-row max-sm:flex-wrap">
                       <div className="m-1 rounded-full bg-primary text-center text-white ">
                         <NameWithInitial
                           image={imageUser}
@@ -246,7 +244,6 @@ const RoomSideBar = ({
                       </div>
                       <div className="ml-2 flex items-center text-sm">{NameUser(user, setting)}</div>
                     </div>
-                  </>
                 );
               })}
             </div>
@@ -337,7 +334,6 @@ const RoomSideBar = ({
           <Button label={t('sidebar.leaveRoom')} classButton="text-white" onClick={() => updateLeaveRoom()} />
         </div>
       </div>
-    </>
   );
 };
 

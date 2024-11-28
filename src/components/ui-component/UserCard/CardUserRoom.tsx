@@ -82,8 +82,7 @@ const CardUserRoom = ({
   const imageUser = user.details?.image ?? user.image;
 
   return (
-    <>
-      <div className="relative rounded border-2 bg-white px-3 py-8 hover:shadow-md">
+    <div className="relative rounded border-2 bg-white px-3 py-8 hover:shadow-md">
         <Link href={`../../users/${user.id}/view`}>
           <div>
             <NameWithInitial
@@ -123,7 +122,6 @@ const CardUserRoom = ({
           )}
         </div>
       </div>
-    </>
   );
 };
 

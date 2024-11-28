@@ -20,12 +20,10 @@ const CircleWithNumber: React.FC<CircleWithNumberProps> = ({ backgroundColor, nu
   };
 
   return (
-    <>
-      <div style={circleStyle}>
+    <div style={circleStyle}>
         <div style={{ fontSize: '24px' }}>{number}</div>
         <div>{text}</div>
       </div>
-    </>
   );
 };
 

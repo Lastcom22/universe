@@ -57,8 +57,7 @@ const Edit = ({ setting, userMe }: { setting: EdgeConfig; userMe: userMe }) => {
   const [section, setSection] = useState<sections>('account');
 
   return (
-    <>
-      <div className="flex justify-center">
+    <div className="flex justify-center">
         <div className="w-full rounded border bg-white p-5 shadow-md sm:w-1/2">
           <ul className="mb-5 flex list-none">
             <Tab label={t('account')} onClick={setSection} section={section} sectionTarget={'account'} />
@@ -78,7 +77,6 @@ const Edit = ({ setting, userMe }: { setting: EdgeConfig; userMe: userMe }) => {
           </div>
         </div>
       </div>
-    </>
   );
 };
 

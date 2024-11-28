@@ -70,8 +70,7 @@ const ProfileSectionPublic = ({ settings }: { settings: EdgeConfig }) => {
             <Transitions in={open} {...TransitionProps}>
               <Paper>
                 {open && (
-                  <>
-                    <List>
+                  <List>
                       <ListItemButton>
                         <ListItemText
                           primary={
@@ -102,7 +101,6 @@ const ProfileSectionPublic = ({ settings }: { settings: EdgeConfig }) => {
                         />
                       </ListItemButton>
                     </List>
-                  </>
                 )}
               </Paper>
             </Transitions>

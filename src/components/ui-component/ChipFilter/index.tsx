@@ -16,8 +16,7 @@ const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
 
   if (active) {
     return (
-      <>
-        <Chip
+      <Chip
           className="bg-primary"
           sx={{
             '& .MuiChip-deleteIcon': {
@@ -37,12 +36,10 @@ const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
           label={label}
           onDelete={() => onDelete?.()}
         />
-      </>
     );
   } else {
     return (
-      <>
-        <Chip
+      <Chip
           className="bg-white"
           label={label}
           sx={{
@@ -55,7 +52,6 @@ const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
           }}
           onClick={() => onClick?.()}
         />
-      </>
     );
   }
 };

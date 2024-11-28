@@ -11,9 +11,7 @@ import { type EdgeConfig } from '@/types/edge_config';
 
 const ViewItemRepository = ({ id }: { id: string }) => {
   return (
-    <>
-      <ItemsInfoRepository id={id} />
-    </>
+    <ItemsInfoRepository id={id} />
   );
 };
 

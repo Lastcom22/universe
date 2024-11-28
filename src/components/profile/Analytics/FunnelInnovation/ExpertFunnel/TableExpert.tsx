@@ -144,8 +144,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
   const rows = data;
 
   return (
-    <>
-      <div className="mt-9 h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+    <div className="mt-9 h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           rows={rows ?? []}
@@ -157,7 +156,6 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
           slots={{ toolbar: Toolbar }}
         />
       </div>
-    </>
   );
 };
 

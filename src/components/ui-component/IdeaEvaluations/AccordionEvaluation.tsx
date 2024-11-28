@@ -33,8 +33,7 @@ const AccordionEvaluate = ({
   }, [form]);
 
   return (
-    <>
-      <div className="my-9 border-b-2 border-gray-300 p-4 shadow-md hover:shadow-lg">
+    <div className="my-9 border-b-2 border-gray-300 p-4 shadow-md hover:shadow-lg">
         <div className="flex justify-between max-sm:flex-col">
           <div>
             <div className="flex justify-between">
@@ -87,7 +86,6 @@ const AccordionEvaluate = ({
           </div>
         </div>
       </div>
-    </>
   );
 };
 

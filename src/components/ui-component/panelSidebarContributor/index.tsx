@@ -15,8 +15,7 @@ const IdeaInfoContributor = ({ idea, settings }: { idea: IdeaView; settings: Edg
         {idea.contributor?.map((user, i) => {
           const imageUser = user.details?.image ?? user.image;
           return (
-            <>
-              <div key={`contributor-${i}`} className="flex flex-row hover:shadow-md max-sm:flex-wrap">
+            <div key={`contributor-${i}`} className="flex flex-row hover:shadow-md max-sm:flex-wrap">
                 <Link href={`../../users/${user.id}/view`}>
                   <div
                     className="m-1
@@ -31,7 +30,6 @@ const IdeaInfoContributor = ({ idea, settings }: { idea: IdeaView; settings: Edg
                   </div>
                 </Link>
               </div>
-            </>
           );
         })}
       </div>

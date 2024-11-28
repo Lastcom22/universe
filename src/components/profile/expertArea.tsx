@@ -133,7 +133,7 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
   const roundedPercent = Math.round(percentIdeasStatusZero);
 
   return (
-    <>
+    <div>
       {((userData?.categories.length ?? 0) > 0 || (userData?.contests.length ?? 0) > 0) && (
         <>
           <div className="mr-5 flex w-full max-w-6xl flex-col p-2">
@@ -220,7 +220,7 @@ const ExpertArea = ({ setting }: { setting: EdgeConfig }) => {
           </div>
         </>
       )}
-    </>
+    </div>
   );
 };
 

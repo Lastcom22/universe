@@ -40,8 +40,7 @@ const SelectedLanguageFooter = () => {
   }, [updateUser.isSuccess, router]);
 
   return (
-    <>
-      <div className="flex w-1/6 max-sm:w-full sm:-mr-28">
+    <div className="flex w-1/6 max-sm:w-full sm:-mr-28">
         <FormControl fullWidth>
           {loadingLanguages && <Loader />}
           <Select value={selectedLanguage} className={'h-10 bg-white'} title="lang" onChange={(ev) => doSave(ev.target.value)}>
@@ -57,7 +56,6 @@ const SelectedLanguageFooter = () => {
           </Select>
         </FormControl>
       </div>
-    </>
   );
 };
 

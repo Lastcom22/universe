@@ -33,8 +33,7 @@ const ContestsWidget = ({
   };
 
   return (
-    <>
-      <SelectWithTitle
+    <SelectWithTitle
         label={t('select_contest_label')}
         options={
           data?.contest.map((contest) => ({
@@ -47,7 +46,6 @@ const ContestsWidget = ({
         value={selected.contestId ?? ''}
         id="contest-select-widget"
       />
-    </>
   );
 };
 

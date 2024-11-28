@@ -103,8 +103,7 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
   );
 
   return (
-    <>
-      <div className="flex w-full flex-col rounded border bg-white shadow-md">
+    <div className="flex w-full flex-col rounded border bg-white shadow-md">
         <h4 className="px-4 py-3">{t('contestStage.title')}</h4>
         <div className="flex flex-col gap-4">
           <div className="mx-4 text-primary">
@@ -161,7 +160,6 @@ const ContestStage = ({ contest }: { contest: ContestProps }) => {
           </div>
         </div>
       </div>
-    </>
   );
 };
 

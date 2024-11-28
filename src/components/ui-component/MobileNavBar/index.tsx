@@ -112,10 +112,9 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
         <Box className={'top-18 fixed left-0 z-50 h-auto w-full bg-white'}>
           <List>
             {menu[0] && (
-              <>
-                {menu[0]?.children?.map((listItem) => {
+              menu[0]?.children?.map((listItem) => {
                   return (
-                    <React.Fragment key={listItem.id}>
+                    <div key={listItem.id} className='h-full w-full'>
                       {listItem.type === 'collapse' ? (
                         <Accordion className="shadow-none">
                           <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
@@ -154,10 +153,9 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
                           </ListItem>
                         </Link>
                       )}
-                    </React.Fragment>
+                    </div>
                   );
-                })}
-              </>
+                })
             )}
           </List>
         </Box>

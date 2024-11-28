@@ -24,7 +24,7 @@ const Contests = ({ widget, config }: { widget: WidgetType & { content: Prisma.J
 
   const widgetVialibity = contest && contest.startDate <= now && contest.endDate >= now;
 
-  if (!widgetVialibity) return <></>;
+  if (!widgetVialibity) return null;
 
   if (isLoading) {
     return <Loader />;

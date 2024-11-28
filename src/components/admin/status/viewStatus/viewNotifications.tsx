@@ -21,8 +21,7 @@ const ViewNotifications = ({ id }: { id: string }) => {
   }
 
   return (
-    <>
-      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
+    <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <div className="flex gap-5">
           <h3 className="-mt-2">{t('active')}: </h3>
           <FontAwesomeIcon
@@ -56,7 +55,6 @@ const ViewNotifications = ({ id }: { id: string }) => {
           );
         })}
       </div>
-    </>
   );
 };
 

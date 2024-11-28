@@ -50,7 +50,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
   const roomDisabled = settings?.rooms.disabled === 'true';
   const expertAreaDisabled = settings?.features_activation.expert_area_disabled === 'true';
 
-  if (isLoading) return <></>;
+  if (isLoading) return null;
 
   const filteredMenu = variant
     ? menuItems[variant].map((menuItem) => {
@@ -112,7 +112,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
       </Typography>
     );
   });
-  return <>{navItems}</>;
+  return navItems;
 };
 
 export default MenuList;

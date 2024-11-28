@@ -17,8 +17,7 @@ export const ContestVisibilityStatus = ({ contest, getLanguageId }: { contest: C
   }, [language, contest]);
 
   return (
-    <>
-      <div className="flex w-full flex-col rounded bg-white  shadow-md ">
+    <div className="flex w-full flex-col rounded bg-white  shadow-md ">
         <div className="gap-3 py-4 ">
           <div className="mx-4 ">
             <h4 className="pb-2">{t('visibilityStatus.title')}</h4>
@@ -47,7 +46,6 @@ export const ContestVisibilityStatus = ({ contest, getLanguageId }: { contest: C
           </div>
         )}
       </div>
-    </>
   );
 };
 

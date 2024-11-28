@@ -51,7 +51,7 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
     ?.fields.filter((fieldFilter) => fieldFilter.weight >= 0)
     .map((field) => field.name);
 
-  if (!labels_y || !labels_x || !labels_Plazo) return <></>;
+   if (!labels_y || !labels_x || !labels_Plazo) return null;
 
   function getRandomColor(): string {
     const letters = '0123456789ABCDEF';
@@ -168,7 +168,7 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
   };
 
   return (
-    <>
+    <div className="h-full w-full">
       {chartData.datasets && chartData.datasets.length > 0 ? (
         <>
           <h3>{title}</h3>
@@ -177,8 +177,6 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
           </div>
         </>
       ) : (
-        <>
-          <div className="h-full w-full">
             <Image
               alt="Image Default.."
               src={'/assets/images/imageDefaultEvaluationAnalytics.png'}
@@ -186,10 +184,8 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
               height={500}
               className="align-center m-auto mt-5 h-auto max-h-96 w-full text-center"
             />
-          </div>
-        </>
       )}
-    </>
+    </div>
   );
 };
 

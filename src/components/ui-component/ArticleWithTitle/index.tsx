@@ -6,13 +6,11 @@ interface Props {
 }
 const ArticleWithTitle = ({ title, children }: Props) => {
   return (
-    <>
-      <div className={`w-full`}>
+    <div className={`w-full`}>
         <h2 className={`mb-5 pb-5 text-orange-400 sm:border-b md:text-blue-400 lg:text-black`}>{title}</h2>
 
         {children}
       </div>
-    </>
   );
 };
 

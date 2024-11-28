@@ -123,8 +123,7 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
         <div className="my-16">
           <h4>{t('ideasCategory')}</h4>
           {dataValues?.every((value) => value === 0) ? (
-            <>
-              <Image
+            <Image
                 alt={'error'}
                 src="/assets/images/AnalyticsNone.png"
                 className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -132,11 +131,8 @@ const ViewCategory = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id }: Props
                 height={0}
                 sizes="100vw"
               />
-            </>
           ) : (
-            <>
-              <Line options={options} data={data} />
-            </>
+            <Line options={options} data={data} />
           )}
         </div>
 

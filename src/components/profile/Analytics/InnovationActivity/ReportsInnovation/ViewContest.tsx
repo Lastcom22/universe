@@ -206,8 +206,7 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
         <div className="my-16">
           <h4>{t('ideasInContest')}</h4>
           {dataValues?.every((value) => value === 0) ? (
-            <>
-              <Image
+            <Image
                 alt={'error'}
                 src="/assets/images/AnalyticsNone.png"
                 className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -215,19 +214,15 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
                 height={0}
                 sizes="100vw"
               />
-            </>
           ) : (
-            <>
-              <Line options={options} data={dataChart} />
-            </>
+            <Line options={options} data={dataChart} />
           )}
         </div>
 
         <div className="my-16">
           <h4>{t('ideasCategory')}</h4>
           {DataCategory?.every((value) => value === 0) ? (
-            <>
-              <Image
+            <Image
                 alt={'error'}
                 src="/assets/images/AnalyticsNone.png"
                 className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -235,18 +230,14 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
                 height={0}
                 sizes="100vw"
               />
-            </>
           ) : (
-            <>
-              <Bar options={options} data={dataCategory} />
-            </>
+            <Bar options={options} data={dataCategory} />
           )}
         </div>
         <div className="my-16">
           <h3 className="mt-9">{t('user')}</h3>
           {possibleUser <= 0 ? (
-            <>
-              <Image
+            <Image
                 alt={'error'}
                 src="/assets/images/AnalyticsNone.png"
                 className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -254,10 +245,8 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
                 height={0}
                 sizes="100vw"
               />
-            </>
           ) : (
-            <>
-              <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
                 <div className="rounded-lg border border-gray-300 p-9">
                   <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
                   <h4 className="my-3 text-center text-gray-500">{t('donnut1')}</h4>
@@ -273,7 +262,6 @@ const ViewContest = ({ rawDateStar, rawDateEnd, id, getLanguageId }: PropsAnalyt
                   <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
                 </div>
               </div>
-            </>
           )}
         </div>
 

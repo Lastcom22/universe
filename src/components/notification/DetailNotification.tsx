@@ -11,6 +11,7 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import { useRef, useState } from 'react';
 import ModalConfirmationDelete from '../ui-component/ModalConfirmationDelete';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
+import Loader from '../ui-component/Loader';
 
 const DetailNotification = ({ checkPermission, sendNotifications }: WithPermissionProps & WithNotificationProps) => {
   const t = useTranslations('Notification');
@@ -46,7 +47,7 @@ const DetailNotification = ({ checkPermission, sendNotifications }: WithPermissi
   };
 
   if (isLoading) {
-    return <></>;
+    return <Loader />;
   }
 
   return (

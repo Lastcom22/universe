@@ -577,8 +577,7 @@ const AdminIdeas = ({
     );
   };
   return (
-    <>
-      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
+    <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={(data?.ideas as FullIdea[]) ?? []}
@@ -601,7 +600,6 @@ const AdminIdeas = ({
           onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
       </div>
-    </>
   );
 };
 

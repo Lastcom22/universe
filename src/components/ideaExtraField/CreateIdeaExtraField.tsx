@@ -61,7 +61,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
   if (!isAllowed) return <NotAuthorized />;
 
   return (
-    <>
+    <div className='w-full flex justify-center'>
       {isAllowed && (
         <ExtraFieldsInput
           user={false}
@@ -88,7 +88,7 @@ const CreateIdeaExtraField = ({ checkPermission, toggleToast }: WithPermissionPr
           setPosition={(val) => setPosition(val)}
         />
       )}
-    </>
+    </div>
   );
 };
 

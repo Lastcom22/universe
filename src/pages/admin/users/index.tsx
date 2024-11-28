@@ -454,8 +454,7 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
   };
 
   return (
-    <>
-      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
+    <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={users ?? []}
@@ -478,7 +477,6 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
           onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
       </div>
-    </>
   );
 };
 

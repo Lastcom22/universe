@@ -24,9 +24,7 @@ const CheckboxEntry = ({
     <div className={`flex w-full ${className ?? ''}`}>
       <span className="mr-2">{t(label)}:</span>
       {editing ? (
-        <>
-          <Checkbox checked={value ?? false} onChange={(_, checked) => setData?.(checked ?? false)} />
-        </>
+        <Checkbox checked={value ?? false} onChange={(_, checked) => setData?.(checked ?? false)} />
       ) : (
         <span>{value ? <CheckIcon /> : <CloseIcon />}</span>
       )}

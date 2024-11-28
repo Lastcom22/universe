@@ -141,8 +141,7 @@ const CreatePageSimple = ({ getLanguageId, toggleToast, uploadFn }: WithLanguage
   };
 
   return (
-    <>
-      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
+    <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && (
           <FlashMessage onClose={() => setOpenFlash(false)} open message={t('page_directoryAndCollection.flashMessage.title')} />
         )}
@@ -219,7 +218,6 @@ const CreatePageSimple = ({ getLanguageId, toggleToast, uploadFn }: WithLanguage
           )}
         </div>
       </div>
-    </>
   );
 };
 

@@ -204,8 +204,7 @@ const AddItemCardWidget = ({
   };
 
   return (
-    <>
-      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
+    <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('create')} />
         <LanguageTabs
@@ -274,7 +273,6 @@ const AddItemCardWidget = ({
           </div>
         )}
       </div>
-    </>
   );
 };
 

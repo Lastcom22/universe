@@ -23,8 +23,7 @@ const SelectEntry = ({
     <div className="flex w-full">
       <span className="mr-2 font-bold">{t(label)}:</span>
       {editing ? (
-        <>
-          <FormControl fullWidth>
+        <FormControl fullWidth>
             <InputLabel id={`${label}-label`}>{t(label)}</InputLabel>
             <Select
               labelId={`${label}-label`}
@@ -44,7 +43,6 @@ const SelectEntry = ({
               })}
             </Select>
           </FormControl>
-        </>
       ) : (
         <span>{options.find((opt) => opt.id === value)?.label ?? ''}</span>
       )}

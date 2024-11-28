@@ -28,9 +28,7 @@ const IdeasList = ({
     <>
       {ideas.slice(0, 10).map((idea) => {
         return (
-          <>
-            <IdeaComponent key={`idea-${idea.id}`} winner={isWinner} idea={idea} settings={setting} />
-          </>
+          <IdeaComponent key={`idea-${idea.id}`} winner={isWinner} idea={idea} settings={setting} />
         );
       })}
     </>

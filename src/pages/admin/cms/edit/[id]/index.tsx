@@ -38,8 +38,7 @@ const EditPage = ({
 
   const translated = translate<pageToLanguage & { language: Language }>(page);
   return (
-    <>
-      <div className="h-full min-h-fit w-full rounded bg-white p-5">
+    <div className="h-full min-h-fit w-full rounded bg-white p-5">
         <h1 className="mb-10">{translated?.name ?? page.title}</h1>
         {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
         {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
@@ -47,7 +46,6 @@ const EditPage = ({
         {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page} />}
         {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} id={id} widgets={widgets} />}
       </div>
-    </>
   );
 };
 

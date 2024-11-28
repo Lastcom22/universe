@@ -32,8 +32,7 @@ const UpdateTag = ({ toggleToast, tag }: { tag: Tags } & WithSnackbarProps) => {
   };
 
   return (
-    <>
-      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400 sm:w-4/6">
+    <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400 sm:w-4/6">
         <ArticleWithTitle title={t('update_tag')} />
         <TextField
           id="outlined-basic"
@@ -76,7 +75,6 @@ const UpdateTag = ({ toggleToast, tag }: { tag: Tags } & WithSnackbarProps) => {
           </Button>
         </div>
       </div>
-    </>
   );
 };
 

@@ -30,8 +30,7 @@ const UserCard = ({ user, setting }: UserCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <>
-      <Link href={`/users/${user.id}/view`}>
+    <Link href={`/users/${user.id}/view`}>
         <button
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
@@ -69,7 +68,6 @@ const UserCard = ({ user, setting }: UserCardProps) => {
           )}
         </button>
       </Link>
-    </>
   );
 };
 

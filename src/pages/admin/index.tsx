@@ -30,8 +30,7 @@ interface DashboardItemProps {
 }
 const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
   return (
-    <>
-      <div className="border  bg-white p-5 text-blue-700 shadow">
+    <div className="border  bg-white p-5 text-blue-700 shadow">
         <div className="group mb-5">
           <Link href={link} className="text-sm font-semibold uppercase group-hover:text-orange-400">
             <span className="mr-2 rounded bg-blue-700 px-2 py-1 text-white group-hover:bg-orange-400 group-hover:text-white">{icon}</span>
@@ -59,7 +58,6 @@ const DashboardItem = ({ title, icon, link, info }: DashboardItemProps) => {
           })}
         </div>
       </div>
-    </>
   );
 };
 
@@ -176,9 +174,7 @@ const Admin = ({
   reportAbuse: AbuseReport;
 }) => {
   return (
-    <>
-      <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} reportAbuse={reportAbuse} />
-    </>
+    <AdminDashboard ideasInfo={ideasInfo} userInfo={userInfo} commentInfo={commentInfo} reportAbuse={reportAbuse} />
   );
 };
 

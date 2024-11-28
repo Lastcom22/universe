@@ -1,10 +1,10 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable prefer-const */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
@@ -204,21 +204,17 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
             } max-sm:py-4 lg:mt-0 lg:gap-3 `}
           >
             {isRepsol ? (
-              <>
-                <button className="hover: flex hover:text-secondary" onClick={() => setOpenType(!openType)}>
+              <button className="hover: flex hover:text-secondary" onClick={() => setOpenType(!openType)}>
                   {t('filters.type')}
                   {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
                 </button>
-              </>
             ) : (
-              <>
-                {multilanguage && (
+               multilanguage && (
                   <button className="hover: flex hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
                     {t('filters.language')}
                     {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
                   </button>
-                )}
-              </>
+                )
             )}
             <button className="hover: flex hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}

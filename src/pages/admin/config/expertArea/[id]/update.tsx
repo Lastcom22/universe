@@ -46,8 +46,7 @@ const UpdateQuestion = ({ expertFormQuestion }: { expertFormQuestion: ExpertForm
   };
 
   return (
-    <>
-      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
+    <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('add_new_question')} />
         <TextField className="my-4 w-full" required label={t('name')} value={name} onChange={(ev) => setName(ev.target.value)} />
         <TextField
@@ -60,7 +59,6 @@ const UpdateQuestion = ({ expertFormQuestion }: { expertFormQuestion: ExpertForm
         <Button classButton="text-white" label={t('add_new_question')} onClick={doSave} disabled={!name} />
         {loading && <Loader />}
       </div>
-    </>
   );
 };
 

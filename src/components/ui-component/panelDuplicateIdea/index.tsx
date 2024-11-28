@@ -7,8 +7,7 @@ const IdeaDuplicatePanel = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
 
   return (
-    <>
-      <div className="mb-5 rounded border bg-white shadow-md">
+    <div className="mb-5 rounded border bg-white shadow-md">
         <div className="bg-yellow-100 p-4">
           <FileCopyIcon fontSize="small" />
           {t('ideaDuplicate')}
@@ -25,7 +24,6 @@ const IdeaDuplicatePanel = ({ idea }: { idea: IdeaView }) => {
           })}
         </div>
       </div>
-    </>
   );
 };
 

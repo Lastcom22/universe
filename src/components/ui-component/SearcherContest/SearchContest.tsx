@@ -88,8 +88,7 @@ function SearchContest({
   const isAllowedToCreateaContest = checkPermission('create_contest');
 
   return (
-    <>
-      <div>
+    <div>
         <div
           className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${
             cmsDisabled ? '-mt-10' : 'max-sm:mt-[-43px] sm:mt-14 sm:bg-neutral-200'
@@ -185,7 +184,6 @@ function SearchContest({
           </>
         )}
       </div>
-    </>
   );
 }
 
