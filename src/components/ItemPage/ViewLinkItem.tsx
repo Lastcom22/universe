@@ -18,7 +18,7 @@ const ViewLinkItem = ({ repositoryItem, getLanguageId }: { repositoryItem: FullR
   const langUser = useUserLanguage();
   const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000', '#fff');
 
-  const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
+  const info = repositoryItem?.translations?.find((x) => x.langId === languageId) ?? repositoryItem?.translations[0];
 
   return (
     <>

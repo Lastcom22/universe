@@ -119,9 +119,9 @@ const IdeaDetail = ({
                 />
               </div>
             ) : (
-              <div className="m-6 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+              <button className="m-6 mt-3 flex text-secondary" onClick={asynTranslations}>
                 <p className="text-xs underline">{t('viewTranslations')}</p>
-              </div>
+              </button>
             ))}
           {isLoadingTranslations && (
             <span className="m-2">
@@ -134,12 +134,12 @@ const IdeaDetail = ({
         <div className="mt-5 flex flex-row max-sm:flex-col max-sm:gap-3">
           <div className="w-1/2 text-xs hover:cursor-pointer hover:text-secondary">
             {!idea.reportDuplicate && userMeId && (
-              <div onClick={handleOpenModal}>
+              <button onClick={handleOpenModal}>
                 {t('duplicated')}
                 <span className="px-2">
                   <FontAwesomeIcon icon={faCopy as IconProp} />
                 </span>
-              </div>
+              </button>
             )}
           </div>
           {!idea.AbuseReport?.some((report) => report.Complaints.some((comp) => comp.userReportId === userMeId) && !report.Managed) &&

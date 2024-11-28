@@ -391,7 +391,7 @@ const EditStatus = ({
               />
             </div>
 
-            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+            <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
               <div className="flex w-full">
                 <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal)}>
                   {languageData

@@ -1,16 +1,10 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
+import { InputLabel, Button, CircularProgress, TextField } from '@mui/material';
+import TabPanel from '@/components/ui-component/TabPanel';
 import AddItemArchiveInfo from './infoArchive';
-import ClearIcon from '@mui/icons-material/Clear';
-import { TextField } from '@mui/material';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -20,6 +14,7 @@ import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import TextFieldWithTitle from '@/components/ui-component/TextFieldWithTitle';
 import FlashMessage from '@/utils/flash-messages/messages';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import LanguageTabs from '@/components/ui-component/LanguageTabs';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -29,15 +24,18 @@ type LanguageInputInfo = {
   };
 };
 
-const AddItemArchive = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPage: string } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
+const AddItemArchive = ({
+  idPage,
+  getLanguageId,
+  toggleToast,
+  uploadFn
+}: { idPage: string } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
 
   const router = useRouter();
   const [position, setPosition] = useState(0);
 
   const [value, setValue] = useState(0);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
   const [loading, setLoading] = useState(false);
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -67,7 +65,6 @@ const AddItemArchive = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPa
     }
   }, [openFlash]);
 
-
   function manageLanguageInputs({ langId, name, description }: { langId: string; name?: string; description?: string }) {
     const langInputIndex = languageInputs.findIndex((lang) => lang.languageId === langId);
 
@@ -95,27 +92,19 @@ const AddItemArchive = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPa
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
-  const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const OnClickNewValue = (val: string) => {
-    setLanguageIds((prev) => [...prev, val]);
-    setAnchorEl(null);
-  };
-
   const create = api.pages.addItemCollection.useMutation();
   const [file, setFile] = useState<File[]>([]);
 
   const handleClick = async () => {
-    if (languageInputs.length === 0 || languageInputs.some(input => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') || file.length === 0) {
+    if (
+      languageInputs.length === 0 ||
+      languageInputs.some((input) => !input?.info.name || !input?.info.description || input?.info.description === '<p><br></p>') ||
+      file.length === 0
+    ) {
       setOpenFlash(true);
       return;
     }
-    setLoading(true)
+    setLoading(true);
     let withAttachments = true;
 
     const processedFile = {
@@ -135,7 +124,7 @@ const AddItemArchive = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPa
         setLoading(false);
         toggleToast(t('upload_attachments_error'));
       });
-    
+
       processedFile.path = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withAttachments) {
@@ -163,57 +152,20 @@ const AddItemArchive = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPa
     setFile(fileList);
   };
 
-  const ITEM_HEIGHT = 48;
-
   return (
-    <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
-      {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
+        {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('addFile')} />
-        <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
-          {languageData
-            ?.filter((x) => languageIds.includes(x.id))
-            .map((lang, i) => {
-              return (
-                <Tab
-                  label={
-                    <div>
-                      <span>{lang.name}</span>
-                      {lang.id !== languageId ? (
-                        <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                          <ClearIcon sx={{ fontSize: 15 }} />
-                        </IconButton>
-                      ) : null}
-                    </div>
-                  }
-                  key={`${lang.abbreviation}-tab`}
-                  {...a11yProps(i)}
-                />
-              );
-            })}
-          {languageOptions.length > 0 && (
-            <IconButton onClick={handleClickMenu}>
-              <AddIcon />
-            </IconButton>
-          )}
-          <Menu
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-            PaperProps={{
-              style: {
-                maxHeight: ITEM_HEIGHT * 4.5,
-                width: '20ch'
-              }
-            }}
-          >
-            {languageOptions.map((lang) => (
-              <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                {lang.text}
-              </MenuItem>
-            ))}
-          </Menu>
-        </Tabs>
+        <LanguageTabs
+          languageData={languageData}
+          languageIds={languageIds}
+          languageId={languageId}
+          languageOptions={languageOptions}
+          value={value}
+          setValue={setValue}
+          removeLanguage={removeLanguage}
+          setLanguageIds={setLanguageIds}
+        />
         {languageData
           ?.filter((x) => languageIds.includes(x.id))
           .map((lang, i) => {
@@ -244,15 +196,12 @@ const AddItemArchive = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPa
           id="input-file-image-room"
           type={'file'}
           onChange={onFileUpload}
-          inputProps={{ multiple: false}}
+          inputProps={{ multiple: false }}
           subtitle={t('subtitleimagen')}
         />
 
         <div className="flex w-full flex-row gap-2 pt-10">
-          <Button
-            onClick={handleClick}
-            className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900"
-          >
+          <Button onClick={handleClick} className="border-solid border-blue-500 bg-blue-500 text-white hover:border hover:bg-blue-900">
             {t('addPage')}
           </Button>
           <Button className="border border-solid border-blue-500" onClick={() => router.back()}>
@@ -260,12 +209,11 @@ const AddItemArchive = ({ idPage, getLanguageId, toggleToast, uploadFn }: { idPa
           </Button>
         </div>
         {loading && (
-        <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
-          <CircularProgress className="text-secondary" />
-        </div>
-      )}
+          <div className="fixed left-0 top-0 z-50 flex h-full w-full items-center justify-center bg-black bg-opacity-25">
+            <CircularProgress className="text-secondary" />
+          </div>
+        )}
       </div>
-    </>
   );
 };
 

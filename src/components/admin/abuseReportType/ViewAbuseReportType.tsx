@@ -1,9 +1,8 @@
-import { Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
-import TabPanel from '@/components/ui-component/TabPanel';
-import { Tab, Tabs } from '@mui/material';
-import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import parse from 'html-react-parser';
+import { Chip, Paper, Table, TableBody, Tab, Tabs, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import TabPanel from '@/components/ui-component/TabPanel';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
@@ -23,8 +22,7 @@ const ViewAbuseReportTypes = ({ id, getLanguageId }: { id: string } & WithLangua
   const infoItem = data?.abuseReportTypeInfo.find((x) => x.languageId === LanguageId) ?? data?.abuseReportTypeInfo[0];
 
   return (
-    <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
           <Tab label={t('details')} />
         </Tabs>
@@ -44,8 +42,8 @@ const ViewAbuseReportTypes = ({ id, getLanguageId }: { id: string } & WithLangua
                 <TableRow>
                   <TableCell align="left">{t('Translations')}</TableCell>
                   <TableCell align="left">
-                    {data?.abuseReportTypeInfo.map((l, i) => (
-                      <Chip className="mr-2" key={i} label={l.language.name} />
+                    {data?.abuseReportTypeInfo.map((l) => (
+                      <Chip className="mr-2" key={l.id} label={l.language.name} />
                     ))}
                   </TableCell>
                 </TableRow>
@@ -70,7 +68,6 @@ const ViewAbuseReportTypes = ({ id, getLanguageId }: { id: string } & WithLangua
           </TableContainer>
         </TabPanel>
       </div>
-    </>
   );
 };
 

@@ -78,7 +78,7 @@ const DetailNotification = ({ checkPermission, sendNotifications }: WithPermissi
           {notification?.active ? <p className="text-green-500">{t('active')}</p> : <p className="text-red-500">{t('deactivated')}</p>}
         </p>
       </div>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {!isAllowed && <NotAuthorized />}
         {isAllowed && (
           <>

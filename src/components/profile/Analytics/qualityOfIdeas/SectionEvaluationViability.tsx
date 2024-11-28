@@ -1,6 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Chart as ChartJS, registerables } from 'chart.js';
@@ -56,8 +56,13 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
   function getRandomColor(): string {
     const letters = '0123456789ABCDEF';
     let color = '#';
+    const array = new Uint8Array(6);
+    crypto.getRandomValues(array);
     for (let i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
+      const value = array[i];
+      if (value !== undefined) {
+        color += letters[value % 16];
+      }
     }
     return color;
   }

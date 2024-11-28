@@ -97,7 +97,7 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
           columnVisibilityModel={{
             state: false
           }}
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
     </>

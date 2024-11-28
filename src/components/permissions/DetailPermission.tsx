@@ -101,14 +101,14 @@ function DetailPermission({ checkPermission }: WithPermissionProps) {
                   />
                 </div>
                 <div className="flex flex-row justify-end">
-                  <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                  <button onClick={() => setOpen(true)}>
                     {isDeleting && (
                       <span className="m-1 justify-end">
                         <CircularProgress size={15} />
                       </span>
                     )}
                     <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="p-2 text-secondary hover:shadow-lg" />
-                  </p>
+                  </button>
                 </div>
               </div>
             </>

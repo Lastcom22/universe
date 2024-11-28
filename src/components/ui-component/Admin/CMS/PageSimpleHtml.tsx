@@ -12,10 +12,11 @@ import {
   TableCell,
   TableContainer,
   TableHead,
+  Tab, 
+  Tabs,
   TableRow
 } from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
-import { Tab, Tabs } from '@mui/material';
 import type { Language, Page, PageToWidget, Widget, pageToLanguage } from '@prisma/client';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
@@ -211,8 +212,8 @@ const SimpleHtmlPageEdit = ({
               <TableRow>
                 <TableCell align="left">{t('Translations')}</TableCell>
                 <TableCell align="left">
-                  {page.pageInfo.map((l, i) => (
-                    <Chip className="mr-2" key={i} label={l.language.name} />
+                  {page.pageInfo.map((l) => (
+                    <Chip className="mr-2" key={l.id}label={l.language.name} />
                   ))}
                 </TableCell>
               </TableRow>

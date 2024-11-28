@@ -45,7 +45,7 @@ const CreateRanking = ({ toggleToast }: WithSnackbarProps) => {
 
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <ArticleWithTitle title={t('add_ranking')} />
         <SelectWithTitle
           id="outlined-basic"

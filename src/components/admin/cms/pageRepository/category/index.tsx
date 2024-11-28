@@ -1,16 +1,15 @@
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
-import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
+import TabPanel from '@/components/ui-component/TabPanel';
 import { api } from '@/utils/api';
-import AddIcon from '@mui/icons-material/Add';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
+import { InputLabel, Button, CircularProgress } from '@mui/material';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
-import ClearIcon from '@mui/icons-material/Clear';
 import { useTranslations } from 'next-intl';
 import { useRouter } from 'next/router';
 import { useEffect, useMemo, useState } from 'react';
 import type { SelectInput } from '@/components/ui-component/SelectWithTitle';
 import CategoryInfo from './infoCategory';
 import FlashMessage from '@/utils/flash-messages/messages';
+import LanguageTabs from '@/components/ui-component/LanguageTabs';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -23,8 +22,6 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const [openFlash, setOpenFlash] = useState(false);
 
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const open = Boolean(anchorEl);
   const [loading, setLoading] = useState(false);
 
   const [value, setValue] = useState(0);
@@ -85,18 +82,6 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
-  const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
-  const OnClickNewValue = (val: string) => {
-    setLanguageIds((prev) => [...prev, val]);
-    setAnchorEl(null);
-  };
-
   const doCreate = () => {
     if (languageInputs.length === 0 || languageInputs.some((input) => !input?.info.name)) {
       setOpenFlash(true);
@@ -116,57 +101,21 @@ const CreateCategory = ({ pageId, getLanguageId }: { pageId: string } & WithLang
       });
   };
 
-  const ITEM_HEIGHT = 48;
-
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('titleCategory')} />
-        <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
-          {languageData
-            ?.filter((x) => languageIds.includes(x.id))
-            .map((lang, i) => {
-              return (
-                <Tab
-                  label={
-                    <div>
-                      <span>{lang.name}</span>
-                      {lang.id !== languageId ? (
-                        <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                          <ClearIcon sx={{ fontSize: 15 }} />
-                        </IconButton>
-                      ) : null}
-                    </div>
-                  }
-                  key={`${lang.abbreviation}-tab`}
-                  {...a11yProps(i)}
-                />
-              );
-            })}
-          {languageOptions.length > 0 && (
-            <IconButton onClick={handleClickMenu}>
-              <AddIcon />
-            </IconButton>
-          )}
-          <Menu
-            anchorEl={anchorEl}
-            open={open}
-            onClose={handleClose}
-            PaperProps={{
-              style: {
-                maxHeight: ITEM_HEIGHT * 4.5,
-                width: '20ch'
-              }
-            }}
-          >
-            {languageOptions.map((lang) => (
-              <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                {lang.text}
-              </MenuItem>
-            ))}
-          </Menu>
-        </Tabs>
+        <LanguageTabs
+          languageData={languageData}
+          languageIds={languageIds}
+          languageId={languageId}
+          languageOptions={languageOptions}
+          value={value}
+          setValue={setValue}
+          removeLanguage={removeLanguage}
+          setLanguageIds={setLanguageIds}
+        />
         {languageData
           ?.filter((x) => languageIds.includes(x.id))
           .map((lang, i) => {

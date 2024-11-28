@@ -273,7 +273,7 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
           columns={columns}
           initialState={initialState}
           pagination
-          components={{ Toolbar: CustomToolbar }}
+          slots={{ toolbar: CustomToolbar }}
         />
       </div>
     </>

@@ -1,20 +1,12 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable prefer-const */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { InputLabel, Tab, Tabs, IconButton, Menu, MenuItem, Button, CircularProgress } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
-import ClearIcon from '@mui/icons-material/Clear';
-import { TextField } from '@mui/material';
+import { InputLabel, Button, CircularProgress, TextField, FormGroup, FormControlLabel, Checkbox } from '@mui/material';
+import TabPanel from '@/components/ui-component/TabPanel';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
-import FormGroup from '@mui/material/FormGroup';
-import FormControlLabel from '@mui/material/FormControlLabel';
-import Checkbox from '@mui/material/Checkbox';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
 import React, { useState, useEffect, useRef, useMemo, type BaseSyntheticEvent } from 'react';
@@ -27,6 +19,7 @@ import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCol
 import type { FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
 import FlashMessage from '@/utils/flash-messages/messages';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import LanguageTabs from '@/components/ui-component/LanguageTabs';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -43,7 +36,12 @@ type props = Page &
     directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
   };
 
-const PageSimpleUpdate = ({ getLanguageId, uploadFn, toggleToast, page }: { page: props } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
+const PageSimpleUpdate = ({
+  getLanguageId,
+  uploadFn,
+  toggleToast,
+  page
+}: { page: props } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminCms.page_directoryAndCollection');
   const router = useRouter();
   const [slug, setSlug] = useState(page.path ?? '');
@@ -55,8 +53,6 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, toggleToast, page }: { page
   const [openFlash, setOpenFlash] = useState(false);
 
   const [value, setValue] = useState(0);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const openMenuLang = Boolean(anchorEl);
   const dialogRef = useRef();
 
   const [menuShow, setMenuShow] = useState<boolean>(page.menu ?? false);
@@ -75,7 +71,7 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, toggleToast, page }: { page
     }) ?? ([] as LanguageInputInfo[])
   );
 
-  const [languageIds, setLanguageIds] = useState<string[]>([...page?.pageInfo?.map((x) => x.languageId)]);
+  const [languageIds, setLanguageIds] = useState<string[]>([...(page?.pageInfo?.map((x) => x.languageId) || [])]);
 
   const languageOptions = useMemo(() => {
     return (
@@ -122,18 +118,6 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, toggleToast, page }: { page
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
-  const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleCloseMenu = () => {
-    setAnchorEl(null);
-  };
-
-  const OnClickNewValue = (val: string) => {
-    setLanguageIds((prev) => [...prev, val]);
-    setAnchorEl(null);
-  };
-
   const Update = api.pages.UpdatePage.useMutation();
 
   const handleClick = async () => {
@@ -152,7 +136,7 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, toggleToast, page }: { page
         setLoading(false);
         toggleToast(t('upload_image_error'));
       });
-    
+
       imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withImageSuccess) {
@@ -213,7 +197,6 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, toggleToast, page }: { page
       })
       .catch((err) => console.log(err));
   };
-  const ITEM_HEIGHT = 48;
 
   return (
     <>
@@ -225,53 +208,19 @@ const PageSimpleUpdate = ({ getLanguageId, uploadFn, toggleToast, page }: { page
         messageDialog={t('modalDelete.messageDialog')}
         textButton={t('modalDelete.textButton')}
       />
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updatePageSimple')} />
-        <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
-          {languageData
-            ?.filter((x) => languageIds.includes(x.id))
-            .map((lang, i) => {
-              return (
-                <Tab
-                  label={
-                    <div>
-                      <span>{lang.name}</span>
-                      {lang.id !== languageId ? (
-                        <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                          <ClearIcon sx={{ fontSize: 15 }} />
-                        </IconButton>
-                      ) : null}
-                    </div>
-                  }
-                  key={`${lang.abbreviation}-tab`}
-                  {...a11yProps(i)}
-                />
-              );
-            })}
-          {languageOptions.length > 0 && (
-            <IconButton onClick={handleClickMenu}>
-              <AddIcon />
-            </IconButton>
-          )}
-          <Menu
-            anchorEl={anchorEl}
-            open={openMenuLang}
-            onClose={handleCloseMenu}
-            PaperProps={{
-              style: {
-                maxHeight: ITEM_HEIGHT * 4.5,
-                width: '20ch'
-              }
-            }}
-          >
-            {languageOptions.map((lang) => (
-              <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                {lang.text}
-              </MenuItem>
-            ))}
-          </Menu>
-        </Tabs>
+        <LanguageTabs
+          languageData={languageData}
+          languageIds={languageIds}
+          languageId={languageId}
+          languageOptions={languageOptions}
+          value={value}
+          setValue={setValue}
+          removeLanguage={removeLanguage}
+          setLanguageIds={setLanguageIds}
+        />
         {languageData
           ?.filter((x) => languageIds.includes(x.id))
           .map((lang, i) => {

@@ -31,7 +31,7 @@ const CreateTag = ({ toggleToast }: WithSnackbarProps) => {
 
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400 sm:w-4/6">
         <ArticleWithTitle title={t('add_tag')} />
         <TextField
           id="outlined-basic"

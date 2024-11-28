@@ -46,7 +46,7 @@ const UserNotification = ({ id }: { id: string }) => {
             orientation="vertical"
             in={openNotifications}
             timeout="auto"
-            className="right-30 -translate-x-50 absolute -left-40 my-4 rounded border-2 bg-white px-4 py-1 max-sm:w-80 sm:-right-40 sm:-translate-x-40 sm:cursor-pointer"
+            className="right-30 -translate-x-50 absolute -left-40 my-4 rounded border-2 bg-white px-4 py-1 max-sm:w-80 sm:-right-40 sm:-translate-x-40"
           >
             <WidgetNotificationList
               notifications={notifications}

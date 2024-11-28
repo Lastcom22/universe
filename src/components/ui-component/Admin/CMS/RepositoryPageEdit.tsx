@@ -326,8 +326,8 @@ const RepositoryPageEdit = ({
               <TableRow>
                 <TableCell align="left">{t('Translations')}</TableCell>
                 <TableCell align="left">
-                  {page.pageInfo.map((l, i) => (
-                    <Chip className="mr-2" key={i} label={l.language.name} />
+                  {page.pageInfo.map((l) => (
+                    <Chip className="mr-2" key={l.id} label={l.language.name} />
                   ))}
                 </TableCell>
               </TableRow>

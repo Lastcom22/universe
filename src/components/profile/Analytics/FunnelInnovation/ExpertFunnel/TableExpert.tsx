@@ -154,7 +154,7 @@ const TableExperts = ({ rawDateStar, rawDateEnd }: PropsAnalytic) => {
           initialState={initialState}
           pagination
           localeText={localeText}
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
     </>

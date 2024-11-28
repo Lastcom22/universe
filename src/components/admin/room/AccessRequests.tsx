@@ -159,10 +159,10 @@ const AdminRooms = ({
           columnVisibilityModel={{
             state: false
           }}
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
     </>

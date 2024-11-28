@@ -119,7 +119,7 @@ const ListIdeaExtraField = ({ ideasExtraFields, checkPermission }: { ideasExtraF
               columns={columns}
               pagination
               checkboxSelection
-              components={{ Toolbar: Toolbar }}
+              slots={{ toolbar: Toolbar }}
             />
           </div>
         </div>

@@ -24,7 +24,7 @@ const CardEvaluate = ({
         <p className="my-1">
           <b>
             <FontAwesomeIcon icon={icon} size="lg" className="mr-1" />
-            {num && <span className="text-lg text-black"> {num} </span>}
+            <span className="text-lg text-black"> {num} </span>
           </b>
           {textDes && <div className="text-lg text-secondary"> {textDes} </div>}
         </p>

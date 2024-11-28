@@ -24,7 +24,7 @@ const ItemsInfo = ({ id, getLanguageId }: { id: string } & WithLanguageProps) =>
 
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <TableContainer component={Paper} className="w-full p-4">
           <Table aria-label="simple table">
             <TableHead>

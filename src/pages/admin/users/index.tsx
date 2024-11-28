@@ -469,8 +469,8 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
           rowCount={usersResult?.totalUser ?? 0}
           paginationMode="server"
           checkboxSelection
-          components={{ Toolbar: CustomToolbar }}
-          componentsProps={{
+          slots={{ toolbar: CustomToolbar }}
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
           onRowSelectionModelChange={handleGetSelectedIds}

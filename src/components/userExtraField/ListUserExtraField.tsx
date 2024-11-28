@@ -117,7 +117,7 @@ const ListUserExtraField = ({ userExtraFields, checkPermission }: { userExtraFie
               columns={columns}
               pagination
               checkboxSelection
-              components={{ Toolbar: Toolbar }}
+              slots={{ toolbar: Toolbar }}
             />
           </div>
         </div>

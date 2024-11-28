@@ -1,28 +1,18 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable prefer-const */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
 import {
   InputLabel,
-  Tab,
-  Tabs,
-  IconButton,
-  Menu,
-  MenuItem,
   Button,
   FormGroup,
   FormControlLabel,
   Checkbox,
-  CircularProgress
+  CircularProgress,
+  TextField
 } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
-import ClearIcon from '@mui/icons-material/Clear';
-import { TextField } from '@mui/material';
+import TabPanel from '@/components/ui-component/TabPanel';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -35,6 +25,7 @@ import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import AddItemLinkInfo from './infoLink';
 import FlashMessage from '@/utils/flash-messages/messages';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import LanguageTabs from '@/components/ui-component/LanguageTabs';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -71,8 +62,6 @@ const UpdateItemLink = ({
   const [newWindows, setNewWindows] = useState(item.openNewPage);
   const [imagen, setImage] = useState<File[]>([]);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(item?.image ? [item.image] : [])]);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const openMenu = Boolean(anchorEl);
   const [openFlash, setOpenFlash] = useState(false);
 
   const languageId = getLanguageId();
@@ -146,18 +135,6 @@ const UpdateItemLink = ({
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
-  const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleCloseMenu = () => {
-    setAnchorEl(null);
-  };
-
-  const OnClickNewValue = (val: string) => {
-    setLanguageIds((prev) => [...prev, val]);
-    setAnchorEl(null);
-  };
-
   const update = api.pages.updateItemCollection.useMutation();
 
   const handleClick = async () => {
@@ -180,7 +157,7 @@ const UpdateItemLink = ({
         setLoading(false);
         toggleToast(t('upload_image_error'));
       });
-    
+
       imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
     if (withImageSuccess) {
@@ -242,8 +219,6 @@ const UpdateItemLink = ({
       .catch((err) => console.log(err));
   };
 
-  const ITEM_HEIGHT = 48;
-
   return (
     <>
       <ModalConfirmationDelete
@@ -254,53 +229,19 @@ const UpdateItemLink = ({
         messageDialog={t('modalDelete.messageDialog')}
         textButton={t('modalDelete.textButton')}
       />
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('update_link')} />
-        <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
-          {languageData
-            ?.filter((x) => languageIds.includes(x.id))
-            .map((lang, i) => {
-              return (
-                <Tab
-                  label={
-                    <div>
-                      <span>{lang.name}</span>
-                      {lang.id !== languageId ? (
-                        <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                          <ClearIcon sx={{ fontSize: 15 }} />
-                        </IconButton>
-                      ) : null}
-                    </div>
-                  }
-                  key={`${lang.abbreviation}-tab`}
-                  {...a11yProps(i)}
-                />
-              );
-            })}
-          {languageOptions.length > 0 && (
-            <IconButton onClick={handleClickMenu}>
-              <AddIcon />
-            </IconButton>
-          )}
-          <Menu
-            anchorEl={anchorEl}
-            open={openMenu}
-            onClose={handleCloseMenu}
-            PaperProps={{
-              style: {
-                maxHeight: ITEM_HEIGHT * 4.5,
-                width: '20ch'
-              }
-            }}
-          >
-            {languageOptions.map((lang) => (
-              <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                {lang.text}
-              </MenuItem>
-            ))}
-          </Menu>
-        </Tabs>
+        <LanguageTabs
+          languageData={languageData}
+          languageIds={languageIds}
+          languageId={languageId}
+          languageOptions={languageOptions}
+          value={value}
+          setValue={setValue}
+          removeLanguage={removeLanguage}
+          setLanguageIds={setLanguageIds}
+        />
         {languageData
           ?.filter((x) => languageIds.includes(x.id))
           .map((lang, i) => {

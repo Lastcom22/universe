@@ -25,7 +25,7 @@ const EditKarma = ({ KarmaPoints }: { KarmaPoints: Karma }) => {
 
   return (
     <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400 sm:w-4/6">
         <ArticleWithTitle title={t('title')} />
         <TextField
           id="outlined-basic"

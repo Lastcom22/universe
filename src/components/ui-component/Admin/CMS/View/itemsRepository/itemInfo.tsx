@@ -1,9 +1,8 @@
-import { Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
-import TabPanel from '@/components/ui-component/TabPanel';
-import { Tab, Tabs } from '@mui/material';
-import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import parse from 'html-react-parser';
+import { Chip, Paper, Tab, Tabs, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import TabPanel from '@/components/ui-component/TabPanel';
 import Toolbar from '@/components/ui-component/Table/Toolbar';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { api } from '@/utils/api';
@@ -84,8 +83,7 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
   const infoPage = data?.page.pageInfo.find((x) => x.languageId === LanguageId) ?? data?.page.pageInfo[0];
 
   return (
-    <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
           <Tab label={t('details')} />
           {data?.type === 'ATTACHMENT' && <Tab label={t('Attached')} />}
@@ -160,16 +158,15 @@ const ItemsInfoRepository = ({ id, getLanguageId }: { id: string } & WithLanguag
                 columnVisibilityModel={{
                   state: false
                 }}
-                componentsProps={{
+                slotProps={{
                   filterPanel: { sx: { maxWidth: '90vw' } }
                 }}
-                components={{ Toolbar: Toolbar }}
+                slots={{ toolbar: Toolbar }}
               />
             </div>
           )}
         </TabPanel>
       </div>
-    </>
   );
 };
 

@@ -1,8 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/restrict-template-expressions */
-import { Button, Tooltip } from '@mui/material';
+import { Button, Tooltip, Tab, Tabs  } from '@mui/material';
 import parse from 'html-react-parser';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import TabPanel from '@/components/ui-component/TabPanel';
@@ -16,7 +12,6 @@ import Paper from '@mui/material/Paper';
 import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
-import { Tab, Tabs } from '@mui/material';
 import { DataGridPremium, GridActionsCellItem, type GridColDef, type GridRenderCellParams } from '@mui/x-data-grid-premium';
 import type {
   Page,
@@ -199,7 +194,7 @@ const CollectionContents = ({ id, page, setLoading }: { id: string; page: ItemCo
         </Button>
         <Button
           onClick={() => {
-            router.push(`/${page.path}`).catch((err) => console.log(err));
+            router.push(`/${page.path ?? ''}`).catch((err) => console.log(err));
           }}
           className="mb-5 mr-2 border border-solid bg-blue-500 text-white"
         >
@@ -261,8 +256,8 @@ const CollectionPageEdit = ({
               <TableRow>
                 <TableCell align="left">{t('Translations')}</TableCell>
                 <TableCell align="left">
-                  {page.pageInfo.map((l, i) => (
-                    <Chip className="mr-2" key={i} label={l.language.name} />
+                  {page.pageInfo.map((l) => (
+                    <Chip className="mr-2" key={l.id} label={l.language.name} />
                   ))}
                 </TableCell>
               </TableRow>

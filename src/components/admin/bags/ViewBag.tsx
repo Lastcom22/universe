@@ -1,6 +1,5 @@
-import { Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { Chip, Paper, Table, TableBody, Tab, Tabs, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
-import { Tab, Tabs } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import CheckIcon from '@mui/icons-material/Check';
@@ -20,8 +19,7 @@ const ViewBag = ({ bag, getLanguageId }: { bag: bagView } & WithLanguageProps) =
   const infoItem = bag.bagInfo.find((x) => x.languageId === LanguageId) ?? bag.bagInfo[0];
 
   return (
-    <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
           <Tab label={t('details')} />
         </Tabs>
@@ -41,8 +39,8 @@ const ViewBag = ({ bag, getLanguageId }: { bag: bagView } & WithLanguageProps) =
                 <TableRow>
                   <TableCell align="left">{t('fieldTranslations')}</TableCell>
                   <TableCell align="left">
-                    {bag.bagInfo.map((l, i) => (
-                      <Chip className="mr-2" key={i} label={l.language.name} />
+                    {bag.bagInfo.map((l) => (
+                      <Chip className="mr-2" key={l.id} label={l.language.name} />
                     ))}
                   </TableCell>
                 </TableRow>
@@ -87,7 +85,6 @@ const ViewBag = ({ bag, getLanguageId }: { bag: bagView } & WithLanguageProps) =
           </TableContainer>
         </TabPanel>
       </div>
-    </>
   );
 };
 

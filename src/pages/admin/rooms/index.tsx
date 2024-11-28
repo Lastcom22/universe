@@ -210,10 +210,10 @@ const AdminRooms = ({ rooms, totalRooms }: { rooms: roomFull[]; totalRooms: numb
           checkboxSelection
           rowCount={totalRooms}
           onRowSelectionModelChange={handleGetSelectedIds}
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: CustomToolbar }}
+          slots={{ toolbar: CustomToolbar }}
         />
       </div>
     </>

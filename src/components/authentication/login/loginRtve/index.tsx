@@ -20,7 +20,7 @@ const LoginRtve = ({ token }: { token?: string }) => {
   }
   return (
     <>
-      {error && error}
+      {error && <h3 className="font-semibold">{error}</h3>}
       <h3 className="font-semibold">Para iniciar sesión, accede a través de Intranet</h3>
     </>
   );

@@ -6,6 +6,6 @@ export function getUsernameFromEmail(email?: string): string | null | undefined 
 }
 
 export function isValidEmail(email: string): boolean {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailRegex = /^\S+@\S+\.\S+$/;
   return emailRegex.test(email);
 }

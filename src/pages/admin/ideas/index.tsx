@@ -593,10 +593,10 @@ const AdminIdeas = ({
           initialState={initialState}
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: CustomToolbar }}
+          slots={{ toolbar: CustomToolbar }}
           filterModel={filterModel as GridFilterModel}
           onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />

@@ -1,10 +1,9 @@
-import { Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
-import TabPanel from '@/components/ui-component/TabPanel';
-import { Tab, Tabs } from '@mui/material';
-import type { Language, Page, PageToWidget, pageToLanguage } from '@prisma/client';
-import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import parse from 'html-react-parser';
+import { Chip, Paper, Table, Tab, Tabs, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import TabPanel from '@/components/ui-component/TabPanel';
+import type { Language, Page, PageToWidget, pageToLanguage } from '@prisma/client';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { type Repository } from './RepositoryPageEdit';
 import { type FullRepositoryCategory } from './PageSimpleHtml';
@@ -41,8 +40,8 @@ const DirectoryPageEdit = ({ page, getLanguageId }: { page: PageType } & WithLan
               <TableRow>
                 <TableCell align="left">{t('Translations')}</TableCell>
                 <TableCell align="left">
-                  {page.pageInfo.map((l, i) => (
-                    <Chip className="mr-2" key={i} label={l.language.name} />
+                  {page.pageInfo.map((l) => (
+                    <Chip className="mr-2" key={l.id} label={l.language.name} />
                   ))}
                 </TableCell>
               </TableRow>

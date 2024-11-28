@@ -36,7 +36,7 @@ const Tab = ({
   onClick: (section: sections) => void;
 }) => {
   return (
-    <li
+    <button
       className={`
         flex-1 cursor-pointer rounded-t py-2 text-center hover:bg-slate-100 hover:text-secondary
         max-sm:px-3 sm:px-5
@@ -45,7 +45,7 @@ const Tab = ({
       onClick={() => onClick(sectionTarget)}
     >
       {label}
-    </li>
+    </button>
   );
 };
 

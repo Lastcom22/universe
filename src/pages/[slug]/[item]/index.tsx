@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
@@ -17,7 +16,6 @@ import type {
 import { type GetServerSidePropsContext } from 'next';
 import { lazy, type ReactElement } from 'react';
 import { env } from '@/env.mjs';
-import { useTranslations } from 'next-intl';
 import { type EdgeConfig } from '@/types/edge_config';
 import { get } from '@vercel/edge-config';
 import { LAYOUT } from '@/constants';
@@ -49,13 +47,12 @@ const CmsViewItem = ({
   item: string;
   bucketName: string;
 }) => {
-  const t = useTranslations();
   return (
     <>
-      {repositoryItem.type === 'ARTICLE' && <ViewArticleItem t={t} repositoryItem={repositoryItem as CollectionItemFull} />}
+      {repositoryItem.type === 'ARTICLE' && <ViewArticleItem repositoryItem={repositoryItem} />}
       {repositoryItem.type === 'LINK' && <ViewLinkItem repositoryItem={repositoryItem as FullRepositoryItem} />}
       {repositoryItem.type === 'ATTACHMENT' && <ViewFileItem bucketName={bucketName} repositoryItem={repositoryItem} />}
-      {repositoryItem.type === 'VIDEO' && <ViewVideoItem t={t} repositoryItem={repositoryItem as CollectionItemFull} />}
+      {repositoryItem.type === 'VIDEO' && <ViewVideoItem repositoryItem={repositoryItem} />}
     </>
   );
 };
