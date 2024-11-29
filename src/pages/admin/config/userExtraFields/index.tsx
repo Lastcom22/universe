@@ -2,7 +2,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Layout from '@/layout';
-import ListUserExtraField from '@/components/userExtraField/ListUserExtraField';
+import ListUserExtraField from '@/components/admin/config/userExtraField/ListUserExtraField';
 import type { UserExtraField } from '@prisma/client';
 import { prisma } from '@/server/db';
 import { LAYOUT } from '@/constants';

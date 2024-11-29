@@ -2,7 +2,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Layout from '@/layout';
-import ListRole from '@/components/role/ListRole';
+import ListRole from '@/components/admin/config/role/ListRole';
 import { GUARDS, LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';

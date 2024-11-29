@@ -1,17 +1,18 @@
-import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
-import Layout from '@/layout';
-import { GUARDS, LAYOUT } from '@/constants';
-import Admin from '..';
+import { type GetServerSidePropsContext } from 'next';
 import { get } from '@vercel/edge-config';
-import { env } from '@/env.mjs';
-import UpdateTag from '@/components/admin/tags/updateTag';
-import { prisma } from '@/server/db';
 import { type Tags } from '@prisma/client';
 
+import { getUserLocaleMessages } from '@/utils/messages';
+import Layout from '@/layout';
+import { GUARDS, LAYOUT } from '@/constants';
+import { env } from '@/env.mjs';
+import { prisma } from '@/server/db';
+import TagForm from '@/components/admin/config/tags/TagForm';
+import Admin from '..';
+
 function Page({ tag }: { tag: Tags }) {
-  return <UpdateTag tag={tag} />;
+  return <TagForm mode='update' tag={tag} />;
 }
 
 export default Page;

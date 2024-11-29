@@ -1,4 +1,4 @@
-import ListPermission from '@/components/permissions/ListPermission';
+import ListPermission from '@/components/admin/config/permissions/ListPermission';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';

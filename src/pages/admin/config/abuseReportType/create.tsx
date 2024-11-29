@@ -1,16 +1,15 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
+import { get } from '@vercel/edge-config';
+import { type GetServerSidePropsContext } from 'next';
+
+import { env } from '@/env.mjs';
+import { getUserLocaleMessages } from '@/utils/messages';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
+import AbuseReportTypeForm from '@/components/admin/config/abuseReportType/AbuseReportTypeForm';
 import Admin from '..';
-import CreateAbuseType from '@/components/admin/abuseReportType/AbuseReportType';
-import { get } from '@vercel/edge-config';
-import { env } from '@/env.mjs';
-
 function Page() {
-  return <CreateAbuseType />;
+  return <AbuseReportTypeForm mode='create' />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

@@ -4,7 +4,7 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
-import CreateLanguage from '@/components/admin/languages/CreateLanguage';
+import CreateLanguage from '@/components/admin/config/languages/LanguageCreate';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 

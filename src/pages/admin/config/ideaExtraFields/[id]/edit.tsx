@@ -1,4 +1,4 @@
-import EditIdeaExtraField from '@/components/ideaExtraField/EditIdeaExtraField';
+import EditIdeaExtraField from '@/components/admin/config/ideaExtraField/EditIdeaExtraField';
 import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import Layout from '@/layout';

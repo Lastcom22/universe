@@ -134,7 +134,7 @@
       "comments": "Comentarios",
       "expertArea": "Área de Expertos",
       "paginas": "Páginas",
-      "cms":"CMS",
+      "cms": "CMS",
       "menu": "Menu",
       "createPage": "Crear Página",
       "addItem": "Crear Elemento",
@@ -146,7 +146,7 @@
       "footer": "Elementos del pie de página",
       "rooms": "Salas",
       "room": "Sala",
-      "requestAccess":"Solicitudes de acceso",
+      "requestAccess": "Solicitudes de acceso",
       "settings": "Ajustes",
       "notifications": "Notificaciones",
       "areaAdmin": "Área de administración"
@@ -160,7 +160,7 @@
     "flashMessage": {
       "title": "No puede ser actualizado. ¡Por favor revise todos los campos requeridos!"
     },
-    "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
     "create_city_error": "Hubo un error al crear la ciudad, inténtalo de nuevo.",
     "account": "Cuenta",
     "password": "Contraseña",
@@ -280,7 +280,7 @@
     "edit": "Editar",
     "addCard": "Añadir Tarjeta",
     "cardWidget": {
-      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+      "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "flashMessage": {
         "title": "No puede ser publicado. ¡Por favor revise todos los campos requeridos!"
       },
@@ -301,7 +301,7 @@
       "textButton": "Confirmar"
     },
     "UpdateCarrousel": {
-      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+      "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "flashMessage": {
         "title": "No puede ser modificado. ¡Por favor revise todos los campos requeridos!"
       },
@@ -320,7 +320,7 @@
       "charactersMax": "Debe ser una breve explicación (máximo 400 caracteres) del contenido que estará en esa página."
     },
     "CreateCarrousel": {
-      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+      "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "flashMessage": {
         "title": "No puede ser creado. ¡Por favor revise todos los campos requeridos!"
       },
@@ -399,8 +399,17 @@
       "fieldLastmodification": "Fecha de ultima modificacion",
       "fieldAction": "Acciones",
       "addReportType": "Añadir Abuse Report Type",
-      "view":"Ver",
-      "delete":"¿Borrar?",
+      "viewContent": {
+        "detailsView": "DETALLES DEL TIPO DE REPORTE DE ABUSO",
+        "TypeName": "Nombre del Tipo",
+        "Translations": "Traducciones",
+        "details": "Detalles",
+        "title": "Nombre",
+        "createArt": "Fecha de creación",
+        "updateArt": "Fecha de modificación"
+      },
+      "view": "Ver",
+      "delete": "¿Borrar?",
       "edit": "Editar",
       "CreateReportType": {
         "flashMessage": {
@@ -416,7 +425,7 @@
       }
     },
     "Sacks": {
-      "details":"Detalles",
+      "details": "Detalles",
       "description": "Descripción",
       "createArt": "Fecha de creación",
       "updateArt": "Fecha de modificación",
@@ -464,7 +473,7 @@
         "Delete": "Eliminar",
         "cancel": "Cancelar",
         "Create": "Crear Saco",
-        "update":"Guardar"
+        "update": "Guardar"
       }
     },
     "CSV": {
@@ -820,7 +829,7 @@
         "usersWithOnlyVotesOrComments": "Usuarios solo con Votos o Comentarios",
         "readersOnly": "Solo Lectores"
       },
-      "users":"Usuarios",
+      "users": "Usuarios",
       "rest": "Resto",
       "commentsByTime": "Comentarios por",
       "likesByTime": "Votos por",
@@ -871,8 +880,8 @@
       "titleCard7": "Votos "
     },
     "InnovationActivity": {
-      "users":"Usuarios",
-      "bag":"Sacos",
+      "users": "Usuarios",
+      "bag": "Sacos",
       "rest": "Resto",
       "thereAreNoUsers": "No hay usuarios en este ranking para el periodo seleccionado",
       "IdeasOutActivity": "Ideas fuera de otras actividades de innovación",
@@ -977,7 +986,7 @@
       "day": "dia",
       "month": "mes",
       "year": "año",
-      "ideas":" Ideas",
+      "ideas": " Ideas",
       "rest": "Resto",
       "ROILatent": "ROI Latente acumulado por",
       "ROIImplantado": "ROI implantado acumulado por",
@@ -1024,7 +1033,7 @@
   "IdeaDetail": {
     "viewTranslations": "Ver Traducción",
     "manage": "Gestionar",
-    "voted":"Idea votada",
+    "voted": "Idea votada",
     "errorEditBag": "No puedes editar en este momento, debido a que se encuentra en un saco que no permite la edición.",
     "errorEditContest": "No puedes editar en este momento, debido a que se encuentra en una etapa del Concurso que no permite la edición",
     "allowedAUTOVOTES": "No están permitidos los auto votos.",
@@ -1105,7 +1114,7 @@
     "comment-placeholder": "Mi opinion sobre la idea es....",
     "comment-send": "Enviar comentario",
     "comment-title": "Comentarios",
-    "comment":"Comentario",
+    "comment": "Comentario",
     "contribution": "Contribución",
     "comment-Expert": "Comentarios de expertos",
     "contribution-info-additional": "Consejos para una buena contribución: Aporta sugerencias de mejora de forma clara y concreta. También puedes sugerir posibles aplicaciones de la idea a otros ámbitos o sectores.",
@@ -1120,8 +1129,8 @@
   "Breadcrumbs": {
     "home": "Inicio",
     "view": "Ver",
-    "rooms":"Salas",
-    "contests":"Concursos",
+    "rooms": "Salas",
+    "contests": "Concursos",
     "admin": "Área de administración",
     "notifications": "Notificaciones"
   },
@@ -1527,7 +1536,7 @@
       "false": "No"
     },
     "save": "Guardar",
-    "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
     "create_room_error": "Ocurrió un error creando la sala, por favor pruebe otra vez.",
     "update_room_error": "Ocurrió un error actualizando la sala, por favor pruebe otra vez."
   },
@@ -1651,10 +1660,10 @@
     "SearchUsers": {
       "users": "Usuarios",
       "sort": {
-      "createdAt": "Ordenar por fecha de creación",
-      "withIdeas": "Ordenar por más ideas",
-      "moreKarma": "Ordenar por más puntos",
-      "byName": "Ordenar por nombre de usuario"
+        "createdAt": "Ordenar por fecha de creación",
+        "withIdeas": "Ordenar por más ideas",
+        "moreKarma": "Ordenar por más puntos",
+        "byName": "Ordenar por nombre de usuario"
       }
     },
     "karma": "Puntos",
@@ -1767,7 +1776,7 @@
   "CreateEditExtraFields": {
     "title": "Titulo",
     "class": "Class",
-    "position":"Posición",
+    "position": "Posición",
     "optionsDetails": "uno,dos,tres",
     "placeholder": "Placeholder",
     "description": "Descripción",
@@ -1884,8 +1893,8 @@
       "flashMessage": {
         "title": "Por favor revise todos los campos requeridos"
       },
-      "upload_attachments_error":"Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez.",
-      "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+      "upload_attachments_error": "Ocurrió un error subiendo los adjuntos, por favor pruebe otra vez.",
+      "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
       "updateRepository": "Editar pagina repositorio",
       "addFile": "Agregar Archivo",
       "add_link": "Agregar Enlace",
@@ -2096,7 +2105,7 @@
       "roi": "ROI",
       "attachment": "Adjuntos",
       "featured": "Destacada",
-      "email":"Correo electrónico",
+      "email": "Correo electrónico",
       "room": {
         "title": "Nombre",
         "AccessPolicy": "Política de Acceso",
@@ -2186,7 +2195,7 @@
     "idea": "Idea",
     "user": "Creador del comentario",
     "isContribution": "Contribution",
-    "actions":"Acciones",
+    "actions": "Acciones",
     "Delete": "Eliminar",
     "Comment": "Comentario"
   },
@@ -2205,13 +2214,13 @@
       "votedRecivid": "Votos recibidos",
       "comments": "Comentarios",
       "CommentResivid": "Comentarios recibidos",
-      "views":"Vistas",
+      "views": "Vistas",
       "TotalContests": "N° Concursos",
-      "room":"Salas",
-      "contest":"Concursos",
+      "room": "Salas",
+      "contest": "Concursos",
       "urlActivation": "Enlace de activación",
-      "bio":"Bio",
-      "web":"Web"
+      "bio": "Bio",
+      "web": "Web"
     },
     "updatedAt": "Última modificación",
     "createdAt": "Fecha de creación",
@@ -2284,8 +2293,8 @@
     "edit": "Editar",
     "save": "Guardar cambios",
     "feature": "Destacar",
-    "comments":"Comentarios",
-    "voted":"Votos",
+    "comments": "Comentarios",
+    "voted": "Votos",
     "modalMass": {
       "AddBags": "Añadir a sacos",
       "DelBag": "Extraer de sacos",
@@ -2358,10 +2367,10 @@
     "selectable": "Seleccionable",
     "ideas": "Ideas",
     "view": "Ver",
-    "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez."
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez."
   },
   "AdminStatus": {
-    "upload_image_error":"Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
+    "upload_image_error": "Ocurrió un error subiendo la imagen, por favor pruebe otra vez.",
     "flashMessage": {
       "title": "No puede ser realizada la acción. ¡Por favor revise todos los campos requeridos!"
     },
