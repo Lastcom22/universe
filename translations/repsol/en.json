@@ -1885,7 +1885,7 @@
       "position": "position",
       "max_100_chars": "Max 100 characters",
       "remove_repository_item_title": "Deleting Repository Item",
-      "remove_repository_item": "Are you sure you want to remove {name}?",
+      "remove_repository_item": "Are you sure you want to remove",
       "remove_repository_item_cancel": "Cancel",
       "remove_repository_item_remove": "Remove",
       "content": "Content",

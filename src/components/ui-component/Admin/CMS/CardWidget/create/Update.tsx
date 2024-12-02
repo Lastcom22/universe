@@ -56,7 +56,7 @@ const UpdateItemCardWidget = ({
   const [loading, setLoading] = useState(false);
 
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(data?.image ? [data.image] : [])]);
-  const [imagen, setImage] = useState<File[]>([]);
+  const [imagen, setImagen] = useState<File[]>([]);
 
   const [value, setValue] = useState(0);
 
@@ -206,7 +206,7 @@ const UpdateItemCardWidget = ({
     if (!value) return;
 
     const fileList = Array.from(value);
-    setImage(fileList);
+    setImagen(fileList);
     // Display the new and old images
     const urlPromises = fileList.map((file) => {
       return new Promise((res) => {

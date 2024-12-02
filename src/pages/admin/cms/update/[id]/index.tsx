@@ -1,40 +1,40 @@
+import React, { type ReactElement } from 'react';
+import { get } from '@vercel/edge-config';
+import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
+import { type GetServerSidePropsContext } from 'next';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Directory, Language, Page, pageToLanguage } from '@prisma/client';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../../';
-import { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
-import { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
-import PageSimpleUpdate from '@/components/admin/cms/pageSimple/UpdatePage';
-import type { ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
-import { type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
-import PageCollectionUpdate from '@/components/admin/cms/pageCollection/UpdatePage';
-import RepositoryUpdate from '@/components/admin/cms/pageRepository/UpdataPage';
-import PageDirectoryUpdate from '@/components/admin/cms/PageDirectory/UpdatePage';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { type EdgeConfig } from '@/types/edge_config';
+import PageSimpleForm from '@/components/admin/cms/pages/pageSimple/PageSimpleForm';
+import PageCollectionForm from '@/components/admin/cms/pages/pageCollection/PageCollectionForm';
+import PageRepositoryForm from '@/components/admin/cms/pages/pageRepository/PageRepositoryForm';
+import PageDirectoryForm from '@/components/admin/cms/pages/pageDirectory/PageDirectoryForm';
+import type { WidgetType, Repository, Collection, FullRepositoryCategory } from '../../edit/[id]';
+import Admin from '../../';
+
+export type IPageFull = Page & {
+  widgets: WidgetType[];
+  pageInfo: (pageToLanguage & { language: Language })[];
+  directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+} & Repository &
+  Collection & { categories: FullRepositoryCategory[] };
 
 const UpdatePage = ({
   page
 }: {
-  page: Page & {
-    widgets: WidgetType[];
-    pageInfo: (pageToLanguage & { language: Language })[];
-    directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
-  } & Repository &
-    ItemCollection & { categories: FullRepositoryCategory[] };
+  page: IPageFull
 }) => {
   return (
     <>
-      {page.type === 'COLLECTION' && <PageCollectionUpdate page={page} />}
-      {page.type === 'DIRECTORY' && <PageDirectoryUpdate page={page} />}
-      {page.type === 'SIMPLE' && <PageSimpleUpdate page={page} />}
-      {page.type === 'REPOSITORY' && <RepositoryUpdate page={page} />}
+      {page.type === 'COLLECTION' && <PageCollectionForm mode='edit' page={page} />}
+      {page.type === 'DIRECTORY' && <PageDirectoryForm mode='edit' page={page} />}
+      {page.type === 'SIMPLE' && <PageSimpleForm mode='edit' page={page} />}
+      {page.type === 'REPOSITORY' && <PageRepositoryForm mode='edit' page={page} />}
     </>
   );
 };

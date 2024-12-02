@@ -1,5 +1,4 @@
 import { TextField } from '@mui/material';
-import { type BaseSyntheticEvent } from 'react';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import Image from 'next/image';
 import React from 'react';
@@ -12,7 +11,7 @@ interface InputFieldWithTitleProps {
   subtitle?: string;
   containerClassName?: string;
   type: string;
-  onChange: (e: BaseSyntheticEvent) => void;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   images?: string[];
   inputProps: { accept?: string[]; multiple: boolean };
   removeImgCallback?: (url: string) => void;

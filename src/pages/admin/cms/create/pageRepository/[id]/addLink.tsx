@@ -1,16 +1,17 @@
+import React, { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
+import { get } from '@vercel/edge-config';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../..';
-import Create from '@/components/admin/cms/pageRepository/AddItems/addLink/Create';
-import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
+import LinkItemForm from '@/components/admin/cms/pages/pageRepository/items/link/LinkItemForm';
+import Admin from '../..';
 
 const AddItemsArchive = ({ id }: { id: string }) => {
-  return <Create idPage={id} />;
+  return <LinkItemForm mode='create' idPage={id} />;
 };
 
 export default AddItemsArchive;

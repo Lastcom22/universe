@@ -1,15 +1,16 @@
+import React, { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
+import { get } from '@vercel/edge-config';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../..';
-import CreatePageSimple from '@/components/admin/cms/pageSimple';
-import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import PageSimpleForm from '@/components/admin/cms/pages/pageSimple/PageSimpleForm';
+import Admin from '../..';
 
 const CreatePage = () => {
-  return <CreatePageSimple />;
+  return <PageSimpleForm mode='create'/>;
 };
 
 export default CreatePage;

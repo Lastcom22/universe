@@ -51,7 +51,7 @@ const UpdateItems = ({
   const [position, setPosition] = useState(data?.position ?? 0);
   const [visible, setVisible] = useState(data?.visible ?? true);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(data?.image ? [data.image] : [])]);
-  const [imagen, setImage] = useState<File[]>([]);
+  const [imagen, setImagen] = useState<File[]>([]);
   const [value, setValue] = useState(0);
   const [imagePath, setImagePath] = useState<string>('');
   const [alingText, setAlingText] = useState<'DEFAULT' | 'TEXT_LEFT' | 'TEXT_RIGHT'>(data.textAlign);
@@ -191,7 +191,7 @@ const UpdateItems = ({
     if (!value) return;
 
     const fileList = Array.from(value);
-    setImage(fileList);
+    setImagen(fileList);
     // Display the new and old images
     const urlPromises = fileList.map((file) => {
       return new Promise((res) => {

@@ -1,22 +1,35 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import React, { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
+import type { Directory, Language, Page, PageCollectionItemAttachment, PageItemCollectionToTranslation, PageRepositoryCategory, PageRepositoryItem, PageRepositoryItemAttachment, PageToWidget, PagesCollectionItems, RepositoryCategoryToTranslation, Widget, pageToLanguage } from '@prisma/client';
+import { get } from '@vercel/edge-config';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
-import type { Directory, Language, Page, Widget, pageToLanguage } from '@prisma/client';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../../';
-import SimplePageEdit, { type WidgetType } from '@/components/ui-component/Admin/CMS/SimplePageEdit';
-import RepositoryPageEdit, { type Repository } from '@/components/ui-component/Admin/CMS/RepositoryPageEdit';
 import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
-import CollectionPageEdit, { type ItemCollection } from '@/components/ui-component/Admin/CMS/PageCollection';
-import DirectoryPageEdit from '@/components/ui-component/Admin/CMS/PageDirectory';
-import SimpleHtmlPageEdit, { type FullRepositoryCategory } from '@/components/ui-component/Admin/CMS/PageSimpleHtml';
-import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { type EdgeConfig } from '@/types/edge_config';
+import PageSimpleView from '@/components/admin/cms/pages/pageSimple/PageSimpleView';
+import PageCollectionView from '@/components/admin/cms/pages/pageCollection/PageCollectionView';
+import PageRepositoryView from '@/components/admin/cms/pages/pageRepository/PageRepositoryView';
+import PageDirectoryView from '@/components/admin/cms/pages/pageDirectory/PageDirectoryView';
+import PageDefaultsView from '@/components/admin/cms/pages/pageDefaults/PageDefaultsView';
+import Admin from '../../';
+
+export type ItemCollection = (PagesCollectionItems & { attachments: PageCollectionItemAttachment[]; translations: PageItemCollectionToTranslation[] });
+type TranslatedCategory = RepositoryCategoryToTranslation & { lang: Language };
+export type Collection = Page & { PagesCollectionItems: ItemCollection[] };
+export type Repository = Page & { repositoryItems: (PageRepositoryItem & { attachments: PageRepositoryItemAttachment[] })[] };
+export type WidgetType = PageToWidget & { widget: Widget };
+export type FullRepositoryCategory = PageRepositoryCategory & { translations: TranslatedCategory[] };
+export type pageViewFull = Page & {
+  widgets: WidgetType[];
+  pageInfo: (pageToLanguage & { language: Language })[];
+  directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
+} & Repository &
+  Collection & { categories: FullRepositoryCategory[] };
 
 const EditPage = ({
   id,
@@ -25,12 +38,7 @@ const EditPage = ({
   widgets
 }: {
   id: string;
-  page: Page & {
-    widgets: WidgetType[];
-    pageInfo: (pageToLanguage & { language: Language })[];
-    directory: (Directory & { directoryPage: Page & { pageInfo: (pageToLanguage & { language: Language })[] } })[];
-  } & Repository &
-    ItemCollection & { categories: FullRepositoryCategory[] };
+  page: pageViewFull;
   languages: Language[];
   widgets: Widget[];
 }) => {
@@ -40,11 +48,11 @@ const EditPage = ({
   return (
     <div className="h-full min-h-fit w-full rounded bg-white p-5">
         <h1 className="mb-10">{translated?.name ?? page.title}</h1>
-        {page.type === 'PAGE' && <SimplePageEdit page={page} id={id} widgets={widgets} languages={languages} />}
-        {page.type === 'REPOSITORY' && <RepositoryPageEdit page={page} id={id} languages={languages} />}
-        {page.type === 'COLLECTION' && <CollectionPageEdit page={page} id={id} languages={languages} />}
-        {page.type === 'DIRECTORY' && <DirectoryPageEdit page={page} />}
-        {page.type === 'SIMPLE' && <SimpleHtmlPageEdit page={page} id={id} widgets={widgets} />}
+        {page.type === 'PAGE' && <PageDefaultsView page={page} id={id} widgets={widgets} languages={languages} />}
+        {page.type === 'REPOSITORY' && <PageRepositoryView page={page} id={id} />}
+        {page.type === 'COLLECTION' && <PageCollectionView page={page} id={id} />}
+        {page.type === 'DIRECTORY' && <PageDirectoryView page={page} />}
+        {page.type === 'SIMPLE' && <PageSimpleView page={page} id={id} widgets={widgets} />}
       </div>
   );
 };

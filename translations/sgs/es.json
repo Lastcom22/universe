@@ -1886,7 +1886,7 @@
       "position": "Posición",
       "max_100_chars": "Maximo 100 caracteres",
       "remove_repository_item_title": "Borrando elemento de repositorio",
-      "remove_repository_item": "¿Seguro que quieres borrar '{name}'?",
+      "remove_repository_item": "¿Seguro que quieres borrar",
       "remove_repository_item_cancel": "Cancelar",
       "remove_repository_item_remove": "Borrar",
       "page_directoryAndCollection": {

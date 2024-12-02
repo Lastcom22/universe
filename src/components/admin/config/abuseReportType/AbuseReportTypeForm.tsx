@@ -103,7 +103,7 @@ const AbuseReportTypeForm = ({
           });
         } else if (mode === 'edit') {
           await updateAbuseReportType.mutateAsync({
-            id: data!.id!,
+            id: data!.id,
             abuseReportTypeInfo: languageInputs,
             typeName
           });

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Typography } from '@mui/material';
 import menuItems, { type MenuListVariant } from '@/menu-items/index';
@@ -112,7 +113,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
       </Typography>
     );
   });
-  return navItems;
+  return <>{navItems}</>;
 };
 
 export default MenuList;

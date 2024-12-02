@@ -111,52 +111,48 @@ function MobileNavBar({ unauthorized, settings }: { unauthorized?: boolean; sett
       {open && (
         <Box className={'top-18 fixed left-0 z-50 h-auto w-full bg-white'}>
           <List>
-            {menu[0] && (
-              menu[0]?.children?.map((listItem) => {
-                  return (
-                    <div key={listItem.id} className='h-full w-full'>
-                      {listItem.type === 'collapse' ? (
-                        <Accordion className="shadow-none">
-                          <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
-                            <Typography>{listItem.title}</Typography>
-                          </AccordionSummary>
-                          <AccordionDetails>
-                            {listItem.children?.map((col, colIndex) => (
-                              <Link key={colIndex} href={col.url ?? ''} onClick={() => setOpen(false)}>
-                                <ListItem>
-                                  <ListItemText primary={col.title} />
-                                </ListItem>
-                              </Link>
-                            ))}
-                          </AccordionDetails>
-                        </Accordion>
-                      ) : listItem.url === '/ideation' && menuIdeation && !cmsDisabled ? (
-                        <>
-                          <div className="h-1 w-full bg-secondary"></div>
-                          <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
-                            <ListItem>
-                              <ListItemText primary={listItem.title} />
-                            </ListItem>
-                          </Link>
-                          {filteredLinks[0]?.children?.map((x) => (
-                            <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
-                              <ListItem className="ml-4">
-                                <ListItemText primary={t(x.id)} />
-                              </ListItem>
-                            </Link>
-                          ))}
-                        </>
-                      ) : (
-                        <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
+            {menu[0]?.children?.map((listItem) => (
+              <div key={listItem.id} className="h-full w-full">
+                {listItem.type === 'collapse' ? (
+                  <Accordion className="shadow-none">
+                    <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1a-content" id="panel1a-header">
+                      <Typography>{listItem.title}</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      {listItem.children?.map((col, colIndex) => (
+                        <Link key={colIndex} href={col.url ?? ''} onClick={() => setOpen(false)}>
                           <ListItem>
-                            <ListItemText primary={listItem.title} />
+                            <ListItemText primary={col.title} />
                           </ListItem>
                         </Link>
-                      )}
-                    </div>
-                  );
-                })
-            )}
+                      ))}
+                    </AccordionDetails>
+                  </Accordion>
+                ) : listItem.url === '/ideation' && menuIdeation && !cmsDisabled ? (
+                  <>
+                    <div className="h-1 w-full bg-secondary"></div>
+                    <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
+                      <ListItem>
+                        <ListItemText primary={listItem.title} />
+                      </ListItem>
+                    </Link>
+                    {filteredLinks[0]?.children?.map((x) => (
+                      <Link key={x.id ?? 'k'} href={x.url ?? ''} onClick={() => setOpen(false)}>
+                        <ListItem className="ml-4">
+                          <ListItemText primary={t(x.id)} />
+                        </ListItem>
+                      </Link>
+                    ))}
+                  </>
+                ) : (
+                  <Link href={listItem.url ?? ''} onClick={() => setOpen(false)}>
+                    <ListItem>
+                      <ListItemText primary={listItem.title} />
+                    </ListItem>
+                  </Link>
+                )}
+              </div>
+            ))}
           </List>
         </Box>
       )}

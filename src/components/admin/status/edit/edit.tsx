@@ -1,12 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Button, FormControl, IconButton, Menu, MenuItem, Select, Tooltip } from '@mui/material';
+import { Button, FormControl, MenuItem, Select, Tooltip, Checkbox, CircularProgress, FormControlLabel, TextField } from '@mui/material';
 import { api } from '@/utils/api';
-import { Checkbox, FormControlLabel, TextField } from '@mui/material';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
-import { CircularProgress } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import ClearIcon from '@mui/icons-material/Clear';
 import { useRouter } from 'next/router';
 import React, { useState, useMemo, type BaseSyntheticEvent, useRef, useEffect } from 'react';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -16,12 +12,12 @@ import { type NotificationStatus, type statusAndGroup } from '@/pages/admin/stat
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
 import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmationDelete';
 import FlashMessage from '@/utils/flash-messages/messages';
-import NotificationInfo, { type NotificationLanguageInputInfo } from '@/components/notification/NotificationInfo';
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import HelpRoundedIcon from '@mui/icons-material/HelpRounded';
-import { StyledTab, StyledTabs } from '@/components/ui-component/tabs';
-import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
+import TabPanel from '@/components/ui-component/TabPanel';
 import { type EdgeConfig } from '@/types/edge_config';
+import NotificationInfo, { type NotificationLanguageInputInfo } from '../../config/notifications/NotificationInfo';
+import LanguageTabs from '@/components/ui-component/LanguageTabs';
 
 const EditStatus = ({
   status,
@@ -69,8 +65,6 @@ const EditStatus = ({
 
   const { data: languageData } = api.language.getAll.useQuery();
   const [value, setValue] = useState(0);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const openNotifications = Boolean(anchorEl);
 
   const [languageInputs, setLanguageInputs] = useState<NotificationLanguageInputInfo[]>(
     notification?.info.map((info) => {
@@ -148,18 +142,6 @@ const EditStatus = ({
     );
   }, [languageData, languageIds]);
 
-  const OnClickNewValue = (val: string) => {
-    setLanguageIds((prev) => [...prev, val]);
-    setAnchorEl(null);
-  };
-
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleCloseNotifications = () => {
-    setAnchorEl(null);
-  };
-
   useEffect(() => {
     setLanguageIds((prev) => [...prev, languageId]);
   }, [languageId]);
@@ -169,8 +151,6 @@ const EditStatus = ({
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
-
-  const ITEM_HEIGHT = 48;
 
   useMemo(() => {
     if (openFlash) {
@@ -393,51 +373,16 @@ const EditStatus = ({
 
             <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
               <div className="flex w-full">
-                <StyledTabs value={value} onChange={(e, newVal) => setValue(newVal)}>
-                  {languageData
-                    ?.filter((x) => languageIds.includes(x.id))
-                    .map((lang, i) => {
-                      return (
-                        <StyledTab
-                          label={
-                            <div>
-                              <span>{lang.name}</span>
-                              {lang.id !== languageId ? (
-                                <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                                  <ClearIcon sx={{ fontSize: 15 }} />
-                                </IconButton>
-                              ) : null}
-                            </div>
-                          }
-                          key={`${lang.abbreviation}-tab`}
-                          {...a11yProps(i)}
-                        />
-                      );
-                    })}
-
-                  {languageOptions.length > 0 && (
-                    <IconButton onClick={handleClick}>
-                      <AddIcon />
-                    </IconButton>
-                  )}
-                  <Menu
-                    anchorEl={anchorEl}
-                    open={openNotifications}
-                    onClose={handleCloseNotifications}
-                    PaperProps={{
-                      style: {
-                        maxHeight: ITEM_HEIGHT * 4.5,
-                        width: '20ch'
-                      }
-                    }}
-                  >
-                    {languageOptions.map((lang) => (
-                      <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                        {lang.text}
-                      </MenuItem>
-                    ))}
-                  </Menu>
-                </StyledTabs>
+                <LanguageTabs
+                  languageData={languageData}
+                  languageIds={languageIds}
+                  languageId={languageId}
+                  languageOptions={languageOptions}
+                  value={value}
+                  setValue={setValue}
+                  removeLanguage={removeLanguage}
+                  setLanguageIds={setLanguageIds}
+                />
               </div>
 
               {languageData
