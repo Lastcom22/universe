@@ -1,20 +1,17 @@
+import React, { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
+import { get } from '@vercel/edge-config';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../..';
-import ItemsInfoRepository from '@/components/ui-component/Admin/CMS/View/itemsRepository/itemInfo';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import ViewItemsRepository from '@/components/admin/cms/pages/pageRepository/items/view/ViewItemsRepository';
+import Admin from '../..';
 
 const ViewItemRepository = ({ id }: { id: string }) => {
-  return (
-    <>
-      <ItemsInfoRepository id={id} />
-    </>
-  );
+  return <ViewItemsRepository id={id} />;
 };
 
 export default ViewItemRepository;

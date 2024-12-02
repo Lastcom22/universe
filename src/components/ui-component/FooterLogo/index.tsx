@@ -7,7 +7,7 @@ const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 const isSgs = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_sgs';
 
 const FooterLogo = () => {
-  if (!footerLogo || isSgs) return <></>;
+  if (!footerLogo || isSgs) return null;
   const small = footerLogo.includes('rtve');
   return (
     <div className={`flex items-center justify-center ${isUc3m ? 'w-[400px]' : ''} ${footerSecondary ? 'w-72' : ''}`}>

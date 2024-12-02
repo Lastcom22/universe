@@ -89,7 +89,7 @@ const ConfigLanguages = () => {
           initialState={initialState}
           pagination
           checkboxSelection
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
     </>

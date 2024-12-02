@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-no-useless-fragment */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Typography } from '@mui/material';
 import menuItems, { type MenuListVariant } from '@/menu-items/index';
@@ -50,7 +51,7 @@ const MenuList = ({ variant, settings }: { variant?: MenuListVariant; settings: 
   const roomDisabled = settings?.rooms.disabled === 'true';
   const expertAreaDisabled = settings?.features_activation.expert_area_disabled === 'true';
 
-  if (isLoading) return <></>;
+  if (isLoading) return null;
 
   const filteredMenu = variant
     ? menuItems[variant].map((menuItem) => {

@@ -131,11 +131,9 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
             <Transitions in={open} {...TransitionProps}>
               <Paper>
                 {open && (
-                  <>
-                    <List>
+                  <List>
                       {session?.user.role?.name !== RoleName.USER && (
-                        <>
-                          <ListItemButton>
+                        <ListItemButton>
                             <ListItemText
                               primary={
                                 <Link href={`/admin`}>
@@ -144,12 +142,10 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                               }
                             />
                           </ListItemButton>
-                        </>
                       )}
 
                       {session?.user.role?.name === RoleName.ADMIN && (
-                        <>
-                          <ListItemButton>
+                        <ListItemButton>
                             <ListItemText
                               primary={
                                 <Link href={`/analytics`}>
@@ -158,7 +154,6 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                               }
                             />
                           </ListItemButton>
-                        </>
                       )}
 
                       {((userData?.categories.length ?? 0) > 0 || ((userData?.contests.length ?? 0) > 0 && expertArea)) && (
@@ -199,7 +194,6 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
                         <ListItemText primary={<Typography variant="body2">{t('ProfileSection.exit')}</Typography>} />
                       </ListItemButton>
                     </List>
-                  </>
                 )}
               </Paper>
             </Transitions>

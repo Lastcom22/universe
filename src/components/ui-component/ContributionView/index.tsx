@@ -151,9 +151,9 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
           <div className="mt-2 flex flex-col">
             <p>{comment?.body}</p>
             {possibleTranslation && (
-              <div className="mb-1 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
-                <p className="text-xs underline">{t('viewTranslations')}</p>
-              </div>
+              <button className="mb-1 mt-3 flex text-start text-xs text-secondary underline" onClick={asynTranslations}>
+                {t('viewTranslations')}
+              </button>
             )}
             {translations && (
               <>
@@ -174,30 +174,26 @@ const ContributionView = ({ comment, userId, settings }: Props) => {
             )}
 
             <div className="ml-auto mt-2 flex max-sm:flex-col max-sm:gap-3 sm:flex-row">
-              {!comment?.accepted && (
-                <>
-                  {comment.idea.createdById === userId && (
-                    <>
-                      <Button
-                        label={t('reject_contribution')}
-                        classButton="ml-auto mx-2 text-primary max-sm:w-full"
-                        onClick={doIgnoreContribution}
-                        white
-                      />
-                      <Link href={`/comments/${comment?.id}/acceptContribution`}>
-                        <Button
-                          label={t('accept_contributtion')}
-                          classButton="ml-auto rounded max-sm:w-full bg-secondary text-white p-1 text-xs text-black mx-2"
-                        />
-                      </Link>
-                    </>
-                  )}
-                </>
+              {!comment?.accepted && comment.idea.createdById === userId && (
+                <div>
+                  <Button
+                    label={t('reject_contribution')}
+                    classButton="ml-auto mx-2 text-primary max-sm:w-full"
+                    onClick={doIgnoreContribution}
+                    white
+                  />
+                  <Link href={`/comments/${comment?.id}/acceptContribution`}>
+                    <Button
+                      label={t('accept_contributtion')}
+                      classButton="ml-auto rounded max-sm:w-full bg-secondary text-white p-1 text-xs text-black mx-2"
+                    />
+                  </Link>
+                </div>
               )}
               {comment.userId === userId ? (
-                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                <button onClick={() => setOpen(true)}>
                   <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-3 text-secondary" />
-                </p>
+                </button>
               ) : (
                 ComplaintsForUser && (
                   <Link href={`../../comments/${comment?.id}/abuseReport`}>

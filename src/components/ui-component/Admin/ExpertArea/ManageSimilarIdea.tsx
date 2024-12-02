@@ -524,8 +524,7 @@ const ManageSimilarIdeasModal = ({
                   </div>
                 </div>
 
-                <div className="my-4 flex justify-between">
-                  <h1></h1>
+                <div className="my-4 flex justify-end">
                   <Button variant="contained" onClick={HandelClick} className="bg-blue-500 text-white">
                     {t('btnConfrim')}
                   </Button>

@@ -1,14 +1,14 @@
-import ListNotification from '@/components/notification/ListNotification';
-import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
+import { get } from '@vercel/edge-config';
+
+import { getUserLocaleMessages } from '@/utils/messages';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
-
+import NotificationList from '@/components/admin/config/notifications/NotificationList';
 function Page() {
-  return <ListNotification />;
+  return <NotificationList />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

@@ -93,12 +93,10 @@ const CommentHistoric = ({
                   primary={comment.user.name ?? ''}
                   secondary={
                     <span className="my-2">
-                      <React.Fragment>
-                        <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" color="text.secondary">
                           {new Date(comment.createdAt ?? '').toLocaleString()}
                         </Typography>
                         {comment.comment ?? ''}
-                      </React.Fragment>
                       <Divider className="mt-4" />
                     </span>
                   }
@@ -122,12 +120,10 @@ const CommentHistoric = ({
                 primary={comment.user.name ?? ''}
                 secondary={
                   <span className="my-2">
-                    <React.Fragment>
-                      <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="text.secondary">
                         {new Date(comment.createdAt ?? '').toLocaleString()}
                       </Typography>
                       {comment.body ?? ''}
-                    </React.Fragment>
                     <Divider className="mt-4" />
                   </span>
                 }
@@ -148,12 +144,10 @@ const CommentHistoric = ({
                 primary={comment.user.name ?? ''}
                 secondary={
                   <span className="my-2">
-                    <React.Fragment>
-                      <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" color="text.secondary">
                         {new Date(comment.createdAt ?? '').toLocaleString()}
                       </Typography>
                       {comment.body ?? ''}
-                    </React.Fragment>
                     <Divider className="mt-4" />
                   </span>
                 }

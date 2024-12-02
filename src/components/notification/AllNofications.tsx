@@ -41,12 +41,12 @@ const AllNotifications = () => {
             <div className="space-y-4 rounded-md bg-white p-6 shadow-lg">
               {notifications.map((notification) => (
                 <div key={notification.id} className="flex rounded-md border-b p-2">
-                  <div
+                  <button
                     className="quill-content cursor-pointer hover:text-secondary"
                     onClick={() => goToNotificationObject({ id: notification.id, link: notification.link })}
                   >
                     {parse(notification.text)}
-                  </div>
+                  </button>
                 </div>
               ))}
             </div>

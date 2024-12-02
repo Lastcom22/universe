@@ -484,7 +484,7 @@ const UpdateIdea = ({
             textButton={t('modalDelete.textButton')}
           />
           <div className="flex justify-center">
-            <div className={`w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 ${contributionId ? '' : 'sm:w-4/6'} `}>
+            <div className={`w-full bg-white px-5 py-10 shadow shadow-gray-400 ${contributionId ? '' : 'sm:w-4/6'} `}>
               {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
               {errorAttchments && <FlashMessage open variant='snackbar' onClose={() => setErrorAttchments(null)} message={t(errorAttchments)} />}
               <div>

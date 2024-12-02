@@ -157,8 +157,8 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                 <TableRow>
                   <TableCell align="left">{t('Translations')}</TableCell>
                   <TableCell align="left">
-                    {room.roomInfo.map((l, i) => (
-                      <Chip className="mr-2" key={i} label={l.language.name} />
+                    {room.roomInfo.map((l) => (
+                      <Chip className="mr-2" key={l.id} label={l.language.name} />
                     ))}
                   </TableCell>
                 </TableRow>
@@ -250,7 +250,7 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
                       <TableCell align="left">
                         <div className="flex items-center">
                           <img src={u.image ?? ''} alt={u.name ?? ''} className="mr-2 h-8 w-8 rounded-full" />
-                          <a>{u.name}</a>
+                          <Link href={`/users/${u.id}/view`} target='_blank'>{u.name}</Link>
                         </div>
                       </TableCell>
                       <TableCell align="left">{DateTimeFormat(new Date(u.createdAt), langUser[1])}</TableCell>
@@ -337,8 +337,8 @@ const AdminViewRoom = ({ room, sendNotifications }: { room: roomFull; languages:
           </TableContainer>
         </TabPanel>
       </div>
-    </>
-  );
+      </>
+  )
 };
 
 export default withNotification(AdminViewRoom);

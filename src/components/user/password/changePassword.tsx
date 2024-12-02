@@ -74,8 +74,7 @@ const ChangePassword = ({ sendNotifications }: WithNotificationProps) => {
   };
 
   return (
-    <>
-      <div>
+    <div>
         <div className="pb-1">
           <div className="flex w-full flex-col gap-3">
             {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={errors} />}
@@ -110,7 +109,6 @@ const ChangePassword = ({ sendNotifications }: WithNotificationProps) => {
           </Link>
         </div>
       </div>
-    </>
   );
 };
 

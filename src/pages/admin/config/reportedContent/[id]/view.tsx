@@ -4,10 +4,10 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import type { AbuseReport, AbuseReportType, AbuseReportTypeToLanguage, Complaints, User } from '@prisma/client';
-import ViewRepots from '@/components/admin/abuseReport/ViewReports';
 import { prisma } from '@/server/db';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
+import AbuseReportView from '@/components/admin/config/abuseReport/AbuseReportView';
 
 export type complaintsFull = Complaints & {
   abuseReportType: AbuseReportType & { abuseReportTypeInfo: AbuseReportTypeToLanguage[] };
@@ -15,8 +15,8 @@ export type complaintsFull = Complaints & {
   abuseReport: AbuseReport & { ManagedBy?: User };
 };
 
-function Page({ reports }: { reports: complaintsFull[] }) {
-  return <ViewRepots Complaints={reports} />;
+function Page({ report }: { report: complaintsFull[] }) {
+  return <AbuseReportView report={report} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {
@@ -68,7 +68,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     props: {
       messages,
       setting,
-      reports: complaintsData.map((rep) => ({
+      report: complaintsData.map((rep) => ({
         ...rep,
         createdAt: rep.createdAt.getTime() ?? null,
         updatedAt: rep.updatedAt.getTime() ?? null,

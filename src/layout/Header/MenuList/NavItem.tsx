@@ -39,8 +39,7 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
   }
 
   return (
-    <>
-      <ListItemButton {...listItemProps} disabled={item.disabled} className="px-2 py-1">
+    <ListItemButton {...listItemProps} disabled={item.disabled} className="px-2 py-1">
         <ListItemText
           primary={
             <Typography
@@ -64,7 +63,6 @@ const NavItem = ({ item, parentId }: NavItemProps) => {
           }
         />
       </ListItemButton>
-    </>
   );
 };
 

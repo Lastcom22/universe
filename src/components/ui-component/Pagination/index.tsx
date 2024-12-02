@@ -47,8 +47,7 @@ const Pagination = ({
   }, [total, elementsPerPage, currentPage]);
 
   return (
-    <>
-      <div className="flex w-full flex-col items-end ">
+    <div className="flex w-full flex-col items-end ">
         <div>
           {!isFirst && <PaginationButton label={t('button.first')} icon={faAnglesLeft as IconProp} onClick={firstPage} iconStart />}
           {!isFirst && <PaginationButton label={t('button.prev')} icon={faAngleLeft as IconProp} onClick={prevPage} iconStart />}
@@ -88,7 +87,6 @@ const Pagination = ({
           {t('of')} <b>{total}</b>
         </p>
       </div>
-    </>
   );
 };
 

@@ -106,8 +106,7 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
       <Divider />
       <h3 className="mt-9">{t('Engagement')}</h3>
       {userActive <= 0 ? (
-        <>
-          <Image
+        <Image
             alt={'error'}
             src="/assets/images/AnalyticsNone.png"
             className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -115,10 +114,8 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
             height={0}
             sizes="100vw"
           />
-        </>
       ) : (
-        <>
-          <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+        <div className="my-5 grid grid-cols-1 gap-5 md:grid-cols-3">
             <div className="rounded-lg border border-gray-300 p-9">
               <Doughnut options={optionDonnut} data={dataDonutReadOnly} plugins={[centerTextPlugin]} />
               <h4 className="my-3 text-center text-gray-500">{t('UserEngagement')}</h4>
@@ -134,7 +131,6 @@ const ParticipationAndTalent = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }:
               <h4 className="my-3 text-center text-gray-500">{t('donnut3')}</h4>
             </div>
           </div>
-        </>
       )}
 
       <Divider />

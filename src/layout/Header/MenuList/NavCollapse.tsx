@@ -28,8 +28,7 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
   });
 
   return (
-    <>
-      <ListItemButton onClick={() => setOpen((prev) => !prev)} className="px-2 py-1">
+    <ListItemButton onClick={() => setOpen((prev) => !prev)} className="px-2 py-1">
         <ListItemText
           primary={
             <Typography className={`text-sm ${parentId === 'cms' ? 'flex font-bold hover:text-orange-400' : 'px-2'}`}>
@@ -67,7 +66,6 @@ const NavCollapse = ({ menu, level, parentId }: NavCollapseProps) => {
           </List>
         </Collapse>
       </ListItemButton>
-    </>
   );
 };
 

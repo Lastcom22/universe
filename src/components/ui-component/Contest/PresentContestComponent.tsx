@@ -24,9 +24,9 @@ const PresentContestComponent = ({
   const totalInfo = contest.ideas?.reduce(
     (acc, elem) => {
       return {
-        views: acc.views + elem.idea?.totalViews ?? 0,
-        comments: acc.comments + elem.idea?.totalComments ?? 0,
-        likes: acc.likes + elem.idea?.totalVotes ?? 0
+        views: acc.views + elem.idea?.totalViews,
+        comments: acc.comments + elem.idea?.totalComments,
+        likes: acc.likes + elem.idea?.totalVotes
       };
     },
     { views: 0, comments: 0, likes: 0 }

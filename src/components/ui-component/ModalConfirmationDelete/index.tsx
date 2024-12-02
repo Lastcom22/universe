@@ -14,16 +14,14 @@ export interface ModalConfirmationDeleteProps {
 
 const ModalConfirmationDelete = forwardRef(({ messageDialog, open, closeModal, textButton, onConfirm }: ModalConfirmationDeleteProps) => {
   return (
-    <>
-      <Dialog open={!!open} onClose={closeModal} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
+    <Dialog open={!!open} onClose={closeModal} aria-labelledby="alert-dialog-title" aria-describedby="alert-dialog-description">
         <DialogTitle>
-          <div className="flex justify-end" onClick={() => closeModal()}>
+          <button className="flex justify-end" onClick={() => closeModal()}>
             <FontAwesomeIcon
               icon={faClose as IconProp}
               size="xs"
-              className="ml-auto mt-2 cursor-pointer text-end text-slate-400 hover:text-red-600"
             />
-          </div>
+          </button>
         </DialogTitle>
         <DialogContent>
           <DialogContentText id="alert-dialog-description">{messageDialog}</DialogContentText>
@@ -32,7 +30,6 @@ const ModalConfirmationDelete = forwardRef(({ messageDialog, open, closeModal, t
           <Button onClick={() => onConfirm()}>{textButton} </Button>
         </DialogActions>
       </Dialog>
-    </>
   );
 });
 ModalConfirmationDelete.displayName = 'ModalConfirmationDelete';

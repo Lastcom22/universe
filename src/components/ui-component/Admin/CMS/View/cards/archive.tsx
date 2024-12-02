@@ -40,22 +40,24 @@ const ViewItemArchive = ({ page, languageId, bucketName }: { page: props; langua
   }, []);
 
   useEffect(() => {
-    page.attachments.map((att) => {
+    page.attachments.forEach((att) => {
       if (att.type === 'application/pdf') {
         const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(
           `https://storage.googleapis.com/${bucketName}/`,
           ''
         )}`;
         setTypeFile(att.type);
-        return fetch(path, {})
+  
+        fetch(path, {})
           .then((val) => val.arrayBuffer())
           .then((val) => {
             const blob = new Blob([val], { type: att.type });
             setPdf(URL.createObjectURL(blob));
-          });
+          })
+          .catch((err) => console.error(err));
       }
     });
-  }, [page, bucketName]);
+  }, [bucketName, page.attachments]);
 
   const PdfViewer = dynamic(() => import('@/components/ui-component/PdfViewer'));
 

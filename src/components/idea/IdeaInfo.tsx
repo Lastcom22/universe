@@ -13,8 +13,7 @@ const IdeaInfo = ({ title, description, setTitle, setDescription }: IdeaInputInf
   const t = useTranslations('IdeaInfo');
 
   return (
-    <>
-      <Collapse in={true} timeout="auto" className="my-4 rounded-lg px-4 py-1">
+    <Collapse in={true} timeout="auto" className="my-4 rounded-lg px-4 py-1">
         <InputText
           title={t('title.title')}
           required={true}
@@ -42,7 +41,6 @@ const IdeaInfo = ({ title, description, setTitle, setDescription }: IdeaInputInf
           subtitle={t('body.subtitle')}
         />
       </Collapse>
-    </>
   );
 };
 

@@ -1,25 +1,18 @@
-/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-misused-promises */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
 import {
   InputLabel,
-  Tab,
-  Tabs,
-  IconButton,
-  Menu,
-  MenuItem,
   Button,
   FormGroup,
   CircularProgress,
   FormControlLabel,
-  Checkbox
+  Checkbox,
+  TextField
 } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
-import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
-import ClearIcon from '@mui/icons-material/Clear';
-import { TextField } from '@mui/material';
+import TabPanel from '@/components/ui-component/TabPanel';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
@@ -32,6 +25,7 @@ import { type dataWidgetCard } from '@/pages/admin/config/cardWidget/[id]/update
 import AddItemInfo from './info';
 import FlashMessage from '@/utils/flash-messages/messages';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import LanguageTabs from '@/components/ui-component/LanguageTabs';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -43,7 +37,12 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dataWidgetCard } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
+const UpdateItemCardWidget = ({
+  data,
+  getLanguageId,
+  toggleToast,
+  uploadFn
+}: { data: dataWidgetCard } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.cardWidget');
   const [openFlash, setOpenFlash] = useState(false);
 
@@ -57,11 +56,9 @@ const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { 
   const [loading, setLoading] = useState(false);
 
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(data?.image ? [data.image] : [])]);
-  const [imagen, setImage] = useState<File[]>([]);
+  const [imagen, setImagen] = useState<File[]>([]);
 
   const [value, setValue] = useState(0);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const openMenu = Boolean(anchorEl);
 
   const languageId = getLanguageId();
   const [imagePath, setImagePath] = useState<string>('');
@@ -140,19 +137,7 @@ const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { 
     setLanguageIds((prev) => prev.filter((x) => x !== id));
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
-
-  const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleCloseMenu = () => {
-    setAnchorEl(null);
-  };
-
-  const OnClickNewValue = (val: string) => {
-    setLanguageIds((prev) => [...prev, val]);
-    setAnchorEl(null);
-  };
-
+  
   const Update = api.cardWidget.Update.useMutation();
 
   const handleClick = async () => {
@@ -180,7 +165,7 @@ const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { 
         setLoading(false);
         toggleToast(t('upload_image_error'));
       });
-    
+
       imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
@@ -221,7 +206,7 @@ const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { 
     if (!value) return;
 
     const fileList = Array.from(value);
-    setImage(fileList);
+    setImagen(fileList);
     // Display the new and old images
     const urlPromises = fileList.map((file) => {
       return new Promise((res) => {
@@ -241,8 +226,6 @@ const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { 
       .catch((err) => console.log(err));
   };
 
-  const ITEM_HEIGHT = 48;
-
   return (
     <>
       <ModalConfirmationDelete
@@ -253,53 +236,19 @@ const UpdateItemCardWidget = ({ data, getLanguageId, toggleToast, uploadFn }: { 
         messageDialog={t('messageDialog')}
         textButton={t('textButton')}
       />
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={t('updateTitle')} />
-        <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
-          {languageData
-            ?.filter((x) => languageIds.includes(x.id))
-            .map((lang, i) => {
-              return (
-                <Tab
-                  label={
-                    <div>
-                      <span>{lang.name}</span>
-                      {lang.id !== languageId ? (
-                        <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                          <ClearIcon sx={{ fontSize: 15 }} />
-                        </IconButton>
-                      ) : null}
-                    </div>
-                  }
-                  key={`${lang.abbreviation}-tab`}
-                  {...a11yProps(i)}
-                />
-              );
-            })}
-          {languageOptions.length > 0 && (
-            <IconButton onClick={handleClickMenu}>
-              <AddIcon />
-            </IconButton>
-          )}
-          <Menu
-            anchorEl={anchorEl}
-            open={openMenu}
-            onClose={handleCloseMenu}
-            PaperProps={{
-              style: {
-                maxHeight: ITEM_HEIGHT * 4.5,
-                width: '20ch'
-              }
-            }}
-          >
-            {languageOptions.map((lang) => (
-              <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                {lang.text}
-              </MenuItem>
-            ))}
-          </Menu>
-        </Tabs>
+        <LanguageTabs
+          languageData={languageData}
+          languageIds={languageIds}
+          languageId={languageId}
+          languageOptions={languageOptions}
+          value={value}
+          setValue={setValue}
+          removeLanguage={removeLanguage}
+          setLanguageIds={setLanguageIds}
+        />
         {languageData
           ?.filter((x) => languageIds.includes(x.id))
           .map((lang, i) => {

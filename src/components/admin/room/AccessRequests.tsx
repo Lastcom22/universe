@@ -145,8 +145,7 @@ const AdminRooms = ({
   ];
 
   return (
-    <>
-      <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
+    <div className="h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           rows={roomInvitation}
@@ -159,13 +158,12 @@ const AdminRooms = ({
           columnVisibilityModel={{
             state: false
           }}
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
-    </>
   );
 };
 

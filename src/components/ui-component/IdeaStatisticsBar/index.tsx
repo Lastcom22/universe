@@ -18,8 +18,7 @@ const IdeaStatisticsBar = ({ idea, color, detailView, size }: Props) => {
   const alwaysBlank = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd' && !detailView;
 
   return (
-    <>
-      <div
+    <div
         style={{ color: alwaysBlank ? '#ffffff' : pickColorBasedOnBackground(color) }}
         className={`
 		${detailView ? 'justify-around' : 'mr-3 justify-end gap-3'}
@@ -35,7 +34,6 @@ const IdeaStatisticsBar = ({ idea, color, detailView, size }: Props) => {
           <FontAwesomeIcon icon={faThumbsUp as IconProp} size={size} /> {idea.totalVotes}{' '}
         </div>
       </div>
-    </>
   );
 };
 

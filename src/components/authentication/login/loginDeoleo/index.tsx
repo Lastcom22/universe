@@ -19,9 +19,7 @@ const LoginDoleo = ({ providers, setting }: { providers: Provider[]; setting: Ed
 
   signIn(AzureProvider?.id).catch((err) => console.error(err));
   return (
-    <>
-      <h3 className="font-semibold">Cargando....</h3>
-    </>
+    <h3 className="font-semibold">Cargando....</h3>
   );
 };
 

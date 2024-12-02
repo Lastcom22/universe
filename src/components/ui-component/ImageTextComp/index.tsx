@@ -14,8 +14,7 @@ interface ImageTextCompProps {
 
 export const ImageTextComp = ({ icon, title, description, image, description2, children }: ImageTextCompProps) => {
   return (
-    <>
-      <div
+    <div
         className={`
         flex w-full flex-row justify-between rounded-md border-l-[6px] border-primary bg-neutral-200 pr-4`}
       >
@@ -32,7 +31,6 @@ export const ImageTextComp = ({ icon, title, description, image, description2, c
           {children}
         </div>
       </div>
-    </>
   );
 };
 

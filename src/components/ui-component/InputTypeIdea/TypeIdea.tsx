@@ -17,8 +17,7 @@ const InputTypeIdea = ({ traslations, value, setType }: props) => {
     { value: 'IMPROVABLE', text: 'improvable' }
   ];
   return (
-    <>
-      <FormControl className="my-5">
+    <FormControl className="my-5">
         <TitleRequired title={t('title')} required={true} />
         <RadioGroup
           value={value}
@@ -27,13 +26,10 @@ const InputTypeIdea = ({ traslations, value, setType }: props) => {
           name="radio-buttons-group"
         >
           {types.map((type) => (
-            <>
-              <FormControlLabel value={type.value} control={<Radio />} label={t(type.text)} />
-            </>
+            <FormControlLabel key={type.value} value={type.value} control={<Radio />} label={t(type.text)} />
           ))}
         </RadioGroup>
       </FormControl>
-    </>
   );
 };
 

@@ -15,8 +15,7 @@ const ContestStatisticsBar = ({ contest, textBlack }: Props) => {
   const t = useTranslations('Contest');
 
   return (
-    <>
-      <div
+    <div
         className={`
 		${textBlack ? 'text-black' : 'text-white'}`}
       >
@@ -35,7 +34,6 @@ const ContestStatisticsBar = ({ contest, textBlack }: Props) => {
           </div>
         </div>
       </div>
-    </>
   );
 };
 

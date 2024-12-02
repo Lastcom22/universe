@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { v4 as uuidv4 } from 'uuid';
 import { Button } from '@mui/material';
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
@@ -126,18 +125,11 @@ const AdminViewUser = ({
         });
     }
   };
-  const generateUniqueUsername = () => {
-    let uniqueId = '';
-    while (uniqueId.length < 20) {
-      uniqueId += Math.random().toString(36).substring(2);
-    }
-    return uniqueId;
-  };
 
   const doAnonymize = () => {
     const confirm = window.confirm(t('dialogTitle'));
     if (confirm) {
-      const userUnique = generateUniqueUsername();
+      const userUnique = uuidv4();
       const userName = `user-${userUnique}`;
       const email = `${userName}@ideas4all.com`;
       anonymous

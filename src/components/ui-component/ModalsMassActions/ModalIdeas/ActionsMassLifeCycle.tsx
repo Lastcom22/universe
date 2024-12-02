@@ -43,7 +43,6 @@ const ModalsMassActionsLifeCycle = ({ sendNotifications, idsSelect, openModal, c
     <Dialog disablePortal open={openModal} onClose={closeModal}>
       <DialogTitle>{t('dialogTitle')}</DialogTitle>
       <DialogContent>
-        <>
           <SelectWithTitle
             containerClassName="mb-0"
             id="select-status"
@@ -54,7 +53,6 @@ const ModalsMassActionsLifeCycle = ({ sendNotifications, idsSelect, openModal, c
             options={lifeCycleData?.map((lc) => ({ text: lc.name, value: lc.id })) ?? []}
             label={t('status')}
           />
-        </>
       </DialogContent>
       <DialogActions>
         <Button onClick={closeModal}>{t('cancel')}</Button>

@@ -38,9 +38,7 @@ const LastIdeas = ({ settings }: { settings: EdgeConfig; widget: { type: string;
     );
   }
 
-  if (!data) {
-    return <></>;
-  }
+  if (!data) return null;
 
   return (
     <div className="mx-auto max-w-6xl">

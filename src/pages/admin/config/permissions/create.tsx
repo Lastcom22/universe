@@ -1,4 +1,4 @@
-import CreatePermission from '@/components/permissions/CreatePermission';
+import CreatePermission from '@/components/admin/config/permissions/CreatePermission';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';

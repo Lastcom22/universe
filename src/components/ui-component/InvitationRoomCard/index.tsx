@@ -56,8 +56,7 @@ const InvitationRoomCard = ({ invitation, settings, refetch, sendNotifications }
   const imageUser = invitation.user.details?.image ?? invitation.user.image;
 
   return (
-    <>
-      <div className="rounded border-2 bg-white px-3 py-5 hover:shadow-md">
+    <div className="rounded border-2 bg-white px-3 py-5 hover:shadow-md">
         <Link href={`/users/${invitation.user.id}/view`}>
           <p className="absolute mx-auto ml-12 flex w-36 items-end justify-end border-slate-100">
             {NameUser(invitation.user, settings, true)}
@@ -90,7 +89,6 @@ const InvitationRoomCard = ({ invitation, settings, refetch, sendNotifications }
           </div>
         )}
       </div>
-    </>
   );
 };
 

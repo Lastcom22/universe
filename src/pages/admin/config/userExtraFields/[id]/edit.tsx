@@ -1,4 +1,4 @@
-import EditUserExtraField from '@/components/userExtraField/EditUserExtraField';
+import EditUserExtraField from '@/components/admin/config/userExtraField/EditUserExtraField';
 import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import Layout from '@/layout';

@@ -339,8 +339,8 @@ export const commentRouter = createTRPCRouter({
     if (isUc3m) {
       result.user.name = null;
       result.user.email = null;
-      result.idea.createdBy.name === null;
-      result.idea.createdBy.email === null;
+      result.idea.createdBy.name = null;
+      result.idea.createdBy.email = null;
       result.idea.authors.forEach((au) => {
         au.name = null;
         au.email = null;

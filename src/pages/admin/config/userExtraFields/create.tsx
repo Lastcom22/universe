@@ -1,4 +1,4 @@
-import CreateUserExtraField from '@/components/userExtraField/CreateUserExtraField';
+import CreateUserExtraField from '@/components/admin/config/userExtraField/CreateUserExtraField';
 import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import Layout from '@/layout';

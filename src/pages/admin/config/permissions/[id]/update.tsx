@@ -1,4 +1,4 @@
-import UpdatePermission from '@/components/permissions/UpdatePermission';
+import UpdatePermission from '@/components/admin/config/permissions/UpdatePermission';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';

@@ -1,7 +1,5 @@
-import { GUARDS, LAYOUT } from '@/constants';
-import Layout from '@/layout';
-import { prisma } from '@/server/db';
-import { getUserLocaleMessages } from '@/utils/messages';
+import React, { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
 import type {
   Language,
   PageCollectionItemAttachment,
@@ -11,30 +9,35 @@ import type {
   PageRepositoryItemCategory,
   tagsItems
 } from '@prisma/client';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../../..';
-import UpdateItemArchiveRepository from '@/components/admin/cms/pageRepository/AddItems/itemArchive/UpdateArchive';
-import UpdateItemLinkRepository from '@/components/admin/cms/pageRepository/AddItems/addLink/UpdateLink';
+
+import { GUARDS, LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { prisma } from '@/server/db';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { type EdgeConfig } from '@/types/edge_config';
+import LinkItemForm from '@/components/admin/cms/pages/pageRepository/items/link/LinkItemForm';
+import ArchiveItemForm from '@/components/admin/cms/pages/pageRepository/items/archive/ArchiveItemForm';
+import Admin from '../../..';
+
+export type ItemsRepositoryFull =  PageRepositoryItem & {
+  translations: (PageItemToTranslation & { language: Language })[];
+  attachments: PageCollectionItemAttachment;
+  categories: PageRepositoryItemCategory & { category: PageRepositoryCategory }[];
+  tags: tagsItems[];
+};
 
 const UpdatePage = ({
   items
 }: {
-  items: PageRepositoryItem & {
-    translations: (PageItemToTranslation & { language: Language })[];
-    attachments: PageCollectionItemAttachment;
-    categories: PageRepositoryItemCategory & { category: PageRepositoryCategory }[];
-    tags: tagsItems[];
-  };
+  items: ItemsRepositoryFull;
 }) => {
   return (
     <>
-      {items.type === 'ATTACHMENT' && <UpdateItemArchiveRepository item={items} />}
-      {items.type === 'LINK' && <UpdateItemLinkRepository item={items} />}
+      {items.type === 'ATTACHMENT' && <ArchiveItemForm mode='edit' item={items} />}
+      {items.type === 'LINK' && <LinkItemForm mode='edit' item={items} />}
     </>
   );
 };

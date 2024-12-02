@@ -91,7 +91,7 @@ const ConfigTags = () => {
           initialState={initialState}
           pagination
           checkboxSelection
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
     </>

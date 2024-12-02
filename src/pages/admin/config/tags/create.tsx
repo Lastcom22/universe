@@ -1,15 +1,15 @@
-import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
+import { get } from '@vercel/edge-config';
+import { type GetServerSidePropsContext } from 'next';
+
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
-import Admin from '..';
-import CreateTag from '@/components/admin/tags/CreateTag';
-import { get } from '@vercel/edge-config';
+import { getUserLocaleMessages } from '@/utils/messages';
 import { env } from '@/env.mjs';
-
+import TagForm from '@/components/admin/config/tags/TagForm';
+import Admin from '..';
 function Page() {
-  return <CreateTag />;
+  return <TagForm mode='create'/>;
 }
 
 export default Page;

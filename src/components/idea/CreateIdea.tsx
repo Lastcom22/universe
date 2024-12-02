@@ -350,14 +350,14 @@ const CreateIdea = ({
 
           <div className="mx-auto flex flex-col items-center">
             {contestInfo && (
-              <div className="mb-5 w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
+              <div className="mb-5 w-full bg-white px-5 py-10 shadow shadow-gray-400 sm:w-4/6">
                 <p className="text-sm text-gray-700 decoration-inherit">
                   <b>{t('nameContest')}: </b>
                   {contestInfo.find((c) => c.languageId === languageId)?.title ?? contestInfo[0]?.title ?? ''}
                 </p>
               </div>
             )}
-            <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400 sm:w-4/6">
+            <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400 sm:w-4/6">
               <div>
                 <IdeaInfo title={title} description={description} setDescription={setDescription} setTitle={setTitle} />
               </div>

@@ -243,14 +243,14 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
       >
         <div className="w-10/12 p-2">
           <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
-            <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
+            <button className="flex text-xs hover:text-secondary" onClick={() => setOpenDate(!openDate)}>
               {t('filters.forDate')}
               {openDate ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
-            </div>
-            <div className="mx-4 flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
+            </button>
+            <button className="mx-4 flex text-xs hover:text-secondary" onClick={() => setOpenType(!openType)}>
               {t('filters.forTypeUser')}
               {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
+            </button>
           </div>
         </div>
         <Collapse in={openDate} timeout="auto" className="rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">

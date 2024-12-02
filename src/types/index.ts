@@ -4,11 +4,11 @@ import type { ChipProps, SvgIconTypeMap } from '@mui/material';
 import { type OverridableComponent } from '@mui/material/OverridableComponent';
 
 export type OverrideIcon =
-  | (OverridableComponent<SvgIconTypeMap<{}, 'svg'>> & {
-      muiName: string;
-    })
+  | OverridableComponent<SvgIconTypeMap<'svg'>>
   | ComponentClass<unknown>
-  | FunctionComponent<unknown>;
+  | (FunctionComponent<unknown> & {
+      muiName: string;
+    });
 
 export interface GenericCardProps {
   title?: string;

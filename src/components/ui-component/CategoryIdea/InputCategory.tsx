@@ -18,7 +18,7 @@ const InputCategory = ({ categories, setCategory, select, value, ref, update }: 
 
   const t = useTranslations(update ? 'UpdateIdea' : 'CreateIdea');
   return (
-    <>
+    <div>
       {select ? (
         <SelectWithTitle
           title={t('category.title')}
@@ -32,8 +32,7 @@ const InputCategory = ({ categories, setCategory, select, value, ref, update }: 
           subtitle={t('category.subtitle')}
         />
       ) : (
-        <>
-          <FormControl>
+        <FormControl>
             <TitleRequired title={t('category.title')} required={true} />
             <RadioGroup
               aria-labelledby="demo-radio-buttons-group-label"
@@ -51,9 +50,8 @@ const InputCategory = ({ categories, setCategory, select, value, ref, update }: 
               </Grid>
             </RadioGroup>
           </FormControl>
-        </>
       )}
-    </>
+    </div>
   );
 };
 

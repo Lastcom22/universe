@@ -1,6 +1,5 @@
-import { Chip, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
+import { Chip, Paper, Table, Tab, Tabs, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import TabPanel from '@/components/ui-component/TabPanel';
-import { Tab, Tabs } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import React, { useState } from 'react';
 import parse from 'html-react-parser';
@@ -24,8 +23,7 @@ const CardItemView = ({ id, getLanguageId }: { id: string } & WithLanguageProps)
   const infoItem = data?.translations.find((x) => x.langId === LanguageId) ?? data?.translations[0];
 
   return (
-    <>
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         <Tabs value={tab} onChange={(e, newVal) => setTab(newVal as number)}>
           <Tab label={t('details')} />
         </Tabs>
@@ -94,7 +92,6 @@ const CardItemView = ({ id, getLanguageId }: { id: string } & WithLanguageProps)
           </TableContainer>
         </TabPanel>
       </div>
-    </>
   );
 };
 

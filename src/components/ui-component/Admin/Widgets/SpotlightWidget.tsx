@@ -77,15 +77,13 @@ const SpotlightWidget = ({
         renderInput={(params) => <TextField {...params} label={t('select_spotlight_max_label')} />}
         id="contest-select-widget"
       />
-      <>
-        <div className="my-9 grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0">
+      <div className="my-9 grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0">
           {selected.map((item) => {
             const idea = data?.[0]?.find((i) => i.id === item.id);
             if (!idea) return null;
             return <IdeaComponent key={idea.id} idea={idea} settings={setting} />;
           })}
         </div>
-      </>
     </>
   );
 };

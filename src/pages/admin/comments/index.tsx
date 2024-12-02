@@ -203,8 +203,7 @@ const AdminComments = () => {
   };
 
   return (
-    <>
-      <div className=" h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
+    <div className=" h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
@@ -219,15 +218,14 @@ const AdminComments = () => {
           loading={loading || isLoading}
           checkboxSelection
           onRowSelectionModelChange={handleGetSelectedIds}
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: CustomToolbar }}
+          slots={{ toolbar: CustomToolbar }}
           filterModel={filterModel as GridFilterModel}
           onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />
       </div>
-    </>
   );
 };
 

@@ -32,7 +32,7 @@ const ListContest = ({ getLanguageId, settings }: { settings: EdgeConfig } & Wit
 
   const queryFilter = useMemo(() => {
     return status.length > 0
-      ? status.reduce((acc, st) => ({ OR: [...acc.OR, ...(([queries[st]] ?? []) as StatusFilterType[])] }), {
+      ? status.reduce((acc, st) => ({ OR: [...acc.OR, ...(([queries[st]]) as StatusFilterType[])] }), {
           OR: [] as StatusFilterType[]
         })
       : undefined;

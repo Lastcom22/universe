@@ -62,7 +62,7 @@ const App = ({ validateToken, setting }: { validateToken?: passwordResetTokenWit
         {message ? (
           <p className="text-red-500">{message}</p>
         ) : (
-          <>{newPassword && <NewPassword tokenValidate={validateToken!} setting={setting} />}</>
+          newPassword && <NewPassword tokenValidate={validateToken!} setting={setting} />
         )}
       </div>
     </div>

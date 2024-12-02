@@ -11,7 +11,7 @@ export const ImageIdea = ({ title, url, isCard }: IImageIdeaProps) => {
   const commonClass = isCard ? 'h-52 w-full object-cover' : 'align-center m-auto h-auto max-h-96 w-auto border bg-transparent text-center';
 
   return (
-    <>
+    <div>
       {url.includes('.svg') ? (
         <img
           alt={title}
@@ -28,6 +28,6 @@ export const ImageIdea = ({ title, url, isCard }: IImageIdeaProps) => {
           sizes="150vw"
         />
       )}
-    </>
+    </div>
   );
 };

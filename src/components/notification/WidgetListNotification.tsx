@@ -47,24 +47,33 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
       markAsSeen.mutateAsync({ id: id }).catch((err) => console.log(err));
     }
   };
-  const markerAll = () => {
-    setReadNotifications([]);
-    notifications.filter((not) => !not.seen).map(({ id }) => markAsSeen.mutateAsync({ id: id }).catch((err) => console.log(err)));
-  };
+
+ const handleMarkAllAsRead = () => {
+  setReadNotifications([]);
+
+  notifications
+    .filter((not) => !not.seen)
+    .forEach((not) => {
+      markAsSeen
+        .mutateAsync({ id: not.id })
+        .catch((err) => console.log(err));
+    });
+};
 
   const markAsSeen = api.notificationUser.markAsSeen.useMutation();
 
   return (
     <div>
       {notifications.length > 0 ? (
-        <div className="max-h-96 cursor-auto space-y-2 overflow-y-auto py-4">
+        <div className="max-h-96 space-y-2 overflow-y-auto py-4">
           {notifications.map((not) => {
             const isChecked = readNotifications.includes(not.id);
 
             return (
-              <div
+              <button
                 key={not.id}
-                className={`flex items-center ${isChecked ? 'bg-blue-100' : ''} rounded-md `}
+                onClick={() => goToNotificationObject({ id: not.id, link: not.link })}
+                className={`flex items-center quill-content text-start px-3 py-2 text-xs hover:text-secondary rounded-md ${isChecked ? 'bg-blue-100' : ''} `}
                 onMouseEnter={() => setHoveredNotification(not.id)}
                 onMouseLeave={() => setHoveredNotification(null)}
               >
@@ -79,13 +88,8 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
                     />
                   </Tooltip>
                 )}
-                <div
-                  onClick={() => goToNotificationObject({ id: not.id, link: not.link })}
-                  className="quill-content cursor-pointer px-3 py-2 text-xs hover:text-secondary"
-                >
                   {parse(not.text)}
-                </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -97,11 +101,11 @@ const WidgetNotificationList = ({ notifications, callback }: { notifications: No
       )}
 
       <div className="my-2 flex justify-between">
-        <button onClick={() => viewAllNotifications()} className="cursor-pointer text-xs text-secondary">
+        <button onClick={() => viewAllNotifications()} className="text-xs text-secondary">
           {t('see_all')}
         </button>
         {notifications.length > 0 && (
-          <button className="cursor-pointer text-xs text-secondary" onClick={markerAll}>
+          <button className="text-xs text-secondary" onClick={handleMarkAllAsRead}>
             {t('read_all')}
           </button>
         )}

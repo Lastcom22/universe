@@ -244,14 +244,14 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
                   />
                 </div>
               ) : (
-                <div className="m-6 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+                <button className="m-6 mt-3 flex text-secondary" onClick={asynTranslations}>
                   {isLoadingTranslations && (
                     <span>
                       <CircularProgress size={15} />
                     </span>
                   )}
                   <p className="ml-3 text-xs underline">{t('translations')}</p>
-                </div>
+                </button>
               ))}
           </div>
           <div className="grid grid-cols-3 border-t-2 bg-neutral-100">
@@ -371,14 +371,14 @@ const IdeaComponent = ({ idea, settings, winner, fullWidth, featured, sendNotifi
                   />
                 </div>
               ) : (
-                <div className="m-6 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
+                <button className="m-6 mt-3 flex text-secondary" onClick={asynTranslations}>
                   {isLoadingTranslations && (
                     <span>
                       <CircularProgress size={15} />
                     </span>
                   )}
                   <p className="ml-3 text-xs underline">{t('translations')}</p>
-                </div>
+                </button>
               ))}
           </div>
 
