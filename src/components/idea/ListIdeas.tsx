@@ -94,8 +94,7 @@ const ListIdeas = ({ settings, contentFilter }: { settings: EdgeConfig; contentF
   };
 
   return (
-    <>
-      <div className="w-full max-w-6xl">
+    <div className="w-full max-w-6xl">
         <SearchIdea
           contentFilter={contentFilter}
           settings={settings}
@@ -150,7 +149,6 @@ const ListIdeas = ({ settings, contentFilter }: { settings: EdgeConfig; contentF
           />
         </div>
       </div>
-    </>
   );
 };
 

@@ -267,19 +267,23 @@ const RepositoryView = ({
             <div>
               <h3 className="mb-6 border-b-2 pb-3">{t('FilterType')}</h3>
               <ul className="mb-10 flex gap-2">
-                <li onClick={() => (filtersType === 'ATTACHMENT' ? setFiltersType('') : setFiltersType('ATTACHMENT'))}>
-                  <Chip
-                    clickable
-                    label={t('ATTACHMENT')}
-                    className={`rounded-none border border-solid border-black text-xs ${filtersType === 'ATTACHMENT' ? '' : 'bg-white'}`}
-                  />
+                <li>
+                  <button onClick={() => (filtersType === 'ATTACHMENT' ? setFiltersType('') : setFiltersType('ATTACHMENT'))}>
+                    <Chip
+                      clickable
+                      label={t('ATTACHMENT')}
+                      className={`rounded-none border border-solid border-black text-xs ${filtersType === 'ATTACHMENT' ? '' : 'bg-white'}`}
+                    />
+                  </button>
                 </li>
-                <li onClick={() => (filtersType === 'LINK' ? setFiltersType('') : setFiltersType('LINK'))}>
-                  <Chip
-                    clickable
-                    label={t('LINK')}
-                    className={`rounded-none border border-solid border-black text-xs ${filtersType === 'LINK' ? '' : 'bg-white'}`}
-                  />
+                <li>
+                  <button onClick={() => (filtersType === 'LINK' ? setFiltersType('') : setFiltersType('LINK'))}>
+                    <Chip
+                      clickable
+                      label={t('LINK')}
+                      className={`rounded-none border border-solid border-black text-xs ${filtersType === 'LINK' ? '' : 'bg-white'}`}
+                    />
+                  </button>
                 </li>
               </ul>
             </div>
@@ -290,12 +294,14 @@ const RepositoryView = ({
                   {page.categories.map((cat) => {
                     const filtered = Categoryfilters.includes(cat.id);
                     return (
-                      <li key={cat.id} onClick={() => filterByCategory(cat.id, filtered ? 'DEL' : 'ADD')}>
-                        <Chip
-                          clickable
-                          label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
-                          className={`rounded-none border border-solid border-black text-xs ${filtered ? '' : 'bg-white'}`}
-                        />
+                      <li key={cat.id}>
+                        <button onClick={() => filterByCategory(cat.id, filtered ? 'DEL' : 'ADD')}>
+                          <Chip
+                            clickable
+                            label={localize<RepositoryCategoryToTranslation & { lang: Language }>(cat).title}
+                            className={`rounded-none border border-solid border-black text-xs ${filtered ? '' : 'bg-white'}`}
+                          />
+                        </button>
                       </li>
                     );
                   })}
@@ -308,12 +314,14 @@ const RepositoryView = ({
                 {tagData?.map((tag) => {
                   const filtered = filtersTags.includes(tag.id);
                   return (
-                    <li key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
-                      <Chip
-                        clickable
-                        label={tag.name}
-                        className={`rounded-none border border-solid border-black text-xs ${filtered ? '' : 'bg-white'}`}
-                      />
+                    <li key={tag.id}>
+                      <button key={tag.id} onClick={() => filterByTags(tag.id, filtered ? 'DEL' : 'ADD')}>
+                        <Chip
+                          clickable
+                          label={tag.name}
+                          className={`rounded-none border border-solid border-black text-xs ${filtered ? '' : 'bg-white'}`}
+                        />
+                      </button>
                     </li>
                   );
                 })}

@@ -90,9 +90,9 @@ const UserStats = ({ user, userInfo }: UserStatsProps) => {
                 </div>
               ))}
               {user.usedLabels.length > 30 && showTags !== user.usedLabels.length && (
-                <div className="text-lg hover:cursor-pointer" onClick={() => setShowTags(user.usedLabels.length)}>
+                <button className="text-lg hover:cursor-pointer" onClick={() => setShowTags(user.usedLabels.length)}>
                   <b>...</b>
-                </div>
+                </button>
               )}
             </div>
           </div>

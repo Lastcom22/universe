@@ -54,9 +54,9 @@ const ViewItemVideo = ({ page: item, languageId, slug }: { page: props; language
               <FontAwesomeIcon onClick={handleClickOpen} icon={faVideo as IconProp} size="sm" />
             </div>
           </div>
-          <div style={{ cursor: 'pointer' }} onClick={handleClickOpen}>
+          <button onClick={handleClickOpen} className='w-full'>
             <Player url={info?.url ?? ''} onClick={null} pip={true} controls={false} width={'100%'} height={170} light={true}></Player>
-          </div>
+          </button>
           <Link href={`/${slug}/${item.id}`} target={item.openNewPage ? '_blank' : '_parent'}>
             <CardContent className="z-10">
               <Typography gutterBottom variant="h6" component="div" className="quill-content line-clamp-1 overflow-hidden">

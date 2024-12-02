@@ -54,7 +54,7 @@ function getProviderButton(provider: Provider, settings?: EdgeConfig['login']) {
       return <CredentialsLogin provider={provider} settings={settings!} />;
     }
     default:
-      return <></>;
+      return <>...</>;
   }
 }
 

@@ -89,8 +89,7 @@ const ProfileConfig = ({ user, toggleToast, uploadFn }: { user?: User & { detail
     <>
       {loading && <Loader />}
       {!loading && (
-        <>
-          <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5">
             <TextField label={t('bio')} value={bio} onChange={(ev) => setBio(ev.target.value)} />
             <TextField label={t('web')} value={web} onChange={(ev) => setWeb(ev.target.value)} />
             <div>
@@ -109,7 +108,6 @@ const ProfileConfig = ({ user, toggleToast, uploadFn }: { user?: User & { detail
               <Button label={t('save')} onClick={() => void doSave()} />
             </div>
           </div>
-        </>
       )}
     </>
   );

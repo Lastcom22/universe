@@ -1,9 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { Button } from '@mui/material';
 import { api } from '@/utils/api';
-import { Checkbox, FormControlLabel, InputAdornment, TextField } from '@mui/material';
+import { Checkbox, FormControlLabel, InputAdornment, TextField, Button, CircularProgress } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { CircularProgress} from '@mui/material';
 import { useRouter } from 'next/router';
 import React, { useState, type BaseSyntheticEvent, useMemo } from 'react';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';

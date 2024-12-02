@@ -264,8 +264,7 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
   };
 
   return (
-    <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+    <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
@@ -273,10 +272,9 @@ const ConfigAbuseReport = ({ abuseReport }: { abuseReport: abuseReport[] }) => {
           columns={columns}
           initialState={initialState}
           pagination
-          components={{ Toolbar: CustomToolbar }}
+          slots={{ toolbar: CustomToolbar }}
         />
       </div>
-    </>
   );
 };
 

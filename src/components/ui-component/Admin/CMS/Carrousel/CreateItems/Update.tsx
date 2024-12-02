@@ -1,37 +1,24 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
+import { type SelectInput } from '@/components/ui-component/SelectWithTitle';
 import { api } from '@/utils/api';
-import { type AutocompleteRenderInputParams } from '@mui/material';
 import {
   InputLabel,
-  Tab,
-  Tabs,
-  IconButton,
-  Menu,
   MenuItem,
   Button,
-  FormGroup,
   CircularProgress,
   FormControlLabel,
   Checkbox
 } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
 import FormControl from '@mui/material/FormControl';
 import Select, { type SelectChangeEvent } from '@mui/material/Select';
-import TabPanel, { a11yProps } from '@/components/ui-component/TabPanel';
-import ClearIcon from '@mui/icons-material/Clear';
+import TabPanel from '@/components/ui-component/TabPanel';
 import { TextField } from '@mui/material';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { useTranslations } from 'next-intl';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { useRouter } from 'next/router';
-import React, { useState, useEffect, useMemo, useCallback, type BaseSyntheticEvent, type SyntheticEvent, useRef } from 'react';
+import React, { useState, useEffect, useMemo, type BaseSyntheticEvent, useRef } from 'react';
 import ArticleWithTitle from '@/components/ui-component/ArticleWithTitle';
 import type { dataCarrousel } from '@/pages/admin/config/cms_carousels/[id]/update';
 import InputFieldWithTitle from '@/components/ui-component/InputFieldWithTitle';
@@ -39,6 +26,7 @@ import ModalConfirmationDelete from '@/components/ui-component/ModalConfirmation
 import AddItemInfo from './info';
 import FlashMessage from '@/utils/flash-messages/messages';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
+import LanguageTabs from '@/components/ui-component/LanguageTabs';
 
 type LanguageInputInfo = {
   languageId: string;
@@ -49,7 +37,12 @@ type LanguageInputInfo = {
   };
 };
 
-const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dataCarrousel } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
+const UpdateItems = ({
+  data,
+  getLanguageId,
+  toggleToast,
+  uploadFn
+}: { data: dataCarrousel } & WithLanguageProps & WithSnackbarProps & WithUploadFileProps) => {
   const t = useTranslations('AdminConfig.UpdateCarrousel');
   const router = useRouter();
   const dialogRef = useRef();
@@ -58,19 +51,15 @@ const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dat
   const [position, setPosition] = useState(data?.position ?? 0);
   const [visible, setVisible] = useState(data?.visible ?? true);
   const [uploadedImages, setUploadedImages] = useState<string[]>([...(data?.image ? [data.image] : [])]);
-  const [imagen, setImage] = useState<File[]>([]);
+  const [imagen, setImagen] = useState<File[]>([]);
   const [value, setValue] = useState(0);
   const [imagePath, setImagePath] = useState<string>('');
   const [alingText, setAlingText] = useState<'DEFAULT' | 'TEXT_LEFT' | 'TEXT_RIGHT'>(data.textAlign);
   const [languageIds, setLanguageIds] = useState<string[]>([...data.translations.map((x) => x.langId)]);
 
-
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [openFlash, setOpenFlash] = useState(false);
-  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
-  const openMenu = Boolean(anchorEl);
-
 
   const { data: languageData } = api.language.getAll.useQuery();
 
@@ -139,18 +128,6 @@ const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dat
     setLanguageInputs((prev) => prev.filter((x) => x.languageId !== id));
   };
 
-  const handleClickMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(event.currentTarget);
-  };
-  const handleCloseMenu = () => {
-    setAnchorEl(null);
-  };
-
-  const OnClickNewValue = (val: string) => {
-    setLanguageIds((prev) => [...prev, val]);
-    setAnchorEl(null);
-  };
-
   const Update = api.carrousel.Update.useMutation();
 
   const handleClick = async () => {
@@ -171,7 +148,7 @@ const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dat
         setLoading(false);
         toggleToast(t('upload_image_error'));
       });
-    
+
       imageUrl = Array.isArray(result) && result.length > 0 ? result[0] ?? '' : '';
     }
 
@@ -214,7 +191,7 @@ const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dat
     if (!value) return;
 
     const fileList = Array.from(value);
-    setImage(fileList);
+    setImagen(fileList);
     // Display the new and old images
     const urlPromises = fileList.map((file) => {
       return new Promise((res) => {
@@ -234,8 +211,6 @@ const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dat
       .catch((err) => console.log(err));
   };
 
-  const ITEM_HEIGHT = 48;
-
   return (
     <>
       <ModalConfirmationDelete
@@ -246,53 +221,19 @@ const UpdateItems = ({ data, getLanguageId, toggleToast, uploadFn }: { data: dat
         messageDialog={t('messageDialog')}
         textButton={t('textButton')}
       />
-      <div className="w-full bg-white px-5 pb-10 pt-10 shadow shadow-gray-400">
+      <div className="w-full bg-white px-5 py-10 shadow shadow-gray-400">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
         <ArticleWithTitle title={data.type === 'VIDEO' ? t('updateVideo') : t('updateSlide')} />
-        <Tabs value={value} onChange={(e, newVal) => setValue(newVal as number)}>
-          {languageData
-            ?.filter((x) => languageIds.includes(x.id))
-            .map((lang, i) => {
-              return (
-                <Tab
-                  label={
-                    <div>
-                      <span>{lang.name}</span>
-                      {lang.id !== languageId ? (
-                        <IconButton onClick={() => removeLanguage(lang.id)} disabled={i !== value}>
-                          <ClearIcon sx={{ fontSize: 15 }} />
-                        </IconButton>
-                      ) : null}
-                    </div>
-                  }
-                  key={`${lang.abbreviation}-tab`}
-                  {...a11yProps(i)}
-                />
-              );
-            })}
-          {languageOptions.length > 0 && (
-            <IconButton onClick={handleClickMenu}>
-              <AddIcon />
-            </IconButton>
-          )}
-          <Menu
-            anchorEl={anchorEl}
-            open={openMenu}
-            onClose={handleCloseMenu}
-            PaperProps={{
-              style: {
-                maxHeight: ITEM_HEIGHT * 4.5,
-                width: '20ch'
-              }
-            }}
-          >
-            {languageOptions.map((lang) => (
-              <MenuItem key={lang.value} onClick={() => OnClickNewValue(lang.value)}>
-                {lang.text}
-              </MenuItem>
-            ))}
-          </Menu>
-        </Tabs>
+        <LanguageTabs
+          languageData={languageData}
+          languageIds={languageIds}
+          languageId={languageId}
+          languageOptions={languageOptions}
+          value={value}
+          setValue={setValue}
+          removeLanguage={removeLanguage}
+          setLanguageIds={setLanguageIds}
+        />
         {languageData
           ?.filter((x) => languageIds.includes(x.id))
           .map((lang, i) => {

@@ -1,6 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { Chart as ChartJS, registerables } from 'chart.js';
@@ -51,13 +51,18 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
     ?.fields.filter((fieldFilter) => fieldFilter.weight >= 0)
     .map((field) => field.name);
 
-  if (!labels_y || !labels_x || !labels_Plazo) return <></>;
+   if (!labels_y || !labels_x || !labels_Plazo) return null;
 
   function getRandomColor(): string {
     const letters = '0123456789ABCDEF';
     let color = '#';
+    const array = new Uint8Array(6);
+    crypto.getRandomValues(array);
     for (let i = 0; i < 6; i++) {
-      color += letters[Math.floor(Math.random() * 16)];
+      const value = array[i];
+      if (value !== undefined) {
+        color += letters[value % 16];
+      }
     }
     return color;
   }
@@ -163,7 +168,7 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
   };
 
   return (
-    <>
+    <div className="h-full w-full">
       {chartData.datasets && chartData.datasets.length > 0 ? (
         <>
           <h3>{title}</h3>
@@ -172,8 +177,6 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
           </div>
         </>
       ) : (
-        <>
-          <div className="h-full w-full">
             <Image
               alt="Image Default.."
               src={'/assets/images/imageDefaultEvaluationAnalytics.png'}
@@ -181,10 +184,8 @@ const SectionEvaluationViability = ({ groupedData, title }: { groupedData: Group
               height={500}
               className="align-center m-auto mt-5 h-auto max-h-96 w-full text-center"
             />
-          </div>
-        </>
       )}
-    </>
+    </div>
   );
 };
 

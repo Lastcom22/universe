@@ -33,8 +33,7 @@ export const ProgressBarCard = ({
   likeNumb
 }: ProgressBarCardProps) => {
   return (
-    <>
-      <div className="w-full">
+    <div className="w-full">
         <h3>{title}</h3>
         <div className="mt-10 flex w-full flex-1 flex-col rounded-lg shadow-2xl shadow-gray-300 ">
           <div className="flex flex-1 flex-row border-b-2 border-solid border-primary">
@@ -88,7 +87,6 @@ export const ProgressBarCard = ({
           </div>
         </div>
       </div>
-    </>
   );
 };
 export default ProgressBarCard;

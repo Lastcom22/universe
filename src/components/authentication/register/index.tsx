@@ -18,6 +18,7 @@ import withNotification, { type WithNotificationProps } from '@/hof/withNotifica
 import ExtraFieldDisplay from '@/components/ui-component/ExtraFieldDisplay';
 import type { EdgeConfig } from '@/types/edge_config';
 import { stripHtml } from '@/pages/admin/ideas';
+import { isValidEmail } from '@/utils/emailUtils';
 
 export type dataCity = {
   formattedAddress: string;
@@ -105,7 +106,7 @@ const Register = ({ settings, sendNotifications }: { settings: EdgeConfig['login
     // Validaciones
     if (!formValues.email) {
       newErrors.email = t('errors.email.required');
-    } else if (!/^\S+@\S+\.\S+$/.test(formValues.email)) {
+    } else if (!isValidEmail(formValues.email)) {
       newErrors.email = t('errors.email.invalid');
     } else if (!emailAvailability?.available) {
       newErrors.email = t('emailNotAVailable');
@@ -436,13 +437,13 @@ const Register = ({ settings, sendNotifications }: { settings: EdgeConfig['login
               {t('consentPart1')}
               <b>{t('consentPart')}</b>
               {t('consentPart2')}
-              <a href="" className="text-secondary">
+              <Link href="/terms-and-conditions" className="text-secondary">
                 {t('privacyPolicy')}
-              </a>
+              </Link>
               {t('consentPart3')}
-              <a href="" className="text-secondary">
+              <Link href="/privacy-policy" className="text-secondary">
                 {t('termsOfUse')}
-              </a>
+              </Link>
               {t('consentPart4')}
             </p>
 

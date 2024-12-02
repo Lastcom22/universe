@@ -29,25 +29,30 @@ const ViewFileItem = ({
 
   const [pdf, setPdf] = useState<string | null>(null);
 
-  const info = repositoryItem?.translations?.find((x) => x.langId === languageId) || repositoryItem?.translations[0];
+  const info = repositoryItem?.translations?.find((x) => x.langId === languageId) ?? repositoryItem?.translations[0];
+
+  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000000', '#ffffff');
 
   useEffect(() => {
     pdfjs.GlobalWorkerOptions.workerSrc = new URL('pdfjs-dist/build/pdf.worker.min.js', import.meta.url).toString();
   }, []);
 
   useEffect(() => {
-    repositoryItem.attachments.map((att) => {
-      const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(`https://storage.googleapis.com/${bucketName}/`, '')}`;
-      return fetch(path, {})
+    repositoryItem.attachments.forEach((att) => {
+      const path = `https://${bucketName}.storage.googleapis.com/${att.path.replace(
+        `https://storage.googleapis.com/${bucketName}/`,
+        ''
+      )}`;
+      fetch(path, {})
         .then((val) => val.arrayBuffer())
         .then((val) => {
           const blob = new Blob([val], { type: 'application/pdf' });
           setPdf(URL.createObjectURL(blob));
+        }).catch((err)=> {
+          console.log(err)
         });
     });
   }, [repositoryItem]);
-
-  const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY_DARK, '#000000', '#ffffff');
 
   return (
     <>

@@ -1,36 +1,39 @@
+import React, { type ReactElement } from 'react';
+import { type GetServerSidePropsContext } from 'next';
+import { get } from '@vercel/edge-config';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { prisma } from '@/server/db';
 import { getUserLocaleMessages } from '@/utils/messages';
 import type { Language, PageCollectionItemAttachment, PageItemToTranslation, PagesCollectionItems } from '@prisma/client';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../../';
-import UpdateItemArchive from '@/components/admin/cms/pageCollection/AddItems/ItemArchive/UpdateItem';
-import UpdateItemModal from '@/components/admin/cms/pageCollection/AddItems/ItemModal/UpdateItem';
-import UpdateItemLink from '@/components/admin/cms/pageCollection/AddItems/ItemLink/UpdateItem';
-import UpdateItemArticle from '@/components/admin/cms/pageCollection/AddItems/ItemArticle/UpdateItem';
-import UpdateItemVideo from '@/components/admin/cms/pageCollection/AddItems/ItemVideo/UpdateItem';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import { type EdgeConfig } from '@/types/edge_config';
+import VideoItemForm from '@/components/admin/cms/pages/pageCollection/items/video/VideoItemForm';
+import LinkItemForm from '@/components/admin/cms/pages/pageCollection/items/link/LinkItemForm';
+import ModalItemForm from '@/components/admin/cms/pages/pageCollection/items/modal/ModalItemForm';
+import ArticleItemForm from '@/components/admin/cms/pages/pageCollection/items/article/ArticleItemForm';
+import ArchiveItemForm from '@/components/admin/cms/pages/pageCollection/items/archive/ArchiveItemForm';
+import Admin from '../../';
+
+export type ItemsCollectionFull = PagesCollectionItems & {
+  translations: (PageItemToTranslation & { language: Language })[];
+  attachments: PageCollectionItemAttachment;
+};
 
 const UpdatePage = ({
   items
 }: {
-  items: PagesCollectionItems & {
-    translations: (PageItemToTranslation & { language: Language })[];
-    attachments: PageCollectionItemAttachment;
-  };
+  items: ItemsCollectionFull
 }) => {
   return (
     <>
-      {items.type === 'ARCHIVE' && <UpdateItemArchive item={items} />}
-      {items.type === 'MODAL' && <UpdateItemModal item={items} />}
-      {items.type === 'ARTICLE' && <UpdateItemArticle item={items} />}
-      {items.type === 'LINK' && <UpdateItemLink item={items} />}
-      {items.type === 'VIDEO' && <UpdateItemVideo item={items} />}
+      {items.type === 'ARCHIVE' && <ArchiveItemForm mode='edit' item={items} />}
+      {items.type === 'MODAL' && <ModalItemForm mode='edit' item={items} />}
+      {items.type === 'ARTICLE' && <ArticleItemForm mode='edit' item={items} />}
+      {items.type === 'LINK' && <LinkItemForm mode='edit' item={items} />}
+      {items.type === 'VIDEO' && <VideoItemForm mode='edit' item={items} />}
     </>
   );
 };

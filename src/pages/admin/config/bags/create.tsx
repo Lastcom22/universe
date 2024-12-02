@@ -1,16 +1,17 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
+import { get } from '@vercel/edge-config';
+import { type GetServerSidePropsContext } from 'next';
+
+import { getUserLocaleMessages } from '@/utils/messages';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
-import Admin from '..';
-import CreateBag from '@/components/admin/bags/CreateBag';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
+import BagForm from '@/components/admin/config/bags/BagForm';
+import Admin from '..';
 
 function Page() {
-  return <CreateBag />;
+  return <BagForm mode='create' />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

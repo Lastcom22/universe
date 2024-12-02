@@ -69,7 +69,7 @@ export const abuseReportTypeRouter = createTRPCRouter({
       });
     }),
 
-  Update: protectedProcedureAdmin
+  update: protectedProcedureAdmin
     .input(
       z.object({
         id: z.string(),

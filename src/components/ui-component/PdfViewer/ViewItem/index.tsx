@@ -32,8 +32,7 @@ const PdfViewerItems = ({ pdf }: { pdf: string }) => {
   }
 
   return (
-    <>
-      <div className={'overflow-hidden'}>
+    <div className={'overflow-hidden'}>
         <Document file={pdf} className="flex justify-center" onLoadSuccess={onDocumentLoadSuccess} loading={<CircularProgress />}>
           <Outline onItemClick={onItemClick} />
           <Page pageNumber={pageNumber} loading={<CircularProgress />} />
@@ -50,7 +49,6 @@ const PdfViewerItems = ({ pdf }: { pdf: string }) => {
           </button>
         </div>
       </div>
-    </>
   );
 };
 export default PdfViewerItems;

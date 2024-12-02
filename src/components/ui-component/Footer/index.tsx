@@ -22,7 +22,7 @@ const Footer = ({ settings }: { settings: EdgeConfig }) => {
   const powerBy = settings.home.power_by === 'true';
   const logoCapterra = settings.home.footer_capterra === 'true';
   const url = settings.home.footer_account_link;
-  const urlLogo = !url.startsWith('http://') && !url.startsWith('https://') ? 'http://' + url : url;
+  const urlLogo = !url.startsWith('http://') && !url.startsWith('https://') ? 'https://' + url : url;
 
   const { data: footer, isLoading: loadingFooter } = api.cmsMenuItem.getFooter.useQuery();
 

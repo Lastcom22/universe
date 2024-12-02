@@ -547,10 +547,10 @@ const AdminExpertArea = ({
           rowCount={data?.totalIdeas ?? 0}
           paginationMode="server"
           checkboxSelection
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: CustomToolbar }}
+          slots={{ toolbar: CustomToolbar }}
           filterModel={filterModel as GridFilterModel}
           onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
         />

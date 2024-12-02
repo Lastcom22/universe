@@ -45,3 +45,7 @@ env
 .turbo
 
 /creds
+
+#sonnar
+.scannerwork
+sonar-project.properties

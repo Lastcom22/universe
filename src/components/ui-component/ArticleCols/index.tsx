@@ -12,8 +12,7 @@ interface ArticleColsProps {
 
 export const ArticleCols = ({ image, title, description, link }: ArticleColsProps) => {
   return (
-    <>
-      <div className={`mx-2 flex w-full flex-col rounded-t-md  shadow shadow-slate-300 hover:shadow-slate-500 `}>
+    <div className={`mx-2 flex w-full flex-col rounded-t-md  shadow shadow-slate-300 hover:shadow-slate-500 `}>
         <a href={link}>
           <div className="z-2 absolute m-3  justify-self-start flex h-[2.5rem] w-[2.5rem] items-center rounded-full bg-white">
             <FontAwesomeIcon icon={faLink as IconProp} size="xs" className='m-auto' />
@@ -24,7 +23,6 @@ export const ArticleCols = ({ image, title, description, link }: ArticleColsProp
             <p>{description}</p>
           </div>
         </a></div>
-    </>
   );
 };
 

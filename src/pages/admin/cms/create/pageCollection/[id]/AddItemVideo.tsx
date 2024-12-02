@@ -1,16 +1,17 @@
+import React, { type ReactElement } from 'react';
+import { get } from '@vercel/edge-config';
+import { type GetServerSidePropsContext } from 'next';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../..';
-import Create from '@/components/admin/cms/pageCollection/AddItems/ItemVideo/Create';
-import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 import { type EdgeConfig } from '@/types/edge_config';
+import VideoItemForm from '@/components/admin/cms/pages/pageCollection/items/video/VideoItemForm';
+import Admin from '../..';
 
 const AddItemsVideo = ({ id }: { id: string }) => {
-  return <Create idPage={id} />;
+  return <VideoItemForm mode='create' idPage={id} />;
 };
 
 export default AddItemsVideo;

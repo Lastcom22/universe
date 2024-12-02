@@ -105,8 +105,7 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
   const newMessageMigrations = clientWithMessage && errors === 'notmatchPassword';
 
   return (
-    <>
-      <div>
+    <div>
         <div className="pb-1">
           {emailChangePassword && (
             <FlashMessage onClose={() => setOpenFlash(false)} open severity="info" message={t('sendEmailChangePassword')} />
@@ -205,7 +204,6 @@ const CredentialsLogin = ({ provider, settings }: Props) => {
           </div>
         )}
       </div>
-    </>
   );
 };
 

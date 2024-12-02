@@ -1,10 +1,10 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable prefer-const */
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable prefer-const */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { useState, useEffect, useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
@@ -204,57 +204,53 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
             } max-sm:py-4 lg:mt-0 lg:gap-3 `}
           >
             {isRepsol ? (
-              <>
-                <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenType(!openType)}>
+              <button className="hover: flex hover:text-secondary" onClick={() => setOpenType(!openType)}>
                   {t('filters.type')}
                   {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-                </div>
-              </>
+                </button>
             ) : (
-              <>
-                {multilanguage && (
-                  <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
+               multilanguage && (
+                  <button className="hover: flex hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
                     {t('filters.language')}
                     {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-                  </div>
-                )}
-              </>
+                  </button>
+                )
             )}
-            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
+            <button className="hover: flex hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}
               {openCategory ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
+            </button>
             {session && (
-              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenStatus(!openStatus)}>
+              <button className="hover: flex hover:text-secondary" onClick={() => setOpenStatus(!openStatus)}>
                 {t('filters.status')}
                 {openStatus ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-              </div>
+              </button>
             )}
-            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenLocation(!openLocation)}>
+            <button className="hover: flex hover:text-secondary" onClick={() => setOpenLocation(!openLocation)}>
               {t('filters.location')}
               {openLocation ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
-            <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenContest(!openContest)}>
+            </button>
+            <button className="hover: flex hover:text-secondary" onClick={() => setOpenContest(!openContest)}>
               {t('filters.contest')}
               {openContest ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-            </div>
+            </button>
             {showFilterTags && (
-              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
+              <button className="hover: flex hover:text-secondary" onClick={() => setOpenTags(!openTags)}>
                 {t('filters.tags')}
                 {openTags ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-              </div>
+              </button>
             )}
             {bags && bags.length > 0 && (
-              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenBag(!openBag)}>
+              <button className="hover: flex hover:text-secondary" onClick={() => setOpenBag(!openBag)}>
                 {t('filters.bags')}
                 {openBag ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-              </div>
+              </button>
             )}
             {showFilterOthers && (
-              <div className="hover: flex hover:cursor-pointer hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
+              <button className="hover: flex hover:text-secondary" onClick={() => setOpenOthers(!openOthers)}>
                 {t('filters.others')}
                 {openOthers ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-              </div>
+              </button>
             )}
           </div>
         </div>

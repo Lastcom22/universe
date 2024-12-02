@@ -84,8 +84,7 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
   ];
 
   return (
-    <>
-      <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
+    <div className="h-full min-h-fit w-full bg-white" style={{ height: 500 }}>
         <DataGridPremium
           apiRef={apiRef}
           localeText={localeText}
@@ -97,10 +96,9 @@ const ExpertAreaConfig = ({ forms }: { forms: ExpertForm[] }) => {
           columnVisibilityModel={{
             state: false
           }}
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
-    </>
   );
 };
 

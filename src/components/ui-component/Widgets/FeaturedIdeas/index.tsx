@@ -24,9 +24,8 @@ const FeaturedIdeas = ({ widget, setting }: { widget: WidgetType & { content: Fe
     }
   });
 
-  if (!data) {
-    return <></>;
-  }
+  if (!data) return null;
+
   const [ideas, total] = data;
 
   return (

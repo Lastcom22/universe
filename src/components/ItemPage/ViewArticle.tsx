@@ -1,6 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
-//import useLocalizeOrDefault from '@/hooks/useLocalizeOrDefault';
 import React from 'react';
 import parse from 'html-react-parser';
 import type { Language, PageCollectionItemAttachment, PageItemCollectionToTranslation, PagesCollectionItems } from '@prisma/client';
@@ -9,7 +7,6 @@ import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
 import { env } from '@/env.mjs';
-//import type { PageItemToTranslation, Language } from '@prisma/client';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -19,7 +16,7 @@ type CollectionItemFull = PagesCollectionItems & {
 const ViewArticleItem = ({
   repositoryItem: CollectionItem,
   getLanguageId
-}: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
+}: { repositoryItem: CollectionItemFull } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
@@ -27,7 +24,7 @@ const ViewArticleItem = ({
 
   const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
-  const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
+  const info = CollectionItem?.translations?.find((x) => x.langId === languageId) ?? CollectionItem?.translations[0];
   return (
     <>
       <div className="flex w-full">

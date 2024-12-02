@@ -10,8 +10,7 @@ interface ArticleContentProps {
 
 export const ArticleContent = ({ image, title, description }: ArticleContentProps) => {
   return (
-    <>
-      <div
+    <div
         className={`
         flex flex-1 flex-col`}
       >
@@ -26,7 +25,6 @@ export const ArticleContent = ({ image, title, description }: ArticleContentProp
           </div>
         </div>
       </div>
-    </>
   );
 };
 

@@ -122,8 +122,7 @@ const CardWidgetViewItem = ({
   }
 
   return (
-    <>
-      <div className="w-full bg-white pb-9" style={{ height: 500 }}>
+    <div className="w-full bg-white pb-9" style={{ height: 500 }}>
         <div className="my-3">
           <Button
             onClick={() => {
@@ -136,7 +135,6 @@ const CardWidgetViewItem = ({
         </div>
         <DataGridPremium columns={columns} localeText={localeText} pagination rows={data} />
       </div>
-    </>
   );
 };
 

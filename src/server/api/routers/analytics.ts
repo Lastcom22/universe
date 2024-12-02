@@ -863,9 +863,9 @@ export const analyticsCSV = createTRPCRouter({
       const totalInfo = filteredObjectsContest?.reduce(
         (acc, elem) => {
           return {
-            views: acc.views + elem.idea?.totalViews ?? 0,
-            comments: acc.comments + elem.idea?.totalComments ?? 0,
-            voted: acc.voted + elem.idea?.totalVotes ?? 0
+            views: acc.views + elem.idea?.totalViews,
+            comments: acc.comments + elem.idea?.totalComments,
+            voted: acc.voted + elem.idea?.totalVotes
           };
         },
         { views: 0, comments: 0, voted: 0 }

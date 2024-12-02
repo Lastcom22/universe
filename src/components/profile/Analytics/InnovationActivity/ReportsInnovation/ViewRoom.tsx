@@ -162,8 +162,7 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
         <div className="my-16">
           <h4>{t('roomIdeas')}</h4>
           {dataValues?.every((value) => value === 0) ? (
-            <>
-              <Image
+            <Image
                 alt={'error'}
                 src="/assets/images/AnalyticsNone.png"
                 className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -171,19 +170,15 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
                 height={0}
                 sizes="100vw"
               />
-            </>
           ) : (
-            <>
-              <Line options={options} data={dataChart} />
-            </>
+            <Line options={options} data={dataChart} />
           )}
         </div>
 
         <div className="my-16">
           <h4>{t('ideasRCategory')}</h4>
           {dataRoomChart?.every((value) => value === 0) ? (
-            <>
-              <Image
+            <Image
                 alt={'error'}
                 src="/assets/images/AnalyticsNone.png"
                 className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -191,11 +186,8 @@ const ViewRoom = ({ dateStart, dateEnd, rawDateStar, rawDateEnd, id, getLanguage
                 height={0}
                 sizes="100vw"
               />
-            </>
           ) : (
-            <>
-              <Bar options={options} data={dataCategory} />
-            </>
+            <Bar options={options} data={dataCategory} />
           )}
         </div>
 

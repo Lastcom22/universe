@@ -1,5 +1,4 @@
 import { TextField } from '@mui/material';
-import { type BaseSyntheticEvent } from 'react';
 import TitleRequired from '@/components/ui-component/TitleRequired';
 import Image from 'next/image';
 import React from 'react';
@@ -12,7 +11,7 @@ interface InputFieldWithTitleProps {
   subtitle?: string;
   containerClassName?: string;
   type: string;
-  onChange: (e: BaseSyntheticEvent) => void;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   images?: string[];
   inputProps: { accept?: string[]; multiple: boolean };
   removeImgCallback?: (url: string) => void;
@@ -31,8 +30,7 @@ export const InputFieldWithTitle = ({
   removeImgCallback
 }: InputFieldWithTitleProps) => {
   return (
-    <>
-      <div className={`my-5 w-full ${containerClassName ?? ''}`}>
+    <div className={`my-5 w-full ${containerClassName ?? ''}`}>
         <TitleRequired id={id} title={title} required={required} />
 
         <div className="my-3 flex w-full items-center rounded-lg shadow shadow-slate-400">
@@ -57,7 +55,6 @@ export const InputFieldWithTitle = ({
           </div>
         )}
       </div>
-    </>
   );
 };
 export default InputFieldWithTitle;

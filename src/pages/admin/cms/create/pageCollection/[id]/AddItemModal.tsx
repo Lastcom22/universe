@@ -1,16 +1,17 @@
+import React, { type ReactElement } from 'react';
+import { get } from '@vercel/edge-config';
+import { type GetServerSidePropsContext } from 'next';
+
 import { GUARDS, LAYOUT } from '@/constants';
 import Layout from '@/layout';
 import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
-import React, { type ReactElement } from 'react';
-import Admin from '../..';
-import Create from '@/components/admin/cms/pageCollection/AddItems/ItemModal/Create';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
+import ModalItemForm from '@/components/admin/cms/pages/pageCollection/items/modal/ModalItemForm';
+import Admin from '../..';
 
 const AddItemsModal = ({ id }: { id: string }) => {
-  return <Create idPage={id} />;
+  return <ModalItemForm mode='create' idPage={id} />;
 };
 
 export default AddItemsModal;

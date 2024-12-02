@@ -4,7 +4,7 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '..';
-import CreateCity from '@/components/admin/cities/CreateCity';
+import CreateCity from '@/components/admin/config/cities/CityCreate';
 import { get } from '@vercel/edge-config';
 import { env } from '@/env.mjs';
 

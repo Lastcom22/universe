@@ -140,9 +140,9 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
               <p>{comment?.body}</p>
             </div>
             {possibleTranslation && (
-              <div className="mb-1 mt-3 flex text-secondary hover:cursor-pointer" onClick={asynTranslations}>
-                <p className="text-xs underline">{t('viewTranslations')}</p>
-              </div>
+              <button className="mb-1 mt-3 flex text-xs text-secondary underline" onClick={asynTranslations}>
+                {t('viewTranslations')}
+              </button>
             )}
             {translations && (
               <>
@@ -163,14 +163,14 @@ const CommentView = ({ comment, settings }: { comment: CommentIdeaView; settings
             )}
             <div className="flex flex-row justify-end">
               {comment.userId == user?.id && (
-                <p className="hover:cursor-pointer" onClick={() => setOpen(true)}>
+                <button onClick={() => setOpen(true)}>
                   {isDeleting && (
                     <span className="m-1 justify-end">
                       <CircularProgress size={15} />
                     </span>
                   )}
                   <FontAwesomeIcon icon={faTrash as IconProp} size="xs" className="ml-auto mt-2 text-secondary" />
-                </p>
+                </button>
               )}
               <p className="hover:cursor-pointer">
                 {comment.userId !== user?.id && ComplaintsForUser && (

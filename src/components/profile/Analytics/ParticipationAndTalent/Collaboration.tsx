@@ -115,8 +115,7 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
       </div>
       <div className="mt-14">
         {commentsEmpty && votedEmpty ? (
-          <>
-            <Image
+          <Image
               alt={'error'}
               src="/assets/images/AnalyticsNone.png"
               className="align-center m-auto mt-5 h-auto max-h-96 w-full  border text-center"
@@ -124,11 +123,8 @@ const Collaboration = ({ dateStart, dateEnd, rawDateStar, rawDateEnd }: PropsAna
               height={0}
               sizes="100vw"
             />
-          </>
         ) : (
-          <>
-            <Line options={options} data={dataChart} />
-          </>
+          <Line options={options} data={dataChart} />
         )}
       </div>
     </div>

@@ -1,4 +1,4 @@
-import DetailPermission from '@/components/permissions/DetailPermission';
+import DetailPermission from '@/components/admin/config/permissions/DetailPermission';
 import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';

@@ -7,8 +7,7 @@ const IdeaMainPanel = ({ idea }: { idea: IdeaView }) => {
   const t = useTranslations('IdeaDetail');
 
   return (
-    <>
-      <div className="my-4 mb-5 rounded border bg-white shadow-md">
+    <div className="my-4 mb-5 rounded border bg-white shadow-md">
         <div className="p-4">
           <ContentCopyIcon fontSize="small" /> {t('mainIdea')}
         </div>
@@ -24,7 +23,6 @@ const IdeaMainPanel = ({ idea }: { idea: IdeaView }) => {
           })}
         </div>
       </div>
-    </>
   );
 };
 

@@ -399,8 +399,17 @@
         "fieldLastmodification": "Fecha de ultima modificacion",
         "fieldAction": "Acciones",
         "addReportType": "Añadir Abuse Report Type",
-        "view":"Ver",
-        "delete":"¿Borrar?",
+        "viewContent": {
+          "detailsView": "DETALLES DEL TIPO DE REPORTE DE ABUSO",
+          "TypeName": "Nombre del Tipo",
+          "Translations": "Traducciones",
+          "details": "Detalles",
+          "title": "Nombre",
+          "createArt": "Fecha de creación",
+          "updateArt": "Fecha de modificación"
+        },
+        "view": "Ver",
+        "delete": "¿Borrar?",
         "edit": "Editar",
         "CreateReportType": {
           "flashMessage": {
@@ -1877,7 +1886,7 @@
       "position": "Posición",
       "max_100_chars": "Maximo 100 caracteres",
       "remove_repository_item_title": "Borrando elemento de repositorio",
-      "remove_repository_item": "¿Seguro que quieres borrar '{name}'?",
+      "remove_repository_item": "¿Seguro que quieres borrar",
       "remove_repository_item_cancel": "Cancelar",
       "remove_repository_item_remove": "Borrar",
       "page_directoryAndCollection": {

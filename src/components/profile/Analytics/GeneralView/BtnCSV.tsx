@@ -37,13 +37,11 @@ const GeneralViewCSV: React.FC<{ columnsCSV: string[][]; startDate: Date; endDat
   };
 
   return (
-    <>
-      <div className="flex justify-end">
+    <div className="flex justify-end">
         <Button variant="outlined" startIcon={<CloudDownloadIcon />} onClick={downloadCsv}>
           {t('download')}
         </Button>
       </div>
-    </>
   );
 };
 

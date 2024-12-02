@@ -88,8 +88,7 @@ function SearchContest({
   const isAllowedToCreateaContest = checkPermission('create_contest');
 
   return (
-    <>
-      <div>
+    <div>
         <div
           className={`inset-x-0 ${cmsDisabled ? 'z-50' : 'z-10'} w-full sm:ideation-top ${
             cmsDisabled ? '-mt-10' : 'max-sm:mt-[-43px] sm:mt-14 sm:bg-neutral-200'
@@ -98,10 +97,10 @@ function SearchContest({
         >
           <div className="w-10/12 p-2">
             <div className={`mx-auto flex w-64 ${cmsDisabled ? '' : 'border-t border-white pt-3'}  text-center text-sm`}>
-              <div className="flex text-xs hover:cursor-pointer hover:text-secondary" onClick={() => setOpen(!open)}>
+              <button className="flex text-xs hover:text-secondary" onClick={() => setOpen(!open)}>
                 {t('Filter')}
                 {open ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}{' '}
-              </div>
+              </button>
             </div>
           </div>
           <Collapse in={open} timeout="auto" className="rounded-lg bg-neutral-200 px-4 py-1 lg:mt-[-9px]">
@@ -185,7 +184,6 @@ function SearchContest({
           </>
         )}
       </div>
-    </>
   );
 }
 

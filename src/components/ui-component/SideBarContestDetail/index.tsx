@@ -26,8 +26,7 @@ const SidebarContestDetail = ({
   const isAllowed = checkPermission('update_contest');
 
   return (
-    <>
-      <div className={`flex w-1/4 flex-col gap-5 rounded max-sm:w-full ${!isAllowed ? 'mt-16 pt-4' : ''} `}>
+    <div className={`flex w-1/4 flex-col gap-5 rounded max-sm:w-full ${!isAllowed ? 'mt-16 pt-4' : ''} `}>
         {isAllowed && <ContestActionBar contest={contest} />}
 
         {contest.startDate <= now && endDate >= now && (
@@ -41,7 +40,6 @@ const SidebarContestDetail = ({
           <ContestVisibilityStatus contest={contest} getLanguageId={getLanguageId} />
         )}
       </div>
-    </>
   );
 };
 

@@ -83,8 +83,7 @@ const EditPage = ({
       });
   };
   return (
-    <>
-      <div className="h-full min-h-fit w-full bg-white p-6">
+    <div className="h-full min-h-fit w-full bg-white p-6">
         {getWidgetEditor(widget, { updateFn })}
         {widget.widget.label !== 'Carrousel' && widget.widget.label !== 'cards' && (
           <section className="flex items-end gap-3">
@@ -105,7 +104,6 @@ const EditPage = ({
           </section>
         )}
       </div>
-    </>
   );
 };
 

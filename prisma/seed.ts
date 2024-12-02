@@ -6,7 +6,7 @@ import countries from './data/countries.json';
 const prisma = new PrismaClient();
 
 const createKarma = async () => {
-  const formattedKarma = karmaPoints.map(({ id, ...k }) => k);
+  const formattedKarma = karmaPoints.map(({ id: _, ...k }) => k);
   await prisma.karma.createMany({
     data: formattedKarma,
     skipDuplicates: true
@@ -198,7 +198,7 @@ async function main() {
     }
   });
 
-  const cms = await prisma.role.create({
+  await prisma.role.create({
     data: {
       name: 'CMS',
       permissions: {
@@ -207,7 +207,7 @@ async function main() {
     }
   });
 
-  const expert = await prisma.role.create({
+  await prisma.role.create({
     data: {
       name: 'EXPERT',
       permissions: {
@@ -224,7 +224,7 @@ async function main() {
     }
   });
 
-  const backoffice = await prisma.role.create({
+  await prisma.role.create({
     data: {
       name: 'BACKOFFICE',
       permissions: {
@@ -288,7 +288,7 @@ async function main() {
     }
   });
 
-  const notificationLifeCycleInitial = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: lifeCycleInitial.id,
       name: 'Notificación del estado Initial',
@@ -342,7 +342,7 @@ async function main() {
     }
   });
 
-  const notificationLifeCycleSelected = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: lifeCycledSelected.id,
       name: 'Notificación del estado Seleccionada',
@@ -394,7 +394,7 @@ async function main() {
     }
   });
 
-  const notificationLifeCycleImprove = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: lifeCycledImprove.id,
       name: 'Notificación del estado Necesita mejorar',
@@ -446,7 +446,7 @@ async function main() {
     }
   });
 
-  const notificationLifeCyclePlanned = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: lifeCycledPlanned.id,
       name: 'Notificación del estado Planificada',
@@ -498,7 +498,7 @@ async function main() {
     }
   });
 
-  const notificationLifeCycleImplanted = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: lifeCycledImplanted.id,
       name: 'Notificación del estado Implantada',
@@ -550,7 +550,7 @@ async function main() {
     }
   });
 
-  const notificationLifeCycleArchived = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: lifeCycledArchived.id,
       name: 'Notificación del estado Archivada',
@@ -602,7 +602,7 @@ async function main() {
     }
   });
 
-  const notificationLifeCycleFuture = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: lifeCycledFuture.id,
       name: 'Notificación del estado A futuro',
@@ -660,7 +660,7 @@ async function main() {
     }
   });
 
-  const ideaTest = await prisma.idea.create({
+  await prisma.idea.create({
     data: {
       description:
         "Hide when guests come over lick arm hair for throw down all the stuff in the kitchen pooping rainbow while flying in a toasted bread costume in space. Claw your carpet in places everyone can see - why hide my amazing artistic clawing skills?. Lick the curtain just to be annoying flex claws on the human's belly and purr like a lawnmower but have secret plans why dog in house? i'm the sole ruler of this home and its inhabitants smelly, stupid dogs, inferior furballs time for night-hunt, human freakout and growl at dogs in my sleep mouse hell is other people. Destroy dog chase little red dot someday it will be mine! eat all the power cords so lick human with sandpaper tongue munch on tasty moths vommit food and eat it again small kitty warm kitty little balls of fur. Funny little cat chirrup noise shaking upright tail when standing next to you eat half my food and ask for more. Bleghbleghvomit my furball really tie the room together run at 3am eat a rug and furry furry hairs everywhere oh no human coming lie on counter don't get off counter but howl on top of tall thing. Fish i must find my red catnip fishy fish tuxedo cats always looking dapper look at dog hiiiiiisssss yet jump on human and sleep on her all night long be long in the bed, purr in the morning and then give a bite to every human around for not waking up request food, purr loud scratch the walls, the floor, the windows, the humans. What the heck just happened, something feels fishy good morning sunshine hunt anything that moves, but if it fits, i sits i vomit in the bed in the middle of the night, and ask for petting stinky cat. Stuff and things lick arm hair. Kitty run to human with blood on mouth from frenzied attack on poor innocent mouse, don't i look cute? love to play with owner's hair tie yet hopped up on catnip, climb leg. Spill litter box, scratch at owner, destroy all furniture, especially couch. Nyan nyan goes the cat, scraaaaape scraaaape goes the walls when the cat murders them with its claws annoy the old grumpy cat, start a fight and then retreat to wash when i lose sleep on my human's head and find a way to fit in tiny box and leave hair everywhere. Lick master's hand at first then bite because im moody ptracy, so milk the cow try to hold own back foot to clean it but foot reflexively kicks you in face, go into a rage and bite own foot, hard meow meow pee in shoe, or roll over and sun my belly yet my water bowl is clean and freshly replenished, so i'll drink from the toilet. I show my fluffy belly but it's a trap! if you pet it i will tear up your hand sleeping in the box give me some of your food give me some of your food give me some of your food meh, i don't want it missing until dinner time.",
@@ -702,7 +702,7 @@ async function main() {
     }
   });
 
-  const ideaContestRelation = await prisma.ideaToContest.create({
+  await prisma.ideaToContest.create({
     data: {
       ideaId: ideaConcurso.id,
       contestId: contest.id
@@ -711,7 +711,7 @@ async function main() {
 
   await createKarma();
 
-  const widgets = await prisma.widget.createMany({
+  await prisma.widget.createMany({
     data: [
       {
         name: 'HTML',
@@ -760,7 +760,7 @@ async function main() {
     ]
   });
 
-  const homePageCMS = await prisma.page.create({
+  await prisma.page.create({
     data: {
       title: 'Home',
       type: 'PAGE',
@@ -768,7 +768,7 @@ async function main() {
     }
   });
 
-  const pageIdeation = await prisma.page.create({
+  await prisma.page.create({
     data: {
       title: 'Ideations',
       type: 'PAGE',
@@ -777,7 +777,7 @@ async function main() {
     }
   });
 
-  const coutriesAll = await prisma.countries.createMany({
+  await prisma.countries.createMany({
     data: countries,
     skipDuplicates: true
   });
@@ -789,7 +789,7 @@ async function main() {
     });
 
     // Crear expertFormQuestion para "Alineamiento estratégico" en el form "Tech"
-    const strategyAlign = await tx.expertFormQuestion.create({
+    await tx.expertFormQuestion.create({
       data: {
         name: 'Alineamiento estratégico',
         weight: 50,
@@ -808,7 +808,7 @@ async function main() {
     });
 
     // Crear expertFormQuestion para "Satisfacción empleados" en el form "Tech"
-    const employeeSatisfaction = await tx.expertFormQuestion.create({
+    await tx.expertFormQuestion.create({
       data: {
         name: 'Satisfacción empleados',
         weight: 30,
@@ -827,7 +827,7 @@ async function main() {
     });
 
     // Crear expertFormQuestion para "Satisfacción clientes" en el form "Tech"
-    const clientSatisfaction = await tx.expertFormQuestion.create({
+    await tx.expertFormQuestion.create({
       data: {
         name: 'Satisfacción clientes',
         weight: 20,
@@ -848,7 +848,7 @@ async function main() {
 
   await prisma.$transaction(async (tx) => {
     const viabilityForm = await tx.expertForm.create({ data: { type: ExpertFormType.VIABILITY, name: 'Viability Questionnaire' } });
-    const cost = await tx.expertFormQuestion.create({
+    await tx.expertFormQuestion.create({
       data: {
         name: 'Coste',
         weight: 1,
@@ -865,7 +865,7 @@ async function main() {
         }
       }
     });
-    const term = await tx.expertFormQuestion.create({
+    await tx.expertFormQuestion.create({
       data: {
         name: 'Plazo',
         weight: 1,
@@ -882,7 +882,7 @@ async function main() {
         }
       }
     });
-    const benefit = await tx.expertFormQuestion.create({
+    await tx.expertFormQuestion.create({
       data: {
         name: 'Beneficio',
         weight: 1,
@@ -901,7 +901,7 @@ async function main() {
     });
   });
 
-  const notificationWithoutActivity = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: 'NotificationWithoutActivity',
       name: 'Sin actividad mensual',
@@ -1041,7 +1041,7 @@ async function main() {
     }
   });
 
-  const NotificationMonth = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: 'NotificationMonth',
       name: 'Notificacion con la actividad mensual para el usuario',
@@ -1201,7 +1201,7 @@ async function main() {
     }
   });
 
-  const NotificationExpertWeekly = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       code: 'ExpertWeekly',
       name: 'Notificación semanal para expertos',
@@ -1461,7 +1461,7 @@ Ir a mi Área de Experto
     return email;
   }
 
-  const notificationNoticePriorToStartContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Reto programado: faltan dos días para que comience.',
       oneTimeNotification: false,
@@ -1497,7 +1497,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const notificationInitContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'El reto ha iniciado',
       oneTimeNotification: false,
@@ -1533,7 +1533,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const NotificationHalfOfTheParticipationPhaseContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: '¿Participas ya en el reto?',
       oneTimeNotification: false,
@@ -1569,7 +1569,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const NotificationInitVotingContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Vota por tus ideas favoritas del reto',
       oneTimeNotification: false,
@@ -1605,7 +1605,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const NotificationInitDeliberationInContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Comienza la fase de deliberación del reto',
       oneTimeNotification: false,
@@ -1641,7 +1641,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const AdvanceNoticeAtTheEndOfTheContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Está a punto de terminar el reto',
       oneTimeNotification: false,
@@ -1677,7 +1677,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const DateEndContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Reto finalizado',
       oneTimeNotification: false,
@@ -1713,7 +1713,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const RelatedIdea = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Un experto marca tu idea como similar',
       oneTimeNotification: false,
@@ -1749,7 +1749,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const ReceiveCommentOnIdea = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Alguien ha comentado tu idea',
       oneTimeNotification: false,
@@ -1785,7 +1785,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const IdeaDuplicate = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Un experto ha marcado tu idea como duplicada',
       oneTimeNotification: false,
@@ -1821,7 +1821,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const CreateIdeaInRoom = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Gracias por tu idea en sala',
       oneTimeNotification: false,
@@ -1857,7 +1857,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const ReceiveVoteOnIdea = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Voto en idea',
       oneTimeNotification: false,
@@ -1893,7 +1893,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const RoomMembershipForYouAdded = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Solicitud para entrar a sala',
       oneTimeNotification: false,
@@ -1929,7 +1929,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const RoomAccessRequestAdded = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Solicitud aceptada',
       oneTimeNotification: false,
@@ -1965,7 +1965,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const RoomAccessRequestRejected = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Solicitud Rechazada',
       oneTimeNotification: false,
@@ -2001,7 +2001,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const AddedYouToARoom = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Añadido a una sala',
       oneTimeNotification: false,
@@ -2037,7 +2037,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const ExpelledYouFromARoom = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Expulsado de una sala',
       oneTimeNotification: false,
@@ -2073,7 +2073,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const IAbandonedRoom = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Un usuario ha abandonado la sala.',
       oneTimeNotification: false,
@@ -2109,7 +2109,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const RegistrationConfirmation = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Confirmar mi cuenta',
       oneTimeNotification: false,
@@ -2144,7 +2144,7 @@ Ir a mi Área de Experto
       }
     }
   });
-  const IdeaInContest = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Idea en Reto',
       oneTimeNotification: false,
@@ -2180,7 +2180,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const FeaturedIdea = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Idea destacada',
       oneTimeNotification: false,
@@ -2218,7 +2218,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const ReceiveContributionOnIdea = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Contribución recibida',
       oneTimeNotification: false,
@@ -2256,7 +2256,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const AcceptedContributionOnIdea = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Contribución Aceptada',
       oneTimeNotification: false,
@@ -2292,7 +2292,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const expertEvaluationScopeV = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Idea en tu area de experto',
       oneTimeNotification: false,
@@ -2328,7 +2328,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const expertChangeEvaluationScope = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Cambió de categoría',
       oneTimeNotification: false,
@@ -2364,7 +2364,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const InvitationToCoCreate = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Invitación a cocrear una idea',
       oneTimeNotification: false,
@@ -2400,7 +2400,7 @@ Ir a mi Área de Experto
     }
   });
 
-  const ChangePassword = await prisma.notification.create({
+  await prisma.notification.create({
     data: {
       name: 'Cambio de contraseña',
       oneTimeNotification: false,

@@ -142,10 +142,10 @@ const ConfigAbuseReport = ({ getLanguageId }: WithLanguageProps) => {
           initialState={initialState}
           pagination
           checkboxSelection
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
       </div>
     </>

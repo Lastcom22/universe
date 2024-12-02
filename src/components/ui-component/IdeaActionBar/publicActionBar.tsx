@@ -33,8 +33,7 @@ const IdeaActionBarPublic = ({ idea }: { idea: IdeaView }) => {
   };
 
   return (
-    <>
-      <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
+    <div className="fixed bottom-0 right-0 z-20 my-2 -mb-1 flex w-full flex-row justify-center bg-white p-3 max-sm:gap-3 sm:static sm:z-0 sm:mb-2 sm:justify-end sm:bg-transparent sm:p-0">
         <PopoverSocialMedia idea={idea} anchorEl={anchorEl} open={openPopover} closePopover={handleClosePopover} />
         <Tooltip title={t('share')}>
           <div>
@@ -73,7 +72,6 @@ const IdeaActionBarPublic = ({ idea }: { idea: IdeaView }) => {
           </div>
         </Tooltip>
       </div>
-    </>
   );
 };
 

@@ -12,8 +12,7 @@ interface UserExpertProps {
 
 const UserExpertInfo = ({ user }: UserExpertProps) => {
   return (
-    <>
-      <div className="rounded border bg-white p-5 shadow-md">
+    <div className="rounded border bg-white p-5 shadow-md">
         <div className="flex w-full flex-row">
           <div>
             {user.categories.map((c) => (
@@ -25,7 +24,6 @@ const UserExpertInfo = ({ user }: UserExpertProps) => {
           </div>
         </div>
       </div>
-    </>
   );
 };
 

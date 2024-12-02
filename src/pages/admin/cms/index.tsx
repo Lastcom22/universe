@@ -269,10 +269,10 @@ const AdminCms = ({ pages, setting }: { pages: prop[]; setting: EdgeConfig }) =>
           columnVisibilityModel={{
             state: false
           }}
-          componentsProps={{
+          slotProps={{
             filterPanel: { sx: { maxWidth: '90vw' } }
           }}
-          components={{ Toolbar: Toolbar }}
+          slots={{ toolbar: Toolbar }}
         />
 
         <Backdrop open={open} />

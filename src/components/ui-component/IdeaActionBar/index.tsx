@@ -197,12 +197,12 @@ const IdeaActionBar = ({
       </div>
       {ideaToUser?.hasVoted ||
         (ideaToUser?.hasLiked && (
-          <div className="mb-6 flex flex-row justify-end text-xs hover:cursor-pointer" onClick={doSilence}>
+          <button className="mb-6 flex flex-row justify-end text-xs hover:cursor-pointer" onClick={doSilence}>
             {t('mute-notifications')}
             <span className="px-2">
               <FontAwesomeIcon icon={faVolumeXmark as IconProp} />
             </span>
-          </div>
+          </button>
         ))}
     </>
   );

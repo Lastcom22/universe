@@ -4,7 +4,7 @@ import { type ReactElement } from 'react';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
 import Admin from '../../..';
-import ViewAbuseReportTypes from '@/components/admin/abuseReportType/ViewAbuseReportType';
+import ViewAbuseReportTypes from '@/components/admin/config/abuseReportType/AbuseReportTypeView';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 

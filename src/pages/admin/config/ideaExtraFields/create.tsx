@@ -1,4 +1,4 @@
-import CreateIdeaExtraField from '@/components/ideaExtraField/CreateIdeaExtraField';
+import CreateIdeaExtraField from '@/components/admin/config/ideaExtraField/CreateIdeaExtraField';
 import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import Layout from '@/layout';

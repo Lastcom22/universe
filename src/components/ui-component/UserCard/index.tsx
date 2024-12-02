@@ -30,12 +30,11 @@ const UserCard = ({ user, setting }: UserCardProps) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <>
-      <Link href={`/users/${user.id}/view`}>
-        <div
+    <Link href={`/users/${user.id}/view`}>
+        <button
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="relative rounded-md border-2 bg-white px-3 py-8 hover:shadow-md"
+          className="relative rounded-md border-2 bg-white px-3 py-8 hover:shadow-md w-full text-start"
         >
           <div>
             <NameWithInitial
@@ -67,9 +66,8 @@ const UserCard = ({ user, setting }: UserCardProps) => {
               </div>
             </div>
           )}
-        </div>
+        </button>
       </Link>
-    </>
   );
 };
 

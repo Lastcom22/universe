@@ -74,8 +74,7 @@ const ListUsers = ({
   }
 
   return (
-    <>
-      <div className="w-full">
+    <div className="w-full">
         <BreadcrumbsIdea />
         <div className="my-5 grid grid-cols-4 gap-x-4 gap-y-12 max-sm:grid-cols-1">
           {users?.map((user) => {
@@ -139,7 +138,6 @@ const ListUsers = ({
           />
         </div>
       </div>
-    </>
   );
 };
 

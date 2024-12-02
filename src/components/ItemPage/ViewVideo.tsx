@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-floating-promises */
 import BreadcrumbsIdea from '@/components/ui-component/Breadcrumbs';
 import React from 'react';
 import Player from 'react-player';
@@ -18,13 +15,13 @@ type CollectionItemFull = PagesCollectionItems & {
 const ViewVideoItem = ({
   repositoryItem: CollectionItem,
   getLanguageId
-}: { repositoryItem: CollectionItemFull; t: any } & WithLanguageProps) => {
+}: { repositoryItem: CollectionItemFull; } & WithLanguageProps) => {
   const languageId = getLanguageId();
   const timestamp = CollectionItem?.createdAt ?? '';
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
   const langUser = useUserLanguage();
 
-  const info = CollectionItem?.translations?.find((x) => x.langId === languageId) || CollectionItem?.translations[0];
+  const info = CollectionItem?.translations?.find((x) => x.langId === languageId) ?? CollectionItem?.translations[0];
 
   return (
     <>

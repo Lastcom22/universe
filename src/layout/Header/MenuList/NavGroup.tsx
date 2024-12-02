@@ -33,8 +33,7 @@ const NavGroup = ({ item, level }: NavGroupProps) => {
   const colorHover = isNotCms && isBpd ? '#FFFFFF' : undefined;
 
   return (
-    <>
-      <List
+    <List
         sx={{
           display: 'flex',
           alignItems: 'center',
@@ -46,7 +45,6 @@ const NavGroup = ({ item, level }: NavGroupProps) => {
       >
         {items}
       </List>
-    </>
   );
 };
 

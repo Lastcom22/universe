@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
+import { env } from '@/env.mjs';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 type targets = {
@@ -12,7 +13,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  const apiKey = 'AIzaSyBCjdfFE7vwxTbA-9PCm8ARVvyEWQFjVgE';
+  const apiKey = env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const baseUrl = 'https://translation.googleapis.com/language/translate/v2';
 
   const { text, targetLanguage } = req.body as targets;

@@ -51,8 +51,7 @@ const ListIdeas = ({ expert, setting }: { expert?: boolean; setting: EdgeConfig 
   };
 
   return (
-    <>
-      <div className="w-full max-w-6xl">
+    <div className="w-full max-w-6xl">
         <SearchIdea
           settings={setting}
           expert
@@ -105,7 +104,6 @@ const ListIdeas = ({ expert, setting }: { expert?: boolean; setting: EdgeConfig 
           }}
         />
       </div>
-    </>
   );
 };
 

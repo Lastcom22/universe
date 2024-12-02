@@ -24,6 +24,7 @@ export const pageRouter = createTRPCRouter({
         directoryId: z.string().optional(),
         menu: z.boolean().optional(),
         email: z.boolean().optional(),
+        position: z.number().optional(),
         image: z.string().optional(),
         type: z.enum([PageTypes.PAGE, PageTypes.REPOSITORY, PageTypes.DIRECTORY, PageTypes.COLLECTION, PageTypes.SIMPLE])
       })
@@ -36,6 +37,7 @@ export const pageRouter = createTRPCRouter({
         image: input.image,
         type: input.type,
         menu: input.menu,
+        position: input.position,
         email: input.email,
         ...(input.directoryId
           ? {
@@ -110,6 +112,7 @@ export const pageRouter = createTRPCRouter({
         deleteImage: z.boolean(),
         menu: z.boolean().optional(),
         email: z.boolean().optional(),
+        position: z.number().optional(),
         image: z.string().optional(),
         type: z.enum([PageTypes.PAGE, PageTypes.REPOSITORY, PageTypes.DIRECTORY, PageTypes.COLLECTION, PageTypes.SIMPLE])
       })
@@ -125,6 +128,7 @@ export const pageRouter = createTRPCRouter({
         ...(input.image ? { image: input.image } : {}),
         type: input.type,
         menu: input.menu,
+        position: input.position,
         email: input.email,
         ...(input.pageInfo
           ? {

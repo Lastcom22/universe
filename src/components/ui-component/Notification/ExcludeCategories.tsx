@@ -48,8 +48,7 @@ const ExcludeCategories = ({ notification, setDeletedCategories, setToAddCategor
   );
 
   return (
-    <>
-      <div className="mb-2 border-b">
+    <div className="mb-2 border-b">
         <AutocompleteWithTitle
           title={t('excluded_categories.title')}
           id="category-of-contest"
@@ -65,7 +64,6 @@ const ExcludeCategories = ({ notification, setDeletedCategories, setToAddCategor
           containerClassName=""
         />
       </div>
-    </>
   );
 };
 

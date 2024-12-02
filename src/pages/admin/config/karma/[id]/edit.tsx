@@ -1,4 +1,4 @@
-import EditKarma from '@/components/admin/karma/edit';
+import EditKarma from '@/components/admin/config/karma/edit';
 import { LAYOUT } from '@/constants';
 import { env } from '@/env.mjs';
 import Layout from '@/layout';

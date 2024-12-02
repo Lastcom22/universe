@@ -1,22 +1,22 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
+import { get } from '@vercel/edge-config';
+import { type GetServerSidePropsContext } from 'next';
+import type { Bag, BagToLanguage } from '@prisma/client';
+
+import { getUserLocaleMessages } from '@/utils/messages';
 import Layout from '@/layout';
 import { GUARDS, LAYOUT } from '@/constants';
-import Admin from '..';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
-import UpdateBag from '@/components/admin/bags/UpdateBag';
 import { prisma } from '@/server/db';
-import type { Bag, BagToLanguage } from '@prisma/client';
+import BagForm from '@/components/admin/config/bags/BagForm';
+import Admin from '..';
 
 export type bagUpdate = Bag & {
   bagInfo: BagToLanguage[];
 };
 
 function Page({ bag }: { bag: bagUpdate }) {
-  return <UpdateBag bag={bag} />;
+  return <BagForm mode='update' bag={bag} />;
 }
 
 Page.getLayout = function getLayout(page: ReactElement) {

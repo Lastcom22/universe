@@ -20,10 +20,10 @@ import PagesGuard from '@/utils/route-guard/PageGuard';
 import { useSession } from 'next-auth/react';
 import Loader from '@/components/ui-component/Loader';
 
-const BaseGuard = ({ children }: { children: ReactElement | null }): JSX.Element => {
+const BaseGuard = ({ children }: { children: ReactElement }): JSX.Element => {
   const { status } = useSession();
   if (status === 'loading') return <Loader />;
-  return <>{children}</>;
+  return children;
 };
 
 const getGuard = (guard: string) => {
@@ -127,7 +127,7 @@ export default function Layout({ variant = LAYOUT.main, fullWidth, namePage, req
       </GuardComponent>
     )
   };
-  if (!layouts.hasOwnProperty(variant)) return <></>;
+  if (!layouts.hasOwnProperty(variant)) return null;
   return layouts[variant]!;
 }
 

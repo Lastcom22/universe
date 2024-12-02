@@ -103,8 +103,7 @@ const ViewRoom = ({
   const totalIdeas = roomData._count.ideas;
 
   return (
-    <>
-      <div className="flex w-full max-w-6xl flex-col">
+    <div className="flex w-full max-w-6xl flex-col">
         {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open severity="success" message={t('successJoin')} />}
         <BreadcrumbsIdea id={roomId} name={roomData.roomInfo[0]?.name ?? 'none'} />
         <div className="mb-5 flex flex-row max-sm:flex-col ">
@@ -179,7 +178,6 @@ const ViewRoom = ({
           </div>
         </div>
       </div>
-    </>
   );
 };
 
