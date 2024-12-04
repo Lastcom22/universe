@@ -23,7 +23,6 @@ import { type contentFilter } from '@/pages/ideas';
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 
 type ChildComponentProps = {
-  filter: IdeaWhereInput[];
   settings: EdgeConfig;
   contentFilter: contentFilter;
   contestFilter?: string;
@@ -438,7 +437,7 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
           </Collapse>
           <Collapse in={openBag} timeout="auto" className="bg-neutral-200">
             <div className="flex flex-wrap justify-center p-4 ">
-              {bags.map((item, index) => (
+              {bags?.map((item, index) => (
                 <div key={index} className="mb-2 mr-2">
                   <ChipFilter
                     active={activeFilters['bag']?.includes(item.id) ?? false}

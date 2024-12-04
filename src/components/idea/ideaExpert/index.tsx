@@ -1,49 +1,34 @@
-import { useState, useEffect } from 'react';
-import { api } from '@/utils/api';
-import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
+import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { type Prisma } from '@prisma/client';
+
+import { api } from '@/utils/api';
+import SearchIdea from '@/components/ui-component/SearcherIdea/SearchIdea';
 import Pagination from '@/components/ui-component/Pagination';
-import React from 'react';
 import { type EdgeConfig } from '@/types/edge_config';
+import { type IFiltersExpertArea } from '@/components/profile/ExpertArea/expertArea';
 
 type IdeaWhereInput = Prisma.IdeaWhereInput;
 type IdeaOrderByWithRelationInput = Prisma.IdeaOrderByWithRelationInput;
 
-const ListIdeas = ({ expert, setting }: { expert?: boolean; setting: EdgeConfig }) => {
-  //settings
-  const ideasPerPage = setting.listings.ideas_per_page;
-
+const ListIdeasExpert = ({ setting, filtersExpertArea }: { setting: EdgeConfig; filtersExpertArea: IFiltersExpertArea }) => {
   const router = useRouter();
+
   const [filters, setFilters] = useState<IdeaWhereInput>({ AND: [] });
   const [sort, setSort] = useState<IdeaOrderByWithRelationInput>({});
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
 
+  const ideasPerPage = setting.listings.ideas_per_page;
   const elementsPerPage = parseInt(ideasPerPage);
   const { data, isLoading } = api.ideas.getAllExperts.useQuery({
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
+    filters: filtersExpertArea,
     sort
   });
-  const { data: user, isLoading: isLoadingUser } = api.users.me.useQuery();
-  const [ideas, setIdeas] = useState(!isLoading && data ? data[0] ?? [] : []);
-  const [totalIdeas, setTotalIdeas] = useState(!isLoading && data ? data[1] ?? 0 : 0);
 
-  useEffect(() => {
-    if (expert) {
-      if (!isLoadingUser && user && data) {
-        const ideasFilter = data[0].filter(
-          (idea) =>
-            (user.categories.some((categori) => categori.id === idea.category.id) && idea.ideaToContest.length <= 0) ||
-            user.contests?.some((contest) => idea.ideaToContest.some((ideaCo) => ideaCo.contestId === contest.id))
-        );
-        setIdeas(ideasFilter);
-        setTotalIdeas(ideasFilter.length);
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [expert, data, isLoading]);
-
+  const [ideas, totalIdeas] = isLoading ? [[], 0] : data ?? [[], 0];
+  
   const viewing = elementsPerPage * (currentPage + 1);
 
   const handleSortChange = (newSort: IdeaOrderByWithRelationInput) => {
@@ -51,7 +36,7 @@ const ListIdeas = ({ expert, setting }: { expert?: boolean; setting: EdgeConfig 
   };
 
   return (
-    <div className="w-full max-w-6xl">
+    <div className="w-full max-w-6xl space-y-6">
         <SearchIdea
           settings={setting}
           expert
@@ -107,4 +92,4 @@ const ListIdeas = ({ expert, setting }: { expert?: boolean; setting: EdgeConfig 
   );
 };
 
-export default ListIdeas;
+export default ListIdeasExpert;
