@@ -11,25 +11,25 @@ import { getServerAuthSession } from '@/server/auth';
 import type { Category, Cities, ContestToLanguage, Countries, IdeaTag, Language, LifeCycle, Tags } from '@prisma/client';
 
 export type contentFilter = {
-  language: Language[];
-  categorys: Category[];
-  location: {
+  language?: Language[];
+  categorys?: Category[];
+  location?: {
     cities: Cities[];
     countries: Countries[] | [];
   };
-  bags: {
+  bags?: {
     id: string;
     bagInfo: {
       name: string;
     }[];
   }[];
-  contest: {
+  contest?: {
     id: string;
     contestInfo: ContestToLanguage[];
   }[];
-  lifeCycle: LifeCycle[];
-  tagsIdea: IdeaTag[];
-  tags: Tags[];
+  lifeCycle?: LifeCycle[];
+  tagsIdea?: IdeaTag[];
+  tags?: Tags[];
 };
 
 function Page({ setting, contentFilter }: { setting: EdgeConfig; contentFilter: contentFilter }) {

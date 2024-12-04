@@ -149,60 +149,6 @@ export const commentRouter = createTRPCRouter({
       };
     }),
 
-  getAllCommentsExpert: protectedProcedure.query(async ({ ctx }) => {
-    const userIdSession = ctx.session.user.id;
-
-    const userSession = await ctx.prisma.user.findUnique({
-      where: {
-        id: userIdSession
-      },
-      select: {
-        categories: {
-          select: { id: true }
-        },
-        contests: {
-          select: { id: true }
-        }
-      }
-    });
-
-    if (!userSession) return;
-
-    const categoryIds = userSession.categories.map((category) => category.id);
-    const contestIds = userSession.contests.map((contest) => contest.id);
-
-    return ctx.prisma.comment.findMany({
-      where: {
-        active: true,
-        isContribution: false,
-        idea: {
-          active: true,
-          state: 'PUBLISHED',
-          OR: [
-            {
-              categoryId: { in: categoryIds },
-              ideaToContest: {
-                none: {}
-              }
-            },
-            {
-              ideaToContest: {
-                some: {
-                  contestId: { in: contestIds }
-                }
-              }
-            }
-          ]
-        }
-      },
-      select: {
-        id: true,
-        createdAt: true,
-        ideaId: true
-      }
-    });
-  }),
-
   getContributions: protectedProcedure.input(z.object({ ideaId: z.string() })).query(async ({ ctx, input }) => {
     const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.comment.findMany({

@@ -2,7 +2,7 @@ import { getUserLocaleMessages } from '@/utils/messages';
 import { type GetServerSidePropsContext } from 'next';
 import { type ReactElement } from 'react';
 import Layout from '@/layout';
-import ExpertArea from '@/components/profile/expertArea';
+import ExpertArea from '@/components/profile/ExpertArea/expertArea';
 import { env } from '@/env.mjs';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';

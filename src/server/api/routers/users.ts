@@ -973,7 +973,11 @@ export const usersRouter = createTRPCRouter({
         id: input.id
       },
       include: {
-        contests: true,
+        contests: {
+          include: {
+            contestInfo: true
+          }
+        },
         details: {
           include: {
             cities: {

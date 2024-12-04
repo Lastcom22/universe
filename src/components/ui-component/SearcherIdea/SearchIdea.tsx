@@ -1,8 +1,3 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-/* eslint-disable @typescript-eslint/no-unsafe-call */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { useState, useMemo, useRef, useEffect, useCallback, lazy } from 'react';
 import SearchList from '@/components/ui-component/SearcherIdea/SearchList';
@@ -72,8 +67,8 @@ const mapDisabled = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol' || env.N
 function SearchIdea({ loading, expert, settings, details, contentFilter, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
   const textSearchInputRef = useRef<HTMLInputElement>(null);
-
   const router = useRouter();
+
   const orderOptions: { [option: string]: OrderBy } = {
     more_comments: { field: (idea: Idea) => idea.totalComments, direction: DESC, fieldName: 'totalComments' },
     less_comments: { field: (idea: Idea) => idea.totalComments, direction: ASC, fieldName: 'totalComments' },
@@ -83,7 +78,7 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
   };
 
   const urlSearch = router.query.search !== undefined ? (router.query.search as string) : '';
-  const urlOrder = router.query.order !== undefined ? (router.query.order as string) : 'recent'!;
+  const urlOrder = router.query.order !== undefined ? (router.query.order as string) : 'recent';
 
   const [searchField, setSearchField] = useState(urlSearch);
   const [filters, setFilters] = useState<IdeaWhereInput[]>(appliedFilters);
@@ -96,7 +91,7 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
   const onSortChange = (value: string) => {
     if (orderOptions.hasOwnProperty(value)) {
       router.query.order = value;
-      void router.push(router);
+      //roter push
 
       const orderOpt = orderOptions[value]!;
       handleSortChange({ [orderOpt.fieldName]: orderOpt.direction ?? 'asc' });
@@ -110,9 +105,8 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
     }
 
     const value = textSearchInputRef.current.value;
-
     router.query.search = value;
-    void router.push(router);
+    //roter push
 
     setSearchField(value);
     setFilters(() => {
@@ -141,7 +135,6 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
         <div>
           <FilterComponent
             contentFilter={contentFilter}
-            filter={appliedFilters}
             statusIdFiler={statusIdFiler}
             contestFilter={contestsIdFilter}
             setFilter={handleFilterChange}
@@ -196,7 +189,7 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
           </div>
         </div>
         <Collapse in={openMap}>
-          {filteredIdeas && (
+          {filteredIdeas && !expert && (
             <div className="my-6">
               <Mapa ideas={filteredIdeas} />
             </div>
