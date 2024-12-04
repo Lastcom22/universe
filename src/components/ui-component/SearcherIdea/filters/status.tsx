@@ -25,7 +25,7 @@ type props = {
   setSeeMore: React.Dispatch<React.SetStateAction<SeeMore>>;
   handleFilterClick: (ObjectId: string, ObjetName: string) => void;
   activeFilters: FilterState;
-  lifeCycles: LifeCycle[];
+  lifeCycles?: LifeCycle[];
 };
 
 const FilterStatus = ({ seeMore, setSeeMore, handleFilterClick, activeFilters, lifeCycles }: props) => {

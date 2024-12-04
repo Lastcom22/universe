@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import { Collapse } from '@mui/material';
@@ -104,7 +102,7 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
     byName: { field: (user: UserSort) => user.name, direction: ASC, fieldName: 'name' }
   };
   const urlSearch = router.query.search !== undefined ? (router.query.search as string) : '';
-  const urlOrder = router.query.order !== undefined ? (router.query.order as string) : 'createdAt'!;
+  const urlOrder = router.query.order !== undefined ? (router.query.order as string) : 'createdAt';
 
   const elementsPerPage = parseInt(userPerPage);
 
@@ -117,7 +115,7 @@ const ListUser = ({ settings }: { settings: EdgeConfig }) => {
   } = api.users.getAll.useQuery({
     take: elementsPerPage,
     skip: currentPage * elementsPerPage,
-    where: filter as filterDate,
+    where: filter,
     sort
   });
 

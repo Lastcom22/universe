@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import addKarmaPoints from '@/utils/karma/karma-points';
-import { IdeaState, IdeaType, type PrismaClient, type Role, RoleName } from '@prisma/client';
+import { IdeaState, IdeaType, type Prisma, type PrismaClient, type Role, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
 import CreateNotificationRepsol from '@/utils/notifications/createNotificationRepsol';
@@ -99,28 +99,55 @@ export const ideasRouter = createTRPCRouter({
   //   return result;
   // }),
 
-  getIdeasExpert: protectedProcedure.query(async ({ ctx }) => {
-    const userIdSession = ctx.session.user.id;
+  getIdeasExpert: protectedProcedure
+    .input(
+      z
+        .object({
+          filters: z.object({
+            categories: z.array(z.string()).optional(),
+            contests: z.array(z.string()).optional(),
+            status: z.array(z.string()).optional()
+          })
+        })
+        .optional()
+    )
+    .query(async ({ input, ctx }) => {
+      const userIdSession = ctx.session.user.id;
 
-    const userSession = await ctx.prisma.user.findUnique({
-      where: {
-        id: userIdSession
-      },
-      include: {
-        categories: true,
-        contests: true
+      const userSession = await ctx.prisma.user.findUnique({
+        where: {
+          id: userIdSession
+        },
+        include: {
+          categories: true,
+          contests: true
+        }
+      });
+
+      if (!userSession) return;
+
+      const filterActive = input?.filters.contests?.length || input?.filters.categories?.length;
+
+      const filters = {
+        contests: filterActive ? input?.filters.contests ?? [] : userSession.contests.map((c) => c.id) ?? [],
+        categories: filterActive ? input?.filters.categories ?? [] : userSession.categories.map((c) => c.id) ?? [],
+        status: input?.filters.status?.length ? input?.filters.status : undefined
+      };
+
+      const invalidCategories = filters.categories?.filter(
+        (categoryId) => !userSession.categories.some((category) => category.id === categoryId)
+      );
+      const invalidContests = filters.contests?.filter((contestId) => !userSession.contests.some((contest) => contest.id === contestId));
+
+      if (invalidCategories?.length > 0 || invalidContests?.length > 0) {
+        throw new Error('Unauthorized: Invalid categories or contests in filters.');
       }
-    });
 
-    if (!userSession) return;
-
-    const sevenDaysAgo = subDays(new Date(), 7);
-    const getAllIdeas = await ctx.prisma.idea.findMany({
-      where: {
+      const whereIdeas: Prisma.IdeaWhereInput = {
         active: true,
         state: 'PUBLISHED',
-        createdAt: {
-          gte: sevenDaysAgo
+        statusId: {
+          in: filters.status
         },
         OR: [
           {
@@ -130,7 +157,7 @@ export const ideasRouter = createTRPCRouter({
                   none: {}
                 },
                 categoryId: {
-                  in: userSession.categories.map((category) => category.id)
+                  in: filters.categories
                 }
               }
             ]
@@ -140,21 +167,116 @@ export const ideasRouter = createTRPCRouter({
               some: {
                 contest: {
                   id: {
-                    in: userSession.contests.map((contest) => contest.id)
+                    in: filters.contests
                   }
                 }
               }
             }
           }
         ]
-      },
-      include: {
-        status: true
-      }
-    });
+      };
 
-    return getAllIdeas;
-  }),
+      const sevenDaysAgo = {
+        gte: subDays(new Date(), 7)
+      };
+
+      const getAllIdeas = await ctx.prisma.idea.findMany({
+        where: { ...whereIdeas, createdAt: sevenDaysAgo },
+        select: {
+          id: true,
+          status: true
+        }
+      });
+
+      const getLifeCycle = await ctx.prisma.lifeCycle.findMany({
+        where: {
+          active: true
+        },
+        include: {
+          _count: {
+            select: {
+              ideas: {
+                where: whereIdeas
+              }
+            }
+          }
+        }
+      });
+
+      const getIdeasReport = await ctx.prisma.idea.count({
+        where: {
+          ...whereIdeas,
+          reportDuplicate: true
+        }
+      });
+
+      const getLastComments = await ctx.prisma.comment.count({
+        where: {
+          active: true,
+          isContribution: false,
+          idea: whereIdeas,
+          createdAt: sevenDaysAgo
+        }
+      });
+
+      const getUniqueIdeasWithComments = await ctx.prisma.comment.findMany({
+        where: {
+          active: true,
+          isContribution: false,
+          idea: whereIdeas,
+          createdAt: sevenDaysAgo
+        },
+        distinct: ['ideaId'],
+        select: {
+          ideaId: true
+        }
+      });
+
+      const getLastVotes = await ctx.prisma.historicVoted.count({
+        where: {
+          idea: whereIdeas,
+          createdAt: sevenDaysAgo
+        }
+      });
+
+      const getUniqueIdeasWithVotes = await ctx.prisma.historicVoted.findMany({
+        where: {
+          idea: whereIdeas,
+          createdAt: sevenDaysAgo
+        },
+        distinct: ['ideaId'],
+        select: {
+          ideaId: true
+        }
+      });
+
+      const getUniqueIdeasChangeStatus = await ctx.prisma.lifeCycleHistoric.findMany({
+        where: {
+          idea: whereIdeas,
+          status: {
+            order: {
+              not: 0
+            }
+          },
+          createdAt: sevenDaysAgo
+        },
+        distinct: ['ideaId'],
+        select: {
+          ideaId: true
+        }
+      });
+
+      return {
+        lastIdeas: getAllIdeas,
+        lifeCycle: getLifeCycle,
+        ideasReport: getIdeasReport,
+        lastComments: getLastComments,
+        uniqueIdeasWithComments: getUniqueIdeasWithComments.length,
+        lastVotes: getLastVotes,
+        uniqueIdeasWithVotes: getUniqueIdeasWithVotes.length,
+        uniqueIdeasChangeStatus: getUniqueIdeasChangeStatus.length
+      };
+    }),
 
   getAll: protectedOrPublicProcedure
     .input(
@@ -787,9 +909,9 @@ export const ideasRouter = createTRPCRouter({
             }
           },
           attachments: {
-           select: {
-            id: true
-           }
+            select: {
+              id: true
+            }
           },
           ideaToContest: {
             include: {
@@ -1388,7 +1510,12 @@ export const ideasRouter = createTRPCRouter({
             totalViews: z.enum(['asc', 'desc']).optional(),
             createdAt: z.enum(['asc', 'desc']).optional()
           })
-          .optional()
+          .optional(),
+        filters: z.object({
+          categories: z.array(z.string()).optional(),
+          contests: z.array(z.string()).optional(),
+          status: z.array(z.string()).optional()
+        })
       })
     )
     .query(async ({ input, ctx }) => {
@@ -1406,40 +1533,62 @@ export const ideasRouter = createTRPCRouter({
 
       if (!userSession) return;
 
+      const filterActive = input?.filters.contests?.length || input?.filters.categories?.length;
+
+      const filters = {
+        contests: filterActive ? input?.filters.contests ?? [] : userSession.contests.map((c) => c.id) ?? [],
+        categories: filterActive ? input?.filters.categories ?? [] : userSession.categories.map((c) => c.id) ?? [],
+        status: input?.filters.status?.length ? input?.filters.status : undefined
+      };
+
+      const invalidCategories = filters.categories?.filter(
+        (categoryId) => !userSession.categories.some((category) => category.id === categoryId)
+      );
+      const invalidContests = filters.contests?.filter((contestId) => !userSession.contests.some((contest) => contest.id === contestId));
+
+      if (invalidCategories?.length > 0 || invalidContests?.length > 0) {
+        throw new Error('Unauthorized: Invalid categories or contests in filters.');
+      }
+
+      const whereIdeas: Prisma.IdeaWhereInput = {
+        active: true,
+        state: 'PUBLISHED',
+        statusId: {
+          in: filters.status
+        },
+        OR: [
+          {
+            AND: [
+              {
+                ideaToContest: {
+                  none: {}
+                },
+                categoryId: {
+                  in: filters.categories
+                }
+              }
+            ]
+          },
+          {
+            ideaToContest: {
+              some: {
+                contest: {
+                  id: {
+                    in: filters.contests
+                  }
+                }
+              }
+            }
+          }
+        ]
+      };
+
       const results = await ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
           take: input?.take ?? 100,
           skip: input?.skip ?? 0,
           orderBy: input?.sort ?? undefined,
-          where: {
-            active: true,
-            state: 'PUBLISHED',
-            OR: [
-              {
-                AND: [
-                  {
-                    ideaToContest: {
-                      none: {}
-                    },
-                    categoryId: {
-                      in: userSession.categories.map((category) => category.id)
-                    }
-                  }
-                ]
-              },
-              {
-                ideaToContest: {
-                  some: {
-                    contest: {
-                      id: {
-                        in: userSession.contests.map((contest) => contest.id)
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          },
+          where: whereIdeas,
           include: {
             category: true,
             bag: true,
@@ -1480,35 +1629,7 @@ export const ideasRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.idea.count({
-          where: {
-            active: true,
-            state: 'PUBLISHED',
-            OR: [
-              {
-                AND: [
-                  {
-                    ideaToContest: {
-                      none: {}
-                    },
-                    categoryId: {
-                      in: userSession.categories.map((category) => category.id)
-                    }
-                  }
-                ]
-              },
-              {
-                ideaToContest: {
-                  some: {
-                    contest: {
-                      id: {
-                        in: userSession.contests.map((contest) => contest.id)
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
+          where: whereIdeas
         })
       ]);
 
