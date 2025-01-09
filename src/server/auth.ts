@@ -314,7 +314,7 @@ export const authOptions: NextAuthOptions = {
       options: {
         httpOnly: true,
         secure: env.NODE_ENV === "production",
-        sameSite: "strict",
+        sameSite: "lax",
       },
     },
   },
