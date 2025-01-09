@@ -1,6 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { GUARDS, LAYOUT } from '@/constants';
-import { format } from 'date-fns';
 import Layout from '@/layout';
 import {
   DataGridPremium,
