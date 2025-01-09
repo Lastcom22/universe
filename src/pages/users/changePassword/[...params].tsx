@@ -110,6 +110,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             password: null,
             salt: null,
             emailVerified: validateToken?.user.emailVerified?.getTime() ?? null,
+            lastConnectionAt: validateToken?.user.lastConnectionAt?.getTime() ?? null,
             passwordUpdatedAt: validateToken?.user.passwordUpdatedAt?.getTime() ?? null,
             createdAt: validateToken?.user.createdAt.getTime(),
             updatedAt: validateToken?.user.updatedAt.getTime()

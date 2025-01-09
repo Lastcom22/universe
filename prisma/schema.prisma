@@ -62,6 +62,7 @@ model User {
   isBlocked        Boolean            @default(false)
   createdAt        DateTime           @default(now())
   updatedAt        DateTime           @default(now()) @updatedAt
+  lastConnectionAt DateTime?
   accounts         Account[]
   Comment          Comment[]
   createdByIdea    Idea[]             @relation("createdByIdea")

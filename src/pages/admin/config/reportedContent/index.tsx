@@ -322,6 +322,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ManagedBy: {
           ...report.ManagedBy,
           emailVerified: report.ManagedBy?.emailVerified?.getTime() ?? null,
+          lastConnectionAt: report.ManagedBy?.lastConnectionAt?.getTime() ?? null,
           passwordUpdatedAt: report.ManagedBy?.passwordUpdatedAt?.getTime() ?? null,
           createdAt: report.ManagedBy?.createdAt?.getTime() ?? null,
           updatedAt: report.ManagedBy?.updatedAt?.getTime() ?? null
@@ -338,6 +339,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         User: {
           ...report.User,
           emailVerified: report.User?.emailVerified?.getTime() ?? null,
+          lastConnectionAt: report.User?.lastConnectionAt?.getTime() ?? null,
           passwordUpdatedAt: report.User?.passwordUpdatedAt?.getTime() ?? null,
           createdAt: report.User?.createdAt?.getTime() ?? null,
           updatedAt: report.User?.updatedAt?.getTime() ?? null

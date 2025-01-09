@@ -2219,6 +2219,7 @@
     },
     "AdminUsers": {
       "grid": {
+        "lastConnection": "Última actividad",
         "createdAt": "Fecha de creación",
         "name": "Nombre",
         "lastName": "Apellido",

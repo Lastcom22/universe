@@ -90,7 +90,7 @@ const AdminViewIdea = ({
       type: 'Date',
       width: 150,
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
       }
     },
     {
@@ -100,7 +100,7 @@ const AdminViewIdea = ({
       type: 'Date',
       width: 150,
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
       }
     }
   ];

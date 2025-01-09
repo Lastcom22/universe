@@ -59,7 +59,7 @@ const AbuseReportView = ({ report, getLanguageId }: { report: complaintsFull[] }
       headerName: t('createdAt'),
       width: 240,
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
       }
     }
   ];

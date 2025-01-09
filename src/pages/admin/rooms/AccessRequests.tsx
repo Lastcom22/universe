@@ -82,6 +82,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: roomi.user.createdAt.getTime(),
           updatedAt: roomi.user.updatedAt.getTime(),
           emailVerified: roomi.user.emailVerified?.getTime() ?? null,
+          lastConnectionAt: roomi.user.lastConnectionAt?.getTime() ?? null,
           passwordUpdatedAt: roomi.user.passwordUpdatedAt?.getTime() ?? null
         }
       })),
