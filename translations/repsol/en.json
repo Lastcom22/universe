@@ -2207,6 +2207,7 @@
     },
     "AdminUsers": {
       "grid": {
+        "lastConnection": "Last activity",
         "createdAt":"Created At ",
         "name":"Name",
         "lastName": "lastName",

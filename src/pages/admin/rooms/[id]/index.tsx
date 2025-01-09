@@ -118,6 +118,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             createdAt: i.createdAt.getTime(),
             updatedAt: i.updatedAt.getTime(),
             emailVerified: i.createdBy.emailVerified?.getTime() ?? null,
+            lastConnectionAt: i.createdBy.lastConnectionAt?.getTime() ?? null,
             passwordUpdatedAt: i.createdBy.passwordUpdatedAt?.getTime() ?? null
           },
           comments: i.comments.map((c) => ({
@@ -137,6 +138,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: u.createdAt.getTime(),
           updatedAt: u.updatedAt.getTime(),
           emailVerified: u.emailVerified?.getTime() ?? null,
+          lastConnectionAt: u.lastConnectionAt?.getTime() ?? null,
           passwordUpdatedAt: u.passwordUpdatedAt?.getTime() ?? null
         }))
       }

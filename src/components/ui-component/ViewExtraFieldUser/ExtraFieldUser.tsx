@@ -19,7 +19,7 @@ const ExtraFieldViewUser = ({ user }: { user: UserView }) => {
               className={`${extraField?.userExtraField?.class ?? ''}  ${extraField?.userExtraField?.hide ? 'hidden' : ''} mb-5`}
             >
               <span className="font-semibold">{extraField?.userExtraField?.title}</span>
-              <span>: {DateTimeFormat(new Date(extraField.value), langUser[1])}</span>
+              <span>: {extraField.value ? DateTimeFormat(new Date(extraField.value), langUser[1]) : ''}</span>
             </div>
           ) : extraField?.userExtraField?.type === 'CHECK' ? (
             <div

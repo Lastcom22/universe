@@ -132,6 +132,7 @@ function formatUserResponse(user: User & { role: Role | null }) {
     createdAt: user?.createdAt?.getTime(),
     updatedAt: user?.updatedAt?.getTime(),
     emailVerified: user?.emailVerified?.getTime() ?? null,
+    lastConnectionAt: user?.lastConnectionAt?.getTime() ?? null,
     passwordUpdatedAt: user?.passwordUpdatedAt?.getTime() ?? null
   };
 }

@@ -97,6 +97,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: ideaDb.createdBy.createdAt.getTime(),
           updatedAt: ideaDb.createdBy.updatedAt.getTime(),
           emailVerified: ideaDb.createdBy.emailVerified?.getTime() ?? null,
+          lastConnectionAt: ideaDb.createdBy.lastConnectionAt?.getTime() ?? null,
           passwordUpdatedAt: ideaDb.createdBy.passwordUpdatedAt?.getTime() ?? null
         },
         ideaToContest: ideaDb.ideaToContest.map((contest) => ({
@@ -117,6 +118,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
             createdAt: x.createdAt.getTime(),
             updatedAt: x.updatedAt.getTime(),
             emailVerified: x.emailVerified?.getTime() ?? null,
+            lastConnectionAt: x.lastConnectionAt?.getTime() ?? null,
             passwordUpdatedAt: x.passwordUpdatedAt?.getTime() ?? null
           };
         }),

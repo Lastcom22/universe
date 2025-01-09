@@ -308,6 +308,16 @@ export const authOptions: NextAuthOptions = {
     strategy: 'jwt',
     maxAge: sessionCookies
   },
+  cookies: {
+    sessionToken: {
+      name: `next-auth.session-token`,
+      options: {
+        httpOnly: true,
+        secure: env.NODE_ENV === "production",
+        sameSite: "strict",
+      },
+    },
+  },
   pages: {
     signIn: '/login'
   },

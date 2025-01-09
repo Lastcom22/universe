@@ -301,6 +301,12 @@ const AdminViewUser = ({
           />
           <hr className=" " />
           <TextEntry
+            namespace={'AdminUsers.grid'}
+            label={'lastConnection'}
+            value={user.lastConnectionAt ? DateTimeFormat(new Date(user.lastConnectionAt as unknown as number), langUser[1]) : ''}
+          />
+          <hr className=" " />
+          <TextEntry
             namespace={'AdminUsers'}
             label={'updatedAt'}
             value={DateTimeFormat(new Date(user.updatedAt as unknown as number), langUser[1])}
@@ -465,6 +471,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: cat.createdAt.getTime()
         })),
         emailVerified: user.emailVerified?.getTime() ?? null,
+        lastConnectionAt: user.lastConnectionAt?.getTime() ?? null,
         passwordUpdatedAt: user.passwordUpdatedAt?.getTime() ?? null,
         createdAt: user.createdAt.getTime(),
         updatedAt: user.updatedAt.getTime(),

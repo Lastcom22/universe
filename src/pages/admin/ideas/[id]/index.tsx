@@ -131,6 +131,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           createdAt: idea.createdAt.getTime(),
           updatedAt: idea.updatedAt.getTime(),
           emailVerified: idea.createdBy.emailVerified?.getTime() ?? null,
+          lastConnectionAt: idea.createdBy.lastConnectionAt?.getTime() ?? null,
           passwordUpdatedAt: idea.createdBy.passwordUpdatedAt?.getTime() ?? null
         }
       }
