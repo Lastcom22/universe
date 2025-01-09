@@ -80,6 +80,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         userReport: {
           ...rep.userReport,
           emailVerified: rep.userReport?.emailVerified?.getTime() ?? null,
+          lastConnectionAt: rep.userReport?.lastConnectionAt?.getTime() ?? null,
           passwordUpdatedAt: rep.userReport?.passwordUpdatedAt?.getTime() ?? null,
           createdAt: rep.userReport?.createdAt.getTime() ?? null,
           updatedAt: rep.userReport?.updatedAt.getTime() ?? null
@@ -89,6 +90,7 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
           ManagedBy: {
             ...rep.abuseReport.ManagedBy,
             emailVerified: rep.abuseReport.ManagedBy?.emailVerified?.getTime() ?? null,
+            lastConnectionAt: rep.abuseReport.ManagedBy?.lastConnectionAt?.getTime() ?? null,
             passwordUpdatedAt: rep.abuseReport.ManagedBy?.passwordUpdatedAt?.getTime() ?? null,
             createdAt: rep.abuseReport.ManagedBy?.createdAt.getTime() ?? null,
             updatedAt: rep.abuseReport.ManagedBy?.updatedAt.getTime() ?? null

@@ -115,7 +115,7 @@ const ConfigSacks = () => {
       headerName: t('createArt'),
       type: 'Date',
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
       }
     },
     {
@@ -124,7 +124,7 @@ const ConfigSacks = () => {
       headerName: t('updateArt'),
       type: 'Date',
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
       }
     },
     {

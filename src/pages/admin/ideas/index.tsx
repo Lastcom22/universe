@@ -366,7 +366,7 @@ const AdminIdeas = ({
       headerClassName: 'text-blue-500',
       type: 'Date',
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
       }
     },
     {

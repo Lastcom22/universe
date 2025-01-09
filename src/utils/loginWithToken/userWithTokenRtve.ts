@@ -89,6 +89,7 @@ export async function sessionUserRtve(user: UserRtve) {
         createdAt: userSession?.createdAt?.getTime(),
         updatedAt: userSession?.updatedAt?.getTime(),
         emailVerified: userSession?.emailVerified?.getTime() ?? null,
+        lastConnectionAt: userSession?.lastConnectionAt?.getTime() ?? null,
         passwordUpdatedAt: userSession?.passwordUpdatedAt?.getTime() ?? null
       }
     };

@@ -21,7 +21,7 @@ const ExtraFieldView = ({ idea }: { idea: IdeaView }) => {
               className={`${extraFieldV?.ideaExtraField?.class ?? ''} mb-3 ${extraFieldV?.ideaExtraField?.hide ? 'hidden' : ''}`}
             >
               {extraFieldV?.ideaExtraField?.title && <span className="font-semibold">{extraFieldV?.ideaExtraField?.title}: </span>}
-              <span>{DateTimeFormat(new Date(extraFieldV.value), langUser[1])}</span>
+              <span>{extraFieldV.value ? DateTimeFormat(new Date(extraFieldV.value), langUser[1]) : ''}</span>
             </div>
           ) : extraFieldV?.ideaExtraField?.type === 'CHECK' ? (
             <div

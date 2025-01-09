@@ -161,6 +161,7 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
           CommentResivid: false,
           comments: false,
           emailVerified: false,
+          lastConnectionAt: false,
           votedRecivid: false,
           voted: false,
           totalKarma: false,
@@ -233,7 +234,7 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
       headerName: t('grid.createdAt'),
       type: 'Date',
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return  DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
       }
     },
     {
@@ -301,7 +302,7 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
       headerName: t('grid.updatedAt'),
       type: 'Date',
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
       }
     },
     {
@@ -311,7 +312,19 @@ const AdminUsers = ({ userExtraFields }: { userExtraFields: UserExtraField[] }) 
       headerName: t('grid.emailVerified'),
       type: 'Date',
       valueGetter(params) {
-        return DateTimeFormat(new Date(params.value as unknown as number), langUser[1]);
+        return params.value ? DateTimeFormat(new Date(params.value as unknown as number), langUser[1]) : "";
+      }
+    },
+    {
+      field: 'lastConnectionAt',
+      width: 250,
+      filterable: false,
+      headerName: t('grid.lastConnection'),
+      type: 'Date',
+      valueGetter(params) {
+        return params.value
+        ? DateTimeFormat(new Date(params.value as string), langUser[1])
+        : "";
       }
     },
     {
