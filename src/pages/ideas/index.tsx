@@ -9,6 +9,7 @@ import { env } from '@/env.mjs';
 import { prisma } from '@/server/db';
 import { getServerAuthSession } from '@/server/auth';
 import type { Category, Cities, ContestToLanguage, Countries, IdeaTag, Language, LifeCycle, Tags } from '@prisma/client';
+import { updateLastConnection } from '@/utils/updateLastConnection';
 
 export type contentFilter = {
   language?: Language[];
@@ -45,6 +46,7 @@ Page.messages = ['Ideas', 'Pagination', 'IdeaComponent', ...Layout.messages];
 export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  await updateLastConnection(context)
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const userSession = await getServerAuthSession(context);

@@ -192,7 +192,6 @@ Admin.messages = ['Admin', ...Layout.messages];
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
   context.res.setHeader('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=59');
-
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
   const messages = await getUserLocaleMessages(context, Admin.messages);
