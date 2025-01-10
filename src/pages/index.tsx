@@ -6,6 +6,7 @@ import { LAYOUT } from '@/constants';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { env } from '@/env.mjs';
+import { updateLastConnection } from '@/utils/updateLastConnection';
 
 const Home = () => {
   return null;
@@ -22,6 +23,7 @@ Home.messages = ['Home', 'Contest', 'ListUser', 'IdeaComponent', ...Layout.messa
 export default Home;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  await updateLastConnection(context)
   const messages = await getUserLocaleMessages(context, Home.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 

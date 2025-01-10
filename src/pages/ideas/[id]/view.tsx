@@ -8,6 +8,7 @@ import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
 import { prisma } from '@/server/db';
 import { getServerAuthSession } from '@/server/auth';
+import { updateLastConnection } from '@/utils/updateLastConnection';
 
 function Page({ setting }: { setting: EdgeConfig }) {
   return <DetailIdea setting={setting} />;
@@ -38,6 +39,7 @@ Page.messages = [
 export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  await updateLastConnection(context)
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
   const userSession = await getServerAuthSession(context);
