@@ -9,6 +9,7 @@ import { type EdgeConfig } from '@/types/edge_config';
 import { getServerAuthSession } from '@/server/auth';
 import { prisma } from '@/server/db';
 import { RoleName, type ContestToLanguage } from '@prisma/client';
+import { updateLastConnection } from '@/utils/updateLastConnection';
 function Page({
   setting,
   contestId,
@@ -42,6 +43,7 @@ Page.messages = ['CreateIdea', 'IdeaInfo', 'Unauthorized', ...Layout.messages];
 export default Page;
 
 export async function getServerSideProps(context: GetServerSidePropsContext) {
+  await updateLastConnection(context)
   const messages = await getUserLocaleMessages(context, Page.messages);
   const setting = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
