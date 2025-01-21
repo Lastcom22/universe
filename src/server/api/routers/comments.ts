@@ -8,6 +8,52 @@ import { env } from '@/env.mjs';
 import { nullifyPassword } from '@/utils/excludePassword';
 
 export const commentRouter = createTRPCRouter({
+  getAllExportDataInAdmin: protectedProcedureAdmin
+    .input(
+      z.object({
+        page: z.number().min(0).default(0),
+        pageSize: z.number().min(1).max(1000).default(100)
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const { page, pageSize } = input;
+
+      const comments = await ctx.prisma.comment.findMany({
+        skip: page * pageSize,
+        take: pageSize,
+        where: {
+          active: true,
+          type: 'IDEA'
+        },
+        include: {
+          idea: {
+            select: {
+              id: true,
+              title: true
+            }
+          },
+          user: {
+            select: {
+              id: true,
+              email: true
+            }
+          }
+        }
+      });
+
+      const totalComments = await ctx.prisma.comment.count({
+        where: {
+          active: true,
+          type: 'IDEA'
+        }
+      });
+
+      return {
+        comments: comments,
+        totalComments,
+        totalPages: Math.ceil(totalComments / pageSize)
+      };
+    }),
   getAllInAdmin: protectedProcedureAdmin
     .input(
       z.object({

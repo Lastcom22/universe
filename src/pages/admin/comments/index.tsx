@@ -1,35 +1,40 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 /* eslint-disable @typescript-eslint/no-unsafe-return */
-import { GUARDS, LAYOUT } from '@/constants';
-import Layout from '@/layout';
-import { api } from '@/utils/api';
+import { type GetServerSidePropsContext } from 'next';
+import { useEffect, useState, type ReactElement } from 'react';
 import {
   DataGridPremium,
   type GridColDef,
   useKeepGroupedColumnsHidden,
   GridActionsCellItem,
   GridToolbarContainer,
-  GridToolbar,
   type GridRowSelectionModel,
   type GridFilterModel,
-  getGridStringOperators
+  getGridStringOperators,
+  GridToolbarColumnsButton,
+  GridToolbarFilterButton,
+  GridToolbarDensitySelector
 } from '@mui/x-data-grid-premium';
-import { getUserLocaleMessages } from '@/utils/messages';
-import { type GetServerSidePropsContext } from 'next';
-import { useEffect, useState, type ReactElement } from 'react';
-import Admin from '..';
-import { useGridApiRef } from '@mui/x-data-grid-premium';
-import type { Comment } from '@prisma/client';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { useTranslations } from 'next-intl';
+import { useGridApiRef } from '@mui/x-data-grid-premium';
+import type { Comment } from '@prisma/client';
+import { get } from '@vercel/edge-config';
+
+import { GUARDS, LAYOUT } from '@/constants';
+import Layout from '@/layout';
+import { api } from '@/utils/api';
+import { getUserLocaleMessages } from '@/utils/messages';
 import FormDialogDelete from '@/components/ui-component/ModalsMassActions/ModalDelete';
-import { type CustomGridFilterModel, convertRowIdsToStrings } from '../ideas';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import { env } from '@/env.mjs';
-import { get } from '@vercel/edge-config';
-import { useTranslations } from 'next-intl';
+import ExportButtonComment from '@/components/admin/comments/ExportData';
+import useUserLanguage from '@/hooks/useUserLanguage';
+import { type CustomGridFilterModel, convertRowIdsToStrings } from '../ideas';
+import Admin from '..';
 
-type FullComment = Comment & {
+export type FullComment = Comment & {
   user: {
     id: string;
     email: string | null;
@@ -42,6 +47,7 @@ type FullComment = Comment & {
 
 const AdminComments = () => {
   const apiRef = useGridApiRef();
+  const langUser = useUserLanguage();
   const deleteFn = api.comment.delete.useMutation();
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -190,7 +196,10 @@ const AdminComments = () => {
   const CustomToolbar = () => {
     return (
       <GridToolbarContainer>
-        <GridToolbar />
+        <GridToolbarColumnsButton />
+        <GridToolbarFilterButton />
+        <GridToolbarDensitySelector />
+        <ExportButtonComment langUser={langUser} t={t} />
         <div>
           <FormDialogDelete idsSelect={idRows} type="COMM" />
         </div>
@@ -204,28 +213,28 @@ const AdminComments = () => {
 
   return (
     <div className=" h-[700px] min-h-fit w-full bg-white sm:h-[500px]">
-        <DataGridPremium
-          apiRef={apiRef}
-          localeText={localeText}
-          rows={comments}
-          columns={columns}
-          initialState={initialState}
-          pagination
-          paginationModel={paginationModel}
-          onPaginationModelChange={setPaginationModel}
-          rowCount={data?.totalComments ?? 0}
-          paginationMode="server"
-          loading={loading || isLoading}
-          checkboxSelection
-          onRowSelectionModelChange={handleGetSelectedIds}
-          slotProps={{
-            filterPanel: { sx: { maxWidth: '90vw' } }
-          }}
-          slots={{ toolbar: CustomToolbar }}
-          filterModel={filterModel as GridFilterModel}
-          onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
-        />
-      </div>
+      <DataGridPremium
+        apiRef={apiRef}
+        localeText={localeText}
+        rows={comments}
+        columns={columns}
+        initialState={initialState}
+        pagination
+        paginationModel={paginationModel}
+        onPaginationModelChange={setPaginationModel}
+        rowCount={data?.totalComments ?? 0}
+        paginationMode="server"
+        loading={loading || isLoading}
+        checkboxSelection
+        onRowSelectionModelChange={handleGetSelectedIds}
+        slotProps={{
+          filterPanel: { sx: { maxWidth: '90vw' } }
+        }}
+        slots={{ toolbar: CustomToolbar }}
+        filterModel={filterModel as GridFilterModel}
+        onFilterModelChange={(newFilterModel) => setFilterModel(newFilterModel as CustomGridFilterModel)}
+      />
+    </div>
   );
 };
 
