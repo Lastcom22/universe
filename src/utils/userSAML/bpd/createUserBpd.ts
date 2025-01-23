@@ -1,5 +1,6 @@
 import { prisma } from '@/server/db';
 import { getUsernameFromEmail, isValidEmail } from '@/utils/emailUtils';
+import addKarmaPoints from '@/utils/karma/karma-points';
 import type { Role, User } from '@prisma/client';
 import { v4 as uuidv4 } from 'uuid';
 
@@ -62,6 +63,7 @@ async function findOrCreateUser(email: string, samlUser: samlUserBpd) {
       },
       include: { role: true }
     });
+    await addKarmaPoints(prisma, user.id, 'k-new-user');
   }
 
   return user;

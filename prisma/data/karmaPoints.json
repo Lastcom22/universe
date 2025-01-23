@@ -1,88 +1,8 @@
 [
-  { "id": "clild9mer000esxqitpx9wj89", "name": "Conseguir que tu idea pase al estado \"ganadora\"", "value": 0, "code": "k-idea-winner" },
-  { "id": "clild9mer000gsxqie4nbsv1o", "name": "Reporte de idea duplicada confirmado", "value": 0, "code": "k-idea-report-duplicate" },
-  {
-    "id": "clild9mer000isxqiq739dnv2",
-    "name": "Reportar y confirmar idea duplicada",
-    "value": 0,
-    "code": "k-idea-report-confirm-duplicate"
-  },
   { "id": "clild0eim0000sxqi1g6ayovh", "name": "Idea duplicada", "value": 0, "code": "k-idea-duplicate" },
-  {
-    "id": "clild1yvt0004sxqi71v8o9st",
-    "name": "Conseguir que tu idea pase al estado \"preseleccionada\"",
-    "value": 0,
-    "code": "k-idea-preselected"
-  },
-  { "id": "clild39hq0006sxqi97gdp908", "name": "Conseguir que tu idea pase al estado \"a futuro\"\t", "value": 0, "code": "k-idea-future" },
   { "id": "clild49tz0008sxqiff4bylqo", "name": "Publicar una idea en nombre de un grupo\t", "value": 40, "code": "k-idea-group-name" },
-  {
-    "id": "clild50e3000asxqil4p27rcy",
-    "name": "Como experto, cambiar una idea al estado \"ganadora\"",
-    "value": 0,
-    "code": "k-idea-expert-winner"
-  },
-  { "id": "clildd0ri000ksxqi774vdr6s", "name": "Descartar sugerencia de idea similar", "value": 0, "code": "k-idea-discard-similar" },
   { "id": "clildd0rj000msxqi9u84dzg4", "name": "Marcar idea como duplicada", "value": 0, "code": "k-idea-mark-duplicate" },
-  { "id": "clildd0rj000osxqikesno5z1", "name": "Marcar idea como relacionada", "value": 0, "code": "k-idea-mark-related" },
   { "id": "clildqj8s000qsxqig6a81rix", "name": "Recompensa", "value": 500, "code": "k-reward" },
-  { "id": "clildqj8s000usxqihig1wgig", "name": "Idea ganadora en concurso", "value": 0, "code": "k-idea-contest-winner" },
-  { "id": "clildqj8s000wsxqiwsaskxi4", "name": "Idea finalista en concurso", "value": 0, "code": "k-idea-contest-finalist" },
-  { "id": "clildqj8s000ysxqijgm8ghzb", "name": "Idea participante en concurso", "value": 0, "code": "k-idea-contest-contestant" },
-  {
-    "id": "clildqj8s0010sxqiay8cmiud",
-    "name": "Como experto, cambiar una idea al estado \"implantada\"",
-    "value": 0,
-    "code": "k-idea-expert-implemented"
-  },
-  {
-    "id": "clildqj8s0012sxqi3cofhbhf",
-    "name": "Como experto, cambiar una idea al estado \"a futuro\"",
-    "value": 0,
-    "code": "k-idea-expert-future"
-  },
-  {
-    "id": "clildqj8s0014sxqivatrmlh1",
-    "name": "Como experto, cambiar una idea al estado \"planificada\"",
-    "value": 0,
-    "code": "k-idea-expert-planned"
-  },
-  {
-    "id": "clildqj8s0016sxqiu3c2y3bu",
-    "name": "Como experto, cambiar una idea al estado \"seleccionada\"",
-    "value": 0,
-    "code": "k-idea-expert-selected"
-  },
-  {
-    "id": "clildqj8s0018sxqicc5zifck",
-    "name": "Como experto, cambiar una idea de estado a otro estado no especificado",
-    "value": 0,
-    "code": "k-idea-expert-unspecified-state"
-  },
-  {
-    "id": "clildqj8s001asxqikgrjq04t",
-    "name": "Como experto, dar feedback público a una idea mediante un comentario",
-    "value": 0,
-    "code": "k-idea-expert-feedback-comment"
-  },
-  {
-    "id": "clildqj8s001csxqiat0lkask",
-    "name": "Como experto, evaluar una idea, sea cuantitativa (cuestionario de evaluación) o cualitativa (sólo comentario de evaluación)",
-    "value": 0,
-    "code": "k-expert-evaluate"
-  },
-  {
-    "id": "clildwqh50000sxfpkdn4phwt",
-    "name": "Conseguir que tu idea pase al estado \"seleccionada\"",
-    "value": 0,
-    "code": "k-idea-selected"
-  },
-  {
-    "id": "clildwqh50002sxfpucul30ou",
-    "name": "Conseguir que tu idea pase al estado \"implantada\"",
-    "value": 0,
-    "code": "k-idea-implemented"
-  },
   {
     "id": "clildwqh50004sxfp7k2ifn4s",
     "name": "Ignorar contribución de otro a tu idea",
@@ -97,22 +17,11 @@
   },
   {
     "id": "clildwqh50008sxfpbmmdfkgy",
-    "name": "Ignorar contribución de otro a tu idea",
+    "name": "Aceptar contribución",
     "value": 0,
     "code": "k-idea-accept-other-contribution"
   },
-  {
-    "id": "clildwqh5000asxfph7j0w6go",
-    "name": "Conseguir que tu idea pase al estado \"planificada\"",
-    "value": 0,
-    "code": "k-idea-planned"
-  },
   { "id": "clildqj8s000ssxqi901ooo7k", "name": "Penalización", "value": -500, "code": "k-penalty" },
-  { "id": "clile3qib0000sx5f47vxj959", "name": "Enviar idea a un amigo", "value": 5, "code": "k-send-idea-friend" },
-  { "id": "clile3qib0002sx5fzhbh2ukr", "name": "Visita diaria", "value": 3, "code": "k-daily-visit" },
-  { "id": "clile3qib0004sx5filyy805y", "name": "Subir avatar", "value": 25, "code": "k-upload-avatar" },
-  { "id": "clile3qib0006sx5flfh6ipxu", "name": "Recibir reporte de abuso", "value": 0, "code": "k-receive-abuse-report" },
-  { "id": "clile3zsd0008sx5fslwtumjx", "name": "Reportar abuso, una vez aceptado", "value": 5, "code": "k-report-abuse-accepted" },
   { "id": "clileaac6000asx5fc0svizcf", "name": "Recibir voto positivo", "value": 5, "code": "k-receive-upvote" },
   { "id": "clileaac6000csx5f13zf6b4n", "name": "Votar una idea", "value": 10, "code": "k-vote-idea" },
   {
@@ -121,25 +30,11 @@
     "value": 10,
     "code": "k-comment-idea-user-profile"
   },
-  { "id": "clileaac7000gsx5f3skrt6ju", "name": "Nueva idea asociada a mi reto", "value": 5, "code": "k-new-idea-associated-my-challenge" },
-  {
-    "id": "clileaac7000isx5fc3v1kpx5",
-    "name": "Publicar una idea asociada a un reto",
-    "value": 20,
-    "code": "k-post-idea-associated-challenge"
-  },
-  { "id": "cliledy7g000osx5f1eycfip1", "name": "Publicar un reto", "value": 30, "code": "k-post-challenge" },
   { "id": "cliledy7g000qsx5fcws4lrql", "name": "Idea destacada", "value": 0, "code": "k-featured-idea" },
   { "id": "cliledy7g000ssx5fegbrt3s4", "name": "Editar idea", "value": 10, "code": "k-edit-idea" },
   { "id": "cliledy7g000usx5friwpj195", "name": "Adjuntar archivo", "value": 10, "code": "k-attach-file" },
-  { "id": "cliledy7g000wsx5f28pq15ld", "name": "Publicar vídeo en mi idea\t", "value": 25, "code": "k-post-video-idea" },
   { "id": "clilet1k8000ysx5fpgl5l68c", "name": "Publicar una idea de forma individual", "value": 40, "code": "k-post-single-idea" },
-  {
-    "id": "clilet1k80010sx5foz3tpub7",
-    "name": "Nueva idea publicada por un usuario invitado por mi",
-    "value": 40,
-    "code": "k-new-idea-guest-user"
-  },
-  { "id": "clilet1k80012sx5faeip9slh", "name": "Registro de usuario invitado", "value": 25, "code": "k-register-guest-user" },
-  { "id": "clilet1k80014sx5f0ikg19ly", "name": "Registrarse", "value": 100, "code": "k-register" }
+  { "id": "clilet1k8001ysx5fpgl3l69c", "name": "Realizar una visita diaria", "value": 0, "code": "k-daily-visit-user" },
+  { "id": "clilet1k8009ysx5fpg43l61c", "name": "Registrarse en la plataforma", "value": 0, "code": "k-new-user" },
+  { "id": "clilet1k8009ysx9fpg42l68c", "name": "Agregar por primera vez una foto de perfil", "value": 0, "code": "k-add-imagen-profile" }
 ]

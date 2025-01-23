@@ -1,4 +1,5 @@
 import { prisma } from '@/server/db';
+import addKarmaPoints from '@/utils/karma/karma-points';
 import type { Role, User } from '@prisma/client';
 
 export interface SAMLAttributesSantalucia {
@@ -59,6 +60,7 @@ async function findOrCreateUser(userFormat: ReturnType<typeof mapAttributesToUse
       },
       include: { role: true }
     });
+    await addKarmaPoints(prisma, user.id, 'k-new-user');
   }
 
   return user;

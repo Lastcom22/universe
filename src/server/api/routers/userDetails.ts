@@ -1,5 +1,6 @@
 import { env } from '@/env.mjs';
 import { createTRPCRouter, protectedProcedure } from '@/server/api/trpc';
+import addKarmaPoints from '@/utils/karma/karma-points';
 import { z } from 'zod';
 
 export const userDetailsRouter = createTRPCRouter({
@@ -26,11 +27,33 @@ export const userDetailsRouter = createTRPCRouter({
         image: z.string().optional()
       })
     )
-    .mutation(({ ctx, input }) => {
+    .mutation(async ({ ctx, input }) => {
       if (!input.bio && !input.web && !input.image) {
         return;
       }
-      if (input.id !== ctx.session.user.id && ctx.session.user.role?.name !== 'ADMIN') throw new Error('Error');
+
+      if (input.id !== ctx.session.user.id && ctx.session.user.role?.name !== 'ADMIN') {
+        throw new Error('Unauthorized');
+      }
+
+      const userDetails = await ctx.prisma.userDetails.findUnique({
+        where: {
+          userId: input.id
+        },
+        select: {
+          image: true
+        }
+      });
+
+      if (!userDetails) {
+        throw new Error('User not found');
+      }
+
+      if (!userDetails.image && input.image) {
+        await addKarmaPoints(ctx.prisma, input.id, 'k-add-imagen-profile');
+        console.log(`Karma points added for adding profile image: ${input.id}`);
+      }
+
       return ctx.prisma.userDetails.update({
         data: {
           ...(input.bio ? { bio: input.bio } : {}),
