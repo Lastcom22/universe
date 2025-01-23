@@ -731,6 +731,8 @@ export const usersRouter = createTRPCRouter({
             objectId: newUser.id,
             ofUsers: newUser?.id
           });
+
+          await addKarmaPoints(tx, newUser.id, 'k-new-user');
         });
 
         return true;

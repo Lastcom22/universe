@@ -1,4 +1,5 @@
 import { prisma } from '@/server/db';
+import addKarmaPoints from '../karma/karma-points';
 
 type UserBpd = {
   email?: string;
@@ -40,6 +41,7 @@ export async function sessionUserBpd(user: UserBpd) {
       },
       include: { role: true }
     });
+    await addKarmaPoints(prisma, userSession.id, 'k-new-user');
   }
 
   return {
