@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
-import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useEffect, useCallback } from 'react';
+import { useState, type SyntheticEvent, type BaseSyntheticEvent, useMemo, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { api } from '@/utils/api';
 import Button from '@/components/ui-component/Button';
@@ -17,7 +17,6 @@ import { type AutocompleteInput } from '@/components/ui-component/AutocompleteWi
 import AutocompleteWithTitleFreesolo from '@/components/ui-component/AutocompleteWithTitleFreesolo';
 import { FILETYPES_DOC } from '@/utils/config';
 import LoadingCircle from '@/components/ui-component/LoadingCircle';
-import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import { type ContestToLanguage, ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
@@ -30,11 +29,8 @@ import { type IconProp } from '@fortawesome/fontawesome-svg-core';
 import FlashMessage from '@/utils/flash-messages/messages';
 import InputCategory from '../ui-component/CategoryIdea/InputCategory';
 import { type EdgeConfig } from '@/types/edge_config';
-import { env } from '@/env.mjs';
-import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 import Loader from '../ui-component/Loader';
 import { stripHtml } from '@/pages/admin/ideas';
-import ExtraFieldRepsol from './ExtraFieldsCreateRepsol';
 
 export interface ExtraFieldsCreate {
   ideaExtraFieldId: string;
@@ -64,7 +60,6 @@ const CreateIdea = ({
   setting,
   contestRoomId,
   userId,
-  toggleToast,
   uploadFn,
   checkPermission,
   sendNotifications,
@@ -75,7 +70,7 @@ const CreateIdea = ({
   userId: string | undefined;
   contestRoomId?: string | null;
   contestInfo?: ContestToLanguage[] | undefined;
-} & WithSnackbarProps &
+} &
   WithUploadFileProps &
   WithPermissionProps &
   WithNotificationProps &
@@ -96,8 +91,6 @@ const CreateIdea = ({
 
   //settings
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
-  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
-  const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
   const createIdeaMutation = api.ideas.create.useMutation();
 
@@ -105,8 +98,6 @@ const CreateIdea = ({
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-
-  const [type, setType] = useState<IdeaType>('IDEA');
 
   const [openFlash, setOpenFlash] = useState(false);
   const [errorAttchments, setErrorAttchments] = useState<null | string>(null);
@@ -135,15 +126,7 @@ const CreateIdea = ({
       categoryData
         ?.filter((cat) => {
           if (contestId === undefined && roomId === undefined) {
-            if (isRepsol) {
-              const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
-              return !cat.contestExclusive && !cat.roomExclusive && cat.name.endsWith(typeSuffix);
-            }
             return !cat.contestExclusive && !cat.roomExclusive;
-          }
-          if (isRepsol) {
-            const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
-            return cat.name.endsWith(typeSuffix);
           }
           return true;
         })
@@ -151,7 +134,7 @@ const CreateIdea = ({
           return [...acc, { value: item.id, text: item.name }];
         }, [] as SelectInput[]) ?? []
     );
-  }, [categoryData, contestId, roomId, type, isRepsol]);
+  }, [categoryData, contestId, roomId]);
 
   const optionsTags = useMemo(() => {
     return tagData?.map((option) => option.name) ?? [];
@@ -277,7 +260,7 @@ const CreateIdea = ({
       createIdeaMutation.reset();
       await createIdeaMutation
         .mutateAsync({
-          type,
+          type: 'IDEA',
           categoryId: category,
           contestId: contestId,
           description: description,
@@ -346,7 +329,9 @@ const CreateIdea = ({
       {isAllowed && (
         <>
           {openFlash && <FlashMessage open onClose={() => setOpenFlash(false)} message={t('flashMessage.title')} />}
-          {errorAttchments && <FlashMessage open variant='snackbar' onClose={() => setErrorAttchments(null)} message={t(errorAttchments)} />}
+          {errorAttchments && (
+            <FlashMessage open variant="snackbar" onClose={() => setErrorAttchments(null)} message={t(errorAttchments)} />
+          )}
 
           <div className="mx-auto flex flex-col items-center">
             {contestInfo && (
@@ -370,15 +355,6 @@ const CreateIdea = ({
                 onChange={onImageUpload}
                 inputProps={{ multiple: false, accept: ['image/*'] }}
               />
-              <div>
-                {isRepsol && (
-                  <>
-                    <InputTypeIdea traslations="CreateIdea.type" setType={setType} value={type} />
-                    <ExtraFieldRepsol extraField={extraField} ideaExtraFields={ideaExtraFields} setExtraField={setExtraField} type={type} />
-                  </>
-                )}
-              </div>
-
               <InputCategory categories={categories} setCategory={setCategory} select={!readioButtons} />
 
               <AutocompleteWithTitleFreesolo
@@ -408,7 +384,7 @@ const CreateIdea = ({
                   accept: FILETYPES_DOC
                 }}
               />
-              {(!room || (room && !room.withoutExtrafields)) && !isRepsol && (
+              {(!room || (room && !room.withoutExtrafields)) && (
                 <div className="mb-2 border-b">
                   {ideaExtraFields?.map((extra) => (
                     <ExtraFieldDisplay
@@ -431,28 +407,25 @@ const CreateIdea = ({
                   ))}
                 </div>
               )}
-              {!isUc3m && (
-                <div className="mb-2 border-b">
-                  <AutocompleteWithTitle
-                    title={t('users.title')}
-                    id="authors-of-ideas"
-                    value={autoCompleteValueAuthor}
-                    onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
-                      setAutoCompleteValueAuthor(value as AutocompleteInput[]);
-                    }}
-                    multiple={true}
-                    loading={userIsLoading}
-                    onInputChange={handleChangeFilter}
-                    onDelete={deleteAuthor}
-                    options={optionsAuthors}
-                    renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-                    containerClassName=""
-                    subtitle={t('users.subtitle')}
-                    advice={advice}
-                  />
-                </div>
-              )}
-
+              <div className="mb-2 border-b">
+                <AutocompleteWithTitle
+                  title={t('users.title')}
+                  id="authors-of-ideas"
+                  value={autoCompleteValueAuthor}
+                  onChange={(event: SyntheticEvent, value: (string | AutocompleteInput) | (string | AutocompleteInput)[] | null) => {
+                    setAutoCompleteValueAuthor(value as AutocompleteInput[]);
+                  }}
+                  multiple={true}
+                  loading={userIsLoading}
+                  onInputChange={handleChangeFilter}
+                  onDelete={deleteAuthor}
+                  options={optionsAuthors}
+                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                  containerClassName=""
+                  subtitle={t('users.subtitle')}
+                  advice={advice}
+                />
+              </div>
               <div className="flex flex-1 flex-row items-end">
                 <Button
                   white
@@ -483,4 +456,4 @@ const CreateIdea = ({
   );
 };
 
-export default withSnackbar(withUploadFile(withPermission(withNotification(withLanguage(CreateIdea)))));
+export default withUploadFile(withPermission(withNotification(withLanguage(CreateIdea))));

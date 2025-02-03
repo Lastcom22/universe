@@ -17,9 +17,6 @@ import Toolbar from '@/components/ui-component/Table/Toolbar';
 import LangDataGrid from '@/utils/lang-datagrid/langDataGrid';
 import DateTimeFormat from '@/utils/dates/DateTimeFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
-import { env } from '@/env.mjs';
-
-const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
 const AdminViewIdea = ({
   idea,
@@ -205,12 +202,6 @@ const AdminViewIdea = ({
               setData={(val) => setCategory(val)}
               editing={isUpdating}
             />
-            {isRepsol && (
-              <>
-                <hr className="AdminIdeas" />
-                <TextEntry namespace={'AdminIdeas'} label={'type'} value={t(idea.type)} className={'mt-2'} />
-              </>
-            )}
             <hr className=" " />
             <hr className="AdminIdeas" />
             <TextEntry namespace={'AdminIdeas'} label={'voted'} value={idea.totalVotes} className={'mt-2'} />

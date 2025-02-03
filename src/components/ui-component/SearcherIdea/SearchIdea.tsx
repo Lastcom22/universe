@@ -17,7 +17,6 @@ import Button from '../Button';
 import FilterComponent from './FilterIdeas';
 import Advice from '../Advice';
 import { type EdgeConfig } from '@/types/edge_config';
-import { env } from '@/env.mjs';
 import { type IdeaView } from '../Idea';
 import { type contentFilter } from '@/pages/ideas';
 
@@ -61,8 +60,6 @@ function sortIdeas(order: OrderBy) {
 }
 
 const Mapa = lazy(() => import('./IdeasMap'));
-
-const mapDisabled = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
 function SearchIdea({ loading, expert, settings, details, contentFilter, handleFilterChange, handleSortChange, appliedFilters }: Props) {
   const t = useTranslations('Ideas');
@@ -146,15 +143,13 @@ function SearchIdea({ loading, expert, settings, details, contentFilter, handleF
         <div className="my-8 grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-4">
           <h1 className="my-8 mt-10 flex gap-0">{t('description')}</h1>
           <div className="p-9 ">
-            {!mapDisabled && (
-              <Button
-                classButton="text-white"
-                onClick={() => setOpenMap(!openMap)}
-                iconRight={faMapLocation}
-                type="submit"
-                label={openMap ? t('closeMap') : t('openMap')}
-              />
-            )}
+            <Button
+              classButton="text-white"
+              onClick={() => setOpenMap(!openMap)}
+              iconRight={faMapLocation}
+              type="submit"
+              label={openMap ? t('closeMap') : t('openMap')}
+            />
           </div>
           <div className="flex items-center gap-0">
             <InputText

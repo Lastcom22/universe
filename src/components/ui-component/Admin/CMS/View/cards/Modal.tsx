@@ -32,7 +32,7 @@ type props = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
 };
 
-const ViewItemModal = ({ page: item, languageId, isRepsol }: { page: props; languageId: string; isRepsol: boolean }) => {
+const ViewItemModal = ({ page: item, languageId }: { page: props; languageId: string }) => {
   const [open, setOpen] = useState(false);
 
   const handleClickOpen = () => {
@@ -68,7 +68,7 @@ const ViewItemModal = ({ page: item, languageId, isRepsol }: { page: props; lang
         </CardActionArea>
       </Card>
       <BootstrapDialog onClose={handleClose} open={open}>
-        <DialogTitle className="quill-content" sx={{ m: 0, p: 2, color: isRepsol ? '#ff6200' : env.NEXT_PUBLIC_SECONDARY }}>
+        <DialogTitle className="quill-content" sx={{ m: 0, p: 2, color: env.NEXT_PUBLIC_SECONDARY }}>
           {parse(info?.title ?? '')}
         </DialogTitle>
         <IconButton

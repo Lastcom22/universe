@@ -11,7 +11,7 @@ interface ClientData {
 }
 
 const MetaTags = () => {
-  const clientData: ClientData = clientsData.clients[env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_repsol'] || undefined;
+  const clientData: ClientData = clientsData.clients[env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_demos'] || undefined;
 
   if (!clientData)
     return (

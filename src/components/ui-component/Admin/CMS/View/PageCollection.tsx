@@ -22,7 +22,6 @@ import Pagination from '@/components/ui-component/Pagination';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
 import { type EdgeConfig } from '@/types/edge_config';
-import { env } from '@/env.mjs';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -58,8 +57,6 @@ const ViewPageCollection = ({
   const languageId = getLanguageId();
   const router = useRouter();
 
-  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
-
   const [currentPage, setCurrentPage] = useState(parseInt((router.query.page as string) ?? 0));
   const [filters, setFilters] = useState<ItemsWhereInput>({ AND: [] });
 
@@ -81,8 +78,7 @@ const ViewPageCollection = ({
   return (
     <div>
       <div className=" p-4">
-        <h2 className={`mb-4 flex items-center justify-center text-2xl ${isRepsol ? 'text-[#ff6200]' : 'text-secondary'} quill-content`}>
-          {' '}
+        <h2 className={`mb-4 flex items-center justify-center text-2xl text-secondary quill-content`}>
           {parse(info?.name ?? '')}
         </h2>
         <Divider className="my-6" />
@@ -143,7 +139,7 @@ const ViewPageCollection = ({
                 ) : item.type === 'ARTICLE' ? (
                   <ViewItemArticle page={item} languageId={languageId} slug={page.path ?? ''} />
                 ) : item.type === 'MODAL' ? (
-                  <ViewItemModal isRepsol={isRepsol} page={item} languageId={languageId} />
+                  <ViewItemModal page={item} languageId={languageId} />
                 ) : item.type === 'VIDEO' ? (
                   <ViewItemVideo page={item} languageId={languageId} slug={page.path ?? ''} />
                 ) : null}

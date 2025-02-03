@@ -18,12 +18,6 @@ const fontFamilies: FontFamilies = {
     fontUrlWoff: `${env.HOSTNAME_URL}/assets/fonts/universe_bpd/NeoSansStd-Regular.woff`,
     fontWeight: 300
   },
-  universe_repsol: {
-    fontName: 'Repsol',
-    fontUrlWoff2: `${env.HOSTNAME_URL}/assets/fonts/universe_repsol/repsol-regular.woff2`,
-    fontUrlWoff: `${env.HOSTNAME_URL}/assets/fonts/universe_repsol/repsol-regular.woff`,
-    fontWeight: 300
-  },
   default: {
     fontName: 'sans-serif'
   }
