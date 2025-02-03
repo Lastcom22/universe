@@ -40,7 +40,6 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
 
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
-  const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
   const createIdeasOnlyContest = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
 
   const { data: contestsActive, isLoading } = createIdeasOnlyContest
@@ -78,9 +77,7 @@ const MenuPage = ({ settings }: { settings: EdgeConfig; withCmsMenu?: boolean })
         {contestsActive && (
           <div className="flex max-sm:w-full sm:justify-end">
             <Button
-              className={`${
-                isHackia ? 'bg-[#ff6200] hover:bg-[#E45801]' : 'bg-secondary hover:bg-secondaryDark'
-              } p-2 text-xs capitalize text-white max-sm:w-full`}
+              className={`bg-secondary hover:bg-secondaryDark p-2 text-xs capitalize text-white max-sm:w-full`}
               onClick={() => {
                 router.push('/ideas/activity-choose').catch((err) => console.log(err));
               }}
@@ -115,7 +112,6 @@ const MainLayout = ({
   const header_wrapper = env.NEXT_PUBLIC_HEADER_WRAPPER;
   const lineHeader = env.NEXT_PUBLIC_LINE_HEADER_COLOR;
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
-  const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
 
   const title = PlatformTitle(settings);
 
@@ -132,7 +128,7 @@ const MainLayout = ({
           elevation={0}
           className={`${lineHeader ? 'border-b-2 border-headerLine' : ''} bg-header`}
           classes={{ root: 'z-40' }}
-          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: isHotusa ? '540px' : 'cover' }}
+          sx={{ background: header_wrapper ? `url(${header_wrapper})` : 'white', backgroundSize: 'cover' }}
         >
           <Toolbar sx={{ p: '10px' }}>
             <Header empty={empty} settings={settings} />

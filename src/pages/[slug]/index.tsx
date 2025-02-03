@@ -66,7 +66,6 @@ const CmsPage = ({
   checkPermission
 }: { slug: string; page: FullPage; setting: EdgeConfig; bucketName: string } & WithPermissionProps) => {
   const isAllowed = checkPermission('create_page');
-  const outBackground = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const handleOpenNewWindow = () => {
     const pageId = page.id ?? '';
@@ -97,8 +96,8 @@ const CmsPage = ({
         {page.type === 'PAGE' && <Widgets slug={slug} settings={setting} />}
         {page.type === 'COLLECTION' && <ViewPageCollection page={page} bucketName={bucketName} settings={setting} />}
         {page.type === 'DIRECTORY' && <ViewPageDirectory id={page.id} bucketName={bucketName} settings={setting} />}
-        <div className={`${outBackground ? '' : 'bg-white'}`}>
-          {page.type === 'SIMPLE' && <ViewPageSimple outBackground={outBackground} page={page} slug={slug} settings={setting} />}
+        <div className={`bg-white`}>
+          {page.type === 'SIMPLE' && <ViewPageSimple page={page} slug={slug} settings={setting} />}
         </div>
       </div>
     </div>

@@ -1,8 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/* eslint-disable @typescript-eslint/no-unsafe-member-access */
-
 import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type NextAuthOptions, type DefaultSession } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
@@ -19,15 +16,6 @@ import type { EdgeConfig } from '@/types/edge_config';
 import { identityProvider } from '@/utils/identityProvider';
 import { serviceProvider } from '@/utils/serviceProvider';
 import { type IdentityProvider } from 'saml2-js';
-import { createUserUc3mWithSSO, type samlUser } from '@/utils/userSAML/uc3m/createUserSSO';
-import { createUserHackiaWithSSO, type samlUserHackia } from '@/utils/userSAML/hackia/createUserHackia';
-import { createUserSantaLuciaWithSSO, type SAMLAttributesSantalucia } from '@/utils/userSAML/santalucia/createUserSantalucia';
-import { createUserRepsolWithSSO, type samlUserRepsol } from '@/utils/userSAML/repsol/createUserRepsol';
-import { decodeToken } from '@/utils/decode_hash/verifyToken_hmac_bpd';
-import { sessionUserBpd } from '@/utils/loginWithToken/userTokenBpd';
-import { formatPayloadBpd, verifyTokenHmac } from '@/utils/decode_hash/verifyToken_hmac_bpd';
-import { decodeTokenWithCerts, formatPayloadRtve, verifyTokenRtve } from '@/utils/decode_hash/decodeTokenWithCert_rtve';
-import { sessionUserRtve } from '@/utils/loginWithToken/userWithTokenRtve';
 import { createUserBpdWithSSO, type samlUserBpd } from '@/utils/userSAML/bpd/createUserBpd';
 
 /**
@@ -122,61 +110,6 @@ export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
   providers: [
     CredentialsProvider({
-      id: 'tokenRtve',
-      name: 'tokenRtve',
-      credentials: {
-        token: { label: 'token', type: 'text' }
-      },
-      authorize: async (credentials) => {
-        try {
-          if (!credentials?.token) throw new Error('No token provided');
-          const { data, error } = decodeTokenWithCerts(credentials.token);
-
-          if (error) {
-            throw new Error(error);
-          }
-          if (!verifyTokenRtve(data)) {
-            throw new Error('Invalid token');
-          }
-          const formattedUser = formatPayloadRtve(data);
-          const { user } = await sessionUserRtve(formattedUser);
-          if (!user) {
-            throw new Error('User not found');
-          }
-          return user;
-        } catch (error: any) {
-          console.error('Authorization error:', error.message);
-          throw new Error(error.message);
-        }
-      }
-    }),
-    CredentialsProvider({
-      id: 'tokenBpd',
-      name: 'tokenBpd',
-      credentials: {
-        token: { label: 'token', type: 'text' }
-      },
-      authorize: async (credentials) => {
-        try {
-          if (!credentials?.token) throw new Error('No token provided');
-
-          const { payload, signature } = decodeToken(credentials.token);
-          if (!verifyTokenHmac({ payload, signature }, env.HMAC_KEY_BPD ?? '')) {
-            throw new Error('Invalid token');
-          }
-          const formattedUser = formatPayloadBpd(payload);
-          const { user } = await sessionUserBpd(formattedUser);
-          if (!user) {
-            throw new Error('User not found');
-          }
-          return user;
-        } catch (error: any) {
-          console.error('Authorization error:', error.message);
-          throw new Error(`Authorization failed: ${(error.message as string) ?? ''}`);
-        }
-      }
-    }),
-    CredentialsProvider({
       id: 'saml',
       name: 'SAML',
       credentials: {},
@@ -194,35 +127,18 @@ export const authOptions: NextAuthOptions = {
 
         try {
           const { user } = (await postAssert(identityProvider, samlBody)) as {
-            user: samlUser | SAMLAttributesSantalucia | samlUserHackia | samlUserRepsol;
+            user: samlUserBpd;
           };
-
-          console.log(user);
 
           let userFound;
           switch (env.NEXT_PUBLIC_CONFIG_CLIENT) {
-            case 'universe_hackia':
-              userFound = await createUserHackiaWithSSO(user as samlUserHackia);
-              break;
-            case 'universe_uc3m':
-              userFound = await createUserUc3mWithSSO(user as samlUser);
-              break;
-            case 'universe_santalucia':
-              userFound = await createUserSantaLuciaWithSSO(user as SAMLAttributesSantalucia);
-              break;
-            case 'universe_repsol':
-              userFound = await createUserRepsolWithSSO(user as samlUserRepsol);
-              break;
             case 'universe_bpd':
-              userFound = await createUserBpdWithSSO(user as samlUserBpd);
+              userFound = await createUserBpdWithSSO(user);
               break;
             default:
               console.error('Cliente no reconocido');
               return null;
           }
-
-          console.log(userFound);
-
           return userFound;
         } catch (error) {
           console.error(error);

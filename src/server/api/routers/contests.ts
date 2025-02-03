@@ -166,7 +166,6 @@ export const contestRouter = createTRPCRouter({
       return { contest: result, count: countContest };
     }),
   get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const userId = ctx.session?.user?.id ?? '';
 
     const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
@@ -388,34 +387,6 @@ export const contestRouter = createTRPCRouter({
           ideas: []
         };
       }
-    }
-
-    if (isUc3m) {
-      winningIdeas.forEach((idea) => {
-        idea.createdBy.name = null;
-        idea.createdBy.email = null;
-        idea.lifeCycleHistoric.forEach((lifeH) => {
-          lifeH.user.name = null;
-          lifeH.user.email = null;
-        });
-        idea.authors.forEach((author) => {
-          author.name = null;
-          author.email = null;
-        });
-      });
-
-      dataContest.ideas.forEach((idea) => {
-        idea.idea.createdBy.name = null;
-        idea.idea.createdBy.email = null;
-        idea.idea.lifeCycleHistoric.forEach((lifeH) => {
-          lifeH.user.name = null;
-          lifeH.user.email = null;
-        });
-        idea.idea.authors.forEach((author) => {
-          author.name = null;
-          author.email = null;
-        });
-      });
     }
 
     winningIdeas.forEach((idea) => {

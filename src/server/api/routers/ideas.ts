@@ -5,7 +5,6 @@ import addKarmaPoints from '@/utils/karma/karma-points';
 import { IdeaState, IdeaType, type Prisma, type PrismaClient, type Role, RoleName } from '@prisma/client';
 import createIdeaLog from '@/utils/logs/createIdeaLog';
 import createNotification from '@/utils/notifications/createNotifications';
-import CreateNotificationRepsol from '@/utils/notifications/createNotificationRepsol';
 import { env } from '@/env.mjs';
 import AuthorizedToEdit from '@/utils/IdeasActions/AuthorizedToEdit';
 import { nullifyPassword } from '@/utils/excludePassword';
@@ -436,7 +435,6 @@ export const ideasRouter = createTRPCRouter({
             }
           })
         : undefined;
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
       const results = await ctx.prisma.$transaction([
         ctx.prisma.idea.findMany({
@@ -579,27 +577,6 @@ export const ideasRouter = createTRPCRouter({
           }
         })
       ]);
-
-      if (isUc3m) {
-        results[0].forEach((result) => {
-          result.createdBy.name = null;
-          result.createdBy.email = null;
-          if (result.createdBy?.details) {
-            result.createdBy.details.firstName = null;
-            result.createdBy.details.secondLastName = null;
-            result.createdBy.details.firstLastName = null;
-          }
-          result.authors.forEach((author) => {
-            author.name = null;
-            author.email = null;
-            if (author.details) {
-              author.details.firstName = null;
-              author.details.firstLastName = null;
-              author.details.secondLastName = null;
-            }
-          });
-        });
-      }
 
       results[0].forEach((result) => {
         result.createdBy = nullifyPassword(result.createdBy);
@@ -1392,7 +1369,6 @@ export const ideasRouter = createTRPCRouter({
           }
         })
       : undefined;
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const userAdmin = ctx.session?.user?.role?.name === RoleName.ADMIN;
 
     const results = await ctx.prisma.idea.findMany({
@@ -1467,27 +1443,6 @@ export const ideasRouter = createTRPCRouter({
         }
       }
     });
-
-    if (isUc3m) {
-      results.forEach((result) => {
-        result.createdBy.name = null;
-        result.createdBy.email = null;
-        if (result.createdBy?.details) {
-          result.createdBy.details.firstName = null;
-          result.createdBy.details.secondLastName = null;
-          result.createdBy.details.firstLastName = null;
-        }
-        result.authors.forEach((author) => {
-          author.name = null;
-          author.email = null;
-          if (author.details) {
-            author.details.firstName = null;
-            author.details.firstLastName = null;
-            author.details.secondLastName = null;
-          }
-        });
-      });
-    }
 
     results.forEach((result) => {
       result.createdBy = nullifyPassword(result.createdBy);
@@ -1812,7 +1767,6 @@ export const ideasRouter = createTRPCRouter({
     }),
   get: protectedOrPublicProcedure.input(z.object({ id: z.string().optional() })).query(async ({ ctx, input }) => {
     if (!input.id) return null;
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const settings = (await get(env.NEXT_PUBLIC_CONFIG_CLIENT)) as EdgeConfig;
 
     const require_login = settings?.login.require_login === 'true';
@@ -1976,60 +1930,6 @@ export const ideasRouter = createTRPCRouter({
           ? awaitResult.revisions
           : []
     };
-
-    if (isUc3m) {
-      result.createdBy.name = null;
-      result.createdBy.email = null;
-      if (result.createdBy.details) {
-        result.createdBy.details.firstLastName = null;
-        result.createdBy.details.secondLastName = null;
-        result.createdBy.details.firstName = null;
-      }
-      result.authors.forEach((author) => {
-        author.name = null;
-        author.email = null;
-        if (author.details) {
-          author.details.firstName = null;
-          author.details.secondLastName = null;
-          author.details.firstLastName = null;
-        }
-      });
-      result.CategoryHistoric.forEach((c) => {
-        c.user.name = null;
-        c.user.email = null;
-      });
-      result.lifeCycleHistoric.forEach((s) => {
-        s.user.name = null;
-        s.user.email = null;
-        if (s.user.details) {
-          s.user.details.firstName = null;
-          s.user.details.secondLastName = null;
-          s.user.details.firstLastName = null;
-        }
-      });
-      result.revisions.forEach((r) => {
-        r.user.name = null;
-        r.user.email = null;
-        if (r.user.details) {
-          r.user.details.firstName = null;
-          r.user.details.secondLastName = null;
-          r.user.details.firstLastName = null;
-        }
-      });
-      result.comments.forEach((c) => {
-        c.user.name = null;
-        c.user.email = null;
-      });
-      result.contributor.forEach((c) => {
-        c.name = null;
-        c.email = null;
-        if (c.details) {
-          c.details.firstName = null;
-          c.details.secondLastName = null;
-          c.details.firstLastName = null;
-        }
-      });
-    }
 
     result.createdBy = nullifyPassword(result.createdBy);
     result.authors.forEach((au) => {
@@ -2565,48 +2465,7 @@ export const ideasRouter = createTRPCRouter({
           // add points to contribution creator when it is accepted
           await addKarmaPoints(tx, contribution.userId, 'k-idea-accept-contribution');
         }
-
-        //notifocation in state ampliar informacion
-
-        if (oldIdea?.status.name.includes('Ampliar información')) {
-          //users experts
-          const contestId = oldIdea.ideaToContest[0]?.contestId;
-
-          const UserExperts = contestId
-            ? await ctx.prisma.user.findMany({
-                where: {
-                  contests: {
-                    some: {
-                      id: contestId
-                    }
-                  }
-                },
-                include: {
-                  details: true
-                }
-              })
-            : await ctx.prisma.user.findMany({
-                where: {
-                  categories: {
-                    some: {
-                      id: categoryId
-                    }
-                  }
-                },
-                include: {
-                  details: true
-                }
-              });
-
-          await CreateNotificationRepsol({
-            tx,
-            idea: oldIdea,
-            newIdeaInfo: { title: input.title, description: input.description },
-            users: UserExperts,
-            codeNotification: 'ExpandInformationToExpert'
-          });
-        }
-
+        
         const returnValue = createIdeaLog({
           tx: tx,
           oldFields: JSON.stringify(oldIdea),
@@ -2837,19 +2696,6 @@ export const ideasRouter = createTRPCRouter({
               ofUsers: oldIdea?.createdById,
               objectType: 'idea'
             });
-            const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
-
-            if (
-              ideaUpdated.status.name.includes('Comunicada') &&
-              (ideaUpdated.type === 'IMPROVABLE' || ideaUpdated.type === 'POSITIVE') &&
-              isRepsol
-            ) {
-              await CreateNotificationRepsol({
-                codeNotification: 'NotificationToExternalExperts',
-                idea: ideaUpdated,
-                tx: tx
-              });
-            }
           }
         }
 
@@ -3061,16 +2907,6 @@ export const ideasRouter = createTRPCRouter({
                 ofUsers: oldIdea?.createdById,
                 objectType: 'idea'
               });
-
-              const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
-
-              if (newStatus?.name.includes('Comunicada') && (oldIdea.type === 'IMPROVABLE' || oldIdea.type === 'POSITIVE') && isRepsol) {
-                await CreateNotificationRepsol({
-                  codeNotification: 'NotificationToExternalExperts',
-                  idea: oldIdea,
-                  tx: tx
-                });
-              }
             }
           })
         );

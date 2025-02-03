@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-argument */
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-/* eslint-disable react-hooks/exhaustive-deps */
 import { useTranslations } from 'next-intl';
 import { type FullIdea } from './RevisionModal';
 import { api } from '@/utils/api';
@@ -12,12 +8,8 @@ import AutocompleteWithTitleFreesolo from '@/components/ui-component/Autocomplet
 import { TextareaAutosize } from '@mui/material';
 import withNotification, { type WithNotificationProps } from '@/hof/withNotification';
 import SelectWithTitle, { type SelectInput } from '@/components/ui-component/SelectWithTitle';
-import { ExtraFieldType, type IdeaType } from '@prisma/client';
+import { ExtraFieldType } from '@prisma/client';
 import ExtraFieldDisplay from '../../ExtraFieldDisplay';
-import { env } from '@/env.mjs';
-import InputTypeIdea from '../../InputTypeIdea/TypeIdea';
-import ExtraFieldUpdateRepsol from '@/components/idea/ExtraFieldsUpdateRepsol';
-
 interface ExtraFields {
   ideaExtraFieldId: string;
   value: string;
@@ -47,15 +39,12 @@ const GeneralTab = ({
   const update = api.ideas.update.useMutation();
 
   //settings
-  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
-
   const [toAddTags, setToAddTags] = useState<string[]>([]);
   const [deletedTags, setDeletedTags] = useState<string[]>([]);
   const [autoCompleteValueTag, setAutoCompleteValueTag] = useState(idea.tags.map((x) => x.name) ?? []);
   const [category, setCategory] = useState(idea?.categoryId ?? '');
   const [tag, setTag] = useState(idea.tagId ?? '');
   const [ROI, setROI] = useState(idea.ROI ?? '');
-  const [type, setType] = useState<IdeaType>(idea.type);
   const [lifeCycle, setLifeCycle] = useState(idea.statusId ?? '');
   const [loading, setLoading] = useState(false);
   const [comment, setComment] = useState(idea.lifeCycleHistoric[0]?.comment ?? '');
@@ -116,7 +105,7 @@ const GeneralTab = ({
     update
       .mutateAsync({
         id: idea.id,
-        type,
+        type: 'IDEA',
         statusId: lifeCycle,
         categoryId: category,
         listToAddTags: toAddTags,
@@ -254,50 +243,38 @@ const GeneralTab = ({
         </div>
       </div>
 
-      <div>{isRepsol && <InputTypeIdea traslations="AdminExpertArea.type" setType={setType} value={type} />}</div>
-
       <div className="my-4 w-full">
         <div className="mb-2 border-b">
-          {isRepsol ? (
-            <ExtraFieldUpdateRepsol
-              extraField={extraField}
-              ideaExtraFields={ideaExtraFields}
-              setExtraField={setExtraField}
-              type={type}
-              idea={idea}
-            />
-          ) : (
-            ideaExtraFields?.map((extra) => {
-              return (
-                <ExtraFieldDisplay
-                  options={extra.options ?? ''}
-                  id={extra.id}
-                  descripcion={extra.description}
-                  key={`extraField-${extra.id}`}
-                  type={extra.type}
-                  title={extra.title}
-                  require={extra.required}
-                  onChange={(val) =>
-                    setExtraField(
-                      (prev) =>
-                        [
-                          ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
-                          {
-                            ideaExtraFieldId: extra.id,
-                            id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
-                            ideaId: idea.id,
-                            value: val as string,
-                            type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
-                          }
-                        ] as ExtraFields[]
-                    )
-                  }
-                  placeholder={extra.placeholder ?? ''}
-                  value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
-                />
-              );
-            })
-          )}
+          {ideaExtraFields?.map((extra) => {
+            return (
+              <ExtraFieldDisplay
+                options={extra.options ?? ''}
+                id={extra.id}
+                descripcion={extra.description}
+                key={`extraField-${extra.id}`}
+                type={extra.type}
+                title={extra.title}
+                require={extra.required}
+                onChange={(val) =>
+                  setExtraField(
+                    (prev) =>
+                      [
+                        ...prev.filter((it) => it.ideaExtraFieldId !== extra.id),
+                        {
+                          ideaExtraFieldId: extra.id,
+                          id: valuesExtraFromIdeas?.find((item) => item.ideaExtraFieldId === extra.id)?.id,
+                          ideaId: idea.id,
+                          value: val as string,
+                          type: extra.type === ExtraFieldType.STRING ? ExtraFieldType.STRING : ExtraFieldType.NUMBER
+                        }
+                      ] as ExtraFields[]
+                  )
+                }
+                placeholder={extra.placeholder ?? ''}
+                value={extraField.find((it) => it.ideaExtraFieldId === extra.id)?.value ?? ''}
+              />
+            );
+          })}
         </div>
       </div>
       <div className="my-5 mt-8 flex justify-end">

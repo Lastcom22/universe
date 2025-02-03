@@ -17,14 +17,6 @@
   font-style: normal;
 }
 
-@font-face {
-  font-family: 'Repsol';
-  src: url('/assets/fonts/universe_repsol/repsol-regular.woff2') format('woff2'),
-    url('/assets/fonts/universe_repsol/repsol-regular.woff') format('woff');
-  font-weight: 300;
-  font-style: normal;
-}
-
 .hidden-content {
   max-height: 0;
   overflow: hidden;

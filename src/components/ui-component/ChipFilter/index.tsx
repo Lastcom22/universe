@@ -9,8 +9,6 @@ type props = {
   onClick?: (val?: string) => void;
 };
 
-//const isHotusa = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
-
 const ChipFilter = ({ label, active, onClick, onDelete }: props) => {
   const colorText = pickColorBasedOnBackground(env.NEXT_PUBLIC_PRIMARY, '#000', '#fff');
 

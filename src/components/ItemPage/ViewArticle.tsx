@@ -6,7 +6,6 @@ import Image from 'next/image';
 import withLanguage, { type WithLanguageProps } from '@/hof/withLanguage';
 import { FormatRelativeDate } from '@/utils/dates/newDateFormat';
 import useUserLanguage from '@/hooks/useUserLanguage';
-import { env } from '@/env.mjs';
 
 type CollectionItemFull = PagesCollectionItems & {
   attachments: PageCollectionItemAttachment[];
@@ -22,8 +21,6 @@ const ViewArticleItem = ({
   const isoString = timestamp ? new Date(timestamp).toISOString() : '';
   const langUser = useUserLanguage();
 
-  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia' || env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
-
   const info = CollectionItem?.translations?.find((x) => x.langId === languageId) ?? CollectionItem?.translations[0];
   return (
     <>
@@ -32,7 +29,7 @@ const ViewArticleItem = ({
       </div>
 
       <div className="w-full bg-white p-10 shadow-md">
-        <h1 className={`${isRepsol ? 'text-[#ff6200]' : 'text-secondary'} quill-content`}>{info?.title}</h1>
+        <h1 className={`text-secondary quill-content`}>{info?.title}</h1>
         <hr className="ml-10 mt-10" />
         <div className="px-10 py-10">
           <div className="mt-5">

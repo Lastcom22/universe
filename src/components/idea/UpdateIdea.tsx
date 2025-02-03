@@ -24,7 +24,7 @@ import LoadingCircle from '@/components/ui-component/LoadingCircle';
 import withSnackbar, { type WithSnackbarProps } from '@/hoc/withSnackbar';
 import withUploadFile, { type WithUploadFileProps } from '@/hof/withUploadFile';
 import { FILETYPES_DOC } from '@/utils/config';
-import { type AttachmentIdea, ExtraFieldType, IdeaState, type IdeaType } from '@prisma/client';
+import { type AttachmentIdea, ExtraFieldType, IdeaState } from '@prisma/client';
 import NotAuthorized from '@/components/ui-component/NotAuthorized';
 import withPermission, { type WithPermissionProps } from '@/hof/withPermission';
 import IdeaInfo from './IdeaInfo';
@@ -37,11 +37,8 @@ import FlashMessage from '@/utils/flash-messages/messages';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import InputCategory from '../ui-component/CategoryIdea/InputCategory';
 import { type EdgeConfig } from '@/types/edge_config';
-import { env } from '@/env.mjs';
-import InputTypeIdea from '../ui-component/InputTypeIdea/TypeIdea';
 import ButtonMui from '@mui/material/Button';
 import { stripHtml } from '@/pages/admin/ideas';
-import ExtraFieldUpdateRepsol from './ExtraFieldsUpdateRepsol';
 
 export interface ExtraFields {
   ideaExtraFieldId: string;
@@ -97,8 +94,6 @@ const UpdateIdea = ({
 
   //settings
   const readioButtons = setting.settings.categories_as_radio_buttons === 'true';
-  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
-  const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
   const { data: categoryData } = api.category.getAll.useQuery({
     idContest: idea.ideaToContest?.[0]?.contestId,
@@ -113,7 +108,6 @@ const UpdateIdea = ({
   const dialogRef = useRef();
   const [open, setOpen] = useState(false);
   const [openDeleteIdea, setOpenDeleteIdeas] = useState(false);
-  const [type, setType] = useState<IdeaType>(idea.type);
   const [imagePath, setImagePath] = useState<string>('');
   const [categoryId, setCategoryId] = useState<string>(idea.category.id);
 
@@ -153,16 +147,7 @@ const UpdateIdea = ({
     categoryData
       ?.filter((cat) => {
         if (idea.ideaToContest!.length <= 0 && !idea.roomId && idea.categoryId !== cat.id) {
-          if (isRepsol) {
-            const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
-            return !cat.contestExclusive && !cat.roomExclusive && cat.name.endsWith(typeSuffix);
-          }
           return !cat.contestExclusive && !cat.roomExclusive;
-        }
-
-        if (isRepsol) {
-          const typeSuffix = type === 'IMPROVABLE' ? '(Experiencia Me.)' : type === 'POSITIVE' ? '(Experiencia Po.)' : `(Idea)`;
-          return cat.name.endsWith(typeSuffix);
         }
         return true;
       })
@@ -321,7 +306,7 @@ const UpdateIdea = ({
 
       await updateIdeaMutation
         .mutateAsync({
-          type,
+          type: 'IDEA',
           id: idea.id,
           categoryId: categoryId ?? '',
           title: stripHtml(title),
@@ -486,7 +471,9 @@ const UpdateIdea = ({
           <div className="flex justify-center">
             <div className={`w-full bg-white px-5 py-10 shadow shadow-gray-400 ${contributionId ? '' : 'sm:w-4/6'} `}>
               {openFlash && <FlashMessage onClose={() => setOpenFlash(false)} open message={t('flashMessage.title')} />}
-              {errorAttchments && <FlashMessage open variant='snackbar' onClose={() => setErrorAttchments(null)} message={t(errorAttchments)} />}
+              {errorAttchments && (
+                <FlashMessage open variant="snackbar" onClose={() => setErrorAttchments(null)} message={t(errorAttchments)} />
+              )}
               <div>
                 <IdeaInfo title={title} description={description} setDescription={setDescription} setTitle={setTitle} />
               </div>
@@ -501,20 +488,6 @@ const UpdateIdea = ({
                 images={uploadedImages}
                 removeImgCallback={removeImgCallback}
               />
-              <div>
-                {isRepsol && (
-                  <>
-                    <InputTypeIdea traslations="UpdateIdea.type" setType={setType} value={type} />
-                    <ExtraFieldUpdateRepsol
-                      extraField={extraField}
-                      ideaExtraFields={ideaExtraFields}
-                      setExtraField={setExtraField}
-                      type={type}
-                      idea={idea}
-                    />
-                  </>
-                )}
-              </div>
               <InputCategory
                 categories={categories}
                 update
@@ -578,7 +551,7 @@ const UpdateIdea = ({
                   </TableContainer>
                 </div>
               )}
-              {(!room || (room && !room.withoutExtrafields)) && !isRepsol && (
+              {(!room || (room && !room.withoutExtrafields)) && (
                 <div className="mb-2 border-b">
                   {ideaExtraFields?.map((extra) => {
                     return (
@@ -612,29 +585,26 @@ const UpdateIdea = ({
                   })}
                 </div>
               )}
-              {!isUc3m && (
-                <div className="mb-2 border-b">
-                  <AutocompleteWithTitle
-                    title={t('users.title')}
-                    id="authors-of-ideas"
-                    value={autoCompleteValueAuthor}
-                    onInputChange={handleChangeFilter}
-                    loading={userIsLoading}
-                    disableClearable
-                    onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
-                      addAuthor(value ?? []);
-                    }}
-                    multiple={true}
-                    onDelete={deleteAuthor}
-                    options={arrayAuthors}
-                    renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
-                    containerClassName=""
-                    subtitle={t('users.subtitle')}
-                    advice={advice}
-                  />
-                </div>
-              )}
-
+              <div className="mb-2 border-b">
+                <AutocompleteWithTitle
+                  title={t('users.title')}
+                  id="authors-of-ideas"
+                  value={autoCompleteValueAuthor}
+                  onInputChange={handleChangeFilter}
+                  loading={userIsLoading}
+                  disableClearable
+                  onChange={(event: SyntheticEvent, value: AutocompleteInput | AutocompleteInput[] | null) => {
+                    addAuthor(value ?? []);
+                  }}
+                  multiple={true}
+                  onDelete={deleteAuthor}
+                  options={arrayAuthors}
+                  renderInput={(params: AutocompleteRenderInputParams) => <TextField {...params} label={t('users.description')} />}
+                  containerClassName=""
+                  subtitle={t('users.subtitle')}
+                  advice={advice}
+                />
+              </div>
               <div className="flex flex-1 flex-row items-end max-sm:gap-3">
                 <Button
                   classButton="bg-white !text-black"
