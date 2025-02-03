@@ -28,10 +28,9 @@ export type FullPage = Page & {
 const ViewPageSimple = ({
   page,
   settings,
-  outBackground,
   slug,
   getLanguageId
-}: { page: FullPage; settings: EdgeConfig; slug: string; outBackground: boolean } & WithLanguageProps) => {
+}: { page: FullPage; settings: EdgeConfig; slug: string;} & WithLanguageProps) => {
   const languageId = getLanguageId();
 
   useEffect(() => {
@@ -64,7 +63,7 @@ const ViewPageSimple = ({
   const info = page.pageInfo.find((x) => x.languageId === languageId) ?? page.pageInfo[0];
 
   return (
-    <div className={`${outBackground ? '' : 'p-2 shadow-md'}`}>
+    <div className={`p-2 shadow-md`}>
       <div className="flex items-center justify-center">
         {page.image && (
           <div className="mb-10 w-full" style={{ height: '300px', position: 'relative' }}>

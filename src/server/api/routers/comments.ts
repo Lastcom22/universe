@@ -4,7 +4,6 @@ import { createTRPCRouter, protectedProcedure, protectedProcedureAdmin } from '@
 import createObjectLog from '@/utils/logs/createObjectLog';
 import addKarmaPoints from '@/utils/karma/karma-points';
 import createNotification from '@/utils/notifications/createNotifications';
-import { env } from '@/env.mjs';
 import { nullifyPassword } from '@/utils/excludePassword';
 
 export const commentRouter = createTRPCRouter({
@@ -196,7 +195,6 @@ export const commentRouter = createTRPCRouter({
     }),
 
   getContributions: protectedProcedure.input(z.object({ ideaId: z.string() })).query(async ({ ctx, input }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.comment.findMany({
       where: {
         ideaId: input.ideaId,
@@ -216,18 +214,6 @@ export const commentRouter = createTRPCRouter({
       }
     });
 
-    if (isUc3m) {
-      result.forEach((contri) => {
-        contri.user.name = null;
-        contri.user.email = null;
-        if (contri.user.details) {
-          contri.user.details.firstLastName = null;
-          contri.user.details.secondLastName = null;
-          contri.user.details.firstName = null;
-        }
-      });
-    }
-
     result.forEach((contri) => {
       contri.user = nullifyPassword(contri.user);
     });
@@ -238,7 +224,6 @@ export const commentRouter = createTRPCRouter({
   getCommentsIdea: protectedProcedure
     .input(z.object({ ideaId: z.string(), offset: z.number().optional(), take: z.number().optional() }))
     .query(async ({ ctx, input }) => {
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const result = await ctx.prisma.$transaction([
         ctx.prisma.comment.findMany({
           where: {
@@ -278,18 +263,6 @@ export const commentRouter = createTRPCRouter({
         })
       ]);
 
-      if (isUc3m) {
-        result[0].forEach((comm) => {
-          comm.user.name = null;
-          comm.user.email = null;
-          if (comm.user.details) {
-            comm.user.details.firstLastName = null;
-            comm.user.details.secondLastName = null;
-            comm.user.details.firstName = null;
-          }
-        });
-      }
-
       result[0].forEach((comm) => {
         comm.user = nullifyPassword(comm.user);
       });
@@ -297,7 +270,6 @@ export const commentRouter = createTRPCRouter({
       return result;
     }),
   get: protectedProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.comment.findUniqueOrThrow({
       where: {
         id: input.id
@@ -327,17 +299,6 @@ export const commentRouter = createTRPCRouter({
         user: true
       }
     });
-
-    if (isUc3m) {
-      result.user.name = null;
-      result.user.email = null;
-      result.idea.createdBy.name = null;
-      result.idea.createdBy.email = null;
-      result.idea.authors.forEach((au) => {
-        au.name = null;
-        au.email = null;
-      });
-    }
 
     result.user = nullifyPassword(result.user);
 
@@ -592,7 +553,6 @@ export const commentRouter = createTRPCRouter({
       })
     )
     .query(async ({ ctx, input }) => {
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const result = await ctx.prisma.comment.findMany({
         take: input?.take ?? 100,
         skip: input?.skip ?? 0,
@@ -615,13 +575,6 @@ export const commentRouter = createTRPCRouter({
           type: 'IDEA'
         }
       });
-
-      if (isUc3m) {
-        result.forEach((comm) => {
-          comm.user.name = null;
-          comm.user.email = null;
-        });
-      }
 
       result.forEach((comm) => {
         comm.user = nullifyPassword(comm.user);

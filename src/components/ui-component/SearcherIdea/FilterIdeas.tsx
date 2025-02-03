@@ -10,7 +10,7 @@ import { useTranslations } from 'next-intl';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import ArrowDropUpIcon from '@mui/icons-material/ArrowDropUp';
 import { Collapse, IconButton } from '@mui/material';
-import { IdeaType, type Prisma } from '@prisma/client';
+import { type Prisma } from '@prisma/client';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import ArrowUpwardIcon from '@mui/icons-material/ArrowUpward';
 import ChipFilter from '../ChipFilter';
@@ -44,7 +44,6 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
   const showFilterTags = settings.misc.idea_label_filter === 'true';
   const showFilterOthers = settings.misc.other_filter === 'true';
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
-  const isRepsol = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_repsol';
 
   const { data: session } = useSession();
 
@@ -53,7 +52,6 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
   const [dateFilter, setDateFilter] = useState({ gte: '', end: '' });
 
   const [openLanguage, setOpenLanguage] = useState(false);
-  const [openType, setOpenType] = useState(false);
   const [openOthers, setOpenOthers] = useState(false);
   const [openCategory, setOpenCategory] = useState(false);
   const [openStatus, setOpenStatus] = useState(false);
@@ -82,14 +80,6 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
     { name: t('filters.7day'), value: 7, active: false },
     { name: t('filters.30day'), value: 30, active: false }
   ]);
-
-  const filterType = isRepsol
-    ? [
-        { name: t('filters.idea'), value: IdeaType.IDEA },
-        { name: t('filters.positive'), value: IdeaType.POSITIVE },
-        { name: t('filters.improvable'), value: IdeaType.IMPROVABLE }
-      ]
-    : [];
 
   useEffect(() => {
     let cumulativeFilter: any = { AND: [] };
@@ -202,18 +192,11 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
               cmsDisabled ? '' : 'p-2 py-4 sm:bg-neutral-200'
             } max-sm:py-4 lg:mt-0 lg:gap-3 `}
           >
-            {isRepsol ? (
-              <button className="hover: flex hover:text-secondary" onClick={() => setOpenType(!openType)}>
-                  {t('filters.type')}
-                  {openType ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-                </button>
-            ) : (
-               multilanguage && (
-                  <button className="hover: flex hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
-                    {t('filters.language')}
-                    {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
-                  </button>
-                )
+            {multilanguage && (
+              <button className="hover: flex hover:text-secondary" onClick={() => setOpenLanguage(!openLanguage)}>
+                {t('filters.language')}
+                {openLanguage ? <ArrowDropUpIcon style={{ marginTop: '-2px' }} /> : <ArrowDropDownIcon style={{ marginTop: '-2px' }} />}
+              </button>
             )}
             <button className="hover: flex hover:text-secondary" onClick={() => setOpenCategory(!openCategory)}>
               {t('filters.Category')}
@@ -416,20 +399,6 @@ function FilterComponent({ setFilter, contentFilter, statusIdFiler, settings, co
                     label={key.name}
                     onDelete={() => handleFilterClick(key.id, 'tag')}
                     onClick={() => handleFilterClick(key.id, 'tag')}
-                  />
-                </div>
-              ))}
-            </div>
-          </Collapse>
-          <Collapse in={openType} timeout="auto" className="bg-neutral-200">
-            <div className="flex flex-wrap justify-center p-4 ">
-              {filterType.map((item, index) => (
-                <div key={index} className="mb-2 mr-2">
-                  <ChipFilter
-                    active={activeFilters['type']?.includes(item.value) ?? false}
-                    label={item.name}
-                    onDelete={() => handleFilterClick(item.value, 'type')}
-                    onClick={() => handleFilterClick(item.value, 'type')}
                   />
                 </div>
               ))}

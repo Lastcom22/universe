@@ -13,10 +13,9 @@ import createNotification from '@/utils/notifications/createNotifications';
 import { comparePasswords, generateSalt, hashPassword } from '@/utils/passwordHash/passwordUtils';
 import { generateUniqueToken } from '@/utils/tokens/generateUniqueToken';
 import { env } from '@/env.mjs';
-import cleanUserData from '@/utils/cleanUserData';
 import { groupObjetsByInterval, type DataFormatItemIdea } from '@/utils/intervalDate/analyticDate';
 import { type typeObjetsItemsGeneral } from '@/components/profile/Analytics/GeneralView/GeneralView';
-import type { IdeaState, User, UserDetails } from '@prisma/client';
+import type { IdeaState, User } from '@prisma/client';
 import { nullifyPassword } from '@/utils/excludePassword';
 import { get } from '@vercel/edge-config';
 import { type EdgeConfig } from '@/types/edge_config';
@@ -472,7 +471,6 @@ export const usersRouter = createTRPCRouter({
       const require_login = settings?.login.require_login === 'true';
       if (!ctx?.session.user && require_login) throw new Error('unauthorized');
 
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
       const results = await ctx.prisma.$transaction([
         ctx.prisma.user.findMany({
           take: input?.take ?? 10000,
@@ -504,25 +502,11 @@ export const usersRouter = createTRPCRouter({
         ctx.prisma.user.count({ where: { ...input?.where, confirmed: true } })
       ]);
 
-      if (isUc3m) {
-        results[0].forEach((user) => {
-          user.name = null;
-          user.email = null;
-          if (user.details) {
-            user.details.firstName = null;
-            user.details.secondLastName = null;
-            user.details.firstLastName = null;
-          }
-        });
-      }
-
       const filteredUsers = results[0].map((user) => nullifyPassword(user));
 
       return [filteredUsers, results[1]] as const;
     }),
   me: protectedOrPublicProcedure.query(async ({ ctx }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-
     if (!ctx.session?.user?.id) return undefined;
 
     const result = await ctx.prisma.user.findFirst({
@@ -547,10 +531,6 @@ export const usersRouter = createTRPCRouter({
     });
 
     let user = result;
-
-    if (isUc3m && result) {
-      user = cleanUserData(result);
-    }
 
     if (user) {
       user = nullifyPassword(user);
@@ -969,7 +949,6 @@ export const usersRouter = createTRPCRouter({
     }),
 
   get: protectedOrPublicProcedure.input(z.object({ id: z.string() })).query(async ({ ctx, input }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.user.findUniqueOrThrow({
       where: {
         id: input.id
@@ -996,20 +975,10 @@ export const usersRouter = createTRPCRouter({
         }
       }
     });
-    if (isUc3m) {
-      result.name = null;
-      result.email = null;
-      if (result.details) {
-        result.details.firstName = null;
-        result.details.firstLastName = null;
-        result.details.secondLastName = null;
-      }
-    }
     return result ? nullifyPassword(result) : result;
   }),
 
   getUsersWithIdeas: protectedOrPublicProcedure.query(async ({ ctx }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const usersWithIdeas = await ctx.prisma.user.findMany({
       take: 10,
       where: {
@@ -1041,18 +1010,6 @@ export const usersRouter = createTRPCRouter({
         }
       }
     });
-
-    if (isUc3m) {
-      usersWithIdeas.forEach((us) => {
-        us.name = null;
-        us.email = null;
-        if (us.details) {
-          us.details.firstLastName = null;
-          us.details.secondLastName = null;
-          us.details.firstName = null;
-        }
-      });
-    }
 
     const filteredUsers = usersWithIdeas.map((user) => nullifyPassword(user));
 
@@ -1803,7 +1760,6 @@ export const usersRouter = createTRPCRouter({
       })
     )
     .query(async ({ ctx, input }) => {
-      const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
 
       const whereCondition = input.flag === 'following' ? { followingId: input.userId } : { followerId: input.userId };
 
@@ -1871,22 +1827,6 @@ export const usersRouter = createTRPCRouter({
           where: whereCondition
         })
       ]);
-
-      if (isUc3m) {
-        results[0].forEach((user) => {
-          const userDetails =
-            input.flag === 'followers'
-              ? ((user as unknown as User & { following: User & { details: UserDetails } }).following as User & { details: UserDetails })
-              : ((user as unknown as User & { follower: User & { details: UserDetails } }).follower as User & { details: UserDetails });
-          userDetails.name = null;
-          userDetails.email = null;
-          if (userDetails.details) {
-            userDetails.details.firstName = null;
-            userDetails.details.secondLastName = null;
-            userDetails.details.firstLastName = null;
-          }
-        });
-      }
 
       const filteredUsers = results[0].map((user) => nullifyPassword(user as unknown as User));
 

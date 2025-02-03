@@ -1,4 +1,3 @@
-import { env } from '@/env.mjs';
 import { createTRPCRouter, protectedOrPublicProcedure, protectedProcedureAdmin } from '@/server/api/trpc';
 import { nullifyPassword } from '@/utils/excludePassword';
 import { z } from 'zod';
@@ -28,7 +27,6 @@ export const rankingRouter = createTRPCRouter({
   }),
 
   getAllInView: protectedOrPublicProcedure.query(async ({ ctx }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     const result = await ctx.prisma.ranking.findMany({
       include: {
         user: {
@@ -55,18 +53,6 @@ export const rankingRouter = createTRPCRouter({
         position: 'asc'
       }
     });
-
-    if (isUc3m) {
-      result.forEach((us) => {
-        us.user.name = null;
-        us.user.email = null;
-        if (us.user.details) {
-          us.user.details.firstLastName = null;
-          us.user.details.secondLastName = null;
-          us.user.details.firstName = null;
-        }
-      });
-    }
 
     result.forEach((u) => {
       u.user = nullifyPassword(u.user);

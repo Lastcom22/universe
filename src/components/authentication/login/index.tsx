@@ -9,7 +9,6 @@ import Image from 'next/image';
 import CredentialsLogin from '@/components/authentication/login/CredentialsLogin';
 import { useTranslations } from 'next-intl';
 import type { EdgeConfig } from '@/types/edge_config';
-import { env } from '@/env.mjs';
 
 const Google = '/assets/images/icons/social-google.svg';
 const Azure = '/assets/images/icons/social-azure.svg';
@@ -61,8 +60,6 @@ function getProviderButton(provider: Provider, settings?: EdgeConfig['login']) {
 const Login: React.FC<{ providers: Provider[]; settings: EdgeConfig['login'] }> = ({ providers, settings }) => {
   const t = useTranslations('Login');
 
-  const withoutSSO = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hotusa';
-
   if (!providers) return null;
   const providersList = Object.values(providers);
 
@@ -80,13 +77,11 @@ const Login: React.FC<{ providers: Provider[]; settings: EdgeConfig['login'] }> 
         <h2 className="mb-4 text-2xl font-semibold text-gray-800">{t('title')}</h2>
         <Divider className="mb-5" />
         {getProviderButton(credentialsProvider, settings)}
-        {!withoutSSO && (
-          <div className="mt-4">
-            <p className="text-sm text-gray-600">{t('InitSSO')}</p>
-            {getProviderButton(googleProvider)}
-            {getProviderButton(azureProvider)}
-          </div>
-        )}
+        <div className="mt-4">
+          <p className="text-sm text-gray-600">{t('InitSSO')}</p>
+          {getProviderButton(googleProvider)}
+          {getProviderButton(azureProvider)}
+        </div>
       </div>
     </div>
   );

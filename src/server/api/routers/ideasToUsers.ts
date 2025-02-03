@@ -11,7 +11,6 @@ import { nullifyPassword } from '@/utils/excludePassword';
 
 export const ideaToUserRouter = createTRPCRouter({
   get: protectedProcedure.input(z.object({ userId: z.string(), ideaId: z.string() })).query(async ({ ctx, input }) => {
-    const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
     if (input.userId !== ctx.session.user.id) return;
     const result = await ctx.prisma.ideaToUser.findUnique({
       where: {
@@ -25,11 +24,6 @@ export const ideaToUserRouter = createTRPCRouter({
         user: true
       }
     });
-
-    if (isUc3m && result) {
-      result.user.name = null;
-      result.user.email = null;
-    }
 
     if (result) {
       result.user = nullifyPassword(result?.user);

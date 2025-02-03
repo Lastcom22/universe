@@ -265,8 +265,6 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
     }
   });
 
-  const isUc3m = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_uc3m';
-
   //settings require_login
   const require_login = setting?.login.require_login === 'true';
   if (!userSession?.user && require_login) {
@@ -293,15 +291,15 @@ export async function getServerSideProps(context: GetServerSidePropsContext) {
         ...user,
         usedLabels,
         isFollowing: isFollowing ? true : false,
-        name: isUc3m ? null : user.name,
-        email: isUc3m ? null : user.email,
+        name: user.name,
+        email: user.email,
         password: null,
         salt: null,
         details: {
           ...user.details,
-          firstName: isUc3m ? null : user.details?.firstName ?? null,
-          secondLastName: isUc3m ? null : user.details?.secondLastName ?? null,
-          firstLastName: isUc3m ? null : user.details?.firstLastName ?? null
+          firstName: user.details?.firstName ?? null,
+          secondLastName: user.details?.secondLastName ?? null,
+          firstLastName: user.details?.firstLastName ?? null
         },
         valueExtraFields: user.valueExtraFields.map((ex) => ({
           ...ex,

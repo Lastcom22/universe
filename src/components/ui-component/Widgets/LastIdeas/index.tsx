@@ -12,7 +12,6 @@ import { Skeleton } from '@mui/material';
 const LastIdeas = ({ settings }: { settings: EdgeConfig; widget: { type: string; content: unknown } }) => {
   const t = useTranslations('Home');
 
-  const isHackia = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_hackia';
   const IsBpd = env.NEXT_PUBLIC_CONFIG_CLIENT === 'universe_bpd';
 
   const { data, isLoading } = api.ideas.getAll.useQuery({
@@ -42,13 +41,7 @@ const LastIdeas = ({ settings }: { settings: EdgeConfig; widget: { type: string;
 
   return (
     <div className="mx-auto max-w-6xl">
-      {isHackia ? (
-        <div className="mb-9 mt-3 border-b pb-5 max-sm:p-3 ">
-          <h2 className="flex content-center justify-center text-3xl text-[#ff6809]">{t('last_ideas_header')}</h2>
-        </div>
-      ) : (
-        <h2 className={`mb-9 mt-3 border-b pb-5 max-sm:p-3 ${IsBpd ? 'text-[#00558c]' : ''}`}>{t('last_ideas_header')}</h2>
-      )}
+      <h2 className={`mb-9 mt-3 border-b pb-5 max-sm:p-3 ${IsBpd ? 'text-[#00558c]' : ''}`}>{t('last_ideas_header')}</h2>
       <div className="grid w-full grid-cols-1 gap-x-4 gap-y-12 p-3 sm:grid-cols-2 sm:p-0 lg:grid-cols-4 lg:p-0">
         {data[0].map((idea) => {
           return <IdeaComponent key={`idea-${idea.id}`} idea={idea} settings={settings} />;

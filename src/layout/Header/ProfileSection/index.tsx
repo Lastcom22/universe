@@ -28,14 +28,12 @@ const ProfileSection = ({ settings }: { settings: EdgeConfig }) => {
 
   //settings
   const cmsDisabled = settings?.cms.innovation_portal_level === 'false';
-  const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_uc3m' | 'universe_hotusa';
+  const clientName = env.NEXT_PUBLIC_CONFIG_CLIENT as 'universe_sgs' | 'universe_bpd';
   const expertArea = settings?.features_activation.expert_area_disabled === 'false';
   const createIdeasOnlyContest = settings?.abstract.reception_of_ideas === 'allow_ideas_only_inside_concurso';
 
   const urlHelp = {
-    universe_uc3m: '/como funciona',
     universe_sgs: '/ayuda',
-    universe_hotusa: '/us',
     universe_bpd: '/us'
   };
 
