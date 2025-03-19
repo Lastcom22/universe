@@ -23,7 +23,11 @@ const client = env.NEXT_PUBLIC_CONFIG_CLIENT;
 const Login = ({ providers, setting, skip_sso }: LoginProps) => {
   switch (client) {
     case 'universe_bpd': {
-      return !skip_sso ? <LoginBpd /> : null;
+      if (!skip_sso) {
+        return <LoginBpd />;
+      } else {
+        return <LoginComponent providers={providers} settings={setting.login} />;
+      }
     }
     default:
       return <LoginComponent providers={providers} settings={setting.login} />;
