@@ -29,7 +29,13 @@ export const roomRouter = createTRPCRouter({
       const isAdmin = ctx.session.user.role?.name === 'ADMIN';
       return ctx.prisma.$transaction([
         ctx.prisma.room.findMany({
-          where: { AND: [{ access: input.filter }, { active: true }, ...(!isAdmin ? [{ secret: false }] : [])] },
+          where: {
+            AND: [
+              { access: input.filter },
+              { active: true },
+              ...(!isAdmin ? [{ OR: [{ secret: false }, { users: { some: { id: ctx.session.user.id } } }] }] : [])
+            ]
+          },
           take: input.take ?? 100,
           skip: input.skip ?? 0,
           orderBy: {
@@ -76,7 +82,13 @@ export const roomRouter = createTRPCRouter({
           }
         }),
         ctx.prisma.room.count({
-          where: { AND: [{ access: input.filter }, { active: true }, ...(!isAdmin ? [{ secret: false }] : [])] }
+          where: {
+            AND: [
+              { access: input.filter },
+              { active: true },
+              ...(!isAdmin ? [{ OR: [{ secret: false }, { users: { some: { id: ctx.session.user.id } } }] }] : [])
+            ]
+          }
         })
       ]);
     }),
